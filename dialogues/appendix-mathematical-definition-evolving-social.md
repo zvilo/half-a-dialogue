@@ -11,7 +11,7 @@
 
 -  Define an evolving social network in the context of graph theory. How does it differ from a static network?
 
--  Discuss the significance of nodes (@@M0@@) and edges (@@M1@@) in the representation of a network at time @@M2@@.
+-  Discuss the significance of nodes ($`V_i`$) and edges ($`E_i`$) in the representation of a network at time $`t_i`$.
 
 -  Explain the difference between discrete-time and continuous-time evolving networks. How might they be represented differently?
 
@@ -20,30 +20,30 @@
 **Claude:**
 
 **An evolving social network** is a social network whose set of actors and set of relationships change over time. Mathematically, in the discrete version, it is a **sequence of graphs**
-$$
+```math
 \mathcal G=\big(G_1,G_2,\dots,G_T\big),\qquad G_i=(V_i,E_i),\quad E_i\subseteq V_i\times V_i,
-$$
-observed at times $t_1<t_2<\dots<t_T$. A **static network** is a single graph $G=(V,E)$: a snapshot, or an aggregation of all interactions over a period into one graph.
+```
+observed at times $`t_1<t_2<\dots<t_T`$. A **static network** is a single graph $`G=(V,E)`$: a snapshot, or an aggregation of all interactions over a period into one graph.
 
 **The differences:**
 - A static network loses **order and timing**. If A talked to B on Monday and B talked to C on Tuesday, information could flow from A to C, but not from C to A. The aggregated static graph shows a symmetric path A–B–C and hides this.
 - An evolving network allows questions about **change**: growth, densification, community formation and splitting, the rise and fall of central actors, and the timing of cascades.
 
-**$V_i$ and $E_i$ at time $t_i$.**
-- **$V_i$** is the set of actors **present** at time $t_i$. Nodes can enter (birth, joining, a character's first appearance in a play) and leave (death, quitting, exiting the story). Whether absent actors are kept as isolated nodes or removed is a modelling choice. It affects measures like density and average degree.
-- **$E_i$** is the set of relationships **active** at $t_i$. These can be:
+**$`V_i`$ and $`E_i`$ at time $`t_i`$.**
+- **$`V_i`$** is the set of actors **present** at time $`t_i`$. Nodes can enter (birth, joining, a character's first appearance in a play) and leave (death, quitting, exiting the story). Whether absent actors are kept as isolated nodes or removed is a modelling choice. It affects measures like density and average degree.
+- **$`E_i`$** is the set of relationships **active** at $`t_i`$. These can be:
   - **state-like** ties that persist (friendship, marriage, employment), which are present over intervals;
-  - **event-like** interactions that are instantaneous (a message, a meeting, a line of dialogue), which must be aggregated over a window around $t_i$ to form $E_i$.
+  - **event-like** interactions that are instantaneous (a message, a meeting, a line of dialogue), which must be aggregated over a window around $`t_i`$ to form $`E_i`$.
 
   The **window size** is critical. Too small and the graph is nearly empty; too large and the timing is blurred.
 
-Together, $(V_i,E_i)$ is a **snapshot**. The changes $V_{i+1}\setminus V_i$, $V_i\setminus V_{i+1}$, $E_{i+1}\setminus E_i$ and $E_i\setminus E_{i+1}$ are the **events** of the network's history: who joined, who left, which ties formed and which broke.
+Together, $`(V_i,E_i)`$ is a **snapshot**. The changes $`V_{i+1}\setminus V_i`$, $`V_i\setminus V_{i+1}`$, $`E_{i+1}\setminus E_i`$ and $`E_i\setminus E_{i+1}`$ are the **events** of the network's history: who joined, who left, which ties formed and which broke.
 
 **Discrete-time versus continuous-time evolving networks.**
 
 | | discrete time | continuous time |
 |---|---|---|
-| representation | sequence of snapshots $G_1,\dots,G_T$, or a 3-tensor $A_{ij}^{(t)}$ | a set of time-stamped **contacts** $(i,j,t)$ (or intervals $(i,j,t_{\text{start}},t_{\text{end}})$) |
+| representation | sequence of snapshots $`G_1,\dots,G_T`$, or a 3-tensor $`A_{ij}^{(t)}`$ | a set of time-stamped **contacts** $`(i,j,t)`$ (or intervals $`(i,j,t_{\text{start}},t_{\text{end}})`$) |
 | natural data | yearly surveys, census, scenes of a play, daily aggregates | email logs, phone calls, sensor contacts, chat messages |
 | models | Markov chains on graphs, dynamic Erdős–Rényi, stochastic actor-oriented models | point processes (Poisson, Hawkes), continuous-time Markov chains |
 | issues | choice of window and aggregation; simultaneity within a step | sparsity; need for time-respecting path definitions |
@@ -70,7 +70,7 @@ Other examples:
 
 **Claude:**
 
-**Temporal networks** (Holme and Saramäki 2012) are evolving networks in which edges are **time-stamped contacts**, not permanent links. Their key concept is the **time-respecting path**: a sequence of contacts $(v_0,v_1,t_1),(v_1,v_2,t_2),\dots$ with $t_1\le t_2\le\dots$.
+**Temporal networks** (Holme and Saramäki 2012) are evolving networks in which edges are **time-stamped contacts**, not permanent links. Their key concept is the **time-respecting path**: a sequence of contacts $`(v_0,v_1,t_1),(v_1,v_2,t_2),\dots`$ with $`t_1\le t_2\le\dots`$.
 
 **Why timing and sequence matter.**
 - **Reachability is not symmetric or transitive.** A can reach C through B only if the A–B contact comes *before* the B–C contact. So the set of nodes reachable from a node depends on the starting time.
@@ -78,16 +78,16 @@ Other examples:
 - **Burstiness.** Human activity comes in bursts (many messages, then long silences). The inter-event times are heavy-tailed, not exponential. Burstiness slows spreading processes compared with a Poisson process of the same average rate.
 - **Temporal motifs and memory.** Sequences such as "A→B, then B→C within 10 minutes" (relay) occur more often than chance would predict.
 
-**The dynamic Erdős–Rényi model.** The simplest probabilistic model of an evolving network (see, e.g., Zhang, Moore and Newman 2017). Each of the $\binom n2$ possible edges is an **independent two-state Markov chain**:
-- if absent, it appears with probability $a$ per step (rate $\alpha$ in continuous time);
-- if present, it disappears with probability $b$ per step (rate $\beta$).
+**The dynamic Erdős–Rényi model.** The simplest probabilistic model of an evolving network (see, e.g., Zhang, Moore and Newman 2017). Each of the $`\binom n2`$ possible edges is an **independent two-state Markov chain**:
+- if absent, it appears with probability $`a`$ per step (rate $`\alpha`$ in continuous time);
+- if present, it disappears with probability $`b`$ per step (rate $`\beta`$).
 
 **What it gives:**
-- the **stationary density** is $p=a/(a+b)$, so each snapshot is an ordinary Erdős–Rényi graph $G(n,p)$;
-- **edge persistence**: an edge's state is correlated with itself after $\tau$ steps by $(1-a-b)^\tau$;
-- the **lifetime** of an edge is geometric with mean $1/b$, and the gap between its appearances has mean $1/a$.
+- the **stationary density** is $`p=a/(a+b)`$, so each snapshot is an ordinary Erdős–Rényi graph $`G(n,p)`$;
+- **edge persistence**: an edge's state is correlated with itself after $`\tau`$ steps by $`(1-a-b)^\tau`$;
+- the **lifetime** of an edge is geometric with mean $`1/b`$, and the gap between its appearances has mean $`1/a`$.
 
-A quick simulation confirms this ($n=200$, $a=0.002$, $b=0.02$):
+A quick simulation confirms this ($`n=200`$, $`a=0.002`$, $`b=0.02`$):
 ```python
 import numpy as np
 rng = np.random.default_rng(0)
@@ -129,14 +129,14 @@ Statistical alternatives such as **stochastic actor-oriented models** (Snijders)
 
 ![Left: noisy density around a dashed level. Right: dots following a decaying exponential curve.](fig/appendix-mathematical-definition-evolving-social-p02-1.svg)
 
-*Figure 1. The dialogue's dynamic Erdős–Rényi model: every possible edge appears with probability a and disappears with probability b each step. The density fluctuates around a/(a+b) (left) while each edge forgets its past at rate (1 − a − b)$^τ$ (right).*
+*Figure 1. The dialogue's dynamic Erdős–Rényi model: every possible edge appears with probability a and disappears with probability b each step. The density fluctuates around a/(a+b) (left) while each edge forgets its past at rate (1 − a − b)$`^τ`$ (right).*
 
 
 ## Prompt 3
 
 **Zvi:** **Network dynamics and behavior:**
 
--  Discuss the factors that might drive the evolution of a social network, leading to changes in @@M0@@ and @@M1@@.
+-  Discuss the factors that might drive the evolution of a social network, leading to changes in $`V_i`$ and $`E_i`$.
 
 -  Describe a situation where understanding the dynamics of an evolving network can lead to predictive insights.
 
@@ -144,7 +144,7 @@ Statistical alternatives such as **stochastic actor-oriented models** (Snijders)
 
 **Claude:**
 
-**What drives changes in $V_i$ and $E_i$.**
+**What drives changes in $`V_i`$ and $`E_i`$.**
 - **Changes in nodes:**
   - demographic events (birth, death, migration);
   - joining or leaving an organisation or platform;
@@ -158,7 +158,7 @@ Statistical alternatives such as **stochastic actor-oriented models** (Snijders)
   - **algorithms**: on platforms, recommendation systems ("people you may know") actively drive tie formation.
 
 **A situation where understanding the dynamics gives predictive insight: link prediction and churn.**
-- **Link prediction.** Given the network up to time $t$, which new edges will appear? Simple scores (the number of common neighbours, the Adamic–Adar index, Katz similarity) predict future ties much better than chance, because triadic closure is a strong mechanism (Liben-Nowell and Kleinberg 2007). Platforms use this for friend suggestions.
+- **Link prediction.** Given the network up to time $`t`$, which new edges will appear? Simple scores (the number of common neighbours, the Adamic–Adar index, Katz similarity) predict future ties much better than chance, because triadic closure is a strong mechanism (Liben-Nowell and Kleinberg 2007). Platforms use this for friend suggestions.
 - **Churn.** In telecommunications and online platforms, a user is more likely to leave when their friends have left. Network-based churn models outperform those using individual features only.
 
 **Other examples:**
@@ -210,7 +210,7 @@ The caveats: **access** has become restricted (API closures, costs), the data ar
   - Predicting adoption cascades with temporal diffusion models.
   - Influence-maximisation algorithms adapted to dynamic graphs.
 - **Epidemiology.**
-  - Temporal contact networks give more accurate estimates of $R_0$ and of the effect of interventions (school closures, quarantine).
+  - Temporal contact networks give more accurate estimates of $`R_0`$ and of the effect of interventions (school closures, quarantine).
   - The timing and burstiness of contacts changes the epidemic threshold.
   - Mobility networks that evolve daily were essential for forecasting the spread of COVID-19.
 - **Disaster response.**
@@ -228,26 +228,26 @@ In all three cases, the same mathematical object (a time-ordered sequence of gra
 **Claude:**
 
 **The functional approach.** Instead of a list of snapshots, define the evolving network as a **function of time**:
-$$
+```math
 \mathcal G:\ T\longrightarrow\mathbf{Graph},\qquad t\mapsto G(t)=(V(t),E(t)),
-$$
-where $T$ is a time domain: discrete ($\mathbb N$), continuous ($\mathbb R$), or a set of intervals. More concretely, fix a universe of possible nodes $V$ and define **presence functions**:
-$$
+```
+where $`T`$ is a time domain: discrete ($`\mathbb N`$), continuous ($`\mathbb R`$), or a set of intervals. More concretely, fix a universe of possible nodes $`V`$ and define **presence functions**:
+```math
 \nu:V\times T\to\{0,1\}\ (\text{node presence}),\qquad\varepsilon:V\times V\times T\to\{0,1\}\ \text{or}\ \mathbb R_{\ge0}\ (\text{edge presence or weight}).
-$$
-This is the formalism of **time-varying graphs** (Casteigts et al. 2012). Equivalently, the adjacency matrix becomes a matrix-valued function $A(t)$. One can then ask about the **regularity** of $t\mapsto A(t)$ (continuity, piecewise constancy, smoothness of the weights), or define derivatives $dA/dt$ for weighted networks.
+```
+This is the formalism of **time-varying graphs** (Casteigts et al. 2012). Equivalently, the adjacency matrix becomes a matrix-valued function $`A(t)`$. One can then ask about the **regularity** of $`t\mapsto A(t)`$ (continuity, piecewise constancy, smoothness of the weights), or define derivatives $`dA/dt`$ for weighted networks.
 
 **Advantages over a sequence of graphs:**
-1. **Unifies discrete and continuous time.** Snapshots are just samples of the function, $G_i=\mathcal G(t_i)$. Time-stamped contacts are a function that is nonzero at isolated instants or intervals. One framework covers both.
-2. **No arbitrary windowing.** The full temporal information is kept. Aggregation becomes an explicit operation, an integral of $\varepsilon$ over a window, rather than a hidden choice.
-3. **Natural for analysis.** Concepts from analysis and dynamical systems apply: rates of change, differential equations for edge weights ($\dot A=F(A)$), spectral properties of $A(t)$ as functions of time, and continuity and stability of network measures. That makes it possible to state theorems, such as "if the presence functions change slowly, the centrality changes slowly".
+1. **Unifies discrete and continuous time.** Snapshots are just samples of the function, $`G_i=\mathcal G(t_i)`$. Time-stamped contacts are a function that is nonzero at isolated instants or intervals. One framework covers both.
+2. **No arbitrary windowing.** The full temporal information is kept. Aggregation becomes an explicit operation, an integral of $`\varepsilon`$ over a window, rather than a hidden choice.
+3. **Natural for analysis.** Concepts from analysis and dynamical systems apply: rates of change, differential equations for edge weights ($`\dot A=F(A)`$), spectral properties of $`A(t)`$ as functions of time, and continuity and stability of network measures. That makes it possible to state theorems, such as "if the presence functions change slowly, the centrality changes slowly".
 4. **Asynchronous events.** Nodes and edges can change at different, irregular times without forcing them onto a common grid.
-5. **Elegant time-respecting paths.** A journey is a sequence of edges $e_k$ with times $t_k$ such that $\varepsilon(e_k,t_k)=1$ and $t_k$ is non-decreasing.
+5. **Elegant time-respecting paths.** A journey is a sequence of edges $`e_k`$ with times $`t_k`$ such that $`\varepsilon(e_k,t_k)=1`$ and $`t_k`$ is non-decreasing.
 
 **Disadvantages:**
 1. **Abstraction versus data.** Real data are discrete and finite (logs, surveys). The function must be **inferred** (interpolated) between observations, which introduces assumptions: is a friendship present between two surveys?
 2. **Computation.** Algorithms ultimately operate on discrete representations. The functional view must be discretised, by event lists or snapshots, to compute anything.
-3. **Node identity.** A fixed universe $V$ with presence functions assumes we know all potential nodes and can match them over time. With anonymous or changing identities, this is unclear.
+3. **Node identity.** A fixed universe $`V`$ with presence functions assumes we know all potential nodes and can match them over time. With anonymous or changing identities, this is unclear.
 4. **Too general.** An arbitrary function from time to graphs has no structure. Useful results require restrictions (piecewise constancy, bounded rates of change, periodicity), which bring back some of the discreteness.
 5. **Intuition and communication.** A sequence of pictures (snapshots) is easier to visualise and explain, for example to historians or social scientists, than a function into the space of graphs.
 

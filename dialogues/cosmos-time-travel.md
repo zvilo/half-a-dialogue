@@ -12,15 +12,15 @@
 **Claude:**
 
 **The Gödel universe** (Kurt Gödel, 1949) is an exact solution of Einstein's field equations describing a universe filled with **rotating dust** (pressureless matter), with a negative cosmological constant tuned to balance the rotation. Its metric can be written
-$$
+```math
 ds^2=a^2\Big[-(dt+e^{x}dz)^2+dx^2+dy^2+\tfrac12e^{2x}dz^2\Big]
-$$
-(one common form, with units chosen so that $c=1$).
+```
+(one common form, with units chosen so that $`c=1`$).
 
 **Key features:**
 - **Homogeneous:** every point looks the same, and every point sees the matter rotating around it.
 - **No global cosmic time:** spacetime cannot be sliced into a family of "nows" that every observer agrees on.
-- **Closed timelike curves (CTCs) through every point.** In cylindrical coordinates, the light cones tilt more and more as you move away from an axis. Beyond a critical radius $r_c$, the circular direction $\partial_\phi$ becomes **timelike**. So a circle at constant $t$ and $r>r_c$ is a closed timelike curve: an observer moving around it returns to their own past. Since the universe is homogeneous, there are such curves through every event.
+- **Closed timelike curves (CTCs) through every point.** In cylindrical coordinates, the light cones tilt more and more as you move away from an axis. Beyond a critical radius $`r_c`$, the circular direction $`\partial_\phi`$ becomes **timelike**. So a circle at constant $`t`$ and $`r>r_c`$ is a closed timelike curve: an observer moving around it returns to their own past. Since the universe is homogeneous, there are such curves through every event.
 
 **Physical status.** Our universe is not rotating like this: CMB isotropy limits cosmic rotation to tiny values. The Gödel solution is important as a **proof of principle**: Einstein's equations, with reasonable matter, allow time travel. General relativity alone does not forbid closed timelike curves.
 
@@ -51,7 +51,7 @@ Because the paradox doesn't depend on any physical law; it is a **contradiction 
 
 **The story:** you travel back and prevent your grandfather from meeting your grandmother. Then you are never born, so you never travel back, so your grandfather does meet her, so you are born, so you travel back…
 
-**The logical form.** Let $P$ = "the traveller is born". The story asserts that $P$ implies the time trip, which implies $\neg P$, and that $\neg P$ implies no trip, which implies $P$. So $P\leftrightarrow\neg P$, which is a contradiction in **propositional logic**. No possible history (no consistent assignment of truth values to events) satisfies all the constraints. It has the same structure as "this sentence is false".
+**The logical form.** Let $`P`$ = "the traveller is born". The story asserts that $`P`$ implies the time trip, which implies $`\neg P`$, and that $`\neg P`$ implies no trip, which implies $`P`$. So $`P\leftrightarrow\neg P`$, which is a contradiction in **propositional logic**. No possible history (no consistent assignment of truth values to events) satisfies all the constraints. It has the same structure as "this sentence is false".
 
 **Why this matters.** Physics describes *which histories are possible*, and a history is a single, consistent assignment of events to spacetime. A contradictory "history" is not a history at all, so physics never has to produce it. The real physical question is therefore not "how is the contradiction resolved?" but:
 - **Do CTCs exist?** (A physical question.)
@@ -87,16 +87,16 @@ So the principle is consistent with classical mechanics in these models. The cos
 
 **The idea (David Deutsch, 1991).** Treat time travel quantum mechanically, in the many-worlds (Everett) picture. The traveller who goes back doesn't arrive in *their own* past, but in **another branch** of the universal wave function. They can stop the grandfather in that branch. In that branch the traveller is never born, but the traveller came from a different branch where he was. No contradiction: different worlds, different facts.
 
-**The mathematics (Deutsch's model).** A quantum system interacts with a copy of itself on a closed timelike curve. The state $\sigma$ on the CTC must be self-consistent:
-$$
+**The mathematics (Deutsch's model).** A quantum system interacts with a copy of itself on a closed timelike curve. The state $`\sigma`$ on the CTC must be self-consistent:
+```math
 \sigma=\mathrm{Tr}_{\mathrm{CR}}\big[U(\rho\otimes\sigma)U^\dagger\big],
-$$
-where $\rho$ is the incoming chronology-respecting state and $U$ the interaction. Such a **fixed-point density matrix $\sigma$ always exists**, by Brouwer/Schauder: the map is a continuous map from the convex compact set of density matrices to itself.
+```
+where $`\rho`$ is the incoming chronology-respecting state and $`U`$ the interaction. Such a **fixed-point density matrix $`\sigma`$ always exists**, by Brouwer/Schauder: the map is a continuous map from the convex compact set of density matrices to itself.
 
 For the grandfather circuit (a NOT gate on the loop), the fixed point is the **50/50 mixture**: in half of the branches the grandfather is killed, in half he isn't, and every branch is consistent.
 
 **Consequences and controversies:**
-- Deutsch CTCs are **non-linear** in $\rho$, which leads to surprising computational power: Aaronson and Watrous (2009) showed that computers with Deutsch CTCs could solve **PSPACE** problems efficiently, quantum or classical.
+- Deutsch CTCs are **non-linear** in $`\rho`$, which leads to surprising computational power: Aaronson and Watrous (2009) showed that computers with Deutsch CTCs could solve **PSPACE** problems efficiently, quantum or classical.
 - An alternative model, "postselected" CTCs (Lloyd et al. 2011), behaves differently. The choice between models is unresolved.
 - Philosophically, critics argue that the many-worlds resolution avoids the paradox by redefining "the past", so the traveller never really visits their own history.
 
@@ -109,15 +109,15 @@ For the grandfather circuit (a NOT gate on the loop), the fixed point is the **5
 
 Yes. This is exactly the right mathematical framing.
 
-**The setup.** Let $\mathcal H$ be the set of possible histories (complete descriptions of events), and let $\Phi:\mathcal H\to\mathcal H$ map a history to the history it *causes*: run the laws forward, including whatever goes back in time along the CTC. A history is **self-consistent** if and only if
-$$
+**The setup.** Let $`\mathcal H`$ be the set of possible histories (complete descriptions of events), and let $`\Phi:\mathcal H\to\mathcal H`$ map a history to the history it *causes*: run the laws forward, including whatever goes back in time along the CTC. A history is **self-consistent** if and only if
+```math
 \Phi(h)=h .
-$$
+```
 
 **What different fixed-point theorems say:**
-1. **Deterministic, discrete histories** (finite states). $\Phi$ is just a function on a finite set. It may have **no** fixed point (the grandfather paradox, e.g. $\Phi=$ NOT on one bit), **one** (consistent and determined) or **several** (consistent but underdetermined: "bootstrap" or "information from nowhere" paradoxes).
-2. **Continuous histories** (classical fields, billiard-ball positions). If $\mathcal H$ is a compact convex set and $\Phi$ is continuous, **Brouwer's (or Schauder's) theorem guarantees a fixed point**. That is essentially why Echeverria–Klinkhammer–Thorne always found consistent billiard-ball solutions: the continuous family of glancing collisions interpolates between "hits" and "misses", and the intermediate value theorem finds a consistent one.
-3. **Probabilistic histories.** Replace histories by probability distributions, and $\Phi$ by a stochastic map (a Markov kernel). A **stationary distribution always exists** (Perron–Frobenius, or Brouwer on the simplex). The grandfather NOT gate gets the fixed point $(\frac12,\frac12)$. This is the classical analogue of Deutsch's quantum model.
+1. **Deterministic, discrete histories** (finite states). $`\Phi`$ is just a function on a finite set. It may have **no** fixed point (the grandfather paradox, e.g. $`\Phi=`$ NOT on one bit), **one** (consistent and determined) or **several** (consistent but underdetermined: "bootstrap" or "information from nowhere" paradoxes).
+2. **Continuous histories** (classical fields, billiard-ball positions). If $`\mathcal H`$ is a compact convex set and $`\Phi`$ is continuous, **Brouwer's (or Schauder's) theorem guarantees a fixed point**. That is essentially why Echeverria–Klinkhammer–Thorne always found consistent billiard-ball solutions: the continuous family of glancing collisions interpolates between "hits" and "misses", and the intermediate value theorem finds a consistent one.
+3. **Probabilistic histories.** Replace histories by probability distributions, and $`\Phi`$ by a stochastic map (a Markov kernel). A **stationary distribution always exists** (Perron–Frobenius, or Brouwer on the simplex). The grandfather NOT gate gets the fixed point $`(\frac12,\frac12)`$. This is the classical analogue of Deutsch's quantum model.
 
 **The lesson.** Paradoxes come from **discreteness plus determinism**. Smooth or probabilistic laws always admit consistent histories, at the price of losing uniqueness (several fixed points) or determinism (mixtures).
 
@@ -136,12 +136,12 @@ $$
 
 Yes. There is a precise common structure: **Lawvere's fixed-point theorem** (1969).
 
-**The theorem (informally).** If there is a map $f:A\to Y^A$ that is **surjective** (every function $A\to Y$ is of the form $f(a)$ for some $a$), then **every** function $g:Y\to Y$ has a fixed point.
+**The theorem (informally).** If there is a map $`f:A\to Y^A`$ that is **surjective** (every function $`A\to Y`$ is of the form $`f(a)`$ for some $`a`$), then **every** function $`g:Y\to Y`$ has a fixed point.
 
-**Contrapositive:** if some $g:Y\to Y$ has **no** fixed point, then no such surjection exists. This single statement yields:
-- **Cantor's theorem** ($Y=\{0,1\}$, $g=$ negation): there is no surjection $A\to\mathcal P(A)$.
+**Contrapositive:** if some $`g:Y\to Y`$ has **no** fixed point, then no such surjection exists. This single statement yields:
+- **Cantor's theorem** ($`Y=\{0,1\}`$, $`g=`$ negation): there is no surjection $`A\to\mathcal P(A)`$.
 - **The liar paradox and Tarski's undefinability of truth:** if a language could define its own truth predicate, the negation map would need a fixed point, a sentence equivalent to its own negation. Contradiction.
-- **Gödel's first incompleteness theorem:** the diagonal lemma constructs a sentence $G$ with $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$, a fixed point of "is not provable". Since that map *does* have a fixed point (self-reference is possible in arithmetic), the conclusion is that provability can't coincide with truth.
+- **Gödel's first incompleteness theorem:** the diagonal lemma constructs a sentence $`G`$ with $`G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)`$, a fixed point of "is not provable". Since that map *does* have a fixed point (self-reference is possible in arithmetic), the conclusion is that provability can't coincide with truth.
 - **Turing's halting problem:** the same diagonal construction.
 
 **The grandfather paradox fits the same template.** A CTC makes the future "talk to" the past: the state at the end of the loop determines the state at its start. That is the self-reference. The grandfather mechanism ("if he lives, kill him") is a **fixed-point-free map** on the possible states (it is negation). By the Lawvere/diagonal logic, no consistent history exists, exactly as no consistent truth value exists for the liar sentence.
@@ -162,7 +162,7 @@ So the grandfather paradox is the liar paradox written in spacetime, and Gödel'
 
 **Claude:**
 
-Here is a self-contained program. Space is a ring of $N$ binary cells evolving by an elementary cellular automaton rule. A **time machine** takes the value of cell $q$ at time $T$ and sends it back to cell $p$ at time $0$. For every choice of the other $N-1$ initial cells (the "free past"), it finds all consistent values of the bit arriving from the future.
+Here is a self-contained program. Space is a ring of $`N`$ binary cells evolving by an elementary cellular automaton rule. A **time machine** takes the value of cell $`q`$ at time $`T`$ and sends it back to cell $`p`$ at time $`0`$. For every choice of the other $`N-1`$ initial cells (the "free past"), it finds all consistent values of the bit arriving from the future.
 
 ```python
 """Self-consistent histories of a 1D cellular automaton with a time loop.
@@ -206,7 +206,7 @@ if __name__ == "__main__":
               f"of {len(counts)}")
 ```
 
-**Output** ($N=8$, $T=5$, portal from cell 3 at time 5 to cell 0 at time 0):
+**Output** ($`N=8`$, $`T=5`$, portal from cell 3 at time 5 to cell 0 at time 0):
 
 | rule | pasts with 0 consistent histories (paradox) | exactly 1 | 2 (underdetermined) |
 |---|---|---|---|
@@ -221,7 +221,7 @@ if __name__ == "__main__":
 - **Rule 90** is linear (XOR). For this portal geometry, the bit returned at time 5 does not depend on the bit that arrived, so there is always exactly one consistent history. Linear dynamics turns the loop into a well-posed equation.
 - **Chaotic rules** (30, 110) produce many paradoxes and many ambiguous cases. Sensitive dependence makes the loop condition behave like a random constraint.
 
-It's easy to extend: vary the portal (several cells, a delay $T$), or replace consistency by Deutsch's probabilistic rule (find stationary distributions of the induced Markov chain), and check that a consistent mixture always exists.
+It's easy to extend: vary the portal (several cells, a delay $`T`$), or replace consistency by Deutsch's probabilistic rule (find stationary distributions of the induced Markov chain), and check that a consistent mixture always exists.
 
 ![Left: stacked bars for four automaton rules showing counts of paradoxical, unique and double histories. Right: a black-and-white space-time grid with an orange arrow from the bottom back to the top.](fig/cosmos-time-travel-p08-1.svg)
 
@@ -230,20 +230,20 @@ It's easy to extend: vary the portal (several cells, a delay $T$), or replace co
 
 ## Prompt 9
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
 In the simplex model, the dialogue looks like this:
 
-**Universe $\mathcal U$.** Mostly *possible* universes rather than ours: Gödel's rotating cosmos, wormhole time machines, toy cellular automata. The Universe vertex here is accessed through **solutions of equations** (the Gödel metric, billiard-ball trajectories) and through **computation** (the cellular-automaton program), not observation. Our actual universe appears only as a constraint (it is not rotating).
+**Universe $`\mathcal U`$.** Mostly *possible* universes rather than ours: Gödel's rotating cosmos, wormhole time machines, toy cellular automata. The Universe vertex here is accessed through **solutions of equations** (the Gödel metric, billiard-ball trajectories) and through **computation** (the cellular-automaton program), not observation. Our actual universe appears only as a constraint (it is not rotating).
 
-**Discourse $\mathcal D$.** An unusually wide canon: general relativity (Gödel, Einstein's reply), physics of time machines (Novikov, Thorne), quantum foundations (Everett, Deutsch), and **mathematical logic** (the liar paradox, Gödel's incompleteness theorems, Lawvere's fixed-point theorem). The dialogue connected two Gödels: the logician of incompleteness and the cosmologist of CTCs.
+**Discourse $`\mathcal D`$.** An unusually wide canon: general relativity (Gödel, Einstein's reply), physics of time machines (Novikov, Thorne), quantum foundations (Everett, Deutsch), and **mathematical logic** (the liar paradox, Gödel's incompleteness theorems, Lawvere's fixed-point theorem). The dialogue connected two Gödels: the logician of incompleteness and the cosmologist of CTCs.
 
-**Learner $\mathcal L$.** You, steering from history (Gödel–Einstein) toward structure (fixed points), and then toward computation.
+**Learner $`\mathcal L`$.** You, steering from history (Gödel–Einstein) toward structure (fixed points), and then toward computation.
 
 **Dynamics:**
-- **The decisive reframing was prompt 6:** "Can we model time travel as a fixed-point problem?" It transformed a story ("kill your grandfather") into mathematics ($\Phi(h)=h$). Once there, the different resolutions (Novikov, Deutsch) became different fixed-point theorems, and existence, uniqueness and determinism became precise questions.
+- **The decisive reframing was prompt 6:** "Can we model time travel as a fixed-point problem?" It transformed a story ("kill your grandfather") into mathematics ($`\Phi(h)=h`$). Once there, the different resolutions (Novikov, Deutsch) became different fixed-point theorems, and existence, uniqueness and determinism became precise questions.
 - **Prompt 7 closed a triangle across disciplines.** The learner's intuition that the grandfather paradox resembles the liar paradox was made exact through Lawvere's theorem. This is a high point of learning: a *structural analogy* turned into a *theorem*.
 - **Prompt 8 grounded the abstraction in experiment.** The cellular automaton gives counts of paradoxical, determined and underdetermined pasts. The learner can now explore the space of "laws" and see how linearity or chaos changes the answers.
-- **What could be strengthened:** the physical status of CTCs (Hawking's chronology protection conjecture; quantum-field-theory instabilities at Cauchy horizons) received little attention. That is where $\mathcal U$ might ultimately decide, by forbidding the loops altogether.
+- **What could be strengthened:** the physical status of CTCs (Hawking's chronology protection conjecture; quantum-field-theory instabilities at Cauchy horizons) received little attention. That is where $`\mathcal U`$ might ultimately decide, by forbidding the loops altogether.

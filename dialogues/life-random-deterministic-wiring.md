@@ -1,6 +1,6 @@
 # Random and Deterministic Wiring
 
-*Energy, Climate, and Life — Random and Deterministic Wiring: The Case of \texorpdfstring{\emph{C.~elegans}}{C. elegans}*
+*Energy, Climate, and Life — Random and Deterministic Wiring: The Case of *C. elegans**
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 
@@ -184,7 +184,7 @@ A growing axon has a **growth cone** at its tip, a motile structure full of rece
 | **mouse visual cortex** | about 1 cubic mm, roughly 200,000 cells and half a billion synapses | MICrONS Consortium 2025 |
 | **human cortex** | a 1-cubic-mm fragment of temporal cortex (from neurosurgery) | Shapson-Coe et al. 2024 |
 
-A whole mouse brain connectome is a major goal for the coming decade. A whole human connectome remains far beyond current technology, at about $10^{14}$ synapses.
+A whole mouse brain connectome is a major goal for the coming decade. A whole human connectome remains far beyond current technology, at about $`10^{14}`$ synapses.
 
 
 ## Prompt 9
@@ -219,21 +219,21 @@ This was one of the two places in this dialogue where the riddle's premise ("the
 
 Let's count bits.
 
-**The *C. elegans* genome.** About $10^8$ base pairs at 2 bits per base gives about **$2\times10^8$ bits** (about 25 MB).
+**The *C. elegans* genome.** About $`10^8`$ base pairs at 2 bits per base gives about **$`2\times10^8`$ bits** (about 25 MB).
 
-**The *C. elegans* connectome.** 302 neurons have $302\times301\approx91{,}000$ ordered pairs. Specifying *which* pairs are connected by about 7,000 directed connections takes
-$$
+**The *C. elegans* connectome.** 302 neurons have $`302\times301\approx91{,}000`$ ordered pairs. Specifying *which* pairs are connected by about 7,000 directed connections takes
+```math
 \log_2\binom{91{,}000}{7{,}000}\approx3.6\times10^4\ \text{bits}\ (\approx4.3\ \text{KB}).
-$$
-Adding synapse counts and the types of connection might multiply this by a few: about **$10^5$ bits**.
+```
+Adding synapse counts and the types of connection might multiply this by a few: about **$`10^5`$ bits**.
 
 **So the worm's genome has about 1,000–5,000 times more raw capacity than its wiring diagram requires.** In principle there is plenty of room. But the genome is not a lookup table of connections. Most of it encodes proteins (about 20,000 genes) and regulatory sequences for the whole organism. The wiring is encoded **indirectly**: lineage, transcription-factor codes, guidance molecules and adjacency (Q5–Q7). The invariance comes from a reproducible developmental program, not from storing each synapse.
 
 **The human brain.**
-- About **86 billion neurons** (Azevedo et al. 2009) and about **$10^{14}$–$10^{15}$ synapses**.
-- Specifying one synapse explicitly (which presynaptic and which postsynaptic neuron) needs $2\log_2(8.6\times10^{10})\approx73$ bits.
-- For $1.5\times10^{14}$ synapses that is about **$10^{16}$ bits**, roughly a petabyte.
-- The human genome: $3.1\times10^9$ base pairs, so about **$6\times10^9$ bits** (750 MB).
+- About **86 billion neurons** (Azevedo et al. 2009) and about **$`10^{14}`$–$`10^{15}`$ synapses**.
+- Specifying one synapse explicitly (which presynaptic and which postsynaptic neuron) needs $`2\log_2(8.6\times10^{10})\approx73`$ bits.
+- For $`1.5\times10^{14}`$ synapses that is about **$`10^{16}`$ bits**, roughly a petabyte.
+- The human genome: $`3.1\times10^9`$ base pairs, so about **$`6\times10^9`$ bits** (750 MB).
 
 **The genome is about a million times too small to specify the human connectome explicitly.** This is the **"genomic bottleneck"** (Zador 2019). It forces large brains to be built from compressed rules (developmental programs, statistical wiring) and then refined by **learning** from the environment. The worm can afford a blueprint; we must rely on recipes plus experience.
 
@@ -320,8 +320,8 @@ The lesson is that **structure constrains function but does not determine it**. 
 **Claude:**
 
 **How artificial networks are initialized.** Before training, the weights of an artificial neural network are set **randomly**, typically drawn from a Gaussian or uniform distribution with a carefully chosen scale:
-- **Xavier/Glorot initialisation** (Glorot and Bengio 2010): variance $\approx2/(n_{\text{in}}+n_{\text{out}})$;
-- **He initialisation** (He et al. 2015), for ReLU networks: variance $\approx2/n_{\text{in}}$.
+- **Xavier/Glorot initialisation** (Glorot and Bengio 2010): variance $`\approx2/(n_{\text{in}}+n_{\text{out}})`$;
+- **He initialisation** (He et al. 2015), for ReLU networks: variance $`\approx2/n_{\text{in}}`$.
 
 These scales keep the signal from exploding or vanishing as it passes through many layers. **Randomness is needed to break symmetry.** If all weights started equal, all neurons in a layer would learn the same thing.
 
@@ -353,17 +353,17 @@ So both brains and machines start from connections that are **partly given and p
 
 **Partly. The Erdős–Rényi model is a useful baseline, but real nervous systems differ from it in measurable ways.**
 
-**The Erdős–Rényi model** $G(n,p)$: each pair of nodes is connected independently with probability $p$. For the *C. elegans* network ($n\approx280$ in the main connected component, average degree about 14, so $p\approx0.05$), it would predict:
+**The Erdős–Rényi model** $`G(n,p)`$: each pair of nodes is connected independently with probability $`p`$. For the *C. elegans* network ($`n\approx280`$ in the main connected component, average degree about 14, so $`p\approx0.05`$), it would predict:
 - a **Poisson** degree distribution, with most neurons having close to 14 connections;
-- a **clustering coefficient** $C\approx p\approx0.05$ (the probability that two neighbours of a neuron are connected);
-- short paths: average path length $L\approx\ln n/\ln k\approx2.1$.
+- a **clustering coefficient** $`C\approx p\approx0.05`$ (the probability that two neighbours of a neuron are connected);
+- short paths: average path length $`L\approx\ln n/\ln k\approx2.1`$.
 
 **What the real network shows:**
 
-| property | *C. elegans* | Erdős–Rényi with the same $n$, $k$ |
+| property | *C. elegans* | Erdős–Rényi with the same $`n`$, $`k`$ |
 |---|---|---|
-| clustering $C$ | 0.28 | 0.05 |
-| path length $L$ | 2.65 | 2.25 |
+| clustering $`C`$ | 0.28 | 0.05 |
+| path length $`L`$ | 2.65 | 2.25 |
 | degree distribution | broad, with hubs (command interneurons such as AVA have very many connections) | narrow (Poisson) |
 | motifs | over-represented feed-forward loops and reciprocal connections | none special |
 | rich club | hubs preferentially connected to each other | none |
@@ -388,11 +388,11 @@ So both brains and machines start from connections that are **partly given and p
 
 ## Prompt 16
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The biology:
+**Universe $`\mathcal U`$.** The biology:
 - eutely and the invariant lineage of *C. elegans* (959 cells, 302 neurons, 131 programmed deaths);
 - axon guidance molecules;
 - connectomes from the worm (1986) to the fly brain (2024) and mammalian cortex fragments;
@@ -401,13 +401,13 @@ So both brains and machines start from connections that are **partly given and p
 - the genomic bottleneck, a factor of about a million for the human brain;
 - the small-world, hub-rich structure of real neural networks.
 
-**Discourse $\mathcal D$.** The riddle came with two claims from popular discourse:
+**Discourse $`\mathcal D`$.** The riddle came with two claims from popular discourse:
 - "molluscs are deterministic, insects and vertebrates random";
 - "the worm's connections are fixed".
 
 The dialogue tested both. The best example of deterministic wiring is a nematode, not a mollusc. Insects are also quite stereotyped. And even in the worm, variability exists in the weak connections. The comparison with AI ("neural networks") is another piece of discourse. The answers drew real parallels (initialization, innate structure, fixed architecture with learned weights) and real differences.
 
-**Learner $\mathcal L$.** The questions:
+**Learner $`\mathcal L`$.** The questions:
 - defined the terms (Q1);
 - checked the premise (Q2);
 - learned the system (Q3–Q8);

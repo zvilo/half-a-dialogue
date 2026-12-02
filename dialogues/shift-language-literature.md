@@ -77,7 +77,7 @@ In mathematics, physics and engineering the principle appears in a disciplined f
 
 Translation runs through everything we've discussed, at several levels.
 
-1. **Between representations.** Learning mathematics is largely translating between words, symbols, pictures and code. A student who understands eigenvalues can move between "$Av=\lambda v$", "directions that the transformation only stretches", a picture of an ellipse's axes, and a line of code calling an eigensolver. Being stuck in one representation is a sign of shallow understanding.
+1. **Between representations.** Learning mathematics is largely translating between words, symbols, pictures and code. A student who understands eigenvalues can move between "$`Av=\lambda v`$", "directions that the transformation only stretches", a picture of an ellipse's axes, and a line of code calling an eigensolver. Being stuck in one representation is a sign of shallow understanding.
 2. **Between levels.** From an expert's compressed language to a beginner's language and back. A textbook proof is a translation of the original discovery into a polished form; a good teacher translates it back into the reasoning that produced it.
 3. **Between disciplines.** The same mathematical structure appears in physics, biology and economics under different names. Recognizing a diffusion equation in a model of stock prices is an act of translation, and it is often where new ideas come from.
 4. **Between the world and the theory.** Measurement translates physical phenomena into numbers; modeling translates numbers into equations; interpretation translates results back into claims about the world.
@@ -131,78 +131,86 @@ An LLM stands in an odd position here: it has no sensory translation at all. It 
 This is a clean structure, and it's worth spelling out as a simplicial complex: three vertices (0-simplices), three edges (1-simplices) and, if we include it, the face (the 2-simplex) that represents learning as a whole.
 
 **The vertices**
-- $\mathcal{L}$: the learner, with an inner model, motivation and abilities.
-- $\mathcal{U}$: the universe, the reality being learned about, whether physical, mathematical or social.
-- $\mathcal{D}$: the discourse, the shared body of language, texts, notation and accumulated knowledge (and now LLMs).
+- $`\mathcal{L}`$: the learner, with an inner model, motivation and abilities.
+- $`\mathcal{U}`$: the universe, the reality being learned about, whether physical, mathematical or social.
+- $`\mathcal{D}`$: the discourse, the shared body of language, texts, notation and accumulated knowledge (and now LLMs).
 
 **The edges, and the translation along each**
 
-1. **Learner–universe $(\mathcal{L},\mathcal{U})$:** direct experience: sensing, experimenting, measuring, building. The translation is from physical signals into the learner's inner model, and back, through action. Laboratory work, play and fieldwork live here.
-2. **Universe–discourse $(\mathcal{U},\mathcal{D})$:** how the world has been described: theories, data, models and the history of science. The translation is between phenomena and their descriptions, carried out collectively over centuries. This edge exists independently of any particular learner.
-3. **Learner–discourse $(\mathcal{L},\mathcal{D})$:** reading, listening, writing and dialogue. The translation is between the shared language and the learner's inner language. Classroom teaching and conversation with an LLM mostly live on this edge.
+1. **Learner–universe $`(\mathcal{L},\mathcal{U})`$:** direct experience: sensing, experimenting, measuring, building. The translation is from physical signals into the learner's inner model, and back, through action. Laboratory work, play and fieldwork live here.
+2. **Universe–discourse $`(\mathcal{U},\mathcal{D})`$:** how the world has been described: theories, data, models and the history of science. The translation is between phenomena and their descriptions, carried out collectively over centuries. This edge exists independently of any particular learner.
+3. **Learner–discourse $`(\mathcal{L},\mathcal{D})`$:** reading, listening, writing and dialogue. The translation is between the shared language and the learner's inner language. Classroom teaching and conversation with an LLM mostly live on this edge.
 
 **The face**
 Learning in the full sense requires the triangle to close: the learner checks the discourse against the universe, and the universe against the discourse. A student who knows the textbook (edge 3) but has never tested it (edge 1) has an open triangle. So does an experimenter who has never connected results to existing theory.
 
 **Where the LLM sits**
-The LLM is a powerful new channel on the $(\mathcal{L},\mathcal{D})$ edge: it makes the discourse conversational. But it has no edge to $\mathcal{U}$ of its own; its knowledge of the universe comes entirely through $\mathcal{D}$. So a student who learns only through an LLM risks living on one edge of the simplex. The model makes clear what is missing: an independent connection to the universe through experiment, computation, proof or observation.
+The LLM is a powerful new channel on the $`(\mathcal{L},\mathcal{D})`$ edge: it makes the discourse conversational. But it has no edge to $`\mathcal{U}`$ of its own; its knowledge of the universe comes entirely through $`\mathcal{D}`$. So a student who learns only through an LLM risks living on one edge of the simplex. The model makes clear what is missing: an independent connection to the universe through experiment, computation, proof or observation.
 
 
 ## Prompt 7
 
-**Zvi:** In fact, we are missing one key ingredient from our model: time! The model that describes learning is the simplex @@M0@@, where @@M1@@ transforms learning from a static process into a process embedded in time. We use only positive numbers because learning always has a starting point in time. Moreover, incorporating time into our model is crucial when we discuss a narrative, since a narrative is two or more sentences that have a temporal relationship between them.
+**Zvi:** In fact, we are missing one key ingredient from our model: time! The model that describes learning is the simplex $`\Delta(\mathcal{L},\mathcal{U},\mathcal{D}) \times \mathbb{R}^{+}`$, where $`\mathbb{R}^{+}`$ transforms learning from a static process into a process embedded in time. We use only positive numbers because learning always has a starting point in time. Moreover, incorporating time into our model is crucial when we discuss a narrative, since a narrative is two or more sentences that have a temporal relationship between them.
 
 **Claude:**
 
 That's an important addition, and it makes the model dynamic rather than static.
 
-With time, the learning space becomes $\Delta(\mathcal{L},\mathcal{U},\mathcal{D})\times\mathbb{R}^{+}$, and a learning process is naturally a curve in this space. Let me write the trajectory as
-$$
+With time, the learning space becomes $`\Delta(\mathcal{L},\mathcal{U},\mathcal{D})\times\mathbb{R}^{+}`$, and a learning process is naturally a curve in this space. Let me write the trajectory as
+```math
 \gamma:\mathbb{R}^{+}\to\Delta(\mathcal{L},\mathcal{U},\mathcal{D}),
-$$
-where $\gamma(t)$ describes the state of the learning situation at time $t$: where the learner's attention lies in the triangle, which edge is active, and so on. In barycentric coordinates, $\gamma(t)=(\alpha(t),\beta(t),\delta(t))$ with $\alpha+\beta+\delta=1$ could represent how much the activity at time $t$ is weighted toward the learner, the universe and the discourse.
+```
+where $`\gamma(t)`$ describes the state of the learning situation at time $`t`$: where the learner's attention lies in the triangle, which edge is active, and so on. In barycentric coordinates, $`\gamma(t)=(\alpha(t),\beta(t),\delta(t))`$ with $`\alpha+\beta+\delta=1`$ could represent how much the activity at time $`t`$ is weighted toward the learner, the universe and the discourse.
 
 **What time adds**
 
 - **Order.** Learning has stages: one cannot understand a proof before the definitions. Time makes dependencies explicit.
-- **Memory and forgetting.** The learner's state at time $t$ depends on earlier states. Forgetting curves, spaced repetition and consolidation are statements about time.
+- **Memory and forgetting.** The learner's state at time $`t`$ depends on earlier states. Forgetting curves, spaced repetition and consolidation are statements about time.
 - **Narrative.** As you say, a narrative is two or more statements linked in time. Without time, the simplex can describe what learning involves, but not the *story* of a learning process. With time, each learning episode becomes a path, and its narrative is a description of that path.
-- **Rates.** Some learning is gradual, a slow drift of $\gamma$; some is sudden, a jump, the moment of insight. A Kuhnian revolution in a student's understanding appears as a discontinuity.
+- **Rates.** Some learning is gradual, a slow drift of $`\gamma`$; some is sudden, a jump, the moment of insight. A Kuhnian revolution in a student's understanding appears as a discontinuity.
 
-**Why $\mathbb{R}^{+}$**
-Your reason is convincing: learning starts at some moment $t=0$. One might add that $\mathbb{R}^{+}$ also encodes irreversibility: you can't unlearn in the same way you learned. Forgetting is not running the curve backwards.
+**Why $`\mathbb{R}^{+}`$**
+Your reason is convincing: learning starts at some moment $`t=0`$. One might add that $`\mathbb{R}^{+}`$ also encodes irreversibility: you can't unlearn in the same way you learned. Forgetting is not running the curve backwards.
 
 **A further refinement**
-Each vertex also changes in time. The learner $\mathcal{L}(t)$ grows; the discourse $\mathcal{D}(t)$ accumulates (and now includes LLMs that didn't exist before); even our access to the universe changes with new instruments. So a more complete model might be a *family* of simplices $\Delta_t$, with $\gamma(t)\in\Delta_t$. The learner's inner development could be tracked by a separate curve in a space of learner states, which I'll write with a different letter, say $\lambda:\mathbb{R}^{+}\to S_{\mathcal{L}}$, to keep it distinct from the trajectory in the simplex.
+Each vertex also changes in time. The learner $`\mathcal{L}(t)`$ grows; the discourse $`\mathcal{D}(t)`$ accumulates (and now includes LLMs that didn't exist before); even our access to the universe changes with new instruments. So a more complete model might be a *family* of simplices $`\Delta_t`$, with $`\gamma(t)\in\Delta_t`$. The learner's inner development could be tracked by a separate curve in a space of learner states, which I'll write with a different letter, say $`\lambda:\mathbb{R}^{+}\to S_{\mathcal{L}}`$, to keep it distinct from the trajectory in the simplex.
 
 
 ## Prompt 8
 
 **Zvi:** Let me correct you. You used the same notation for two different functions:
-@@M0@@
+
+```math
+\gamma(t): \mathbb{R}^{+}\rightarrow \Delta(\mathcal{L},\mathcal{U},\mathcal{D})
+```
+
 and
-@@M1@@
+
+```math
+\gamma(t): [0,1]\rightarrow \mathcal{L}.
+```
+
 
 **Claude:**
 
-Thank you; keeping those two functions apart is important. In what I wrote above I used $\gamma$ for the trajectory in the simplex and $\lambda$ for the learner's development, but your point stands regardless of the letters: there are two different kinds of object here, and a single symbol must never do both jobs.
+Thank you; keeping those two functions apart is important. In what I wrote above I used $`\gamma`$ for the trajectory in the simplex and $`\lambda`$ for the learner's development, but your point stands regardless of the letters: there are two different kinds of object here, and a single symbol must never do both jobs.
 
 Let me fix a notation that keeps them distinct.
 
 1. **The learning trajectory** in the simplex, over the whole time of learning:
-$$
-\gamma:\mathbb{R}^{+}\to\Delta(\mathcal{L},\mathcal{U},\mathcal{D}).
-$$
+   ```math
+   \gamma:\mathbb{R}^{+}\to\Delta(\mathcal{L},\mathcal{U},\mathcal{D}).
+   ```
 2. **A path inside the learner**, a single episode parametrized on the unit interval, for example the passage from not understanding a concept to understanding it:
-$$
-\sigma:[0,1]\to\mathcal{L}.
-$$
+   ```math
+   \sigma:[0,1]\to\mathcal{L}.
+   ```
 
 These differ in three ways:
-- **Domain:** $\mathbb{R}^{+}$ is open-ended physical time; $[0,1]$ is a normalized parameter for one episode, with a start and an end.
+- **Domain:** $`\mathbb{R}^{+}`$ is open-ended physical time; $`[0,1]`$ is a normalized parameter for one episode, with a start and an end.
 - **Codomain:** the whole simplex versus the learner vertex only, or more precisely the learner's internal state space.
-- **Meaning:** $\gamma$ describes the learning situation, including the interaction with the universe and the discourse; $\sigma$ describes an internal change in the learner.
+- **Meaning:** $`\gamma`$ describes the learning situation, including the interaction with the universe and the discourse; $`\sigma`$ describes an internal change in the learner.
 
-The two can be related. If an episode occupies the time interval $[t_0,t_1]$, a reparametrization $\tau(s)=t_0+s(t_1-t_0)$ connects the episode's parameter $s\in[0,1]$ with physical time, and one can ask how the internal path $\sigma(s)$ relates to the projection of $\gamma(\tau(s))$ onto the learner vertex.
+The two can be related. If an episode occupies the time interval $`[t_0,t_1]`$, a reparametrization $`\tau(s)=t_0+s(t_1-t_0)`$ connects the episode's parameter $`s\in[0,1]`$ with physical time, and one can ask how the internal path $`\sigma(s)`$ relates to the projection of $`\gamma(\tau(s))`$ onto the learner vertex.
 
-In topology, $[0,1]$ is the standard domain for paths (homotopies are built from it), so $\sigma$ fits that convention, while $\gamma$ on $\mathbb{R}^{+}$ is closer to a trajectory of a dynamical system. Using different letters makes the distinction visible on the page, which is exactly what good notation should do.
+In topology, $`[0,1]`$ is the standard domain for paths (homotopies are built from it), so $`\sigma`$ fits that convention, while $`\gamma`$ on $`\mathbb{R}^{+}`$ is closer to a trajectory of a dynamical system. Using different letters makes the distinction visible on the page, which is exactly what good notation should do.

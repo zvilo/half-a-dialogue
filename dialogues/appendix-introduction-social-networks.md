@@ -21,7 +21,7 @@ Next, we provide some prompts on the structure of social networks.
 
 **Claude:**
 
-**Defining a social network.** A social network is a set of **actors** (people, groups, organisations, characters in a story) together with the **relationships** between them: friendship, kinship, communication, collaboration, conflict. Mathematically it is a **graph** $G=(V,E)$, possibly directed, weighted and time-dependent.
+**Defining a social network.** A social network is a set of **actors** (people, groups, organisations, characters in a story) together with the **relationships** between them: friendship, kinship, communication, collaboration, conflict. Mathematically it is a **graph** $`G=(V,E)`$, possibly directed, weighted and time-dependent.
 
 **Online versus traditional social networks.**
 
@@ -89,7 +89,7 @@ The relation to **diameter**:
 - "Six degrees" refers to the **typical** (average or median) distance.
 - The diameter can be much larger, because of peripheral chains, but the average is what matters for most processes.
 
-Random graphs and small-world models (Watts and Strogatz 1998) explain short distances: with even a few random long-range links, the average distance grows only logarithmically, $L\sim\ln N/\ln k$. Kleinberg (2000) added a subtle point. Short paths existing is not the same as people being able to *find* them using only local information, which requires a specific distribution of long-range links.
+Random graphs and small-world models (Watts and Strogatz 1998) explain short distances: with even a few random long-range links, the average distance grows only logarithmically, $`L\sim\ln N/\ln k`$. Kleinberg (2000) added a subtle point. Short paths existing is not the same as people being able to *find* them using only local information, which requires a specific distribution of long-range links.
 
 **Centrality** assigns each node a number measuring its importance in the network. "Important" can mean several things:
 - having many connections (degree);
@@ -105,30 +105,30 @@ Centrality matters for identifying **influencers** and key players because:
 
 No single measure is "the" importance. The choice depends on the process you care about.
 
-**Degree centrality** is the number of edges at a node, $C_D(v)=\deg(v)$, often normalised by $n-1$. It measures **immediate** influence: how many people a node can reach directly.
+**Degree centrality** is the number of edges at a node, $`C_D(v)=\deg(v)`$, often normalised by $`n-1`$. It measures **immediate** influence: how many people a node can reach directly.
 
 Its limitations:
 - **Directed networks.** You must distinguish **in-degree** (popularity, e.g. followers) from **out-degree** (activity, e.g. following). A spam account can have a huge out-degree and no influence.
 - **Weighted networks.** Counting edges ignores their strength. "Strength" (the sum of weights) is the weighted analogue, but it mixes many weak ties with few strong ones. Opsahl and colleagues proposed combining the two with a tuning parameter.
 - **Locality.** Degree ignores the rest of the network. A node with 10 friends who are isolated is less influential than one with 10 well-connected friends. This motivates eigenvector-type measures.
 
-**PageRank** (Page et al. 1999; Brin and Page 1998) defines a node's importance recursively: a node is important if important nodes point to it. It is the stationary distribution of a **random surfer** who, at each step, follows a random outgoing link with probability $d$ (typically 0.85), or jumps to a uniformly random node with probability $1-d$:
-$$
+**PageRank** (Page et al. 1999; Brin and Page 1998) defines a node's importance recursively: a node is important if important nodes point to it. It is the stationary distribution of a **random surfer** who, at each step, follows a random outgoing link with probability $`d`$ (typically 0.85), or jumps to a uniformly random node with probability $`1-d`$:
+```math
 PR(v)=\frac{1-d}{N}+d\sum_{u\to v}\frac{PR(u)}{\deg^{\text{out}}(u)}.
-$$
+```
 
 How it handles **directed** networks better than other measures:
-1. **Link direction matters.** An endorsement flows from $u$ to $v$, not back.
+1. **Link direction matters.** An endorsement flows from $`u`$ to $`v`$, not back.
 2. **Dilution.** A node's influence is divided among its out-links, so a page linking to everything gives little to each.
 3. **Teleportation** solves two problems of directed graphs: **dangling nodes** (no out-links) and **sinks** (sets of nodes without exits). It makes the chain irreducible, so the stationary distribution exists and is unique.
 
 Eigenvector centrality on a directed graph can give zero scores to everything outside a strongly connected core, and degree ignores the source's importance. PageRank fixes both.
 
-**Eigenvector centrality** gives node $i$ a score proportional to the sum of its neighbours' scores:
-$$
+**Eigenvector centrality** gives node $`i`$ a score proportional to the sum of its neighbours' scores:
+```math
 x_i=\frac1\lambda\sum_jA_{ij}x_j,\quad\text{i.e.}\quad A\mathbf x=\lambda\mathbf x,
-$$
-where $\mathbf x$ is the eigenvector of the adjacency matrix for the largest eigenvalue. For connected undirected graphs, the Perron–Frobenius theorem guarantees it is unique and positive (Bonacich 1987). It captures **influence through connections**: being connected to well-connected nodes counts more than being connected to peripheral ones.
+```
+where $`\mathbf x`$ is the eigenvector of the adjacency matrix for the largest eigenvalue. For connected undirected graphs, the Perron–Frobenius theorem guarantees it is unique and positive (Bonacich 1987). It captures **influence through connections**: being connected to well-connected nodes counts more than being connected to peripheral ones.
 
 Networks that benefit most:
 - **undirected, connected networks** where influence is mutual and transitive: friendship and collaboration networks, alliance networks;
@@ -142,12 +142,12 @@ It works poorly for directed acyclic or weakly connected networks (scores collap
 |---|---|---|---|
 | degree | direct reach | local influence, quick estimates, huge graphs | ignores the quality of neighbours |
 | eigenvector | connections to important nodes | undirected networks of mutual influence (status, collaboration) | fails on directed and disconnected graphs; localises on hubs |
-| PageRank | endorsement flowing along directed links, diluted by out-degree | directed networks (web, citations, follower graphs) | depends on damping $d$; less natural for undirected ties |
+| PageRank | endorsement flowing along directed links, diluted by out-degree | directed networks (web, citations, follower graphs) | depends on damping $`d`$; less natural for undirected ties |
 
 They often agree on the very top nodes. They disagree on nodes with many unimportant neighbours (high degree, lower eigenvector and PageRank) or a few important ones (the reverse). In practice, compute several and examine the disagreements, which are often the most interesting nodes. For **spreading** processes, other measures (k-core, or the expected number of nodes reached in a simulation) can predict influence better than any of these.
 
-**Scale-free networks.** A network is scale-free if its degree distribution follows a power law, $P(k)\propto k^{-\gamma}$, typically with $2<\gamma<3$. There is no "typical" degree: most nodes have few links, but a few **hubs** have enormously many.
-- **Mechanism:** Barabási and Albert (1999) showed that **growth plus preferential attachment** ("the rich get richer": new nodes link preferentially to well-connected nodes) produces a power law with $\gamma=3$.
+**Scale-free networks.** A network is scale-free if its degree distribution follows a power law, $`P(k)\propto k^{-\gamma}`$, typically with $`2<\gamma<3`$. There is no "typical" degree: most nodes have few links, but a few **hubs** have enormously many.
+- **Mechanism:** Barabási and Albert (1999) showed that **growth plus preferential attachment** ("the rich get richer": new nodes link preferentially to well-connected nodes) produces a power law with $`\gamma=3`$.
 - **Consequences:**
   - extremely short distances, which are "ultra-small";
   - robustness to random failures, but fragility to targeted attacks on hubs;
@@ -234,7 +234,7 @@ The general lesson: **the same individual behaviour can have very different coll
 - **Customer service and community building** on social media, and **social listening**, which analyses conversations to measure sentiment and spot trends.
 - **Network analytics:** identifying influential customers, predicting churn (people leave when their friends leave), and measuring the spread of adoption.
 
-The research on **influence maximisation** asks which $k$ people to target to maximise spread (Kempe, Kleinberg and Tardos 2003). It is NP-hard, but greedy algorithms come provably close.
+The research on **influence maximisation** asks which $`k`$ people to target to maximise spread (Kempe, Kleinberg and Tardos 2003). It is NP-hard, but greedy algorithms come provably close.
 
 **Social networks, public opinion and politics.** This is an area of active research and real debate, so it is worth separating findings from claims.
 - **Mobilisation.** A 61-million-person experiment on Facebook found that showing users that their friends had voted increased turnout slightly but measurably (Bond et al. 2012). Social networks also helped organise movements such as the Arab Spring and many protest movements since.
@@ -259,7 +259,7 @@ The research on **influence maximisation** asks which $k$ people to target to ma
 **Social networks for social good.** Some examples:
 - **Disaster response.** After the 2010 Haiti earthquake, crowdsourced maps (Ushahidi) combined text messages and social media reports to guide rescuers. Facebook's "Safety Check" lets people report that they are safe during disasters.
 - **Public health.** Network-targeted interventions spread health behaviours more effectively. In a randomised trial in Honduran villages, targeting "friends of random people" increased the adoption of health practices (Kim et al. 2015). Social media also spread vaccination information and supported contact tracing.
-- **Fundraising and awareness.** The 2014 "Ice Bucket Challenge" raised over $100 million for ALS research in a few weeks. That funding contributed to the discovery of a gene (NEK1) associated with the disease.
+- **Fundraising and awareness.** The 2014 "Ice Bucket Challenge" raised over 100 million dollars for ALS research in a few weeks. That funding contributed to the discovery of a gene (NEK1) associated with the disease.
 - **Civic participation and grassroots movements:** organising volunteers, petitions and community aid. Mutual-aid networks during the COVID-19 lockdowns were organised through local social media groups.
 - **Knowledge commons.** Wikipedia is itself a large collaborative social network producing a public good.
 

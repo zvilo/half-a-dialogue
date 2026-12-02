@@ -89,9 +89,9 @@ Because the Moon's orbit is **tilted by about 5.1°** relative to the Earth's or
 - The nodes are not fixed. They regress westward around the ecliptic with an **18.6-year** period. The eclipse seasons therefore come about 19 days earlier each year. The "eclipse year", between returns of the Sun to the same node, is 346.62 days.
 
 **The Saros.** Three lunar periods nearly coincide after 18 years 11 days 8 hours:
-$$
+```math
 223\ \text{synodic months}\approx242\ \text{draconic months}\approx239\ \text{anomalistic months}\approx6585.3\ \text{days}.
-$$
+```
 - *Synodic*: new moon to new moon.
 - *Draconic*: node to node.
 - *Anomalistic*: perigee to perigee.
@@ -132,9 +132,9 @@ Because the Moon's average apparent size (about 31.1′ geocentric) is slightly 
 - **The Sun is slowly growing** as it ages.
 
 **Estimate.** Total eclipses end when even the largest possible Moon (perigee, overhead) is smaller than the smallest Sun (aphelion), 31.48′. That requires a topocentric distance of
-$$
+```math
 d=\frac{3475\ \text{km}}{\tan31.48'}\approx379{,}500\ \text{km},
-$$
+```
 which corresponds to a closest perigee of about 385,800 km instead of today's 356,400 km. That is about **29,000 km more**.
 - At 3.8 cm/yr, this takes about **770 million years**.
 - If the Sun grows by about 5% in radius meanwhile, it takes only about 300 million years.
@@ -175,7 +175,7 @@ So the conditional "if the Moon appeared smaller and the Sun bigger" describes t
 That the Moon and the Sun are in the **same direction** in the sky. So it is **new moon**, the end or beginning of the Hebrew month: around the 29th, 30th or 1st.
 
 **How the rising times work.**
-- Relative to the Sun, the Moon moves eastward by about 12° per day ($360^\circ$ in 29.5 days). So it rises on average about **50 minutes later** each day.
+- Relative to the Sun, the Moon moves eastward by about 12° per day ($`360^\circ`$ in 29.5 days). So it rises on average about **50 minutes later** each day.
 - At new moon it rises with the Sun, at first quarter about six hours later (around noon), at full moon about twelve hours later (at sunset), and at last quarter around midnight.
 
 **Practical remarks.**
@@ -320,25 +320,25 @@ From the Moon's near side, the Earth hangs nearly fixed in the sky, going throug
 
 ## Prompt 12
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The geometry of the Sun–Earth–Moon system:
+**Universe $`\mathcal U`$.** The geometry of the Sun–Earth–Moon system:
 - the phases and their link to rising and setting times;
 - the 5° tilt and the nodes;
 - the near-equality of angular sizes and its slow change through tidal recession;
 - tidal locking.
 
-The calendar side is the arithmetic of the Hebrew calendar (molad, postponements). The computed table of eclipse dates is the part of $\mathcal U$ the learner can check directly.
+The calendar side is the arithmetic of the Hebrew calendar (molad, postponements). The computed table of eclipse dates is the part of $`\mathcal U`$ the learner can check directly.
 
-**Discourse $\mathcal D$.** Two traditional claims were tested:
+**Discourse $`\mathcal D`$.** Two traditional claims were tested:
 - that solar eclipses happen only on the 1st of the month; they mostly fall on the 28th–29th;
 - that eclipses happen mid-month; this confuses solar and lunar eclipses.
 
 Q5 contained a reversed premise (that the Moon looked *smaller* in the past). The answer had to correct it rather than reason from it. Popular discourse also often says the far side of the Moon is "dark". It is not: it receives as much sunlight as the near side.
 
-**Learner $\mathcal L$.** The questions were arranged as **pairs of opposite claims**: Q1 versus Q2, Q4 versus Q5, Q7 versus Q8. This is an effective strategy. It forces the learner (and the AI) to give answers that distinguish cases rather than agree with whatever is asked. It also tests whether the respondent will accept a false premise just because it is phrased as a question.
+**Learner $`\mathcal L`$.** The questions were arranged as **pairs of opposite claims**: Q1 versus Q2, Q4 versus Q5, Q7 versus Q8. This is an effective strategy. It forces the learner (and the AI) to give answers that distinguish cases rather than agree with whatever is asked. It also tests whether the respondent will accept a false premise just because it is phrased as a question.
 
 **Dynamics.** The key synthesis is a single map: **phase ⇔ angle Sun–Earth–Moon ⇔ rising time ⇔ Hebrew date ⇔ eclipse type**. Once this map is in place, Q1–Q2 and Q6–Q8 are all the same question. The computed eclipse table turned the claim "near Rosh Chodesh" into data showing that the precise answer is "usually the 29th".
 

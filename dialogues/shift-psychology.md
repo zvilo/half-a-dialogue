@@ -67,7 +67,7 @@ Each of these professions has developed a discipline for judging claims made by 
 A court does not ask whether a story is plausible; it asks what supports it, and who must prove what. The principle for the student: *a claim is not accepted because it is fluent; it is accepted because of evidence, and the burden is on the claim.* When an LLM states a theorem, a date or a statistic, the default is "not yet established" until there is a source, a proof or a computation. Courts also use cross-examination: test a witness by asking the same thing from a different angle. Ask the LLM the same question rephrased; inconsistent answers reveal weak ground.
 
 **The detective: consistency with all the facts, and alternative hypotheses.**
-Detectives look for the detail that doesn't fit. The principle: *check the answer against every constraint, not only the ones it mentions.* Does the formula give the right value for $n=1$? Does the code handle the empty input? Does the historical figure's birth date make the claimed meeting possible? And always ask: what else could explain this?
+Detectives look for the detail that doesn't fit. The principle: *check the answer against every constraint, not only the ones it mentions.* Does the formula give the right value for $`n=1`$? Does the code handle the empty input? Does the historical figure's birth date make the claimed meeting possible? And always ask: what else could explain this?
 
 **The mathematician: proof and counterexample.**
 A mathematical statement is true only when proved, and a single counterexample refutes it. The principle: *try to break the claim before believing it.* Test small cases, extreme cases and degenerate cases. Lakatos's *Proofs and Refutations* is the classic account of how proofs improve through counterexamples.
@@ -87,7 +87,7 @@ A compact rule that covers all of these: **assume the answer is wrong until you 
 
 **Claude:**
 
-I share the concern, and it's a well-founded one. In mathematics and the sciences, definitions are where the real content hides: the difference between continuity and uniform continuity, between a sequence and a series, between "for all $\epsilon$ there exists $\delta$" and the reverse. A student who learns only the high-level argument has a map without roads.
+I share the concern, and it's a well-founded one. In mathematics and the sciences, definitions are where the real content hides: the difference between continuity and uniform continuity, between a sequence and a series, between "for all $`\epsilon`$ there exists $`\delta`$" and the reverse. A student who learns only the high-level argument has a map without roads.
 
 The gap compounds because later material is built on earlier definitions. A student who never really absorbed what a vector space is will find linear maps vague, eigenvalues mysterious and functional analysis impossible.
 

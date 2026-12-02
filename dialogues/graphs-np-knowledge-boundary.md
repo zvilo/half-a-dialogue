@@ -1,13 +1,13 @@
-# The \texorpdfstring{$\mathrm{NP}$}{NP} Knowledge Boundary
+# The $`\mathrm{NP}`$ Knowledge Boundary
 
-*Graph Algorithms — The \texorpdfstring{$\mathrm{NP}$}{NP} Knowledge Boundary*
+*Graph Algorithms — The $`\mathrm{NP}`$ Knowledge Boundary*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 
 
 ## Prompt 1
 
-**Zvi:** What are @@M0@@-complete problems?
+**Zvi:** What are $`NP`$-complete problems?
 
 **Claude:**
 
@@ -49,13 +49,17 @@ Your matrix version is the polyomino-packing kind: pieces are given by their sha
 
 ## Prompt 3
 
-**Zvi:** I'd like to discuss matrix jigsaw games. In those games, we are given a matrix @@M0@@ which represents the board of the game. The matrix contains zeros and ones, where zero represents a forbidden coordinate to place the jigsaw part, and one represents a coordinate available to place the jigsaw part. In addition to the board @@M1@@, we are given a set of @@M2@@ jigsaws @@M3@@, each of the jigsaws is given by a matrix @@M4@@.
+**Zvi:** I'd like to discuss matrix jigsaw games. In those games, we are given a matrix $`B=\left[b_{i,j}\right]\in \mathbb{M}_{n,n}[\mathbb{Z}_{2}]`$ which represents the board of the game. The matrix contains zeros and ones, where zero represents a forbidden coordinate to place the jigsaw part, and one represents a coordinate available to place the jigsaw part. In addition to the board $`B`$, we are given a set of $`k`$ jigsaws $`JP=\left(J_1,...,J_k\right)`$, each of the jigsaws is given by a matrix $`J_k=[j^k_{i,j}]\in \mathbb{M}_{n,n}[\mathbb{Z}_{2}]`$.
 Each jigsaw piece admits two legal operations:
 
 -  rotate the piece by 90 degrees;
 
--  place the jigsaw matrix on the jigsaw board at a position @@M5@@ if all the ones of the jigsaw matrix lie on ones of the jigsaw board; formally, for @@M6@@,
-@@M7@@
+-  place the jigsaw matrix on the jigsaw board at a position $`(x,y)\in \{1,\dots,n\}^2`$ if all the ones of the jigsaw matrix lie on ones of the jigsaw board; formally, for $`J=[j_{i,j}]\in JP`$,
+
+```math
+j_{i,j}=1 \Rightarrow b_{x+i,y+j}=1
+```
+
 
 The goal of the game is to determine whether one can cover the jigsaw board with the jigsaw pieces.
 
@@ -63,9 +67,9 @@ The goal of the game is to determine whether one can cover the jigsaw board with
 
 Got it. Let me restate it precisely, since the details matter for the complexity:
 
-- **Board:** a 0/1 matrix $B\in\{0,1\}^{n\times n}$; the cells with $b_{ij}=1$ must be covered.
-- **Pieces:** 0/1 matrices $J_1,\dots,J_k$; the 1-entries form the piece's shape (a polyomino if connected).
-- **Moves:** rotate a piece by $90^\circ$ (any number of times), and place it at an offset $(x,y)$ such that every 1 of the piece lands on a 1 of the board.
+- **Board:** a 0/1 matrix $`B\in\{0,1\}^{n\times n}`$; the cells with $`b_{ij}=1`$ must be covered.
+- **Pieces:** 0/1 matrices $`J_1,\dots,J_k`$; the 1-entries form the piece's shape (a polyomino if connected).
+- **Moves:** rotate a piece by $`90^\circ`$ (any number of times), and place it at an offset $`(x,y)`$ such that every 1 of the piece lands on a 1 of the board.
 - **Question:** can the pieces be placed so that the board's 1-cells are covered **exactly** (each covered once, no overlaps)? Presumably each piece is used exactly once, with the total area of the pieces equal to the number of 1s on the board.
 
 Note that two kinds of constraint interact: each piece must lie on allowed cells (a local condition), and the pieces must not overlap and must cover everything (a global condition). The global condition is what makes the problem hard, as we'll see.
@@ -81,7 +85,7 @@ In general it's **NP-complete**.
 
 **In NP:** a certificate lists each piece's rotation and position; checking that each placement is legal, that pieces don't overlap, and that all 1-cells are covered takes polynomial time.
 
-**NP-hard:** by reduction from **3-PARTITION**, which is strongly NP-complete: given $3m$ integers $a_1,\dots,a_{3m}$ with $\sum a_i=mT$ and $T/4<a_i<T/2$, can they be split into $m$ triples each summing to $T$? Encode it as a jigsaw: the board is $m$ separate horizontal strips of length $T$ (height 1), and piece $i$ is a horizontal bar of length $a_i$ (strong NP-completeness means the numbers can be written in unary, so the board stays polynomial in size). An exact cover is exactly a 3-partition. With rotations allowed, the strips force the bars to stay horizontal (they're height 1).
+**NP-hard:** by reduction from **3-PARTITION**, which is strongly NP-complete: given $`3m`$ integers $`a_1,\dots,a_{3m}`$ with $`\sum a_i=mT`$ and $`T/4<a_i<T/2`$, can they be split into $`m`$ triples each summing to $`T`$? Encode it as a jigsaw: the board is $`m`$ separate horizontal strips of length $`T`$ (height 1), and piece $`i`$ is a horizontal bar of length $`a_i`$ (strong NP-completeness means the numbers can be written in unary, so the board stays polynomial in size). An exact cover is exactly a 3-partition. With rotations allowed, the strips force the bars to stay horizontal (they're height 1).
 
 So even with pieces that are simple rectangles, the problem is NP-complete. Demaine and Demaine (2007) prove stronger versions: NP-completeness holds even for square boards and jigsaw-style pieces.
 
@@ -94,9 +98,9 @@ So even with pieces that are simple rectangles, the problem is NP-complete. Dema
 
 **Claude:**
 
-The first part is right: each piece has at most $4n^2$ legal placements (4 rotations times $n^2$ offsets), so enumerating them is polynomial. But the network-flow step doesn't work, because a placement covers **several cells at once**, and flow can't express that.
+The first part is right: each piece has at most $`4n^2`$ legal placements (4 rotations times $`n^2`$ offsets), so enumerating them is polynomial. But the network-flow step doesn't work, because a placement covers **several cells at once**, and flow can't express that.
 
-**Where flow breaks.** A flow formulation would be something like: source $\to$ piece (capacity 1) $\to$ placement $\to$ cells $\to$ sink. For a piece covering $s$ cells, choosing a placement must send one unit to **each** of its $s$ cells simultaneously, an "all-or-nothing" split of the flow. Network flow allows a unit to go anywhere along one path; it can't force a placement to cover all its cells together. Relaxing that gives a linear program whose optimal solutions can be **fractional** (half of one placement plus half of another), and rounding them is exactly where the difficulty lies.
+**Where flow breaks.** A flow formulation would be something like: source $`\to`$ piece (capacity 1) $`\to`$ placement $`\to`$ cells $`\to`$ sink. For a piece covering $`s`$ cells, choosing a placement must send one unit to **each** of its $`s`$ cells simultaneously, an "all-or-nothing" split of the flow. Network flow allows a unit to go anywhere along one path; it can't force a placement to cover all its cells together. Relaxing that gives a linear program whose optimal solutions can be **fractional** (half of one placement plus half of another), and rounding them is exactly where the difficulty lies.
 
 **The exact problem** is: choose one placement per piece so that every board cell is covered exactly once. That's **exact cover**, which is NP-complete; the 3-partition reduction in my previous answer shows that even simple rectangular pieces are enough to encode it. So unless P = NP, no flow-based (polynomial) algorithm solves the general puzzle.
 
@@ -111,8 +115,8 @@ The first part is right: each piece has at most $4n^2$ legal placements (4 rotat
 
 Network flow (bipartite matching) solves the versions in which each placement's conflicts are pairwise and bipartite:
 
-1. **Monominoes with constraints.** Each piece covers a single cell, and piece $i$ may only go on certain cells. Build a bipartite graph pieces–cells with an edge when piece $i$ fits on cell $c$; a perfect matching is a solution. (This is exactly the bijection-with-restrictions problem: counting solutions is a permanent.)
-2. **Dominoes (identical $1\times2$ pieces).** Color the board like a checkerboard; every domino covers one black and one white cell. A tiling is a **perfect matching** in the bipartite graph whose vertices are the free cells and whose edges join adjacent free cells. Hopcroft–Karp finds it in $O(E\sqrt V)$. This works for any board shape (any 0/1 matrix).
+1. **Monominoes with constraints.** Each piece covers a single cell, and piece $`i`$ may only go on certain cells. Build a bipartite graph pieces–cells with an edge when piece $`i`$ fits on cell $`c`$; a perfect matching is a solution. (This is exactly the bijection-with-restrictions problem: counting solutions is a permanent.)
+2. **Dominoes (identical $`1\times2`$ pieces).** Color the board like a checkerboard; every domino covers one black and one white cell. A tiling is a **perfect matching** in the bipartite graph whose vertices are the free cells and whose edges join adjacent free cells. Hopcroft–Karp finds it in $`O(E\sqrt V)`$. This works for any board shape (any 0/1 matrix).
 3. **Dominoes with types**, where only certain domino types may cover certain pairs: still bipartite matching if the type constraint is on edges.
 
 **Where it stops.** With pieces of 3 cells (trominoes) the problem is already NP-complete for general board shapes (Moore and Robson showed this for tiling with right trominoes), and the same holds for most larger polyominoes. Counting domino tilings is also tractable on planar boards (Kasteleyn's Pfaffian method), but counting tilings by larger pieces is #P-hard in general.
@@ -202,13 +206,13 @@ In general, greedy fails at the first step where no move is forced; then you nee
 
 Yes, with one condition stated carefully: the greedy algorithm is correct **as long as the puzzle has a solution** and, at every step, some remaining piece has exactly one legal placement on the residual board.
 
-**Why it's correct.** Suppose the current partial placement extends to a full solution $S$. If piece $P$ has a unique legal placement on the residual board, then in $S$ it must occupy exactly that placement (its position in $S$ is legal on the residual board). So placing it keeps the partial placement extendable to $S$. By induction, greedy reconstructs a solution.
+**Why it's correct.** Suppose the current partial placement extends to a full solution $`S`$. If piece $`P`$ has a unique legal placement on the residual board, then in $`S`$ it must occupy exactly that placement (its position in $`S`$ is legal on the residual board). So placing it keeps the partial placement extendable to $`S`$. By induction, greedy reconstructs a solution.
 
 **Two remarks**
 - If the puzzle has **no** solution, greedy may place several forced pieces and then get stuck; getting stuck then proves nothing by itself, but a piece with **zero** legal placements proves the puzzle unsolvable.
 - The condition must hold at **every** step, not just the first. It's a property of the instance, and most random instances don't have it (see the next answers).
 
-When the condition holds, the running time is polynomial: at most $k$ rounds, each checking all pieces' placements, $O(k^2\cdot4n^2\cdot s)$ for pieces of size $s$.
+When the condition holds, the running time is polynomial: at most $`k`$ rounds, each checking all pieces' placements, $`O(k^2\cdot4n^2\cdot s)`$ for pieces of size $`s`$.
 
 
 ## Prompt 10
@@ -310,8 +314,8 @@ print(greedy_solve(board, pieces)[2])
 
 You're right that these examples are bad for greedy: the forced-move condition fails immediately. Making the pieces **different** is necessary (identical pieces can always be swapped, so neither has a unique placement), but in my tests it's **not sufficient**. The random partitions already produce distinct pieces, and still:
 
-- with random cuts of $6\times6$, $8\times8$ and $10\times10$ boards into pieces of 4–8 cells, the greedy solver succeeded in **0 of 40** instances for each size, even when I allowed both kinds of forced moves (a piece with a unique placement, or a cell with a unique cover);
-- on "corridor" boards (the cells of a random maze), it succeeded in only 5 of 40 instances for a $7\times7$ board and fewer for larger ones.
+- with random cuts of $`6\times6`$, $`8\times8`$ and $`10\times10`$ boards into pieces of 4–8 cells, the greedy solver succeeded in **0 of 40** instances for each size, even when I allowed both kinds of forced moves (a piece with a unique placement, or a cell with a unique cover);
+- on "corridor" boards (the cells of a random maze), it succeeded in only 5 of 40 instances for a $`7\times7`$ board and fewer for larger ones.
 
 The reason: on a large, regular board, a small piece fits in many positions, no matter how unusual its shape. Uniqueness needs the **board** to constrain the pieces too, and the constraint has to propagate: after each forced placement, the residual board must force another piece. So distinctness has to be combined with features that pin pieces down, which is exactly the "gadget" idea.
 
@@ -326,7 +330,7 @@ That design works. Here's a concrete version and the evidence.
 
 **Construction ("comb" boards).**
 - The board is a horizontal strip of height 2 with **teeth**: one vertical column of cells sticking up from the strip for each piece.
-- Piece $i$ is the $2\times w_i$ block of the strip under its tooth plus a vertical **tab** of length $\ell_i$ (its gadget), with all tab lengths **distinct**.
+- Piece $`i`$ is the $`2\times w_i`$ block of the strip under its tooth plus a vertical **tab** of length $`\ell_i`$ (its gadget), with all tab lengths **distinct**.
 - Tabs are never at the edge of a block, so two teeth are never adjacent (this prevents rotated pieces from fitting sideways).
 
 **Why greedy always succeeds.** The piece with the **longest** tab fits only in the longest tooth (no other tooth is tall enough), so it has a unique placement. After it's placed, the piece with the next longest tab has only one tooth left that's tall enough, so it's forced, and so on. At every step, at least one piece has a single location, exactly as you described.
@@ -477,17 +481,17 @@ I ran it on the 7-piece example: the picture shows the strip at the bottom divid
 
 **Claude:**
 
-**Graph coloring** assigns a color to each vertex of a graph so that adjacent vertices get different colors. The **chromatic number** $\chi(G)$ is the smallest number of colors needed. A graph is **$k$-colorable** if $\chi(G)\le k$.
+**Graph coloring** assigns a color to each vertex of a graph so that adjacent vertices get different colors. The **chromatic number** $`\chi(G)`$ is the smallest number of colors needed. A graph is **$`k`$-colorable** if $`\chi(G)\le k`$.
 
 **Complexity**
 - 2-colorability is easy: a graph is 2-colorable iff it's bipartite (no odd cycles), checkable by BFS in linear time.
 - **3-colorability is NP-complete** (Karp, 1972; Garey–Johnson–Stockmeyer, 1976), even for planar graphs of maximum degree 4.
-- Approximating $\chi(G)$ within $n^{1-\varepsilon}$ is NP-hard.
+- Approximating $`\chi(G)`$ within $`n^{1-\varepsilon}`$ is NP-hard.
 
 **Classical results**
 - **Four color theorem:** every planar graph is 4-colorable (Appel and Haken, 1976, computer-assisted; formally verified in Coq by Gonthier, 2005).
-- **Brooks' theorem:** $\chi(G)\le\Delta(G)$ unless $G$ is a complete graph or an odd cycle.
-- **Greedy coloring** uses at most $\Delta+1$ colors.
+- **Brooks' theorem:** $`\chi(G)\le\Delta(G)`$ unless $`G`$ is a complete graph or an odd cycle.
+- **Greedy coloring** uses at most $`\Delta+1`$ colors.
 
 **Applications:** scheduling (exams that share students get different time slots), register allocation in compilers, frequency assignment for radio transmitters, Sudoku (a 9-coloring of a specific graph with some colors fixed).
 
@@ -500,13 +504,13 @@ I ran it on the 7-piece example: the picture shows the strip at the bottom divid
 
 **No such graph exists.** A 3-colorable graph on 15 vertices has at most **75** edges.
 
-**Why.** A 3-coloring splits the vertices into three independent sets of sizes $a,b,c$ with $a+b+c=15$; all edges go between different classes, so
-$$
+**Why.** A 3-coloring splits the vertices into three independent sets of sizes $`a,b,c`$ with $`a+b+c=15`$; all edges go between different classes, so
+```math
 |E|\le ab+bc+ca .
-$$
-This is maximized when the classes are as equal as possible, $a=b=c=5$, giving $3\cdot25=75$. The maximum is attained by the complete tripartite graph $K_{5,5,5}$ (the Turán graph $T(15,3)$). By Turán's theorem, any graph on 15 vertices with more than 75 edges contains a $K_4$, which already needs 4 colors.
+```
+This is maximized when the classes are as equal as possible, $`a=b=c=5`$, giving $`3\cdot25=75`$. The maximum is attained by the complete tripartite graph $`K_{5,5,5}`$ (the Turán graph $`T(15,3)`$). By Turán's theorem, any graph on 15 vertices with more than 75 edges contains a $`K_4`$, which already needs 4 colors.
 
-So with 80 edges, every graph on 15 vertices contains a $K_4$ and has chromatic number at least 4.
+So with 80 edges, every graph on 15 vertices contains a $`K_4`$ and has chromatic number at least 4.
 
 ![Fifteen vertices on a circle in three colours, joined by many grey edges, none between vertices of the same colour.](fig/graphs-np-knowledge-boundary-p16-1.svg)
 
@@ -519,13 +523,13 @@ So with 80 edges, every graph on 15 vertices contains a $K_4$ and has chromatic 
 
 **Claude:**
 
-Yes: 66 edges is below the maximum of 75, so take $K_{5,5,5}$ and remove 9 edges.
+Yes: 66 edges is below the maximum of 75, so take $`K_{5,5,5}`$ and remove 9 edges.
 
-**Construction.** Vertices $0,\dots,14$ in three classes $A=\{0,\dots,4\}$, $B=\{5,\dots,9\}$, $C=\{10,\dots,14\}$. Include every edge between different classes (75 edges), except these 9:
-$$
+**Construction.** Vertices $`0,\dots,14`$ in three classes $`A=\{0,\dots,4\}`$, $`B=\{5,\dots,9\}`$, $`C=\{10,\dots,14\}`$. Include every edge between different classes (75 edges), except these 9:
+```math
 \{0,5\},\{1,6\},\{2,7\},\{3,8\},\{4,9\},\{0,10\},\{1,11\},\{2,12\},\{3,13\}.
-$$
-That leaves $75-9=66$ edges, and the coloring "class $A$ = red, $B$ = green, $C$ = blue" is proper, since no edge lies inside a class.
+```
+That leaves $`75-9=66`$ edges, and the coloring "class $`A`$ = red, $`B`$ = green, $`C`$ = blue" is proper, since no edge lies inside a class.
 
 ```python
 import itertools
@@ -547,12 +551,12 @@ print(len(edges), all(color[u] != color[v] for u, v in edges))     # 66 True
 **Claude:**
 
 **Yes, it's 3-colorable.** The graph has 9 vertices and 20 edges, and one valid coloring is
-$$
+```math
 \text{color 1: }\{1,2,3\},\qquad\text{color 2: }\{4,6,7,8\},\qquad\text{color 3: }\{5,9\}.
-$$
-**Check:** there are no edges inside $\{1,2,3\}$ (none of $12,13,23$ appear), none inside $\{4,6,7,8\}$, and $\{5,9\}$ is not an edge. I verified all 20 edges by computer: every edge joins different colors.
+```
+**Check:** there are no edges inside $`\{1,2,3\}`$ (none of $`12,13,23`$ appear), none inside $`\{4,6,7,8\}`$, and $`\{5,9\}`$ is not an edge. I verified all 20 edges by computer: every edge joins different colors.
 
-(The graph contains triangles, for instance $\{1,5,6\}$ and $\{9,4,1\}$, so it isn't 2-colorable; its chromatic number is exactly 3.)
+(The graph contains triangles, for instance $`\{1,5,6\}`$ and $`\{9,4,1\}`$, so it isn't 2-colorable; its chromatic number is exactly 3.)
 
 
 ## Prompt 19
@@ -569,13 +573,13 @@ $$
 **Claude:**
 
 **Yes, it's 3-colorable.** The graph has 30 vertices and 150 edges (no duplicates), and a backtracking search found the coloring
-$$
+```math
 \begin{aligned}
 \text{color 1: }&\{1,4,7,9,12,17,21,23,28,29\},\\
 \text{color 2: }&\{2,10,13,18,19,20,22,26,27,30\},\\
 \text{color 3: }&\{3,5,6,8,11,14,15,16,24,25\}.
 \end{aligned}
-$$
+```
 I checked all 150 edges by computer: each joins two different color classes. The largest clique is a triangle, so 3 colors are necessary as well.
 
 The three classes have exactly 10 vertices each, which suggests the graph was generated by "planting" a 3-coloring and adding random edges between classes. That's a standard way to create 3-colorable test instances. Here half of the 300 possible edges between classes are present (average degree 10), which is far above the 3-colorability threshold (average degree about 4.7), so the planted coloring is essentially forced and backtracking finds it quickly. Planted instances with average degree near the threshold are the hard ones for search algorithms.

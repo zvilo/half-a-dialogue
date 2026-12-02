@@ -11,9 +11,9 @@
 
 **Claude:**
 
-**The grid graph.** Represent the kingdom as a graph $G=(V,E)$:
-- **Vertices:** the cells $(i,j)$, $1\le i,j\le n$, so $|V|=n^2$.
-- **Edges:** between cells that share a side, the 4-neighbourhood: $(i,j)$–$(i\pm1,j)$ and $(i,j)$–$(i,j\pm1)$. Each interior cell has 4 neighbours, so $|E|\approx2n^2$. If diagonal moves are allowed, use the 8-neighbourhood instead.
+**The grid graph.** Represent the kingdom as a graph $`G=(V,E)`$:
+- **Vertices:** the cells $`(i,j)`$, $`1\le i,j\le n`$, so $`|V|=n^2`$.
+- **Edges:** between cells that share a side, the 4-neighbourhood: $`(i,j)`$–$`(i\pm1,j)`$ and $`(i,j)`$–$`(i,j\pm1)`$. Each interior cell has 4 neighbours, so $`|E|\approx2n^2`$. If diagonal moves are allowed, use the 8-neighbourhood instead.
 
 **Obstacles.** Two equivalent ways:
 1. **Delete** the obstacle cells (and their edges) from the graph. The robot can only move through the remaining subgraph.
@@ -21,7 +21,7 @@
 
 If the remaining graph is disconnected and the exit is not in the same component as the robot, there is no path.
 
-**A modelling choice to make explicit.** The robot "consists of $k$ units occupying $k$ cells". There are two readings:
+**A modelling choice to make explicit.** The robot "consists of $`k`$ units occupying $`k`$ cells". There are two readings:
 - **(a)** We need the shortest route from **any one** of the robot's cells to the exit, for example because any unit reaching the exit counts, or the units can move independently.
 - **(b)** The robot is a **rigid** body that must move as a whole without overlapping obstacles. That is a harder problem: one searches in the robot's configuration space, the set of positions where the whole shape fits.
 
@@ -30,22 +30,22 @@ The riddle's intended solution (next questions) corresponds to reading (a). I'll
 
 ## Prompt 2
 
-**Zvi:** The robot can start from any of @@M0@@ cells. How do we find the shortest path from the robot to the exit at @@M1@@?
+**Zvi:** The robot can start from any of $`k`$ cells. How do we find the shortest path from the robot to the exit at $`(n,n)`$?
 
 **Claude:**
 
 **Multi-source breadth-first search.** We want
-$$
+```math
 d^*=\min_{s\in S}\ d(s,(n,n)),
-$$
-where $S$ is the set of $k$ robot cells and $d$ is the shortest-path distance in the grid graph.
+```
+where $`S`$ is the set of $`k`$ robot cells and $`d`$ is the shortest-path distance in the grid graph.
 
-**The naive approach** runs BFS from each of the $k$ cells and takes the minimum. That costs $k$ times the cost of one BFS.
+**The naive approach** runs BFS from each of the $`k`$ cells and takes the minimum. That costs $`k`$ times the cost of one BFS.
 
-**The better approach** runs **one** BFS that starts from **all** $k$ cells at once:
-1. Put all $k$ cells in the queue with distance 0.
-2. Repeat: take the next cell from the queue, and give each unvisited, unblocked neighbour distance $+1$, adding it to the queue.
-3. Stop when the exit $(n,n)$ is reached. Its distance is $d^*$.
+**The better approach** runs **one** BFS that starts from **all** $`k`$ cells at once:
+1. Put all $`k`$ cells in the queue with distance 0.
+2. Repeat: take the next cell from the queue, and give each unvisited, unblocked neighbour distance $`+1`$, adding it to the queue.
+3. Stop when the exit $`(n,n)`$ is reached. Its distance is $`d^*`$.
 4. Record each cell's parent to reconstruct the path. It will start from the robot cell closest to the exit.
 
 This is equivalent to the "super-vertex" trick in the next question. Alternatively, search **backwards** from the exit (a single source) until the first robot cell is reached. Distances in an undirected graph are symmetric.
@@ -57,23 +57,23 @@ This is equivalent to the "super-vertex" trick in the next question. Alternative
 
 ## Prompt 3
 
-**Zvi:** Why does adding a single new vertex connected to all @@M0@@ starting cells solve the problem?
+**Zvi:** Why does adding a single new vertex connected to all $`k`$ starting cells solve the problem?
 
 **Claude:**
 
-**The construction.** Add a new vertex $s^*$ (a "super-source") and connect it by an edge to each of the $k$ starting cells. Call the new graph $G'$.
+**The construction.** Add a new vertex $`s^*`$ (a "super-source") and connect it by an edge to each of the $`k`$ starting cells. Call the new graph $`G'`$.
 
-**Why it works.** Every path from $s^*$ to the exit in $G'$ has the form
-$$
+**Why it works.** Every path from $`s^*`$ to the exit in $`G'`$ has the form
+```math
 s^*\to s\to\cdots\to(n,n)
-$$
-for some start cell $s\in S$, because $s^*$'s only neighbours are the start cells. Its length is $1+(\text{length of a path from }s\text{ to the exit in }G)$. Therefore
-$$
+```
+for some start cell $`s\in S`$, because $`s^*`$'s only neighbours are the start cells. Its length is $`1+(\text{length of a path from }s\text{ to the exit in }G)`$. Therefore
+```math
 d_{G'}(s^*,(n,n))=1+\min_{s\in S}d_G(s,(n,n)).
-$$
-A **single-source** shortest-path search from $s^*$ solves the **multi-source** problem. Subtract 1, or give the new edges weight 0, to get $d^*$.
+```
+A **single-source** shortest-path search from $`s^*`$ solves the **multi-source** problem. Subtract 1, or give the new edges weight 0, to get $`d^*`$.
 
-**Why this is a good idea.** It reduces a new problem to a known one, with no new algorithm needed. The cost is one BFS on a graph with one more vertex and $k$ more edges, instead of $k$ separate searches. Starting BFS with all $k$ sources in the queue (Q2) is exactly what happens in the first step from $s^*$.
+**Why this is a good idea.** It reduces a new problem to a known one, with no new algorithm needed. The cost is one BFS on a graph with one more vertex and $`k`$ more edges, instead of $`k`$ separate searches. Starting BFS with all $`k`$ sources in the queue (Q2) is exactly what happens in the first step from $`s^*`$.
 
 The same trick appears everywhere:
 - the nearest hospital from any home (multi-source);
@@ -87,21 +87,21 @@ The same trick appears everywhere:
 
 ## Prompt 4
 
-**Zvi:** What is the time complexity of breadth-first search on an @@M0@@ grid?
+**Zvi:** What is the time complexity of breadth-first search on an $`n\times n`$ grid?
 
 **Claude:**
 
-**$O(n^2)$**, linear in the size of the grid.
+**$`O(n^2)`$**, linear in the size of the grid.
 
-BFS on a graph with $|V|$ vertices and $|E|$ edges takes $O(|V|+|E|)$ time:
+BFS on a graph with $`|V|`$ vertices and $`|E|`$ edges takes $`O(|V|+|E|)`$ time:
 - each vertex enters the queue at most once;
 - each edge is examined at most twice, once from each end.
 
-On an $n\times n$ grid, $|V|=n^2$ and $|E|\le2n^2$ (4-neighbourhood) or $\le4n^2$ (8-neighbourhood). So BFS takes $O(n^2)$ time and $O(n^2)$ memory for the distance and parent arrays.
+On an $`n\times n`$ grid, $`|V|=n^2`$ and $`|E|\le2n^2`$ (4-neighbourhood) or $`\le4n^2`$ (8-neighbourhood). So BFS takes $`O(n^2)`$ time and $`O(n^2)`$ memory for the distance and parent arrays.
 
-**With $k$ sources:**
-- the super-source version: $O(n^2+k)=O(n^2)$, since $k\le n^2$;
-- the naive version (one BFS per source): $O(kn^2)$, up to $O(n^4)$ if the robot is large.
+**With $`k`$ sources:**
+- the super-source version: $`O(n^2+k)=O(n^2)`$, since $`k\le n^2`$;
+- the naive version (one BFS per source): $`O(kn^2)`$, up to $`O(n^4)`$ if the robot is large.
 
 This is optimal up to constants, since in the worst case every cell may have to be examined.
 
@@ -115,14 +115,14 @@ This is optimal up to constants, since in the worst case every cell may have to 
 Then BFS is no longer correct. BFS finds paths with the **fewest edges**, which equal the shortest paths only when all edges have the same cost. With different costs, for example moving uphill or into the wind is more expensive, we need weighted shortest paths.
 
 **The options:**
-1. **Dijkstra's algorithm** (all costs non-negative). Use a priority queue instead of a FIFO queue, and always expand the cell with the smallest tentative distance. It runs in $O(|E|\log|V|)=O(n^2\log n)$ on the grid. The super-source trick still works: give the edges from $s^*$ cost 0.
-2. **Small integer costs** (for example 1 or 2): use **0-1 BFS** or **Dial's algorithm** (bucket queues), which run in $O(n^2)$ time.
+1. **Dijkstra's algorithm** (all costs non-negative). Use a priority queue instead of a FIFO queue, and always expand the cell with the smallest tentative distance. It runs in $`O(|E|\log|V|)=O(n^2\log n)`$ on the grid. The super-source trick still works: give the edges from $`s^*`$ cost 0.
+2. **Small integer costs** (for example 1 or 2): use **0-1 BFS** or **Dial's algorithm** (bucket queues), which run in $`O(n^2)`$ time.
 3. **A\* search**: Dijkstra plus a heuristic estimate of the remaining distance, for example the Manhattan distance to the exit times the minimum step cost. It explores far fewer cells in practice, and it is the standard choice for robot navigation and games.
 4. **Negative costs** (a "tailwind" that gives energy back): use Bellman–Ford, unless there are negative cycles, in which case shortest paths are undefined.
 
 **Effects on the shape of the path.**
-- If horizontal moves cost $a$ and vertical moves cost $b$, the shortest path without obstacles still uses the minimum numbers of horizontal and vertical steps (any staircase). The total cost is $a\,\Delta x+b\,\Delta y$.
-- If **turning** has a cost, as for a real snake or a car, the state must include the direction of motion. The graph then has $4n^2$ states (cell, heading), and the optimal paths have **fewer bends**.
+- If horizontal moves cost $`a`$ and vertical moves cost $`b`$, the shortest path without obstacles still uses the minimum numbers of horizontal and vertical steps (any staircase). The total cost is $`a\,\Delta x+b\,\Delta y`$.
+- If **turning** has a cost, as for a real snake or a car, the state must include the direction of motion. The graph then has $`4n^2`$ states (cell, heading), and the optimal paths have **fewer bends**.
 
 
 ## Prompt 6
@@ -131,7 +131,7 @@ Then BFS is no longer correct. BFS finds paths with the **fewest edges**, which 
 
 **Claude:**
 
-**On a 4-neighbour grid without obstacles**, every shortest path from $(x_1,y_1)$ to $(x_2,y_2)$ uses exactly $|\Delta x|$ horizontal and $|\Delta y|$ vertical steps, in any order. These are the **monotone staircase paths**. Their length is the **Manhattan distance** $|\Delta x|+|\Delta y|$, and there are $\binom{|\Delta x|+|\Delta y|}{|\Delta x|}$ of them. Since the robot can move only horizontally or vertically, any path that is not a straight row or column must turn. **The path is a broken line of axis-parallel segments.**
+**On a 4-neighbour grid without obstacles**, every shortest path from $`(x_1,y_1)`$ to $`(x_2,y_2)`$ uses exactly $`|\Delta x|`$ horizontal and $`|\Delta y|`$ vertical steps, in any order. These are the **monotone staircase paths**. Their length is the **Manhattan distance** $`|\Delta x|+|\Delta y|`$, and there are $`\binom{|\Delta x|+|\Delta y|}{|\Delta x|}`$ of them. Since the robot can move only horizontally or vertically, any path that is not a straight row or column must turn. **The path is a broken line of axis-parallel segments.**
 
 **With obstacles**, the path also bends to go **around** them. A useful geometric fact holds even in continuous space: the shortest path between two points among polygonal obstacles is a polygonal line whose bends occur only at **corners of obstacles**. It's like a string pulled taut around pegs (the "visibility graph" method).
 
@@ -184,7 +184,7 @@ So the riddle's playful claim that "snakes move optimally through the labyrinth"
 
 **Claude:**
 
-Here is a program that builds a random grid with obstacles, places a robot of $k=9$ cells, finds the shortest path to the exit with multi-source BFS, checks the answer against $k$ separate searches, and draws the result.
+Here is a program that builds a random grid with obstacles, places a robot of $`k=9`$ cells, finds the shortest path to the exit with multi-source BFS, checks the answer against $`k`$ separate searches, and draws the result.
 
 ```python
 """Shortest path from a k-cell robot to the exit (n-1, n-1) on an n x n grid with
@@ -253,7 +253,7 @@ shortest distance from the robot to the exit: 16
 min over the k single-source searches: 16
 ```
 
-In this instance (a 12 × 12 grid with 25% obstacles), the path starts from the robot's corner cell nearest the exit. It winds as a staircase around the obstacles to the exit in 16 steps, which equals the Manhattan distance from that cell (no detour was needed). The check confirms that one multi-source search gives the same answer as $k$ separate searches.
+In this instance (a 12 × 12 grid with 25% obstacles), the path starts from the robot's corner cell nearest the exit. It winds as a staircase around the obstacles to the exit in 16 steps, which equals the Manhattan distance from that cell (no detour was needed). The check confirms that one multi-source search gives the same answer as $`k`$ separate searches.
 
 To experiment:
 - change `density` (above about 40% the exit often becomes unreachable, a percolation effect);
@@ -263,17 +263,17 @@ To experiment:
 
 ## Prompt 9
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** Two separate universes:
-- **algorithmic:** grid graphs, BFS, the super-source reduction, $O(n^2)$ complexity, Dijkstra and A\* for weighted costs, and the geometry of shortest paths (staircases, taut strings around obstacle corners);
+**Universe $`\mathcal U`$.** Two separate universes:
+- **algorithmic:** grid graphs, BFS, the super-source reduction, $`O(n^2)`$ complexity, Dijkstra and A\* for weighted costs, and the geometry of shortest paths (staircases, taut strings around obstacle corners);
 - **biological:** snake locomotion (undulation, concertina, rectilinear, sidewinding), fossil snakes with legs, and the developmental genetics of limb loss (Hox, the ZRS enhancer).
 
-**Discourse $\mathcal D$.** The riddle's title and punchline ("snakes move optimally through the labyrinth") are playful discourse. A good answer enjoys the joke while separating the **resemblance of shape** (the broken-line path) from the **biological explanation** (adaptation to burrowing or swimming, and genetics). The question of why snakes lost their legs also exposes a typical feature of evolutionary discourse: established facts (fossils, genetics) coexist with competing adaptive stories (burrowing versus marine origin).
+**Discourse $`\mathcal D`$.** The riddle's title and punchline ("snakes move optimally through the labyrinth") are playful discourse. A good answer enjoys the joke while separating the **resemblance of shape** (the broken-line path) from the **biological explanation** (adaptation to burrowing or swimming, and genetics). The question of why snakes lost their legs also exposes a typical feature of evolutionary discourse: established facts (fossils, genetics) coexist with competing adaptive stories (burrowing versus marine origin).
 
-**Learner $\mathcal L$.** The algorithmic part followed a clean path:
+**Learner $`\mathcal L`$.** The algorithmic part followed a clean path:
 - model (Q1);
 - reduce (Q2–Q3);
 - analyse (Q4);
@@ -283,7 +283,7 @@ To experiment:
 
 The biological question (Q7) required a different mode of thinking: weighing evidence and hypotheses rather than proving correctness.
 
-**Dynamics.** The central idea is the **super-source reduction** (Q3): turning a new problem into a known one by changing the graph rather than the algorithm. That is a transferable skill across many areas of computer science. The program then verified the reduction empirically, since one multi-source search matched $k$ single-source searches.
+**Dynamics.** The central idea is the **super-source reduction** (Q3): turning a new problem into a known one by changing the graph rather than the algorithm. That is a transferable skill across many areas of computer science. The program then verified the reduction empirically, since one multi-source search matched $`k`$ single-source searches.
 
 **What's missing.**
 - The **rigid-robot** interpretation (Q1, reading b), which turns the problem into motion planning in configuration space and is closer to real robotics.

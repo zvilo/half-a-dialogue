@@ -13,7 +13,7 @@
 
 The 15 Puzzle was invented by **Noyes Palmer Chapman**, a postmaster in Canastota, New York, around 1874. Copies circulated locally, reached Hartford and Boston, and in early 1880 the puzzle became a sudden craze across the United States and Europe.
 
-**Sam Loyd**, the famous American puzzle maker, claimed for decades (from the 1890s on) that he had invented it, and he popularized the story of a $1,000 prize for solving the version with 14 and 15 swapped. Historians Jerry Slocum and Dic Sonneveld, in *The 15 Puzzle* (2006), showed that Loyd had nothing to do with its invention, and that the prize story is unsupported.
+**Sam Loyd**, the famous American puzzle maker, claimed for decades (from the 1890s on) that he had invented it, and he popularized the story of a 1,000-dollar prize for solving the version with 14 and 15 swapped. Historians Jerry Slocum and Dic Sonneveld, in *The 15 Puzzle* (2006), showed that Loyd had nothing to do with its invention, and that the prize story is unsupported.
 
 The mathematics was settled almost immediately: in 1879, **W. W. Johnson and W. E. Story** published in the *American Journal of Mathematics* a proof that exactly half of all arrangements can be solved, including a proof that the 14–15 swap can't.
 
@@ -24,7 +24,7 @@ The mathematics was settled almost immediately: in 1879, **W. W. Johnson and W. 
 
 **Claude:**
 
-**The board.** A $4\times4$ frame holding 15 square tiles numbered 1 to 15, with one empty cell.
+**The board.** A $`4\times4`$ frame holding 15 square tiles numbered 1 to 15, with one empty cell.
 
 **A move.** Slide a tile adjacent to the empty cell (horizontally or vertically) into it. Equivalently, the empty cell moves to a neighboring position.
 
@@ -38,7 +38,7 @@ The mathematics was settled almost immediately: in 1879, **W. W. Johnson and W. 
 
 **The famous variant.** Start from the ordered position with 14 and 15 swapped. It looks one step away from solved, but it's impossible.
 
-**Why (the invariant).** Number the cells and view an arrangement as a permutation, with the blank as a 16th tile. Each move is a transposition (blank with a tile), so it flips the permutation's parity, and it also moves the blank one step, which flips the color of its cell on a checkerboard coloring. So "parity of the permutation + color of the blank's cell" never changes. Swapping 14 and 15 with the blank in place changes the parity but not the blank's position, so it violates the invariant. Exactly half of the $16!$ arrangements are reachable from the solved one, and all of those are reachable.
+**Why (the invariant).** Number the cells and view an arrangement as a permutation, with the blank as a 16th tile. Each move is a transposition (blank with a tile), so it flips the permutation's parity, and it also moves the blank one step, which flips the color of its cell on a checkerboard coloring. So "parity of the permutation + color of the blank's cell" never changes. Swapping 14 and 15 with the blank in place changes the parity but not the blank's position, so it violates the invariant. Exactly half of the $`16!`$ arrangements are reachable from the solved one, and all of those are reachable.
 
 ![Two 4x4 sliding-tile boards; on the right tiles 14 and 15 are swapped and coloured orange.](fig/graphs-15-puzzle-bfs-dfs-p02-1.svg)
 
@@ -81,7 +81,7 @@ What can't be patented is the mathematical fact itself: the parity theorem is a 
 Let's set up the generalized puzzle and solve small cases with BFS.
 
 **General setting.**
-- A graph $G$ (the board). The grid with some vertices deleted, or any graph.
+- A graph $`G`$ (the board). The grid with some vertices deleted, or any graph.
 - Tiles with labels on some vertices, possibly with **repeated labels**; empty vertices elsewhere.
 - A move: slide a tile along an edge into an adjacent empty vertex.
 - The **state graph** has all arrangements as vertices and moves as edges. BFS from the start finds a shortest solution and the whole reachable set.
@@ -135,11 +135,11 @@ print(len(dist), max(dist.values()))
 ```
 
 **Results (I ran this)**
-- **$2\times3$, tiles 1–5, one blank:** 360 reachable states out of $6!=720$, exactly half (the parity invariant), and the farthest positions need **21 moves**.
-- **$3\times3$ minus a corner, labels $1,1,2,2,3,3,4$ and one blank:** all $8!/(2!\,2!\,2!)=5040$ distinguishable arrangements are reachable, with maximum distance **26**. Repeated labels destroy the parity obstruction: swapping two identical tiles costs nothing, so every arrangement has an even-parity representative. That's why repeated numbers make the game easier, as you said.
-- For comparison, the classic $3\times3$ (8-puzzle): 181,440 reachable states (half of $9!$), maximum distance 31.
+- **$`2\times3`$, tiles 1–5, one blank:** 360 reachable states out of $`6!=720`$, exactly half (the parity invariant), and the farthest positions need **21 moves**.
+- **$`3\times3`$ minus a corner, labels $`1,1,2,2,3,3,4`$ and one blank:** all $`8!/(2!\,2!\,2!)=5040`$ distinguishable arrangements are reachable, with maximum distance **26**. Repeated labels destroy the parity obstruction: swapping two identical tiles costs nothing, so every arrangement has an even-parity representative. That's why repeated numbers make the game easier, as you said.
+- For comparison, the classic $`3\times3`$ (8-puzzle): 181,440 reachable states (half of $`9!`$), maximum distance 31.
 
-**DFS vs BFS.** DFS uses little memory but finds long, non-shortest solutions; BFS finds shortest solutions but stores the whole frontier. For larger boards (the 15-puzzle has $16!/2\approx10^{13}$ states), the standard compromise is **IDA\*** (iterative-deepening A\*) with a heuristic like the Manhattan distance (Korf, 1985). Finding a *shortest* solution for the general $n\times n$ puzzle is NP-hard (Ratner and Warmuth, 1990), although finding *some* solution is easy.
+**DFS vs BFS.** DFS uses little memory but finds long, non-shortest solutions; BFS finds shortest solutions but stores the whole frontier. For larger boards (the 15-puzzle has $`16!/2\approx10^{13}`$ states), the standard compromise is **IDA\*** (iterative-deepening A\*) with a heuristic like the Manhattan distance (Korf, 1985). Finding a *shortest* solution for the general $`n\times n`$ puzzle is NP-hard (Ratner and Warmuth, 1990), although finding *some* solution is easy.
 
 
 ## Prompt 6
@@ -148,7 +148,7 @@ print(len(dist), max(dist.values()))
 
 **Claude:**
 
-Here's one on a board that's a subgraph of the grid: the **ring**, a $3\times3$ grid with the center removed. Its 8 cells form a cycle. Put 6 tiles and 2 blanks on it.
+Here's one on a board that's a subgraph of the grid: the **ring**, a $`3\times3`$ grid with the center removed. Its 8 cells form a cycle. Put 6 tiles and 2 blanks on it.
 
 **Why it's unsolvable for some targets.** On a cycle, a tile can only move along the cycle, and tiles can never pass each other: there's no room to overtake. So the **cyclic order** of the tiles is an invariant. Any target whose cyclic order differs from the start is unreachable, for example:
 ```
@@ -159,9 +159,9 @@ start:  1 2 3          target:  2 1 3
 ```
 (with the center "." removed). Swapping 1 and 2 changes the cyclic order, so it can't be done, no matter how many blanks there are, as long as the board is a cycle.
 
-**BFS check.** From one arrangement of 6 labeled tiles and 2 blanks on the ring, exactly 168 of the $8!/2!=20{,}160$ arrangements are reachable: choose the positions of the 2 blanks ($\binom82=28$ ways) and one of the 6 rotations of the cyclic order. So almost all targets are unsolvable.
+**BFS check.** From one arrangement of 6 labeled tiles and 2 blanks on the ring, exactly 168 of the $`8!/2!=20{,}160`$ arrangements are reachable: choose the positions of the 2 blanks ($`\binom82=28`$ ways) and one of the 6 rotations of the cyclic order. So almost all targets are unsolvable.
 
-**Contrast.** On the full $3\times3$ grid with 2 blanks, BFS shows that all $9!/2!=181{,}440$ arrangements are reachable (maximum distance 24), and similarly for the $2\times3$ board. The difference is that the full grid has cycles that cross each other, which lets tiles overtake.
+**Contrast.** On the full $`3\times3`$ grid with 2 blanks, BFS shows that all $`9!/2!=181{,}440`$ arrangements are reachable (maximum distance 24), and similarly for the $`2\times3`$ board. The difference is that the full grid has cycles that cross each other, which lets tiles overtake.
 
 
 ## Prompt 7
@@ -172,19 +172,19 @@ start:  1 2 3          target:  2 1 3
 
 Yes for one blank, thanks to a beautiful theorem of **Richard Wilson (1974)**. For several blanks, there's an efficient algorithm and a simple criterion for the main case.
 
-**One blank (Wilson's theorem).** Let $G$ be a **2-connected** graph (no single vertex whose removal disconnects it).
-1. If $G$ is a **cycle**: tiles can only rotate; the reachable arrangements are the cyclic shifts.
-2. If $G$ is the exceptional graph $\theta_0$ (7 vertices: a hexagon plus one extra vertex joined to two opposite corners, i.e. two vertices joined by three paths of lengths 2, 3 and 3): the reachable permutations of the 6 tiles form a group isomorphic to $PGL(2,5)$, of order 120.
-3. Otherwise, if $G$ is **bipartite**: the reachable arrangements (with the blank at a given vertex) are exactly the **even** permutations, exactly as in the 15-puzzle (the grid is bipartite). In general, an arrangement is reachable iff the parity of the permutation equals the parity of the blank's distance from its starting vertex.
+**One blank (Wilson's theorem).** Let $`G`$ be a **2-connected** graph (no single vertex whose removal disconnects it).
+1. If $`G`$ is a **cycle**: tiles can only rotate; the reachable arrangements are the cyclic shifts.
+2. If $`G`$ is the exceptional graph $`\theta_0`$ (7 vertices: a hexagon plus one extra vertex joined to two opposite corners, i.e. two vertices joined by three paths of lengths 2, 3 and 3): the reachable permutations of the 6 tiles form a group isomorphic to $`PGL(2,5)`$, of order 120.
+3. Otherwise, if $`G`$ is **bipartite**: the reachable arrangements (with the blank at a given vertex) are exactly the **even** permutations, exactly as in the 15-puzzle (the grid is bipartite). In general, an arrangement is reachable iff the parity of the permutation equals the parity of the blank's distance from its starting vertex.
 4. Otherwise (**non-bipartite**, i.e. containing an odd cycle): **every** arrangement is reachable.
 
-So the criterion is: check 2-connectivity, cycle, $\theta_0$, and bipartiteness, and compute one permutation parity, all in linear time.
+So the criterion is: check 2-connectivity, cycle, $`\theta_0`$, and bipartiteness, and compute one permutation parity, all in linear time.
 
-**If $G$ isn't 2-connected,** decompose it into its 2-connected blocks. Tiles can't freely cross cut vertices, which adds constraints on which tiles can reach which blocks. Kornhauser, Miller and Spirakis (1984) gave a polynomial-time algorithm for the general case ("pebble motion on graphs") and showed that when a solution exists, one with $O(n^3)$ moves exists.
+**If $`G`$ isn't 2-connected,** decompose it into its 2-connected blocks. Tiles can't freely cross cut vertices, which adds constraints on which tiles can reach which blocks. Kornhauser, Miller and Spirakis (1984) gave a polynomial-time algorithm for the general case ("pebble motion on graphs") and showed that when a solution exists, one with $`O(n^3)`$ moves exists.
 
 **Two or more blanks.**
 - On a **cycle**, the cyclic order of tiles is invariant, as in the previous example, regardless of the number of blanks (as long as at least one tile remains).
-- On a **2-connected graph that isn't a cycle**, two blanks remove the parity obstruction, and every arrangement becomes reachable. My BFS checks agree on small grids ($2\times3$ and $3\times3$ with 2 blanks: everything reachable). As I understand Kornhauser, Miller and Spirakis's analysis, this holds in general, but if you need it as a theorem, check their paper for the exact statement.
-- On general graphs with $k$ blanks, their algorithm decides solvability in polynomial time; the structure depends on how blanks can be brought into the blocks.
+- On a **2-connected graph that isn't a cycle**, two blanks remove the parity obstruction, and every arrangement becomes reachable. My BFS checks agree on small grids ($`2\times3`$ and $`3\times3`$ with 2 blanks: everything reachable). As I understand Kornhauser, Miller and Spirakis's analysis, this holds in general, but if you need it as a theorem, check their paper for the exact statement.
+- On general graphs with $`k`$ blanks, their algorithm decides solvability in polynomial time; the structure depends on how blanks can be brought into the blocks.
 
 **Repeated labels** (your other variation) only make solvability easier: if two tiles share a label, every parity condition disappears, because swapping them changes the parity at no cost.

@@ -14,14 +14,14 @@
 **Linear programming (LP)** is optimizing a linear function subject to linear inequality constraints.
 
 **Standard form.**
-$$
+```math
 \max\ c^Tx\quad\text{subject to}\quad Ax\le b,\ x\ge0,
-$$
-with $x\in\mathbb{R}^n$ the decision variables, $c$ the objective coefficients, and $Ax\le b$ the constraints.
+```
+with $`x\in\mathbb{R}^n`$ the decision variables, $`c`$ the objective coefficients, and $`Ax\le b`$ the constraints.
 
 **Geometry.** The feasible set is a convex polyhedron. A linear objective attains its optimum (if it exists) at a vertex, which is why algorithms can move along the polyhedron's edges.
 
-**Example.** A bakery makes bread ($x_1$) and cakes ($x_2$) with profits 3 and 5, using flour ($x_1+2x_2\le14$) and oven time ($3x_1+x_2\le18$): maximize $3x_1+5x_2$. The optimum is at the vertex where both constraints are tight, $x=(4.4,\,4.8)$, profit $37.2$.
+**Example.** A bakery makes bread ($`x_1`$) and cakes ($`x_2`$) with profits 3 and 5, using flour ($`x_1+2x_2\le14`$) and oven time ($`3x_1+x_2\le18`$): maximize $`3x_1+5x_2`$. The optimum is at the vertex where both constraints are tight, $`x=(4.4,\,4.8)`$, profit $`37.2`$.
 
 **Algorithms**
 - **Simplex method** (Dantzig, 1947): walks from vertex to vertex, improving the objective. Exponential in the worst case (Klee–Minty), but very fast in practice.
@@ -41,20 +41,20 @@ with $x\in\mathbb{R}^n$ the decision variables, $c$ the objective coefficients, 
 
 **Fermat's principle** (1662): light travels between two points along the path that takes the least time; more precisely, a path for which the travel time is **stationary** under small variations.
 
-**Travel time.** In a medium with refractive index $n(\mathbf r)$, the speed of light is $c/n$, so the time along a path $\gamma$ is
-$$
+**Travel time.** In a medium with refractive index $`n(\mathbf r)`$, the speed of light is $`c/n`$, so the time along a path $`\gamma`$ is
+```math
 T=\frac1c\int_\gamma n(\mathbf r)\,ds,
-$$
-and $\int n\,ds$ is the **optical path length**.
+```
+and $`\int n\,ds`$ is the **optical path length**.
 
 **Consequences**
 - In a homogeneous medium: straight lines.
 - **Reflection:** angle of incidence equals angle of reflection (Heron of Alexandria already derived this from shortest length).
-- **Refraction (Snell's law):** light going from medium 1 to medium 2 crosses the interface at the point minimizing $n_1d_1+n_2d_2$, which gives
-$$
-n_1\sin\theta_1=n_2\sin\theta_2 .
-$$
-- **Mirages:** in hot air near the ground, $n$ increases with height, so light curves upward, and you see the sky reflected on the road.
+- **Refraction (Snell's law):** light going from medium 1 to medium 2 crosses the interface at the point minimizing $`n_1d_1+n_2d_2`$, which gives
+  ```math
+  n_1\sin\theta_1=n_2\sin\theta_2 .
+  ```
+- **Mirages:** in hot air near the ground, $`n`$ increases with height, so light curves upward, and you see the sky reflected on the road.
 
 **Why "stationary," not "least."** For reflection in a concave mirror, the actual path can be a maximum of the time among nearby paths. Fermat's principle is the optical ancestor of the **principle of least action** in mechanics, and in quantum mechanics it emerges from Feynman's sum over paths: near the stationary path the phases add constructively.
 
@@ -71,26 +71,26 @@ $$
 
 Yes. Fermat's principle is a variational problem, and its Euler–Lagrange equation is the differential equation of light rays.
 
-**In two dimensions,** for a ray written as a graph $y(x)$, the optical length is
-$$
+**In two dimensions,** for a ray written as a graph $`y(x)`$, the optical length is
+```math
 \int n(x,y)\sqrt{1+y'^2}\,dx .
-$$
-With Lagrangian $\mathcal L=n(x,y)\sqrt{1+y'^2}$, the Euler–Lagrange equation $\frac{d}{dx}\frac{\partial\mathcal L}{\partial y'}=\frac{\partial\mathcal L}{\partial y}$ is
-$$
+```
+With Lagrangian $`\mathcal L=n(x,y)\sqrt{1+y'^2}`$, the Euler–Lagrange equation $`\frac{d}{dx}\frac{\partial\mathcal L}{\partial y'}=\frac{\partial\mathcal L}{\partial y}`$ is
+```math
 \frac{d}{dx}\left(\frac{n\,y'}{\sqrt{1+y'^2}}\right)=\frac{\partial n}{\partial y}\sqrt{1+y'^2} .
-$$
-If $n$ depends only on $y$ (layered medium), this integrates once: $\dfrac{n(y)}{\sqrt{1+y'^2}}=\text{const}$, which is Snell's law in continuous form ($n\cos\alpha$ is constant, with $\alpha$ the angle to the $x$-axis).
+```
+If $`n`$ depends only on $`y`$ (layered medium), this integrates once: $`\dfrac{n(y)}{\sqrt{1+y'^2}}=\text{const}`$, which is Snell's law in continuous form ($`n\cos\alpha`$ is constant, with $`\alpha`$ the angle to the $`x`$-axis).
 
-**In vector form,** with arc length $s$, the **ray equation**:
-$$
+**In vector form,** with arc length $`s`$, the **ray equation**:
+```math
 \frac{d}{ds}\Big(n\,\frac{d\mathbf r}{ds}\Big)=\nabla n .
-$$
+```
 
-**Equivalent PDE: the eikonal equation.** The travel time $T(\mathbf r)$ from a source satisfies
-$$
+**Equivalent PDE: the eikonal equation.** The travel time $`T(\mathbf r)`$ from a source satisfies
+```math
 |\nabla T|=\frac{n(\mathbf r)}{c},
-$$
-and rays are the curves orthogonal to the level sets of $T$ (the wavefronts). This form is the one used in numerical methods (fast marching, and the LP formulation below).
+```
+and rays are the curves orthogonal to the level sets of $`T`$ (the wavefronts). This form is the one used in numerical methods (fast marching, and the LP formulation below).
 
 
 ## Prompt 4
@@ -102,23 +102,23 @@ and rays are the curves orthogonal to the level sets of $T$ (the wavefronts). Th
 The idea is to **discretize** and turn "the equation holds approximately" into linear inequalities, minimizing the worst (or total) error.
 
 **Setup.** Take a linear ODE, for example
-$$
+```math
 Ly:=y''+p(x)y'+q(x)y=r(x),\qquad y(0)=\alpha,\ y(1)=\beta .
-$$
-Approximate $y(x)\approx\sum_{j=0}^Nc_j\phi_j(x)$ in some basis (polynomials, splines). Then $Ly$ is linear in the coefficients $c_j$.
+```
+Approximate $`y(x)\approx\sum_{j=0}^Nc_j\phi_j(x)`$ in some basis (polynomials, splines). Then $`Ly`$ is linear in the coefficients $`c_j`$.
 
-**LP formulation (Chebyshev / min–max collocation).** Choose collocation points $x_1,\dots,x_M$ and minimize the maximum residual:
-$$
+**LP formulation (Chebyshev / min–max collocation).** Choose collocation points $`x_1,\dots,x_M`$ and minimize the maximum residual:
+```math
 \min_{c,\,t}\ t\quad\text{subject to}\quad -t\le\sum_jc_j(L\phi_j)(x_i)-r(x_i)\le t,\quad i=1,\dots,M,
-$$
-plus the boundary conditions as linear equalities. That's an LP in the variables $(c,t)$. Minimizing $\sum_i|{\mathrm{residual}}_i|$ instead also gives an LP ($L_1$ fit).
+```
+plus the boundary conditions as linear equalities. That's an LP in the variables $`(c,t)`$. Minimizing $`\sum_i|{\mathrm{residual}}_i|`$ instead also gives an LP ($`L_1`$ fit).
 
 **Why LP rather than least squares?**
 - The max-norm error is often what you want to guarantee.
 - **Inequality constraints** can be added naturally: positivity of the solution, monotonicity, bounds from physics.
 - **Bounds on the true solution:** for equations with a maximum principle, sub- and supersolutions satisfy linear inequalities, so LPs can compute rigorous upper and lower bounds.
 
-**Example.** For $y'=y$, $y(0)=1$ with a degree-5 polynomial and minimax residual on $[0,1]$, the LP gives an approximation to $e^x$ whose residual equioscillates, in the spirit of Chebyshev approximation.
+**Example.** For $`y'=y`$, $`y(0)=1`$ with a degree-5 polynomial and minimax residual on $`[0,1]`$, the LP gives an approximation to $`e^x`$ whose residual equioscillates, in the spirit of Chebyshev approximation.
 
 This approach was surveyed early on by Rabinowitz (1968); it's used for ODEs, PDEs and integral equations.
 
@@ -131,45 +131,49 @@ This approach was surveyed early on by Rabinowitz (1968); it's used for ODEs, PD
 
 There are two complementary LP formulations, and they're dual to each other.
 
-**Discretize the plane into a graph.** Put a grid on the domain and connect each node to its neighbors (8 directions, or 16 for better accuracy). Give the edge $uv$ the cost
-$$
+**Discretize the plane into a graph.** Put a grid on the domain and connect each node to its neighbors (8 directions, or 16 for better accuracy). Give the edge $`uv`$ the cost
+```math
 c_{uv}=\bar n_{uv}\,|uv|,
-$$
+```
 the length times the average refractive index along the edge. A light path becomes a path in the graph, and its optical length becomes the sum of edge costs.
 
-**Primal LP: shortest path as min-cost flow.** Send one unit of flow from source $A$ to target $B$:
-$$
+**Primal LP: shortest path as min-cost flow.** Send one unit of flow from source $`A`$ to target $`B`$:
+```math
 \min\sum_{uv}c_{uv}x_{uv}\quad\text{s.t.}\quad\sum_vx_{uv}-\sum_vx_{vu}=\begin{cases}1&u=A\\-1&u=B\\0&\text{else}\end{cases},\quad x\ge0 .
-$$
-The constraint matrix is totally unimodular, so the LP has an integral optimal solution: $x_{uv}\in\{0,1\}$ marks the edges of the optimal path.
+```
+The constraint matrix is totally unimodular, so the LP has an integral optimal solution: $`x_{uv}\in\{0,1\}`$ marks the edges of the optimal path.
 
-**Dual LP: a discrete eikonal equation.** Assign a travel time $T(u)$ to each node:
-$$
+**Dual LP: a discrete eikonal equation.** Assign a travel time $`T(u)`$ to each node:
+```math
 \max\ T(B)\quad\text{s.t.}\quad T(v)-T(u)\le c_{uv}\ \text{for all edges},\quad T(A)=0 .
-$$
-The constraint $T(v)-T(u)\le c_{uv}$ is a discrete form of $|\nabla T|\le n$; at the optimum, $T$ is the travel time from $A$, and the ray is traced back along the tight constraints. This is exactly Fermat's principle in LP form: the dual variable is the arrival time of the wavefront.
+```
+The constraint $`T(v)-T(u)\le c_{uv}`$ is a discrete form of $`|\nabla T|\le n`$; at the optimum, $`T`$ is the travel time from $`A`$, and the ray is traced back along the tight constraints. This is exactly Fermat's principle in LP form: the dual variable is the arrival time of the wavefront.
 
-**Accuracy.** On a grid, paths can only use the allowed directions, so the computed length overestimates the true optical length (metrication error): with 8 directions, a straight line at $22.5^\circ$ is approximated by a zigzag about 8% too long. Using 16 or 32 directions reduces the worst case to about 3% and 1.3%. In practice, Dijkstra's algorithm solves the same LP faster, and fast marching solves the continuous eikonal equation directly; the LP formulation is valuable because it makes the structure (and its dual meaning) explicit.
+**Accuracy.** On a grid, paths can only use the allowed directions, so the computed length overestimates the true optical length (metrication error): with 8 directions, a straight line at $`22.5^\circ`$ is approximated by a zigzag about 8% too long. Using 16 or 32 directions reduces the worst case to about 3% and 1.3%. In practice, Dijkstra's algorithm solves the same LP faster, and fast marching solves the continuous eikonal equation directly; the LP formulation is valuable because it makes the structure (and its dual meaning) explicit.
 
 
 ## Prompt 6
 
 **Zvi:** Assume that the ants' paths are described by Fermat's principle.
 Richard Feynman described the evolution of ant navigation: At first, their paths were general and bore no obvious patterns; later, they grew shorter as a way of saving time. In the future, claimed Feynman, more ants will take shorter routes until they eventually evolve to walk in straight lines or geodesics. We assume that the terrain is described by the following function:
-@@M0@@
 
-Let us assume that an anthill is located at @@M1@@, and that the ants’ food source is located at
-@@M2@@. Can you write an approximation algorithm that calculates the ants’ path over time? You may assume that the ants always walk at the same speed, whether they are moving uphill, downhill, or on a horizontal plane.
+```math
+f:[0,1]^2 \rightarrow \mathbb{R}
+```
+
+
+Let us assume that an anthill is located at $`\left(0,0,f(0,0)\right)`$, and that the ants’ food source is located at
+$`\left(1,1,f(1,1)\right)`$. Can you write an approximation algorithm that calculates the ants’ path over time? You may assume that the ants always walk at the same speed, whether they are moving uphill, downhill, or on a horizontal plane.
 
 **Claude:**
 
 Here's a two-part answer: the **target** (the trail the ants converge to) is a geodesic of the terrain, and the **evolution over time** can be modeled by each generation shortcutting the previous trail.
 
-**1. The target: a geodesic.** At constant walking speed, least time is least length, measured on the surface $z=f(x,y)$. A planar path $(x(t),y(t))$ has surface length
-$$
+**1. The target: a geodesic.** At constant walking speed, least time is least length, measured on the surface $`z=f(x,y)`$. A planar path $`(x(t),y(t))`$ has surface length
+```math
 \int\sqrt{\dot x^2+\dot y^2+\big(f_x\dot x+f_y\dot y\big)^2}\,dt,
-$$
-so ants minimize length in the metric $ds^2=(1+f_x^2)dx^2+2f_xf_y\,dx\,dy+(1+f_y^2)dy^2$. Fermat's principle with "refractive index" replaced by this metric. A grid graph with edge weights $\sqrt{\Delta x^2+\Delta y^2+\Delta f^2}$ and Dijkstra (the LP from before) gives the global optimum.
+```
+so ants minimize length in the metric $`ds^2=(1+f_x^2)dx^2+2f_xf_y\,dx\,dy+(1+f_y^2)dy^2`$. Fermat's principle with "refractive index" replaced by this metric. A grid graph with edge weights $`\sqrt{\Delta x^2+\Delta y^2+\Delta f^2}`$ and Dijkstra (the LP from before) gives the global optimum.
 
 **2. The evolution: shortcutting trails.** Feynman's observation (in *Surely You're Joking*) was that each ant roughly follows the previous trail but cuts corners. Bruckstein (1993) made this precise: if each ant pursues the ant ahead of it, the trails converge to a straight line, and on a surface, to a geodesic. A simple discrete model: represent the trail as a polyline, and in each generation move every interior vertex a small step in the direction that shortens the 3D length, then re-space the vertices evenly (constant walking speed).
 
@@ -215,29 +219,33 @@ trails, history = trail_evolution(hill)
 print(history[0], history[50], history[-1])
 ```
 
-**Result for a hill of height 0.4 in the middle.** The trail length dropped from 2.013 (random initial trail) to 1.568 after 50 generations and 1.495 after 300. The final trail goes **around** the hill (its midpoint is near $(0.37,0.65)$, at height 0.05), which beats walking straight over the top (length 1.857 along the diagonal). The flat straight line would be $\sqrt2\approx1.414$.
+**Result for a hill of height 0.4 in the middle.** The trail length dropped from 2.013 (random initial trail) to 1.568 after 50 generations and 1.495 after 300. The final trail goes **around** the hill (its midpoint is near $`(0.37,0.65)`$, at height 0.05), which beats walking straight over the top (length 1.857 along the diagonal). The flat straight line would be $`\sqrt2\approx1.414`$.
 
 **Caveat.** Local shortcutting converges to a *locally* shortest trail, which may not be the global one (on a terrain with several valleys, the trail can get stuck on the wrong side of a hill), just as real ant trails depend on history. Running the Dijkstra computation alongside shows whether the evolved trail is globally optimal.
 
 
 ## Prompt 7
 
-**Zvi:** Imagine that the ant colony is in a hot desert country with a few trees. In this case, ants, like all animals, try to escape the sun in the middle of the day. Therefore, their route is determined by the shadow of the tree. Assume that we are given a shadow function @@M0@@ that measures the amount of radiation at the point @@M1@@:
-@@M2@@
-where @@M3@@ is continuous, @@M4@@ means that there is no sun radiation at the point @@M5@@, and @@M6@@ means that there is no shadow at @@M7@@. Write a program that computes the optimal path from
-@@M8@@ to @@M9@@. Note that in this riddle, we assume that the unit square is flat.
+**Zvi:** Imagine that the ant colony is in a hot desert country with a few trees. In this case, ants, like all animals, try to escape the sun in the middle of the day. Therefore, their route is determined by the shadow of the tree. Assume that we are given a shadow function $`s`$ that measures the amount of radiation at the point $`(x,y)`$:
+
+```math
+s:[0,1]^2 \rightarrow [0,1]
+```
+
+where $`s`$ is continuous, $`s(x,y)=0`$ means that there is no sun radiation at the point $`(x,y)`$, and $`s(x,y)=1`$ means that there is no shadow at $`(x,y)`$. Write a program that computes the optimal path from
+$`(0,0)`$ to $`(1,1)`$. Note that in this riddle, we assume that the unit square is flat.
 
 **Claude:**
 
 Now the cost isn't length but sun exposure. A natural model: the ants minimize
-$$
+```math
 J(\gamma)=\int_\gamma\big(\lambda+s(x,y)\big)\,ds,
-$$
-where $s$ is the radiation and $\lambda>0$ is the cost of time (walking at constant speed, time is proportional to length).
+```
+where $`s`$ is the radiation and $`\lambda>0`$ is the cost of time (walking at constant speed, time is proportional to length).
 
-**Why $\lambda$ is needed.** With $\lambda=0$, any path inside fully shaded regions ($s=0$) costs nothing, so arbitrarily long detours through shade would be "optimal," and the problem has no well-defined solution. With $\lambda>0$, the ants trade time against exposure: small $\lambda$ means "stay in the shade at almost any cost," large $\lambda$ means "go nearly straight."
+**Why $`\lambda`$ is needed.** With $`\lambda=0`$, any path inside fully shaded regions ($`s=0`$) costs nothing, so arbitrarily long detours through shade would be "optimal," and the problem has no well-defined solution. With $`\lambda>0`$, the ants trade time against exposure: small $`\lambda`$ means "stay in the shade at almost any cost," large $`\lambda`$ means "go nearly straight."
 
-This is Fermat's principle again, with refractive index $n(x,y)=\lambda+s(x,y)$: shade is "fast," sun is "slow."
+This is Fermat's principle again, with refractive index $`n(x,y)=\lambda+s(x,y)`$: shade is "fast," sun is "slow."
 
 **Program: Dijkstra on a grid with a 16-direction neighborhood**
 
@@ -286,13 +294,13 @@ cost, path = best_path(shade, n=81, lam=0.1)
 print(cost, path[::8])
 ```
 
-**Result for the example** (three trees, $\lambda=0.1$, $81\times81$ grid): the optimal cost is $1.260$, against $1.404$ for the straight diagonal. The path leaves the diagonal to pass through the shadow of the tree at $(0.3,0.6)$, then through the shadow of the tree at $(0.75,0.8)$, before reaching $(1,1)$: it hops from shade to shade.
+**Result for the example** (three trees, $`\lambda=0.1`$, $`81\times81`$ grid): the optimal cost is $`1.260`$, against $`1.404`$ for the straight diagonal. The path leaves the diagonal to pass through the shadow of the tree at $`(0.3,0.6)`$, then through the shadow of the tree at $`(0.75,0.8)`$, before reaching $`(1,1)`$: it hops from shade to shade.
 
 **Notes**
 - The edge cost uses the trapezoid rule along each edge, so thin shadows aren't missed.
-- Complexity: $O(n^2\log n)$ for an $n\times n$ grid. Refining the grid and increasing `radius` reduces the metrication error.
-- For a smooth final path, run the trail-shortening step from the previous answer on the Dijkstra path, with weight $\lambda+s$ in place of the terrain metric.
-- If the sun moves during the day, $s$ depends on time, and the problem becomes a time-dependent shortest path; the same Dijkstra works on a space–time grid.
+- Complexity: $`O(n^2\log n)`$ for an $`n\times n`$ grid. Refining the grid and increasing `radius` reduces the metrication error.
+- For a smooth final path, run the trail-shortening step from the previous answer on the Dijkstra path, with weight $`\lambda+s`$ in place of the terrain metric.
+- If the sun moves during the day, $`s`$ depends on time, and the problem becomes a time-dependent shortest path; the same Dijkstra works on a space–time grid.
 
 ![Square map with four green shade discs; an orange path from bottom-left to top-right bends through three of them; a dotted straight line for comparison.](fig/approx-ants-walks-p07-1.svg)
 

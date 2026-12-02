@@ -45,13 +45,13 @@ The conclusion follows: over generations, favourable inherited variations become
 - **Chromosomal rearrangements:** inversions, translocations, fusions. For example, human chromosome 2 is a fusion of two ape chromosomes.
 - **Insertions of mobile elements** (transposons, retroviruses).
 
-**How often?** In humans, about $1.2\times10^{-8}$ new mutations per base per generation. That is about **60–70 new mutations per child**, most of them from the father, and more with older fathers (Kong et al. 2012). Most are neutral; some are harmful; very few are beneficial.
+**How often?** In humans, about $`1.2\times10^{-8}`$ new mutations per base per generation. That is about **60–70 new mutations per child**, most of them from the father, and more with older fathers (Kong et al. 2012). Most are neutral; some are harmful; very few are beneficial.
 
 **How a new mutation spreads.** It starts as **a single copy** in one individual. Its fate is then governed by two forces:
-1. **Random genetic drift.** Which individuals reproduce, and which of their gene copies they pass on, is partly chance. In a population of $N$ individuals, a **neutral** mutation reaches fixation (100% frequency) with probability $1/N$ (for haploids; $1/2N$ for diploids). Almost all are lost.
-2. **Natural selection.** If the mutation increases reproductive success by a fraction $s$ (the selection coefficient), it tends to increase. But at the beginning, when only a few copies exist, chance dominates. **Even a beneficial mutation is usually lost**: it survives with probability of only about $2s$. With $s=1\%$, that is 2%. (The next question gives the details.)
+1. **Random genetic drift.** Which individuals reproduce, and which of their gene copies they pass on, is partly chance. In a population of $`N`$ individuals, a **neutral** mutation reaches fixation (100% frequency) with probability $`1/N`$ (for haploids; $`1/2N`$ for diploids). Almost all are lost.
+2. **Natural selection.** If the mutation increases reproductive success by a fraction $`s`$ (the selection coefficient), it tends to increase. But at the beginning, when only a few copies exist, chance dominates. **Even a beneficial mutation is usually lost**: it survives with probability of only about $`2s`$. With $`s=1\%`$, that is 2%. (The next question gives the details.)
 
-Once it is common enough (more than about $1/(Ns)$ in frequency), selection takes over and its rise becomes almost deterministic, following a logistic (S-shaped) curve.
+Once it is common enough (more than about $`1/(Ns)`$ in frequency), selection takes over and its rise becomes almost deterministic, following a logistic (S-shaped) curve.
 
 ![Rising curve of fixation probability versus selection coefficient on log axes, approaching the 2s line.](fig/life-evolution-dna-p02-1.svg)
 
@@ -64,27 +64,27 @@ Once it is common enough (more than about $1/(Ns)$ in frequency), selection take
 
 **Claude:**
 
-**The Wright–Fisher model** is the standard model of genetic drift. A population has $N$ individuals (I'll use haploids for simplicity), with non-overlapping generations. Each generation, the next one is formed by drawing $N$ individuals at random, with replacement, from the parents. Individuals with the mutation are weighted by $1+s$.
+**The Wright–Fisher model** is the standard model of genetic drift. A population has $`N`$ individuals (I'll use haploids for simplicity), with non-overlapping generations. Each generation, the next one is formed by drawing $`N`$ individuals at random, with replacement, from the parents. Individuals with the mutation are weighted by $`1+s`$.
 
-If the current frequency of the mutation is $p$, then
-$$
+If the current frequency of the mutation is $`p`$, then
+```math
 p'=\frac{p(1+s)}{1+ps},\qquad\text{number of copies next generation}\sim\text{Binomial}(N,p').
-$$
+```
 
 **Results from theory** (diffusion approximation, Kimura 1962):
 - **Fixation probability** of a single new copy:
-$$
-P_{\text{fix}}=\frac{1-e^{-2s}}{1-e^{-2Ns}}\approx2s\quad(Ns\gg1),\qquad P_{\text{fix}}=\frac1N\quad(s=0).
-$$
+  ```math
+  P_{\text{fix}}=\frac{1-e^{-2s}}{1-e^{-2Ns}}\approx2s\quad(Ns\gg1),\qquad P_{\text{fix}}=\frac1N\quad(s=0).
+  ```
 - **Time to fixation**, given that it fixes:
-$$
-T_{\text{fix}}\approx\frac{2}{s}\left(\ln(2Ns)+\gamma\right)\ \text{generations},\qquad\gamma\approx0.577,
-$$
-compared with about $2N$ generations for a neutral mutation.
+  ```math
+  T_{\text{fix}}\approx\frac{2}{s}\left(\ln(2Ns)+\gamma\right)\ \text{generations},\qquad\gamma\approx0.577,
+  ```
+  compared with about $`2N`$ generations for a neutral mutation.
 
 So **selection makes fixation fast**. The time grows only logarithmically with the population size, instead of linearly.
 
-**I checked this with a simulation** ($N=1000$; 40,000 runs per value of $s$; the code is in Q9):
+**I checked this with a simulation** ($`N=1000`$; 40,000 runs per value of $`s`$; the code is in Q9):
 ```
    s    P_fix(sim)  diffusion  branching   T_fix(sim)  theory
  0.00     0.0013     0.0010     0.0000        2075     2000
@@ -93,7 +93,7 @@ So **selection makes fixation fast**. The time grows only logarithmically with t
  0.05     0.0924     0.0952     0.0937         210      207
  0.10     0.1748     0.1813     0.1761         120      118
 ```
-The agreement is excellent. For larger $s$ the diffusion formula slightly overestimates $P_{\text{fix}}$. The exact survival probability of the early, branching-process phase (the "branching" column) matches the simulation better.
+The agreement is excellent. For larger $`s`$ the diffusion formula slightly overestimates $`P_{\text{fix}}`$. The exact survival probability of the early, branching-process phase (the "branching" column) matches the simulation better.
 
 **Real examples.**
 - **Lactase persistence** (digesting milk as an adult) has an estimated selection coefficient of about **0.09–0.19** in Northern Europeans (Bersaglieri et al. 2004). It rose to high frequency within about 5,000–10,000 years, a few hundred generations.
@@ -320,27 +320,27 @@ N = 1000
 ```
 
 **What the simulation shows.**
-1. **Most beneficial mutations are lost.** With $s=0.05$, about 91% disappear, almost always in the first few generations while they are rare.
+1. **Most beneficial mutations are lost.** With $`s=0.05`$, about 91% disappear, almost always in the first few generations while they are rare.
 2. **The successful ones follow an S-curve.** In the plot, they wander randomly near zero for a while, then rise almost deterministically.
-3. **Selection is fast.** A neutral mutation that fixes takes about 2,000 generations; one with $s=0.05$ takes about 200.
+3. **Selection is fast.** A neutral mutation that fixes takes about 2,000 generations; one with $`s=0.05`$ takes about 200.
 
 **Natural extensions:**
 - diploid organisms with dominance;
-- a gene drive (inheritance probability $>1/2$ instead of fitness $1+s$);
-- a changing environment, where $s$ changes sign, as for the virus variants;
+- a gene drive (inheritance probability $`>1/2`$ instead of fitness $`1+s`$);
+- a changing environment, where $`s`$ changes sign, as for the virus variants;
 - spatial structure, where the spread becomes a travelling wave (Fisher 1937).
 
 
 ## Prompt 10
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The established science:
+**Universe $`\mathcal U`$.** The established science:
 - natural selection;
 - the molecular nature of mutations;
-- the Wright–Fisher model with Kimura's formulas, $P_{\text{fix}}\approx2s$ and $T_{\text{fix}}\approx(2/s)\ln(2Ns)$;
+- the Wright–Fisher model with Kimura's formulas, $`P_{\text{fix}}\approx2s`$ and $`T_{\text{fix}}\approx(2/s)\ln(2Ns)`$;
 - horizontal gene transfer;
 - endogenous retroviruses (8% of our genome);
 - CRISPR gene drives;
@@ -348,20 +348,20 @@ N = 1000
 
 The simulation confirmed the population-genetics formulas to within about 1–3%.
 
-**Discourse $\mathcal D$.** Two discourses meet here:
+**Discourse $`\mathcal D`$.** Two discourses meet here:
 - the historical narrative "Darwin versus Lamarck", which turns out to be more nuanced, since Darwin accepted some Lamarckism and modern biology found limited Lamarck-like mechanisms;
 - the public discourse of the pandemic ("variants", "mutations"), which the dialogue connected to the formal theory of selective sweeps.
 
 The riddle's word "animal" is itself a piece of discourse to be examined. Only by questioning it do the multiple answers (virus, gene-drive mosquito, human) appear.
 
-**Learner $\mathcal L$.** The prompts moved:
+**Learner $`\mathcal L`$.** The prompts moved:
 - from history (Q1) to mechanism (Q2) to a quantitative model (Q3);
 - then outward: other organisms' DNA (Q4), our own viral DNA (Q5), engineered DNA (Q6), real-time evolution (Q7);
 - then back to the riddle's wording (Q8) and to simulation (Q9).
 
 This is a well-designed path from concept to model to verification to reinterpretation.
 
-**Dynamics.** The decisive move was Q8. Questioning whether a virus is an animal, and whether it is alive, turned a riddle with a hidden "right answer" into a question with several defensible answers, each illuminating a different mechanism. The simulation in Q9 added verification: the AI's formulas were checked against an independent computation, which also exposed a small but real limitation of the diffusion formula at larger $s$.
+**Dynamics.** The decisive move was Q8. Questioning whether a virus is an animal, and whether it is alive, turned a riddle with a hidden "right answer" into a question with several defensible answers, each illuminating a different mechanism. The simulation in Q9 added verification: the AI's formulas were checked against an independent computation, which also exposed a small but real limitation of the diffusion formula at larger $`s`$.
 
 **What's missing.**
 - A simulation of a gene drive itself, to compare the doubling dynamics with ordinary selection.

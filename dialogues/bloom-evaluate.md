@@ -40,11 +40,11 @@ It also suggests why evaluation is the hardest stage for an LLM-assisted learner
 
 Here's an example from algorithms, followed by one from physics.
 
-**Analyzing: comparing two sorting algorithms.** A student compares merge sort and quicksort. Both sort; merge sort runs in $O(n\log n)$ time in the worst case and is stable; quicksort runs in $O(n\log n)$ on average but $O(n^2)$ in the worst case, is usually faster in practice because of cache behavior, and sorts in place. This is analysis: two close objects, a clear frame (time, space, stability), and a precise comparison.
+**Analyzing: comparing two sorting algorithms.** A student compares merge sort and quicksort. Both sort; merge sort runs in $`O(n\log n)`$ time in the worst case and is stable; quicksort runs in $`O(n\log n)`$ on average but $`O(n^2)`$ in the worst case, is usually faster in practice because of cache behavior, and sorts in place. This is analysis: two close objects, a clear frame (time, space, stability), and a precise comparison.
 
 **Evaluating: judging a new sorting algorithm.** Now suppose a student invents a new sorting algorithm and asks, "Is it good?" To answer, they must place it against the background:
 - all known sorting algorithms and their trade-offs;
-- lower bounds (comparison sorts need $\Omega(n\log n)$ comparisons in the worst case, so a claim of better worst-case performance for a comparison sort is wrong);
+- lower bounds (comparison sorts need $`\Omega(n\log n)`$ comparisons in the worst case, so a claim of better worst-case performance for a comparison sort is wrong);
 - practical considerations (real data is often partly sorted, so adaptive algorithms like Timsort matter; hardware matters);
 - the application (sorting huge files on disk, small arrays in memory, data on a GPU).
 
@@ -72,10 +72,10 @@ Yes, and this is an important difference. Analysis can be private; evaluation is
 
 **Consequences**
 1. **Incentives.** Because social evaluation determines occupation, learners optimize for what's evaluated. If evaluation measures memorization, learners memorize. This is Goodhart's law in education: when a measure becomes a target, it ceases to be a good measure.
-2. **Power.** Those who design evaluations shape the discourse $\mathcal{D}$: they determine what counts as knowledge. Bourdieu analyzed how educational evaluation can reproduce social hierarchies.
+2. **Power.** Those who design evaluations shape the discourse $`\mathcal{D}`$: they determine what counts as knowledge. Bourdieu analyzed how educational evaluation can reproduce social hierarchies.
 3. **LLMs disrupt social evaluation.** Many evaluation instruments (essays, take-home exams, problem sets) can now be completed by machines, so they no longer reliably indicate the learner's abilities. Society will need new forms of evaluation, oral, process-based or supervised, to keep evaluation meaningful.
 
-**In the simplex model,** social evaluation is a relation between the learner and the discourse in which the discourse judges the learner, the reverse of the usual direction where the learner reads the discourse. It's part of the edge $(\mathcal{L},\mathcal{D})$, and it's one of the main forces that shape learners.
+**In the simplex model,** social evaluation is a relation between the learner and the discourse in which the discourse judges the learner, the reverse of the usual direction where the learner reads the discourse. It's part of the edge $`(\mathcal{L},\mathcal{D})`$, and it's one of the main forces that shape learners.
 
 
 ## Prompt 4

@@ -125,7 +125,7 @@ Imbrium (basin)       1160.0         117.66    3.73e+26   8.92e+10  ~3.9 Gyr
 **How reliable are these numbers?**
 - For simple and complex craters, impactor sizes are good to about a factor of 1.5–2. The main uncertainties are the speed and the angle.
 - For the giant basins, scaling laws are extrapolated beyond their calibration. Hydrocode simulations constrained by GRAIL gravity give an Orientale impactor of about **64 km** at 15 km/s (Johnson et al. 2016), smaller than my 92 km. Estimates for Imbrium range from about 100 km to 250 km.
-- Tycho's impact released about $5\times10^{22}$ J, about 10 million megatons. That is roughly a thousand times less than the Chicxulub impact on Earth.
+- Tycho's impact released about $`5\times10^{22}`$ J, about 10 million megatons. That is roughly a thousand times less than the Chicxulub impact on Earth.
 
 **If you can download the catalogue**, here is how to run the whole analysis. It is a CSV file from the USGS Astrogeology site; the diameter column is named like `DIAM_CIRC_IMG`, in km.
 ```python
@@ -151,21 +151,21 @@ For ages, the best one can do in bulk is to join this with the Mazrouei et al. l
 
 Yes. Here is a simple model that captures the main physics: **topographic diffusion**.
 
-**The idea.** On the airless Moon, small craters are worn down mainly by the constant rain of small impacts, which move soil downhill a little at a time. On average, the net downhill flux of soil is proportional to the slope. This gives the diffusion equation for the height $h(r,t)$ of an axisymmetric crater:
-$$
+**The idea.** On the airless Moon, small craters are worn down mainly by the constant rain of small impacts, which move soil downhill a little at a time. On average, the net downhill flux of soil is proportional to the slope. This gives the diffusion equation for the height $`h(r,t)`$ of an axisymmetric crater:
+```math
 \frac{\partial h}{\partial t}=\kappa\,\frac1r\frac{\partial}{\partial r}\!\left(r\frac{\partial h}{\partial r}\right).
-$$
-Here $\kappa$ is the topographic diffusivity. For the lunar maria over the last 3 billion years, Fassett and Thomson (2014) measured $\kappa\approx5.5$ m²/Myr.
+```
+Here $`\kappa`$ is the topographic diffusivity. For the lunar maria over the last 3 billion years, Fassett and Thomson (2014) measured $`\kappa\approx5.5`$ m²/Myr.
 
-**Initial condition: a fresh simple crater** of radius $R$ (Pike 1977):
-- a parabolic bowl of depth $0.2D$;
-- a rim of height about $0.036D$;
-- an ejecta blanket decaying as $(r/R)^{-3}$.
+**Initial condition: a fresh simple crater** of radius $`R`$ (Pike 1977):
+- a parabolic bowl of depth $`0.2D`$;
+- a rim of height about $`0.036D`$;
+- an ejecta blanket decaying as $`(r/R)^{-3}`$.
 
 **Key consequence: a single time scale.** The equation has no intrinsic length, so the shape depends only on the dimensionless time
-$$
+```math
 \tau=\frac{\kappa t}{R^2}.
-$$
+```
 A crater twice as large takes **four times longer** to degrade by the same fraction. This is why small craters disappear quickly and large ones survive for billions of years.
 
 I solved the equation numerically:
@@ -202,7 +202,7 @@ d/D falls to 0.75 of its fresh value 0.235 at kappa*t/R^2 = 0.0400
 d/D falls to 0.50 of its fresh value 0.235 at kappa*t/R^2 = 0.1050
 d/D falls to 0.25 of its fresh value 0.235 at kappa*t/R^2 = 0.2350
 ```
-With $\kappa=5.5$ m²/Myr, the time for the depth ratio to halve is:
+With $`\kappa=5.5`$ m²/Myr, the time for the depth ratio to halve is:
 
 | crater diameter | half-depth time |
 |---|---|
@@ -215,8 +215,8 @@ So a 100-m crater on the maria becomes a shallow dimple in about a hundred milli
 
 **Limits of the model.**
 1. **Larger craters (above a few km) are not mainly degraded by diffusion.** They are degraded by being hit by other large impacts, buried by ejecta from nearby basins, or flooded by lava. These are discrete, random events, better modelled as a Poisson process of resurfacing.
-2. **Basins relax viscously.** The deep topography of very large basins slowly flattens as the warm interior flows. The relaxation time scales as $\eta/(\rho g\lambda)$, so longer wavelengths relax faster. That explains why the oldest basins are shallow.
-3. **$\kappa$ was larger in the past,** when the impact flux was higher. Fassett and Thomson found higher effective diffusivities for surfaces older than about 3 billion years.
+2. **Basins relax viscously.** The deep topography of very large basins slowly flattens as the warm interior flows. The relaxation time scales as $`\eta/(\rho g\lambda)`$, so longer wavelengths relax faster. That explains why the oldest basins are shallow.
+3. **$`\kappa`$ was larger in the past,** when the impact flux was higher. Fassett and Thomson found higher effective diffusivities for surfaces older than about 3 billion years.
 
 So a more complete model is: diffusion for small craters, plus random "reset" events and viscous relaxation for large ones.
 
@@ -294,14 +294,14 @@ There is no single mechanism.
 
 Yes, let's test the hypothesis that **the hot young Earth kept the near side warm, so the near-side crust ended up thinner.** A good test has a quantitative prediction and a comparison with data.
 
-**Step 1: was the heating significant?** After the giant impact, the Earth's surface was a magma ocean, with an effective radiating temperature of perhaps 1,500–2,500 K, and the Moon was very close. The flux reaching the near side is $F=\sigma T_E^4\,(R_E/a)^2$. I computed the temperature a surface would reach if heated only by the Earth:
+**Step 1: was the heating significant?** After the giant impact, the Earth's surface was a magma ocean, with an effective radiating temperature of perhaps 1,500–2,500 K, and the Moon was very close. The flux reaching the near side is $`F=\sigma T_E^4\,(R_E/a)^2`$. I computed the temperature a surface would reach if heated only by the Earth:
 
-| Earth temperature | distance $a$ | flux | equilibrium temperature |
+| Earth temperature | distance $`a`$ | flux | equilibrium temperature |
 |---|---|---|---|
-| 2,500 K | 10 $R_E$ | 22,000 W/m² | 790 K |
-| 2,500 K | 20 $R_E$ | 5,500 W/m² | 560 K |
-| 1,500 K | 10 $R_E$ | 2,900 W/m² | 470 K |
-| 1,500 K | 20 $R_E$ | 720 W/m² | 340 K |
+| 2,500 K | 10 $`R_E`$ | 22,000 W/m² | 790 K |
+| 2,500 K | 20 $`R_E`$ | 5,500 W/m² | 560 K |
+| 1,500 K | 10 $`R_E`$ | 2,900 W/m² | 470 K |
+| 1,500 K | 20 $`R_E`$ | 720 W/m² | 340 K |
 
 For comparison, the faint young Sun gave at most about 950 W/m² at the sub-solar point. **So for the first few million years, while the Moon was within about 20 Earth radii and the Earth was still molten, the Earth heated the near side as much as the Sun did, or several times more.** The far side never received this extra heat. The hypothesis passes its first test: the effect is not negligible.
 
@@ -427,7 +427,7 @@ Sure, let's move to the Earth. The crust there is a very different story: it is 
 
 1. **Timing rules out the extinction-era impacts.** Plate tectonics began long before the extinctions. The age is debated, from about 4 billion to about 1 billion years ago, with many geologists favouring 3–3.2 billion years. All five mass extinctions are within the last 450 million years, when plate tectonics was already fully active. Chicxulub (66 Ma) did not create a plate boundary.
 2. **But very early impacts might have started it.** In the Hadean (4.5–4.0 Ga) the Earth was hit by many objects tens to hundreds of kilometres across. O'Neill et al. (2017) simulated this. They found that large impacts could **trigger episodes of subduction** by weakening the lithosphere and creating thermal anomalies beneath it. Impacts may therefore have kick-started an early, intermittent form of plate tectonics.
-3. **Energy scale.** The Earth's internal heat flow is 47 TW, about $1.5\times10^{21}$ J every year. A Chicxulub-sized impact (about $10^{23}$–$10^{24}$ J) releases as much energy as the interior loses in roughly a century to a millennium. That is a lot, but plate tectonics runs on the internal heat flow continuously, for billions of years. Once established, it is driven by mantle convection, not by impacts.
+3. **Energy scale.** The Earth's internal heat flow is 47 TW, about $`1.5\times10^{21}`$ J every year. A Chicxulub-sized impact (about $`10^{23}`$–$`10^{24}`$ J) releases as much energy as the interior loses in roughly a century to a millennium. That is a lot, but plate tectonics runs on the internal heat flow continuously, for billions of years. Once established, it is driven by mantle convection, not by impacts.
 
 So: impacts may have helped *start* plate tectonics 4 billion years ago, but the five extinctions came much later and did not change the number of plates.
 
@@ -444,7 +444,7 @@ You remember correctly. The **End-Permian extinction**, about **251.9 million ye
 
 **What *could* connect the Moon to the Earth's volcanism is the tidal force the Moon exerts on the Earth** (not the Moon's locking to the Earth). That's worth examining, and there are three relevant facts.
 - The Moon raises **solid-Earth tides** of about 30 cm at the surface, and tidal stresses of a few kilopascals in the crust.
-- At 252 Ma the Moon was slightly closer, perhaps 2–3%. The tidal force scales as $1/a^3$, so it was roughly 6–9% stronger. That is a modest difference.
+- At 252 Ma the Moon was slightly closer, perhaps 2–3%. The tidal force scales as $`1/a^3`$, so it was roughly 6–9% stronger. That is a modest difference.
 - Tidal forces **can trigger** eruptions and earthquakes in systems already close to failure. There are weak but measurable correlations (I'll come back to this).
 
 The big question is whether a periodic force can *create* a large igneous province, or only change the timing of eruptions. Your oscillator idea in the next question is the right way to test this.
@@ -492,7 +492,7 @@ Let's do both.
 - **Volcanoes.** At Kīlauea, Hawaii, some eruptions cluster near the fortnightly tidal maximum (Dzurisin 1980). Similar weak correlations have been reported for other volcanoes and for volcanic tremor. Many volcanoes show no correlation at all.
 - **Interpretation.** Tides act as a **trigger**: they can decide *when* a system that is already at the edge of failure lets go, by hours or days. They do not supply the energy or the magma.
 
-There is a simple mathematical reason why tides can't change the long-run number of eruptions in a threshold model. Suppose the stress is loaded by slow tectonic and magmatic processes, $s(t)=\dot s\,t+A\sin\omega t$, and failure happens when $s$ reaches a threshold. The tidal part is periodic and bounded. So over a long time, the number of failures is the total loading divided by the threshold, independent of $A$. The tide only moves each failure to a more favourable phase.
+There is a simple mathematical reason why tides can't change the long-run number of eruptions in a threshold model. Suppose the stress is loaded by slow tectonic and magmatic processes, $`s(t)=\dot s\,t+A\sin\omega t`$, and failure happens when $`s`$ reaches a threshold. The tidal part is periodic and bounded. So over a long time, the number of failures is the total loading divided by the threshold, independent of $`A`$. The tide only moves each failure to a more favourable phase.
 
 **2. The Himalayas and Yellowstone.**
 - **The Himalayas** formed because India collided with Asia, starting about 50–55 million years ago, and is still pushing north at about 4–5 cm per year. The crust there has doubled in thickness to about 70 km, and part of the Indian lithosphere has been pushed down under Tibet.
@@ -525,9 +525,9 @@ You've raised two interesting points. Let me check the geometry first, and then 
 - **Timing:** precise U–Pb and ⁴⁰Ar/³⁹Ar dating shows that the Deccan eruptions **began about 300,000 years before** the impact (Schoene et al. 2019; Sprain et al. 2019). The impact cannot have started them.
 - **A weaker connection survives:** Richards et al. (2015) argued that the seismic shaking from Chicxulub, felt worldwide, may have **accelerated** the already-active Deccan eruptions. That idea doesn't need the antipode.
 
-**3. The Fourier (spherical harmonic) analysis.** You asked for a Fourier analysis, and on a sphere that is an expansion in spherical harmonics $Y_{\ell m}$. The link with your idea is exact: **a pattern symmetric under the antipodal map $\mathbf x\mapsto-\mathbf x$ contains only even degrees $\ell$**, because $Y_{\ell m}(-\mathbf x)=(-1)^\ell Y_{\ell m}(\mathbf x)$. So I tested the global distribution of hotspots for antipodal symmetry.
+**3. The Fourier (spherical harmonic) analysis.** You asked for a Fourier analysis, and on a sphere that is an expansion in spherical harmonics $`Y_{\ell m}`$. The link with your idea is exact: **a pattern symmetric under the antipodal map $`\mathbf x\mapsto-\mathbf x`$ contains only even degrees $`\ell`$**, because $`Y_{\ell m}(-\mathbf x)=(-1)^\ell Y_{\ell m}(\mathbf x)`$. So I tested the global distribution of hotspots for antipodal symmetry.
 
-For a set of points $\mathbf x_i$, the power at degree $\ell$ is proportional to $\sum_{i,j}P_\ell(\mathbf x_i\cdot\mathbf x_j)$, where $P_\ell$ are the Legendre polynomials. I normalised it so that random points give 1 on average, and compared with 4,000 random sets of 46 points:
+For a set of points $`\mathbf x_i`$, the power at degree $`\ell`$ is proportional to $`\sum_{i,j}P_\ell(\mathbf x_i\cdot\mathbf x_j)`$, where $`P_\ell`$ are the Legendre polynomials. I normalised it so that random points give 1 on average, and compared with 4,000 random sets of 46 points:
 ```python
 from numpy.polynomial import legendre
 def degree_power(X, lmax=6):
@@ -579,7 +579,7 @@ The mantle does rotate, and there are several ways rotation enters. But rotation
 3. **"Net rotation" of the lithosphere.** The lithosphere as a whole drifts relative to the deep mantle, by perhaps 0.1–0.3° per million years.
 4. **The inner core** may rotate slightly differently from the mantle. This is debated.
 
-**Why rotation does not break antipodal symmetry.** The centrifugal potential is $-\frac12\Omega^2(x^2+y^2)$, which is **even**: unchanged under $\mathbf x\to-\mathbf x$. Rotational flattening is a degree-2 effect, exactly the kind of pattern that *respects* antipodal symmetry. The Coriolis force, $-2\boldsymbol\Omega\times\mathbf v$, also respects it: under $\mathbf x\to-\mathbf x$ velocities change sign along with positions, and the equations keep their form. (Coriolis forces are anyway negligible in the mantle, because it moves at centimetres per year and viscous forces dominate overwhelmingly.)
+**Why rotation does not break antipodal symmetry.** The centrifugal potential is $`-\frac12\Omega^2(x^2+y^2)`$, which is **even**: unchanged under $`\mathbf x\to-\mathbf x`$. Rotational flattening is a degree-2 effect, exactly the kind of pattern that *respects* antipodal symmetry. The Coriolis force, $`-2\boldsymbol\Omega\times\mathbf v`$, also respects it: under $`\mathbf x\to-\mathbf x`$ velocities change sign along with positions, and the equations keep their form. (Coriolis forces are anyway negligible in the mantle, because it moves at centimetres per year and viscous forces dominate overwhelmingly.)
 
 Rotation does break *other* symmetries. It singles out the axis, which distinguishes the equator from the poles. That is why the LLSVPs and the degree-2 pattern are aligned with the equator.
 
@@ -614,10 +614,10 @@ In my hotspot analysis there is a moderate degree-1 signal (p ≈ 0.08) on top o
 
 So your instinct that **resonance can turn a weak force into a strong effect over long times** is correct, and Io is the proof.
 
-**3. But why it doesn't work on the Earth.** The resonance in Io's case is an **orbital** resonance. It keeps the *forcing* going (the eccentricity), and the energy is drained from Jupiter's rotation and Io's orbit. The heating is huge because Io is very close to an enormous planet; tidal stress scales as $M/a^3$. For the Earth and the Moon:
+**3. But why it doesn't work on the Earth.** The resonance in Io's case is an **orbital** resonance. It keeps the *forcing* going (the eccentricity), and the energy is drained from Jupiter's rotation and Io's orbit. The heating is huge because Io is very close to an enormous planet; tidal stress scales as $`M/a^3`$. For the Earth and the Moon:
 - the Moon is in no orbital resonance that maintains its eccentricity;
 - the tidal heating of the solid Earth is about 0.1 TW, versus 47 TW of internal heat flow;
-- and, crucially, energy in a **damped** oscillator does *not* accumulate for millions of years. It saturates after about $Q$ cycles.
+- and, crucially, energy in a **damped** oscillator does *not* accumulate for millions of years. It saturates after about $`Q`$ cycles.
 
 That last point is the heart of the matter, so let me compute it carefully in the next answer.
 
@@ -667,13 +667,13 @@ GR: (Phi_surface - Phi_centre)/c^2 ~ 3.5e-10 (uniform sphere)
 ```
 
 **What it means.**
-1. **No resonance.** The tidal frequency is only 7% of the Earth's lowest natural frequency. The mantle's response is amplified by just 0.5% above the static response. Even at exact resonance the gain would be limited to $Q\approx500$.
-2. **No accumulation over millions of years.** In a damped oscillator, the stored energy reaches its steady state after about $2Q/\omega_0$, here about **six days**. After that, every cycle the energy put in equals the energy dissipated as heat. "Accumulation over millions of years" would require something that *stores* energy without losing it, and the mantle loses it as heat.
-3. **The energy is far too small.** All the solid-Earth tidal dissipation over a million years, $3.5\times10^{24}$ J, is spread through the entire mantle. The share deposited in the source region of the Siberian Traps is about $10^{-5}$ of the energy needed to make their magma. Large igneous provinces need a mantle plume, which carries about $10^{25}$ J of heat up from the deep mantle.
+1. **No resonance.** The tidal frequency is only 7% of the Earth's lowest natural frequency. The mantle's response is amplified by just 0.5% above the static response. Even at exact resonance the gain would be limited to $`Q\approx500`$.
+2. **No accumulation over millions of years.** In a damped oscillator, the stored energy reaches its steady state after about $`2Q/\omega_0`$, here about **six days**. After that, every cycle the energy put in equals the energy dissipated as heat. "Accumulation over millions of years" would require something that *stores* energy without losing it, and the mantle loses it as heat.
+3. **The energy is far too small.** All the solid-Earth tidal dissipation over a million years, $`3.5\times10^{24}`$ J, is spread through the entire mantle. The share deposited in the source region of the Siberian Traps is about $`10^{-5}`$ of the energy needed to make their magma. Large igneous provinces need a mantle plume, which carries about $`10^{25}`$ J of heat up from the deep mantle.
 
 **Your two symmetry-breaking mechanisms.**
-- **Heat and pressure gradients.** Correct and important. Temperature and pressure increase with depth, and magma rises by buoyancy, not by oscillation. This asymmetry is real. It is in fact what drives mantle convection and magma ascent. But it makes the response to the tide **nonlinear**, which can **rectify** a small fraction of the tidal energy (convert oscillation into a slow net drift). The rectified effect is of order (tidal stress / lithostatic stress)², about $(10^3\,\text{Pa}/10^9\,\text{Pa})^2=10^{-12}$. Still negligible.
-- **General-relativistic time dilation.** It exists. Clocks at the centre of the Earth run slower than at the surface by about $\Delta\Phi/c^2\approx3.5\times10^{-10}$ for a uniform sphere, somewhat more for the real Earth. Uggerhøj et al. (2016) computed that the Earth's centre is about **2.5 years younger** than its surface after 4.5 billion years. But the asymmetry it introduces in an oscillation is a fractional timing difference of about $10^{-9}$. Variations in mantle viscosity, by factors of $10^3$ or more, dwarf it by twelve orders of magnitude.
+- **Heat and pressure gradients.** Correct and important. Temperature and pressure increase with depth, and magma rises by buoyancy, not by oscillation. This asymmetry is real. It is in fact what drives mantle convection and magma ascent. But it makes the response to the tide **nonlinear**, which can **rectify** a small fraction of the tidal energy (convert oscillation into a slow net drift). The rectified effect is of order (tidal stress / lithostatic stress)², about $`(10^3\,\text{Pa}/10^9\,\text{Pa})^2=10^{-12}`$. Still negligible.
+- **General-relativistic time dilation.** It exists. Clocks at the centre of the Earth run slower than at the surface by about $`\Delta\Phi/c^2\approx3.5\times10^{-10}`$ for a uniform sphere, somewhat more for the real Earth. Uggerhøj et al. (2016) computed that the Earth's centre is about **2.5 years younger** than its surface after 4.5 billion years. But the asymmetry it introduces in an oscillation is a fractional timing difference of about $`10^{-9}`$. Variations in mantle viscosity, by factors of $`10^3`$ or more, dwarf it by twelve orders of magnitude.
 
 **Conclusion.** The computation does not support a lunar oscillator as the cause of the Siberian Traps. Tides can nudge the *timing* of eruptions in systems already near failure. The *energy* and the *magma* come from mantle plumes and plate tectonics. In my view, this is a case where testing the idea was more instructive than the idea itself. It led us to the real antipodal (degree-2) symmetry of the mantle, and to Io as the example where resonance-driven volcanism actually works.
 
@@ -693,11 +693,11 @@ GR: (Phi_surface - Phi_centre)/c^2 ~ 3.5e-10 (uniform sphere)
   - an upper-crustal reservoir of about **10,000 km³** of mostly solid crystal mush with about 5–15% melt;
   - a lower-crustal reservoir of about **46,000 km³** with about 2% melt.
 
-  In total, about **$5\times10^4$ km³** of reservoir, of which only a few thousand km³ is actually melt.
+  In total, about **$`5\times10^4`$ km³** of reservoir, of which only a few thousand km³ is actually melt.
 - **The Himalaya–Tibet system:**
-  - the Himalayan range alone, above sea level: about 2,400 km × 250 km × 3–4 km, roughly **$2\times10^6$ km³**;
-  - the Tibetan Plateau: about $2.5\times10^6$ km² at an average elevation above 4.5 km, roughly **$1\times10^7$ km³**;
-  - the material that disappeared into the collision zone, from 2,500–3,000 km of convergence along a 2,500-km front: of order **$10^8$ km³** of crust and lithosphere.
+  - the Himalayan range alone, above sea level: about 2,400 km × 250 km × 3–4 km, roughly **$`2\times10^6`$ km³**;
+  - the Tibetan Plateau: about $`2.5\times10^6`$ km² at an average elevation above 4.5 km, roughly **$`1\times10^7`$ km³**;
+  - the material that disappeared into the collision zone, from 2,500–3,000 km of convergence along a 2,500-km front: of order **$`10^8`$ km³** of crust and lithosphere.
 
 **The ratio** of Yellowstone's reservoir to the Himalayan volumes is between about 1/40 (Himalayas alone) and 1/2,000 (all the subducted material), and the melt alone is smaller still. So the volumes are not within a factor of two. They differ by two to four orders of magnitude.
 

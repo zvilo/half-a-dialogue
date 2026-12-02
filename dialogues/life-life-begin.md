@@ -36,13 +36,13 @@ There is no agreed definition. Here are the main families, each with its typical
 **What Schrödinger said.** In *What Is Life?* (1944), Schrödinger observed that a living organism maintains a highly ordered, low-entropy state, and does so for a long time, while isolated systems decay toward disorder (maximum entropy). He wrote that an organism "feeds on negative entropy": it takes in order from its environment and gives back disorder.
 
 **How this is consistent with the second law.** The second law says that the entropy of an **isolated** system never decreases. Organisms are **open** systems. They can decrease their own entropy if they export *more* entropy to their surroundings:
-$$
+```math
 \Delta S_{\text{organism}}+\Delta S_{\text{surroundings}}\ge0.
-$$
+```
 - **Animals** eat food that is low in entropy (structured molecules) and excrete high-entropy products (CO₂, water and heat).
-- **Plants**, and the whole biosphere, run on sunlight. The Earth absorbs sunlight from the Sun's 5,800 K surface and radiates the same energy into space at about 255 K. Because the entropy of radiation scales as energy/temperature, the outgoing radiation carries about **20 times more entropy** than the incoming. The Earth exports roughly $6\times10^{14}$ W/K of entropy to space. This is the "entropy sink" that allows order to be built and maintained on the Earth.
+- **Plants**, and the whole biosphere, run on sunlight. The Earth absorbs sunlight from the Sun's 5,800 K surface and radiates the same energy into space at about 255 K. Because the entropy of radiation scales as energy/temperature, the outgoing radiation carries about **20 times more entropy** than the incoming. The Earth exports roughly $`6\times10^{14}`$ W/K of entropy to space. This is the "entropy sink" that allows order to be built and maintained on the Earth.
 
-**Schrödinger's own correction.** In a note to later editions, he admitted that physicists would prefer the term **free energy** to "negative entropy". What life uses is free energy, $F=E-TS$: energy that can do work because it comes from a disequilibrium (hot and cold, or chemicals out of balance). This point matters for your question about the early universe (Q7).
+**Schrödinger's own correction.** In a note to later editions, he admitted that physicists would prefer the term **free energy** to "negative entropy". What life uses is free energy, $`F=E-TS`$: energy that can do work because it comes from a disequilibrium (hot and cold, or chemicals out of balance). This point matters for your question about the early universe (Q7).
 
 **A historical bonus.** The same small book argued that heredity must be carried by an "aperiodic crystal", a molecule storing information in a non-repeating structure. It inspired both Watson and Crick, and nine years later the structure of DNA was found.
 
@@ -72,21 +72,21 @@ The honest answer is that **water is the only solvent we know works**. The other
 
 ## Prompt 4
 
-**Zvi:** How does the temperature of the cosmic background radiation change as the universe expands? When was it between @@M0@@C and @@M1@@C?
+**Zvi:** How does the temperature of the cosmic background radiation change as the universe expands? When was it between $`100^\circ`$C and $`0^\circ`$C?
 
 **Claude:**
 
-**The law.** As the universe expands, the wavelength of each photon of the background radiation is stretched in proportion to the scale factor $a(t)$. Photons in a black-body spectrum all stretch together, so the spectrum stays a black body, with temperature
-$$
+**The law.** As the universe expands, the wavelength of each photon of the background radiation is stretched in proportion to the scale factor $`a(t)`$. Photons in a black-body spectrum all stretch together, so the spectrum stays a black body, with temperature
+```math
 T(t)=\frac{T_0}{a(t)}=T_0\,(1+z),
-$$
-where $T_0=2.7255$ K today and $z$ is the redshift. In other words, **the temperature falls in inverse proportion to the size of the universe.**
+```
+where $`T_0=2.7255`$ K today and $`z`$ is the redshift. In other words, **the temperature falls in inverse proportion to the size of the universe.**
 
 **When was it between 100 °C and 0 °C?**
-- $T=373$ K (100 °C) at $1+z=373.15/2.7255=136.9$.
-- $T=273$ K (0 °C) at $1+z=100.2$.
+- $`T=373`$ K (100 °C) at $`1+z=373.15/2.7255=136.9`$.
+- $`T=273`$ K (0 °C) at $`1+z=100.2`$.
 
-I converted these redshifts to cosmic time with the standard cosmological model (Planck parameters: $H_0=67.7$ km/s/Mpc, $\Omega_m=0.31$, radiation included), by integrating $t=\int dz/[(1+z)H(z)]$:
+I converted these redshifts to cosmic time with the standard cosmological model (Planck parameters: $`H_0=67.7`$ km/s/Mpc, $`\Omega_m=0.31`$, radiation included), by integrating $`t=\int dz/[(1+z)H(z)]`$:
 
 | temperature | redshift | age of the universe |
 |---|---|---|
@@ -113,7 +113,7 @@ So the entire universe was at the temperature of liquid water for about **6 mill
 **What is problematic.** In the standard picture, at redshifts 100–137 the universe was in the **"dark ages"**:
 1. **There were no stars yet** in typical regions. The first stars are expected to form at redshifts of about **20–30**, roughly 100–200 million years after the Big Bang. That is long after the habitable epoch.
 2. **There were no heavy elements.** The Big Bang produced only hydrogen, helium and a trace of lithium. Carbon, oxygen, nitrogen, silicon and iron, everything needed for rocky planets and biochemistry, are made in stars.
-3. **Structure was still extremely smooth.** Density fluctuations at $z\approx100$ were still small, a percent or less on most scales. Only extraordinarily rare peaks could have collapsed into gas clouds.
+3. **Structure was still extremely smooth.** Density fluctuations at $`z\approx100`$ were still small, a percent or less on most scales. Only extraordinarily rare peaks could have collapsed into gas clouds.
 
 So the hypothesis "life could emerge anywhere there was matter" fails for most of the universe at that time, because the matter was **only hydrogen and helium gas**. It could work, at best, in exceptionally rare places where stars had formed unusually early (the next question).
 
@@ -126,7 +126,7 @@ So the hypothesis "life could emerge anywhere there was matter" fails for most o
 
 **In the standard picture, no.** Carbon, oxygen and the elements of rock (Si, Mg, Fe) are made only by **nuclear fusion in stars** and dispersed by **supernovae**. The first generation of stars (Population III) formed from pure hydrogen and helium in small dark-matter halos, mostly at redshifts 20–30. They were probably massive and short-lived, and when they exploded they enriched their surroundings with the first heavy elements. Rocky planets became possible only after this enrichment.
 
-**Loeb's loophole.** Loeb (2014) pointed out that the density fluctuations of the early universe were random (Gaussian). So in a sufficiently large volume there are **extremely rare, high peaks**, many standard deviations above the mean, that collapse much earlier. In the observable universe, a few such regions might have formed stars already at $z\sim100$ or beyond. Their supernovae could have produced heavy elements, and rocky planets could have formed within the habitable epoch.
+**Loeb's loophole.** Loeb (2014) pointed out that the density fluctuations of the early universe were random (Gaussian). So in a sufficiently large volume there are **extremely rare, high peaks**, many standard deviations above the mean, that collapse much earlier. In the observable universe, a few such regions might have formed stars already at $`z\sim100`$ or beyond. Their supernovae could have produced heavy elements, and rocky planets could have formed within the habitable epoch.
 
 **How plausible is that?**
 - It requires the very rarest fluctuations. The number of such sites in the whole observable universe would be small.
@@ -145,7 +145,7 @@ The answer therefore changes from "everywhere" to "almost nowhere, but possibly 
 **A uniform bath at equilibrium cannot power anything.** This is the key thermodynamic constraint, and it is a strong point against the simplest version of the hypothesis.
 
 **Why.**
-- Work can be extracted only from a **difference**: hot versus cold, high versus low pressure, chemicals out of equilibrium. A heat engine working between a reservoir at $T_h$ and one at $T_c$ has maximum efficiency $1-T_c/T_h$. If everything is at the same temperature, $T_c=T_h$ and the efficiency is **zero**.
+- Work can be extracted only from a **difference**: hot versus cold, high versus low pressure, chemicals out of equilibrium. A heat engine working between a reservoir at $`T_h`$ and one at $`T_c`$ has maximum efficiency $`1-T_c/T_h`$. If everything is at the same temperature, $`T_c=T_h`$ and the efficiency is **zero**.
 - In the habitable epoch, the radiation was isotropic and at the same temperature as everything it touched. A planet bathed in it would warm up to that temperature and then be in equilibrium with it, with no net flow of usable energy.
 - Life on the Earth uses the difference between the hot Sun (5,800 K) and cold space (3 K). It is that **contrast**, not the warmth itself, that provides free energy.
 
@@ -232,15 +232,15 @@ So the hypothesis doesn't solve the Fermi paradox. If anything it moves the filt
 **Directly, the early-universe part is extremely hard to test.** Planets from 10–17 million years after the Big Bang, if any existed, are not observable individually, and no fossils from that time could reach us. But several parts of the hypothesis can be tested.
 
 **1. Did stars form early enough?** If the first stars and heavy elements appeared only at redshifts 20–30, rocky planets could not exist in the habitable epoch.
-- **21-cm cosmology** measures the absorption and emission of neutral hydrogen's 21-cm line during the dark ages and cosmic dawn. It can reveal when the first stars switched on. The EDGES experiment reported an absorption signal at about $z\approx17$ (Bowman et al. 2018). The SARAS 3 experiment did not confirm it (Singh et al. 2022).
-- **JWST** observes galaxies back to redshifts above 14, about 300 million years after the Big Bang. Some of them are surprisingly bright and mature, which suggests that star formation began early, though still far after $z\approx100$.
+- **21-cm cosmology** measures the absorption and emission of neutral hydrogen's 21-cm line during the dark ages and cosmic dawn. It can reveal when the first stars switched on. The EDGES experiment reported an absorption signal at about $`z\approx17`$ (Bowman et al. 2018). The SARAS 3 experiment did not confirm it (Singh et al. 2022).
+- **JWST** observes galaxies back to redshifts above 14, about 300 million years after the Big Bang. Some of them are surprisingly bright and mature, which suggests that star formation began early, though still far after $`z\approx100`$.
 
 **2. Is life common? Did it arise independently?**
 - Find life in our Solar System (subsurface oceans of Europa and Enceladus, Mars). If its biochemistry is **unrelated** to ours, life arises easily and independently, which supports the "wherever conditions exist" principle. If it is **related**, that points to panspermia within the Solar System.
 - Search for **biosignatures** in exoplanet atmospheres. Recent claims, for example for the planet K2-18 b, remain unconfirmed. Robust detection will need more data and better models.
 
 **3. Refutations.**
-- If no planets with heavy elements could form before $z\sim30$, the early-universe version fails.
+- If no planets with heavy elements could form before $`z\sim30`$, the early-universe version fails.
 - If life is found to require more than temperature and water (specific mineral surfaces, energy gradients, long times), the "conditions" become so specific that "everywhere" becomes "rarely".
 
 So the **conditional principle** is testable through the search for life. The **early-universe scenario** is testable only indirectly, through the history of star formation.
@@ -273,20 +273,20 @@ So "wherever and whenever the conditions exist" is a **research programme**, not
 
 ## Prompt 13
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The established facts:
-- the background temperature scales as $T_0(1+z)$;
+**Universe $`\mathcal U`$.** The established facts:
+- the background temperature scales as $`T_0(1+z)`$;
 - the habitable epoch ran from about 10 to 17 million years after the Big Bang;
-- heavy elements come only from stars, and the first stars formed mostly at $z\approx20$–30;
+- heavy elements come only from stars, and the first stars formed mostly at $`z\approx20`$–30;
 - thermodynamics requires free energy, not just warmth;
 - on the Earth, life emerged within a few hundred million years.
 
 The speculative layer is life in the early universe, Loeb's rare early star-forming regions, and independent origins elsewhere.
 
-**Discourse $\mathcal D$.** The dialogue touched several famous ideas:
+**Discourse $`\mathcal D`$.** The dialogue touched several famous ideas:
 - Schrödinger's negative entropy (and his own correction to "free energy");
 - NASA's definition of life;
 - the Fermi paradox and the Great Filter;
@@ -295,7 +295,7 @@ The speculative layer is life in the early universe, Loeb's rare early star-form
 
 The answers tried to separate the solid physics from the speculation, and to point out where popular formulations ("life feeds on negative entropy", "life is everywhere") hide assumptions.
 
-**Learner $\mathcal L$.** The questions built the hypothesis carefully and then **attacked it from several sides**:
+**Learner $`\mathcal L`$.** The questions built the hypothesis carefully and then **attacked it from several sides**:
 - temperature (Q4) → matter (Q5–Q6) → energy (Q7) → time (Q8);
 - consequences (Q9–Q10) → testability (Q11) → philosophy of explanation (Q12).
 

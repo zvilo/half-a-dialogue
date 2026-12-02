@@ -13,14 +13,14 @@
 
 Yes. This is the phenomenon of underdetermination, and it's both common and important.
 
-**Formally.** Let $\mathcal{O}$ be the set of observations available to the learner, and let two reconstructions $M_1$ and $M_2$ each give predictions $\mathrm{pred}_i:\mathcal{O}\to\text{outcomes}$. If $\mathrm{pred}_1=\mathrm{pred}_2$ on all of $\mathcal{O}$ but $M_1\not\cong M_2$, the observations can't distinguish them.
+**Formally.** Let $`\mathcal{O}`$ be the set of observations available to the learner, and let two reconstructions $`M_1`$ and $`M_2`$ each give predictions $`\mathrm{pred}_i:\mathcal{O}\to\text{outcomes}`$. If $`\mathrm{pred}_1=\mathrm{pred}_2`$ on all of $`\mathcal{O}`$ but $`M_1\not\cong M_2`$, the observations can't distinguish them.
 
 **Examples**
 1. **Ptolemy and Copernicus** (before telescopic observations of the phases of Venus): both fitted the available positions of planets.
 2. **Euclidean and non-Euclidean geometry at human scales:** on small regions of a sphere of large radius, the predictions of spherical geometry and plane geometry differ by less than any measurement error.
 3. **Newton and Einstein at low speeds:** identical predictions within measurement precision for everyday phenomena.
 4. **Black-box functions:** two algorithms that agree on all tested inputs but differ on an untested one. Any finite test set leaves this possibility open.
-5. **$\mathbb{Z}/4$ versus the Klein group,** if the only observation is the number of elements.
+5. **$`\mathbb{Z}/4`$ versus the Klein group,** if the only observation is the number of elements.
 
 **What decides between them**
 - *New observations* where they differ: the phases of Venus, Mercury's perihelion, a new test input.
@@ -42,8 +42,8 @@ Yes. This is the phenomenon of underdetermination, and it's both common and impo
 
 The difference shows up when you move away from the material that was memorized. Some tests:
 
-1. **Novel instances.** Ask a question that the structure answers but that the memorized list doesn't contain. A student who memorized derivatives of standard functions fails on $x^x$; one who reconstructed the structure (the chain rule plus $x^x=e^{x\ln x}$) succeeds.
-2. **Perturbations.** Change a hypothesis slightly: "What if the series starts at $n=0$ instead of $n=1$?" Memorized answers don't adapt; reconstructed structure does.
+1. **Novel instances.** Ask a question that the structure answers but that the memorized list doesn't contain. A student who memorized derivatives of standard functions fails on $`x^x`$; one who reconstructed the structure (the chain rule plus $`x^x=e^{x\ln x}`$) succeeds.
+2. **Perturbations.** Change a hypothesis slightly: "What if the series starts at $`n=0`$ instead of $`n=1`$?" Memorized answers don't adapt; reconstructed structure does.
 3. **Explanation of why.** Ask why a fact holds, or how it follows from others. Memorization gives *that*, structure gives *why*.
 4. **Error detection.** Present a wrong statement that looks familiar. A student with structure can check it against other facts and find the inconsistency.
 5. **Multiple representations.** Ask for the same idea as a formula, a picture, an example and code. Memorization is usually tied to one representation.
@@ -109,62 +109,62 @@ This is a clean argument, and I think it shows something important about what ma
 Yes. Knowing the pieces is not knowing how they fit, and composition errors are among the most common errors in mathematics and science.
 
 **Examples**
-1. **Non-commuting operations.** A student knows rotations about the $x$-axis and about the $z$-axis perfectly, but assumes that the order doesn't matter. In three dimensions, it does: rotating a book 90° about $x$ then 90° about $z$ leaves it in a different orientation than the reverse order. Same objects, same morphisms, wrong composition.
-2. **Matrix multiplication.** Knowing all the matrices and that they represent linear maps, but computing $AB$ as $BA$, or composing in the wrong order: $(AB)^{-1}=B^{-1}A^{-1}$, not $A^{-1}B^{-1}$.
-3. **Function composition in calculus.** Knowing derivatives of $\sin$ and $x^2$ but computing $\frac{d}{dx}\sin(x^2)$ as $\cos(x^2)\cdot x^2$ or $\cos(2x)$: the chain rule is a composition law.
-4. **Probability.** Knowing $P(A)$ and $P(B)$ but computing $P(A\cap B)=P(A)P(B)$ when the events aren't independent.
-5. **Physics.** Adding velocities as $u+v$ at relativistic speeds, when the correct composition is
-$$
-\frac{u+v}{1+uv/c^2}.
-$$
-Here the objects (reference frames) and morphisms (boosts) are known, but the composition law is the thing Newtonian intuition gets wrong.
+1. **Non-commuting operations.** A student knows rotations about the $`x`$-axis and about the $`z`$-axis perfectly, but assumes that the order doesn't matter. In three dimensions, it does: rotating a book 90° about $`x`$ then 90° about $`z`$ leaves it in a different orientation than the reverse order. Same objects, same morphisms, wrong composition.
+2. **Matrix multiplication.** Knowing all the matrices and that they represent linear maps, but computing $`AB`$ as $`BA`$, or composing in the wrong order: $`(AB)^{-1}=B^{-1}A^{-1}`$, not $`A^{-1}B^{-1}`$.
+3. **Function composition in calculus.** Knowing derivatives of $`\sin`$ and $`x^2`$ but computing $`\frac{d}{dx}\sin(x^2)`$ as $`\cos(x^2)\cdot x^2`$ or $`\cos(2x)`$: the chain rule is a composition law.
+4. **Probability.** Knowing $`P(A)`$ and $`P(B)`$ but computing $`P(A\cap B)=P(A)P(B)`$ when the events aren't independent.
+5. **Physics.** Adding velocities as $`u+v`$ at relativistic speeds, when the correct composition is
+   ```math
+   \frac{u+v}{1+uv/c^2}.
+   ```
+   Here the objects (reference frames) and morphisms (boosts) are known, but the composition law is the thing Newtonian intuition gets wrong.
 6. **Programs.** Knowing every function in a codebase but calling them in an order that violates their assumptions, for example using a resource after it was released.
 
-**In the model,** these are errors in $X_2$ (wrongly filled horns) with $X_0$ and $X_1$ correct. They're particularly dangerous because each piece checks out individually. Only testing composites, doing $f$ then $g$ and comparing with the predicted $h$, reveals them. That's a strong argument for exercises and experiments that test combinations, not just individual facts.
+**In the model,** these are errors in $`X_2`$ (wrongly filled horns) with $`X_0`$ and $`X_1`$ correct. They're particularly dangerous because each piece checks out individually. Only testing composites, doing $`f`$ then $`g`$ and comparing with the predicted $`h`$, reveals them. That's a strong argument for exercises and experiments that test combinations, not just individual facts.
 
 
 ## Prompt 6
 
-**Zvi:** Should the learner itself be treated as an object inside @@M0@@, or separated from @@M1@@ for the purpose of analysis?
+**Zvi:** Should the learner itself be treated as an object inside $`\mathcal{U}`$, or separated from $`\mathcal{U}`$ for the purpose of analysis?
 
 **Claude:**
 
 Both choices are useful, for different purposes, and the tension between them is itself instructive.
 
-**Separating the learner from $\mathcal{U}$ (the default in the simplex model).** This makes the analysis clean: the learner is an observer reconstructing an external structure. It matches the situation in most learning: a student learning algebra isn't part of the algebra. It also matches the classical scientific ideal of an observer who doesn't affect what's observed.
+**Separating the learner from $`\mathcal{U}`$ (the default in the simplex model).** This makes the analysis clean: the learner is an observer reconstructing an external structure. It matches the situation in most learning: a student learning algebra isn't part of the algebra. It also matches the classical scientific ideal of an observer who doesn't affect what's observed.
 
-**Including the learner in $\mathcal{U}$.** This is necessary when:
+**Including the learner in $`\mathcal{U}`$.** This is necessary when:
 1. **The learner affects the universe.** In quantum mechanics, observation changes the system. In social science, people who learn a theory about themselves may change their behavior (Merton's self-fulfilling prophecy, or economic predictions that change markets).
 2. **The learner studies themselves.** Psychology, neuroscience and introspection make the learner an object of study.
 3. **Self-reference.** In logic, a theory that can describe itself runs into Gödel's incompleteness theorems: no consistent, sufficiently strong theory can prove its own consistency. A learner inside the universe trying to reconstruct the whole universe, including themselves, faces analogous limits: a model of the whole system, including the model, can't be complete.
 4. **Cosmology and physics.** Observers are physical systems inside the universe, and some arguments (anthropic reasoning) depend on that.
 
-**A combined view.** One can treat the learner as both: a *physical subsystem* of $\mathcal{U}$, and an *epistemic agent* separated from $\mathcal{U}$ for the purposes of modeling. Formally, there's an embedding $\iota:\mathcal{L}_{\text{phys}}\hookrightarrow\mathcal{U}$, and the reconstruction $\widehat{\mathcal{U}}_L$ is held by the learner. The interesting question is how $\widehat{\mathcal{U}}_L$ represents $\iota$ itself, that is, how the learner models their own place in the universe. A perfect self-model is impossible, by diagonal arguments; an approximate one is what self-knowledge is.
+**A combined view.** One can treat the learner as both: a *physical subsystem* of $`\mathcal{U}`$, and an *epistemic agent* separated from $`\mathcal{U}`$ for the purposes of modeling. Formally, there's an embedding $`\iota:\mathcal{L}_{\text{phys}}\hookrightarrow\mathcal{U}`$, and the reconstruction $`\widehat{\mathcal{U}}_L`$ is held by the learner. The interesting question is how $`\widehat{\mathcal{U}}_L`$ represents $`\iota`$ itself, that is, how the learner models their own place in the universe. A perfect self-model is impossible, by diagonal arguments; an approximate one is what self-knowledge is.
 
 So I'd keep the separation for most of the book, and introduce the embedding explicitly when discussing self-reference, observation in physics, and the learner's knowledge of themselves.
 
 
 ## Prompt 7
 
-**Zvi:** What would it mean mathematically for @@M0@@ to become “closer” to @@M1@@?
+**Zvi:** What would it mean mathematically for $`\widehat{\mathcal{U}}_L`$ to become “closer” to $`\mathcal{U}`$?
 
 **Claude:**
 
 We need a notion of distance or approximation between structures. A few candidates, from the simplest to the most refined.
 
-**1. Agreement on observations.** Fix a set of observations $\mathcal{O}$ and measure the fraction (or a weighted measure) on which $\widehat{\mathcal{U}}_L$ predicts correctly:
-$$
+**1. Agreement on observations.** Fix a set of observations $`\mathcal{O}`$ and measure the fraction (or a weighted measure) on which $`\widehat{\mathcal{U}}_L`$ predicts correctly:
+```math
 d_{\mathcal{O}}(\widehat{\mathcal{U}}_L,\mathcal{U})=\Pr_{o\in\mathcal{O}}\big[\mathrm{pred}_L(o)\ne\mathrm{outcome}_{\mathcal{U}}(o)\big].
-$$
+```
 "Closer" means fewer wrong predictions. This is the machine-learning view: test error.
 
-**2. Agreement on a growing fragment.** Let $\mathcal{U}^{(k)}$ be the fragment involving objects and morphisms up to some complexity $k$, and say $\widehat{\mathcal{U}}_L$ is $k$-correct if it agrees with $\mathcal{U}$ on that fragment. Closer means larger $k$. This captures learning as mastering progressively more of the structure.
+**2. Agreement on a growing fragment.** Let $`\mathcal{U}^{(k)}`$ be the fragment involving objects and morphisms up to some complexity $`k`$, and say $`\widehat{\mathcal{U}}_L`$ is $`k`$-correct if it agrees with $`\mathcal{U}`$ on that fragment. Closer means larger $`k`$. This captures learning as mastering progressively more of the structure.
 
-**3. Agreement up to dimension $n$ (skeleta).** As discussed earlier, compare $n$-skeleta: the learner's reconstruction is good to depth $n$ if it agrees with $\mathcal{U}$ on all simplices up to dimension $n$. Closer means agreement in higher dimensions.
+**3. Agreement up to dimension $`n`$ (skeleta).** As discussed earlier, compare $`n`$-skeleta: the learner's reconstruction is good to depth $`n`$ if it agrees with $`\mathcal{U}`$ on all simplices up to dimension $`n`$. Closer means agreement in higher dimensions.
 
-**4. A map that is "almost" an equivalence.** Suppose there's a structure-preserving map $\phi:\widehat{\mathcal{U}}_L\to\mathcal{U}$ (or the reverse) on the relevant fragment. Measure how far it is from an equivalence: how many objects are missing (not essentially surjective), how many morphisms are wrong or missing (not fully faithful). Closer means $\phi$ is nearer to an equivalence.
+**4. A map that is "almost" an equivalence.** Suppose there's a structure-preserving map $`\phi:\widehat{\mathcal{U}}_L\to\mathcal{U}`$ (or the reverse) on the relevant fragment. Measure how far it is from an equivalence: how many objects are missing (not essentially surjective), how many morphisms are wrong or missing (not fully faithful). Closer means $`\phi`$ is nearer to an equivalence.
 
-**5. Metric geometry.** If the structures can be represented as metric spaces (for example, objects with a distance measuring how hard it is to transform one into another), the Gromov–Hausdorff distance measures how far apart two metric spaces are, up to isometry. A learning process is then a sequence $\widehat{\mathcal{U}}_L^{(t)}$ converging to $\mathcal{U}$ in this distance.
+**5. Metric geometry.** If the structures can be represented as metric spaces (for example, objects with a distance measuring how hard it is to transform one into another), the Gromov–Hausdorff distance measures how far apart two metric spaces are, up to isometry. A learning process is then a sequence $`\widehat{\mathcal{U}}_L^{(t)}`$ converging to $`\mathcal{U}`$ in this distance.
 
 **6. Information-theoretic.** If both are described probabilistically, the Kullback–Leibler divergence between the learner's predictive distribution and the true distribution measures how surprised the learner is, on average, by reality.
 
@@ -179,33 +179,33 @@ $$
 
 Here's how the signal travels, and how each stage can be represented.
 
-**1. Generation in the universe.** The experiment creates conditions in which the universe produces a signal: photons hitting a screen, a voltage across a probe, a sound wave. In the model, this is a morphism in $\mathcal{U}$ from the prepared state to the outcome state:
-$$
+**1. Generation in the universe.** The experiment creates conditions in which the universe produces a signal: photons hitting a screen, a voltage across a probe, a sound wave. In the model, this is a morphism in $`\mathcal{U}`$ from the prepared state to the outcome state:
+```math
 e:\ S_{\text{prep}}\longrightarrow S_{\text{out}}.
-$$
+```
 
-**2. Transduction by a sensor.** A sensor converts the physical outcome into a signal the learner can process: the retina, a camera or a voltmeter. This is the first crossing of the edge $(\mathcal{L},\mathcal{U})$. It's a morphism from a physical state to a signal space, and it's lossy: it captures only some aspects of $S_{\text{out}}$, within some range and resolution:
-$$
+**2. Transduction by a sensor.** A sensor converts the physical outcome into a signal the learner can process: the retina, a camera or a voltmeter. This is the first crossing of the edge $`(\mathcal{L},\mathcal{U})`$. It's a morphism from a physical state to a signal space, and it's lossy: it captures only some aspects of $`S_{\text{out}}`$, within some range and resolution:
+```math
 \mathrm{sen}:\ S_{\text{out}}\longrightarrow \mathrm{Sig}.
-$$
+```
 
 **3. Recording.** The signal becomes a record: a number in a lab notebook, a data file, a memory trace. Now it's in the learner's domain.
 
-**4. Interpretation.** The learner maps the record into their reconstruction $\widehat{\mathcal{U}}_L$: "this pattern means the light interfered", "this voltage means the current is 2 A". This step uses the learner's model and the discourse's concepts:
-$$
+**4. Interpretation.** The learner maps the record into their reconstruction $`\widehat{\mathcal{U}}_L`$: "this pattern means the light interfered", "this voltage means the current is 2 A". This step uses the learner's model and the discourse's concepts:
+```math
 \mathrm{int}:\ \mathrm{Sig}\longrightarrow \widehat{\mathcal{U}}_L .
-$$
+```
 
-**5. Update.** The learner compares the interpreted outcome with the prediction and revises $\widehat{\mathcal{U}}_L$ if they disagree.
+**5. Update.** The learner compares the interpreted outcome with the prediction and revises $`\widehat{\mathcal{U}}_L`$ if they disagree.
 
-**Representation in the model of the universe.** In $\mathcal{U}$ itself, only the first step lives: the outcome state $S_{\text{out}}$ and the morphism $e$. The sensor is a physical object in $\mathcal{U}$ as well, so the composite $\mathrm{sen}\circ e$ is a physical process. What's *not* in $\mathcal{U}$ is the meaning of the signal: that belongs to the learner's interpretation.
+**Representation in the model of the universe.** In $`\mathcal{U}`$ itself, only the first step lives: the outcome state $`S_{\text{out}}`$ and the morphism $`e`$. The sensor is a physical object in $`\mathcal{U}`$ as well, so the composite $`\mathrm{sen}\circ e`$ is a physical process. What's *not* in $`\mathcal{U}`$ is the meaning of the signal: that belongs to the learner's interpretation.
 
 **A useful diagram.** The ideal is that the following square commutes:
-$$
+```math
 \begin{array}{ccc}
 S_{\text{prep}} & \xrightarrow{\ e\ } & S_{\text{out}}\\
 \downarrow & & \downarrow{\scriptstyle \mathrm{int}\circ\mathrm{sen}}\\
 \widehat{S}_{\text{prep}} & \xrightarrow{\ \widehat{e}\ } & \widehat{S}_{\text{out}}
 \end{array}
-$$
-The bottom row is the learner's model of the experiment. If the square commutes (the learner's prediction agrees with the interpreted signal), the experiment confirms the model on this case. If not, there's an error, either in the model $\widehat{e}$, the sensor, or the interpretation, and the learner must find which.
+```
+The bottom row is the learner's model of the experiment. If the square commutes (the learner's prediction agrees with the interpreted signal), the experiment confirms the model on this case. If not, there's an error, either in the model $`\widehat{e}`$, the sensor, or the interpretation, and the learner must find which.

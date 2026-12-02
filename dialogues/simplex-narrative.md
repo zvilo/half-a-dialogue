@@ -14,16 +14,16 @@
 There's no single accepted definition, but here is one built from the main ideas in narratology, stated as precisely as I can.
 
 **Ingredients**
-- A set of *events* $E$. Each event involves some participants (characters or entities) and changes some state.
-- A partial order $\prec$ on $E$, the *story time* (fabula): $e_1\prec e_2$ means $e_1$ happens before $e_2$.
-- A *causal* or *dependency* relation $\to$ on $E$, with $e_1\to e_2$ implying $e_1\prec e_2$: one event enables or explains another.
-- A *presentation order*: a sequence $(e_{\pi(1)},e_{\pi(2)},\dots,e_{\pi(k)})$ in which the events are told (the sjuzhet, or discourse time). It need not agree with $\prec$: flashbacks and foreshadowing are exactly the places where it doesn't.
+- A set of *events* $`E`$. Each event involves some participants (characters or entities) and changes some state.
+- A partial order $`\prec`$ on $`E`$, the *story time* (fabula): $`e_1\prec e_2`$ means $`e_1`$ happens before $`e_2`$.
+- A *causal* or *dependency* relation $`\to`$ on $`E`$, with $`e_1\to e_2`$ implying $`e_1\prec e_2`$: one event enables or explains another.
+- A *presentation order*: a sequence $`(e_{\pi(1)},e_{\pi(2)},\dots,e_{\pi(k)})`$ in which the events are told (the sjuzhet, or discourse time). It need not agree with $`\prec`$: flashbacks and foreshadowing are exactly the places where it doesn't.
 
 **Definition (one possible version).** A narrative is a tuple
-$$
+```math
 N=(E,\prec,\to,\pi,\Lambda),
-$$
-where $(E,\prec)$ is a finite partially ordered set of events, $\to\subseteq\prec$ is a causal relation that connects the events (the causal graph is weakly connected), $\pi$ is a presentation order of a subset of $E$, and $\Lambda$ assigns to each event a description in some language.
+```
+where $`(E,\prec)`$ is a finite partially ordered set of events, $`\to\subseteq\prec`$ is a causal relation that connects the events (the causal graph is weakly connected), $`\pi`$ is a presentation order of a subset of $`E`$, and $`\Lambda`$ assigns to each event a description in some language.
 
 The connectivity requirement captures the intuition that a list of unrelated events ("it rained; Napoleon was born; the stock market fell") is not a narrative, while two events with a temporal and causal link ("the king died, and then the queen died of grief", in E. M. Forster's famous example) is.
 
@@ -40,23 +40,23 @@ The connectivity requirement captures the intuition that a list of unrelated eve
 
 That definition has real strengths, and I'd like to examine it carefully.
 
-**Restating it.** Let $T$ be sjuzhet time (the order of telling), and $c$ the number of characters. A narrative is a function
-$$
+**Restating it.** Let $`T`$ be sjuzhet time (the order of telling), and $`c`$ the number of characters. A narrative is a function
+```math
 N: T\to M_{c\times c}(\mathbb{N}),
-$$
-so at each moment of telling, $N(t)$ is a $c\times c$ matrix whose entry $N(t)_{ij}$ encodes information about the relation between characters $i$ and $j$ at that moment, for example who speaks to whom and what is communicated. An interpretation is given by a decoding machine $\mathcal{M}$ that turns the numbers into meaning: $\mathcal{M}(N(t))$.
+```
+so at each moment of telling, $`N(t)`$ is a $`c\times c`$ matrix whose entry $`N(t)_{ij}`$ encodes information about the relation between characters $`i`$ and $`j`$ at that moment, for example who speaks to whom and what is communicated. An interpretation is given by a decoding machine $`\mathcal{M}`$ that turns the numbers into meaning: $`\mathcal{M}(N(t))`$.
 
 **Strengths**
 1. **It's relational.** Narratives are largely about relations between characters, and a matrix is the natural object for pairwise relations: it is a time-indexed weighted directed graph.
-2. **It separates encoding from interpretation.** The same $N$ with different machines $\mathcal{M}$ gives different interpretations. This captures the freedom of interpretation precisely: the text is fixed, the reading is not.
+2. **It separates encoding from interpretation.** The same $`N`$ with different machines $`\mathcal{M}`$ gives different interpretations. This captures the freedom of interpretation precisely: the text is fixed, the reading is not.
 3. **It uses sjuzhet time,** the order in which the reader experiences the story, which is what an interpreter actually has.
-4. **It's computable.** Dynamic network analysis can be applied directly: centrality over time, community changes, turning points as abrupt changes in $N(t)$.
+4. **It's computable.** Dynamic network analysis can be applied directly: centrality over time, community changes, turning points as abrupt changes in $`N(t)`$.
 
 **Questions and possible extensions**
-- *Events without interaction.* A character alone, thinking or acting on the world, appears only on the diagonal $N(t)_{ii}$. That works, but it compresses a lot of narrative content into one number. One option is to add rows for non-character entities (places, objects).
+- *Events without interaction.* A character alone, thinking or acting on the world, appears only on the diagonal $`N(t)_{ii}`$. That works, but it compresses a lot of narrative content into one number. One option is to add rows for non-character entities (places, objects).
 - *Group interactions.* Speeches to a crowd or three-way conflicts are not pairwise. A tensor, or a hypergraph, would represent them without reduction.
-- *Natural numbers as a universal code.* Since any finite information can be coded as a natural number (Gödel-numbering style), the definition is fully general, but that generality also means the structure lives in the decoding machine. Two very different narratives could have similar matrices under different encodings. So the pair $(N,\mathcal{M})$, not $N$ alone, is the narrative-with-meaning.
-- *The fabula.* The definition captures the telling but not the underlying story time. One could add a map $\phi:T\to F$ from sjuzhet time to fabula time, which makes flashbacks visible as non-monotone stretches of $\phi$.
+- *Natural numbers as a universal code.* Since any finite information can be coded as a natural number (Gödel-numbering style), the definition is fully general, but that generality also means the structure lives in the decoding machine. Two very different narratives could have similar matrices under different encodings. So the pair $`(N,\mathcal{M})`$, not $`N`$ alone, is the narrative-with-meaning.
+- *The fabula.* The definition captures the telling but not the underlying story time. One could add a map $`\phi:T\to F`$ from sjuzhet time to fabula time, which makes flashbacks visible as non-monotone stretches of $`\phi`$.
 
 Overall it's a strong definition, especially for computational analysis of dialogue and drama, where most events are interactions between characters.
 
@@ -106,9 +106,9 @@ You're right, and that's an important omission. In my account, narrative creatio
 5. **Interpretation during perception.** As you say, this happens during the creation of the narrative, not only afterwards. Perception itself is already interpretive: the brain fills gaps and resolves ambiguities using expectations.
 
 **A revised model.** The narrative is produced by a function of two inputs:
-$$
+```math
 \text{Narrative}=G(\text{sensory stream},\ \text{inner state of the author}),
-$$
+```
 and it's impossible to set the second argument to "zero": there's no author without an inner state. Even the most objective scientific report reflects choices of what to measure and how to describe it.
 
 **For machines:** an LLM's "inner source" is its training: the patterns, biases and styles it absorbed, plus the prompt. In that sense, it too cannot produce a narrative without an inner contribution, though its inner state isn't a personal history in the human sense.
@@ -158,7 +158,7 @@ Fair point. I described the inner representation as "not language", but whether 
 
 **A middle position.** Perhaps the mind uses several representational systems: some language-like (inner speech, symbolic reasoning), some image-like (mental imagery), some procedural (motor plans). Calling all of them "inner language" stretches the word; calling none of them language ignores real structure.
 
-So I'd revise my statement: the inner representation is a knowledge representation, and whether it is a language depends on whether we require *shareability* (then no) or only *compositional structure with meaning* (then plausibly yes). For your model, this choice matters: if inner representation is a language, then the edge $(\mathcal{L},\mathcal{D})$ is a translation between two languages; if not, it's a translation between a language and a different kind of representation.
+So I'd revise my statement: the inner representation is a knowledge representation, and whether it is a language depends on whether we require *shareability* (then no) or only *compositional structure with meaning* (then plausibly yes). For your model, this choice matters: if inner representation is a language, then the edge $`(\mathcal{L},\mathcal{D})`$ is a translation between two languages; if not, it's a translation between a language and a different kind of representation.
 
 
 ## Prompt 7
@@ -167,17 +167,17 @@ So I'd revise my statement: the inner representation is a knowledge representati
 
 **Claude:**
 
-Yes, and this is a key observation: the inner narrative isn't built from nothing. The learner borrows tools from the discourse $\mathcal{D}$ and internalizes them.
+Yes, and this is a key observation: the inner narrative isn't built from nothing. The learner borrows tools from the discourse $`\mathcal{D}`$ and internalizes them.
 
 **What gets borrowed**
 - **Words and concepts** from the mother tongue, and later from technical vocabularies: "derivative", "force", "recursion".
-- **Notation:** once a student internalizes $\int$ or $\sum$, it becomes a tool for thinking, not just for writing.
+- **Notation:** once a student internalizes $`\int`$ or $`\sum`$, it becomes a tool for thinking, not just for writing.
 - **Diagrams and pictures:** a commutative diagram, a free-body diagram, a phase portrait. These are cultural inventions that, once learned, shape what we can think.
 - **Narrative templates:** stories of discovery, the structure of a proof, the hero's journey.
 - **Metaphors:** "a function is a machine", "a field is a fluid".
 
 **Vygotsky's insight.** Vygotsky argued that higher mental functions are formed by internalizing cultural tools, especially language. A child first uses speech socially, then to guide their own actions aloud, and finally silently as inner speech. The tools of thought come from outside.
 
-**In the simplex model,** this means the edge $(\mathcal{L},\mathcal{D})$ works in both directions and has a lasting effect: the discourse doesn't only supply information to the learner, it changes the learner's internal representational system. A learner who has absorbed linear algebra *perceives* problems differently: they see vector spaces where others see lists of numbers.
+**In the simplex model,** this means the edge $`(\mathcal{L},\mathcal{D})`$ works in both directions and has a lasting effect: the discourse doesn't only supply information to the learner, it changes the learner's internal representational system. A learner who has absorbed linear algebra *perceives* problems differently: they see vector spaces where others see lists of numbers.
 
 **The consequence for LLMs.** An LLM is a new kind of discourse tool. Students who learn with it may internalize its patterns: its explanatory style, its way of structuring answers, perhaps even its vocabulary. That can be good (exposure to clear explanations) or limiting (homogenization of thought). It's worth asking which tools from the discourse students are internalizing when they learn through LLMs, and whether they still internalize the deep ones: notation, diagrams and proof.

@@ -59,23 +59,27 @@ The riddle uses a definition of the third kind: seasons determined by temperatur
 ## Prompt 3
 
 **Zvi:** Assume that the temperature is given by
-@@M0@@
+
+```math
+T(x) = 20 + 20 \cos\left( 2\pi (x - 0.25) \right)
+```
+
 and that the seasons are defined by the Python function above. How long does each season last?
 
 **Claude:**
 
-**Setup.** $T(x)=20+20\cos(2\pi(x-0.25))$, with $x$ in years. The temperature ranges from 0 °C to 40 °C, with its maximum at $x=0.25$ and its minimum at $x=0.75$. (A 40-degree swing is larger than the real annual range in Tel Aviv, about 15 degrees, but let's take the model as given.) The seasons are:
-- winter if $T<15$;
-- transitional if $15\le T<25$;
-- summer if $T\ge25$.
+**Setup.** $`T(x)=20+20\cos(2\pi(x-0.25))`$, with $`x`$ in years. The temperature ranges from 0 °C to 40 °C, with its maximum at $`x=0.25`$ and its minimum at $`x=0.75`$. (A 40-degree swing is larger than the real annual range in Tel Aviv, about 15 degrees, but let's take the model as given.) The seasons are:
+- winter if $`T<15`$;
+- transitional if $`15\le T<25`$;
+- summer if $`T\ge25`$.
 
-**Summer:** $T\ge25\iff\cos\phi\ge\frac14$, where $\phi=2\pi(x-0.25)$. Over one cycle, $\cos\phi\ge c$ holds for a fraction $\frac{\arccos c}{\pi}$ of the time. So
-$$
+**Summer:** $`T\ge25\iff\cos\phi\ge\frac14`$, where $`\phi=2\pi(x-0.25)`$. Over one cycle, $`\cos\phi\ge c`$ holds for a fraction $`\frac{\arccos c}{\pi}`$ of the time. So
+```math
 \text{summer}=\frac{\arccos(1/4)}{\pi}\times365.25=\frac{1.3181}{\pi}\times365.25\approx\mathbf{153.2\ days}.
-$$
-**Winter:** $T<15\iff\cos\phi<-\frac14$. By symmetry, the fraction is again $\frac{\arccos(1/4)}{\pi}$, so **winter ≈ 153.2 days** too.
+```
+**Winter:** $`T<15\iff\cos\phi<-\frac14`$. By symmetry, the fraction is again $`\frac{\arccos(1/4)}{\pi}`$, so **winter ≈ 153.2 days** too.
 
-**Transitional seasons:** the remaining $365.25-2\times153.2=\mathbf{58.8\ days}$. They come in two equal periods of about **29.4 days**, one in "spring" (rising temperatures) and one in "autumn" (falling).
+**Transitional seasons:** the remaining $`365.25-2\times153.2=\mathbf{58.8\ days}`$. They come in two equal periods of about **29.4 days**, one in "spring" (rising temperatures) and one in "autumn" (falling).
 
 Summer and winter dominate because the thresholds (15 and 25) are close to the mean (20) compared with the amplitude (20). The temperature passes quickly through the transitional band, where the cosine is steepest.
 
@@ -138,7 +142,7 @@ day count (365 days): {'Transitional Season': 59, 'Winter': 153, 'Summer': 153}
  5   121.75     60.87   182.62  |   121.75     60.88   182.62
 ```
 
-The day count (153, 59, 153) and the fine-grid numerics agree with the analytic result to the precision shown. The small difference at $t=5$ (0.01 day) is the grid resolution. This is exactly the kind of verification worth doing whenever an AI gives you an analytic answer.
+The day count (153, 59, 153) and the fine-grid numerics agree with the analytic result to the precision shown. The small difference at $`t=5`$ (0.01 day) is the grid resolution. This is exactly the kind of verification worth doing whenever an AI gives you an analytic answer.
 
 
 ## Prompt 5
@@ -147,7 +151,7 @@ The day count (153, 59, 153) and the fine-grid numerics agree with the analytic 
 
 **Claude:**
 
-Adding one degree, $T(x)=21+20\cos(2\pi(x-0.25))$:
+Adding one degree, $`T(x)=21+20\cos(2\pi(x-0.25))`$:
 
 | season | before | after | change |
 |---|---|---|---|
@@ -157,10 +161,10 @@ Adding one degree, $T(x)=21+20\cos(2\pi(x-0.25))$:
 
 **One degree of warming moves about six days from winter to summer.** The transitional seasons hardly change: both of their boundaries shift in the same direction, so they simply move earlier in spring and later in autumn.
 
-**Why six days?** The summer boundary is where $T$ crosses 25. Near that crossing, the temperature rises at the rate
-$$
+**Why six days?** The summer boundary is where $`T`$ crosses 25. Near that crossing, the temperature rises at the rate
+```math
 \left|\frac{dT}{dx}\right|=2\pi\times20\times\sin\phi=2\pi\sqrt{20^2-5^2}\approx121.7\ ^\circ\text{C per year}\approx0.333\ ^\circ\text{C per day}.
-$$
+```
 A one-degree shift therefore moves each boundary by about 3 days. Summer has two boundaries (its start and its end), so it gains about 6 days. The same argument holds for winter.
 
 ![Rising summer curve, falling winter curve and a flat transitional curve versus warming.](fig/life-global-warming-seasons-p05-1.svg)
@@ -170,32 +174,32 @@ A one-degree shift therefore moves each boundary by about 3 days. Summer has two
 
 ## Prompt 6
 
-**Zvi:** Can you give a formula for the duration of each season as a function of the temperature increase @@M0@@?
+**Zvi:** Can you give a formula for the duration of each season as a function of the temperature increase $`t`$?
 
 **Claude:**
 
-Yes. With a warming of $t$ degrees, $T(x)=20+t+20\cos(2\pi(x-0.25))$, and using $\pi-\arccos(-y)=\arccos(y)$:
-$$
+Yes. With a warming of $`t`$ degrees, $`T(x)=20+t+20\cos(2\pi(x-0.25))`$, and using $`\pi-\arccos(-y)=\arccos(y)`$:
+```math
 \boxed{
 \begin{aligned}
 \text{Summer}(t)&=\frac{365.25}{\pi}\arccos\!\left(\frac{5-t}{20}\right),\\[2pt]
 \text{Winter}(t)&=\frac{365.25}{\pi}\arccos\!\left(\frac{5+t}{20}\right),\\[2pt]
 \text{Transitional}(t)&=365.25-\text{Summer}(t)-\text{Winter}(t).
 \end{aligned}}
-$$
+```
 
 **Validity.**
-- The formula for winter holds while $5+t\le20$, that is $t\le15$. At $t=15$ the minimum temperature reaches 15 and **winter disappears**.
-- Summer becomes the **whole year** at $t=25$, when the minimum reaches 25. For larger $t$, clip the arguments of arccos to $[-1,1]$.
-- For cooling ($t<0$) the same formulas hold, with the roles reversed.
+- The formula for winter holds while $`5+t\le20`$, that is $`t\le15`$. At $`t=15`$ the minimum temperature reaches 15 and **winter disappears**.
+- Summer becomes the **whole year** at $`t=25`$, when the minimum reaches 25. For larger $`t`$, clip the arguments of arccos to $`[-1,1]`$.
+- For cooling ($`t<0`$) the same formulas hold, with the roles reversed.
 
-**Linearisation** for small $t$:
-$$
+**Linearisation** for small $`t`$:
+```math
 \frac{d\,\text{Summer}}{dt}=\frac{365.25}{\pi\sqrt{20^2-(5-t)^2}}\ \xrightarrow{t=0}\ \frac{365.25}{\pi\sqrt{375}}\approx6.00\ \text{days per degree}.
-$$
-With general amplitude $a$ and thresholds at $\pm d$ around the mean (here $a=20$, $d=5$), the sensitivity is $\frac{365.25}{\pi\sqrt{a^2-d^2}}$. A **smaller annual amplitude means a larger sensitivity**. In a climate with mild seasons, a degree of warming shifts the season boundaries by more days.
+```
+With general amplitude $`a`$ and thresholds at $`\pm d`$ around the mean (here $`a=20`$, $`d=5`$), the sensitivity is $`\frac{365.25}{\pi\sqrt{a^2-d^2}}`$. A **smaller annual amplitude means a larger sensitivity**. In a climate with mild seasons, a degree of warming shifts the season boundaries by more days.
 
-**Second order.** The transitional seasons grow slowly, by $+0.08$ days for 1 °C and $+2.1$ days for 5 °C. The reason is that the boundaries move into the flatter parts of the cosine.
+**Second order.** The transitional seasons grow slowly, by $`+0.08`$ days for 1 °C and $`+2.1`$ days for 5 °C. The reason is that the boundaries move into the flatter parts of the cosine.
 
 
 ## Prompt 7
@@ -206,14 +210,14 @@ With general amplitude $a$ and thresholds at $\pm d$ around the mean (here $a=20
 
 Then the answer changes in an important way, because the **amplitude** controls how fast the temperature crosses the thresholds.
 
-**General formulas.** With $T=20+t+a\cos(\cdots)$:
-$$
+**General formulas.** With $`T=20+t+a\cos(\cdots)`$:
+```math
 \text{Summer}=\frac{365.25}{\pi}\arccos\frac{5-t}{a},\qquad\text{Winter}=\frac{365.25}{\pi}\arccos\frac{5+t}{a}.
-$$
+```
 
-**Examples, with $t=1$:**
+**Examples, with $`t=1`$:**
 
-| amplitude $a$ | winter | transitional | summer |
+| amplitude $`a`$ | winter | transitional | summer |
 |---|---|---|---|
 | 20 (unchanged) | 147.2 d | 58.8 d | 159.2 d |
 | 21 | 148.9 d | 56.0 d | 160.3 d |
@@ -254,18 +258,18 @@ Not entirely. It's a useful first model, but a better one should include several
 
 **5. Wind regimes.** In Israel, the transitional seasons are characterised by **sharav (hamsin)** events: hot, dry easterly winds from the desert. They are better defined by synoptic weather patterns than by mean temperature.
 
-**6. Local versus global warming.** Land warms faster than the global average, and the Eastern Mediterranean is a recognised warming "hot spot". The relevant $t$ for a given city can be well above the global figure.
+**6. Local versus global warming.** Land warms faster than the global average, and the Eastern Mediterranean is a recognised warming "hot spot". The relevant $`t`$ for a given city can be well above the global figure.
 
 **A better model** would define seasons by **several variables at once**: temperature (smoothed, with percentile thresholds), precipitation and wind regime. It would treat temperature as a stochastic process around a seasonal mean whose parameters (mean, amplitude, phase and variance) all change with warming.
 
 
 ## Prompt 9
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The toy model:
+**Universe $`\mathcal U`$.** The toy model:
 - a cosine annual cycle;
 - thresholds at 15 °C and 25 °C;
 - an exact solution with inverse cosines (153/59/153 days);
@@ -273,14 +277,14 @@ Not entirely. It's a useful first model, but a better one should include several
 
 Beyond the model, the real climate system has precipitation, daylight, variability and regional warming patterns.
 
-**Discourse $\mathcal D$.** "Global warming is shifting the seasons" is a common claim in the media. The dialogue made it precise:
+**Discourse $`\mathcal D`$.** "Global warming is shifting the seasons" is a common claim in the media. The dialogue made it precise:
 - in the model, warming moves days from winter to summer at about 6 days per degree;
 - the transitional seasons are barely affected by a mean shift but are squeezed by a growing amplitude;
 - the observational studies show the same qualitative pattern.
 
 The distinction between weather and climate (Q1) protects against the common misuse of a single cold day as "evidence" against warming.
 
-**Learner $\mathcal L$.** The sequence was:
+**Learner $`\mathcal L`$.** The sequence was:
 1. concepts (Q1–Q2);
 2. an exact calculation (Q3);
 3. **numerical verification** (Q4);

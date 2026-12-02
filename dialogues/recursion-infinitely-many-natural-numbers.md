@@ -11,45 +11,45 @@
 
 **Claude:**
 
-Yes. The Peano axioms, formulated by Giuseppe Peano in 1889 (building on Dedekind's work of 1888), characterize the natural numbers using a starting element $0$ and a successor function $S$.
+Yes. The Peano axioms, formulated by Giuseppe Peano in 1889 (building on Dedekind's work of 1888), characterize the natural numbers using a starting element $`0`$ and a successor function $`S`$.
 
 **The axioms** (in a common modern form):
-1. $0$ is a natural number.
-2. For every natural number $n$, $S(n)$ is a natural number.
-3. $0$ is not the successor of any natural number: $S(n)\neq0$.
-4. $S$ is injective: if $S(m)=S(n)$, then $m=n$.
-5. **Induction:** if a property holds for $0$, and whenever it holds for $n$ it holds for $S(n)$, then it holds for all natural numbers.
+1. $`0`$ is a natural number.
+2. For every natural number $`n`$, $`S(n)`$ is a natural number.
+3. $`0`$ is not the successor of any natural number: $`S(n)\neq0`$.
+4. $`S`$ is injective: if $`S(m)=S(n)`$, then $`m=n`$.
+5. **Induction:** if a property holds for $`0`$, and whenever it holds for $`n`$ it holds for $`S(n)`$, then it holds for all natural numbers.
 
 Addition and multiplication are then defined recursively:
-$$
+```math
 m+0=m,\quad m+S(n)=S(m+n),\qquad m\cdot0=0,\quad m\cdot S(n)=m\cdot n+m .
-$$
+```
 
 **Remarks**
-- Axioms 3 and 4 guarantee the numbers never loop back: $0,S(0),S(S(0)),\dots$ are all distinct, so the system is infinite.
-- In second-order form, with induction quantifying over all properties, the axioms determine $\mathbb{N}$ up to isomorphism (Dedekind's categoricity theorem). In first-order Peano arithmetic, induction is a scheme (one axiom per formula), and there are non-standard models, as the compactness theorem implies.
+- Axioms 3 and 4 guarantee the numbers never loop back: $`0,S(0),S(S(0)),\dots`$ are all distinct, so the system is infinite.
+- In second-order form, with induction quantifying over all properties, the axioms determine $`\mathbb{N}`$ up to isomorphism (Dedekind's categoricity theorem). In first-order Peano arithmetic, induction is a scheme (one axiom per formula), and there are non-standard models, as the compactness theorem implies.
 - Gödel's incompleteness theorems apply to first-order Peano arithmetic: there are true statements about natural numbers it can't prove.
 
 
 ## Prompt 2
 
-**Zvi:** Combining the Peano axioms with Cantor's definition of cardinality allows us to define when a set has @@M0@@ elements. Can you explain why Cantor plus Peano is an infinite scheme of metaphors?
+**Zvi:** Combining the Peano axioms with Cantor's definition of cardinality allows us to define when a set has $`i`$ elements. Can you explain why Cantor plus Peano is an infinite scheme of metaphors?
 
 **Claude:**
 
 Here's one way to see it as an infinite scheme of metaphors, in the sense that each number is understood through a mapping from a familiar structure to a new one.
 
-**Cantor's definition of cardinality.** Two sets have the same cardinality if there's a bijection between them. To say a set $A$ has $i$ elements is to say there's a bijection between $A$ and a standard set with $i$ elements, for example $\{0,1,\dots,i-1\}$, built by Peano's successor.
+**Cantor's definition of cardinality.** Two sets have the same cardinality if there's a bijection between them. To say a set $`A`$ has $`i`$ elements is to say there's a bijection between $`A`$ and a standard set with $`i`$ elements, for example $`\{0,1,\dots,i-1\}`$, built by Peano's successor.
 
-**The scheme.** Combining the two gives, for each $i$:
-- a *standard model* $[i]=\{0,\dots,i-1\}$, built by applying the successor $i$ times;
-- a *definition*: $|A|=i$ iff there's a bijection $A\to[i]$.
+**The scheme.** Combining the two gives, for each $`i`$:
+- a *standard model* $`[i]=\{0,\dots,i-1\}`$, built by applying the successor $`i`$ times;
+- a *definition*: $`|A|=i`$ iff there's a bijection $`A\to[i]`$.
 
-**Why "metaphors".** In Lakoff and Núñez's analysis (*Where Mathematics Comes From*, 2000), arithmetic is built from conceptual metaphors such as "arithmetic is object collection" and "arithmetic is motion along a path". A bijection is literally a mapping of one domain onto another that preserves the relevant structure (here, only identity of elements), which is what a metaphor does in cognitive linguistics: understanding a target ($A$) through a source ($[i]$). Each number $i$ gives one such metaphor: "this set *is* a five", understood through the standard five.
+**Why "metaphors".** In Lakoff and Núñez's analysis (*Where Mathematics Comes From*, 2000), arithmetic is built from conceptual metaphors such as "arithmetic is object collection" and "arithmetic is motion along a path". A bijection is literally a mapping of one domain onto another that preserves the relevant structure (here, only identity of elements), which is what a metaphor does in cognitive linguistics: understanding a target ($`A`$) through a source ($`[i]`$). Each number $`i`$ gives one such metaphor: "this set *is* a five", understood through the standard five.
 
 **Why "infinite".** There's one standard set for each natural number, and Peano's successor generates them without end. So the scheme is an infinite family of metaphors, one per number, all generated by one rule (add one element). The finite description of an infinite family of metaphors is exactly the role induction plays: we never state the infinitely many definitions; we state how to get the next one.
 
-**A subtlety.** Cantor's definition also covers infinite sets, where the metaphor breaks down in instructive ways: $\mathbb{N}$ is in bijection with the even numbers, a proper subset, which no finite collection allows. That's the point at which the "object collection" metaphor stops working and a new mathematical concept takes over.
+**A subtlety.** Cantor's definition also covers infinite sets, where the metaphor breaks down in instructive ways: $`\mathbb{N}`$ is in bijection with the even numbers, a proper subset, which no finite collection allows. That's the point at which the "object collection" metaphor stops working and a new mathematical concept takes over.
 
 
 ## Prompt 3
@@ -61,40 +61,40 @@ Here's one way to see it as an infinite scheme of metaphors, in the sense that e
 Here's a candidate sequence for a graph-based civilization, in which the basic objects are graphs and the basic relation is a structure-preserving map.
 
 **Basic building blocks**
-- *The empty graph and the single vertex* $K_1$, as the starting point (the analogue of $0$ or $1$).
+- *The empty graph and the single vertex* $`K_1`$, as the starting point (the analogue of $`0`$ or $`1`$).
 - *A successor operation:* add one vertex. But there are many ways to attach it, so a graph civilization must choose a canonical one. Natural choices:
-  1. add an isolated vertex (giving edgeless graphs $E_n$, which recovers ordinary counting and forgets structure);
-  2. add a vertex joined to the last one (giving paths $P_n$);
-  3. add a vertex joined to all previous ones (giving complete graphs $K_n$).
+  1. add an isolated vertex (giving edgeless graphs $`E_n`$, which recovers ordinary counting and forgets structure);
+  2. add a vertex joined to the last one (giving paths $`P_n`$);
+  3. add a vertex joined to all previous ones (giving complete graphs $`K_n`$).
 - *A notion of "same size":* a bijection on vertices that preserves edges (an isomorphism), or a weaker map such as a homomorphism.
 
-**The sequence of metaphors.** For each $n$, a standard graph $G_n$ (for example $P_n$ or $K_n$), and the metaphor "this graph is an $n$" when it relates to $G_n$ in the chosen way. Unlike numbers, graphs carry structure, so the civilization would naturally have *several* number systems at once: path-numbers, clique-numbers and so on, each measuring a different aspect. Graph invariants play the role of numbers: the number of vertices, but also the length of the longest path, the size of the largest clique, the chromatic number.
+**The sequence of metaphors.** For each $`n`$, a standard graph $`G_n`$ (for example $`P_n`$ or $`K_n`$), and the metaphor "this graph is an $`n`$" when it relates to $`G_n`$ in the chosen way. Unlike numbers, graphs carry structure, so the civilization would naturally have *several* number systems at once: path-numbers, clique-numbers and so on, each measuring a different aspect. Graph invariants play the role of numbers: the number of vertices, but also the length of the longest path, the size of the largest clique, the chromatic number.
 
-**What the civilization would discover early.** Concepts that are late in human mathematics would be early for them: connectivity, cycles, symmetry groups of graphs and coloring. Conversely, the uniqueness of "the" number $n$ would be an achievement for them, the discovery that forgetting all edges gives a single invariant that every graph has, its vertex count.
+**What the civilization would discover early.** Concepts that are late in human mathematics would be early for them: connectivity, cycles, symmetry groups of graphs and coloring. Conversely, the uniqueness of "the" number $`n`$ would be an achievement for them, the discovery that forgetting all edges gives a single invariant that every graph has, its vertex count.
 
 This is a nice thought experiment because it shows how much of our mathematics depends on starting from the structureless object, the set, and adding structure later.
 
 
 ## Prompt 4
 
-**Zvi:** What do you think about replacing Peano's system with a system of paths, where the number @@M0@@ is replaced by the path that contains @@M1@@ nodes, and the successor operation is replaced by adding a vertex connected to one of the path's endpoints (for example, on the right)? Cantor's definition of cardinality is replaced with a function from a connected graph to a path with the same number of nodes. The function needs to be surjective and a graph homomorphism.
+**Zvi:** What do you think about replacing Peano's system with a system of paths, where the number $`i`$ is replaced by the path that contains $`i`$ nodes, and the successor operation is replaced by adding a vertex connected to one of the path's endpoints (for example, on the right)? Cantor's definition of cardinality is replaced with a function from a connected graph to a path with the same number of nodes. The function needs to be surjective and a graph homomorphism.
 
 **Claude:**
 
-It's an elegant proposal: paths are the most natural "linear" graphs, and the successor that attaches a vertex at one end mirrors Peano's $S$ exactly. Let me look at the cardinality part carefully, because there's a problem stronger than it first appears.
+It's an elegant proposal: paths are the most natural "linear" graphs, and the successor that attaches a vertex at one end mirrors Peano's $`S`$ exactly. Let me look at the cardinality part carefully, because there's a problem stronger than it first appears.
 
-**The number system.** Let $P_1$ be a single vertex and $P_{i+1}$ be $P_i$ with a new vertex attached to its right endpoint. This satisfies Peano's axioms: $P_1$ isn't obtained from any path by adding a vertex (axiom 3), different paths give different successors (axiom 4), and induction holds because every path is reached from $P_1$ by repeated attachment.
+**The number system.** Let $`P_1`$ be a single vertex and $`P_{i+1}`$ be $`P_i`$ with a new vertex attached to its right endpoint. This satisfies Peano's axioms: $`P_1`$ isn't obtained from any path by adding a vertex (axiom 3), different paths give different successors (axiom 4), and induction holds because every path is reached from $`P_1`$ by repeated attachment.
 
-**The cardinality definition.** A connected graph $G$ has "cardinality $n$" if there's a surjective graph homomorphism $f:G\to P_n$, where $G$ has the same number of vertices as $P_n$.
+**The cardinality definition.** A connected graph $`G`$ has "cardinality $`n`$" if there's a surjective graph homomorphism $`f:G\to P_n`$, where $`G`$ has the same number of vertices as $`P_n`$.
 
-**The problem.** If $f$ is surjective and $G$ and $P_n$ have the same number of vertices, then $f$ is a bijection on vertices. Being a homomorphism, it maps every edge of $G$ to an edge of $P_n$. Since $f$ is injective, distinct edges of $G$ go to distinct edges of $P_n$, so $G$ has at most $n-1$ edges. But a connected graph on $n$ vertices has at least $n-1$ edges, so $G$ has exactly $n-1$ edges and $f$ is an isomorphism: $G\cong P_n$.
+**The problem.** If $`f`$ is surjective and $`G`$ and $`P_n`$ have the same number of vertices, then $`f`$ is a bijection on vertices. Being a homomorphism, it maps every edge of $`G`$ to an edge of $`P_n`$. Since $`f`$ is injective, distinct edges of $`G`$ go to distinct edges of $`P_n`$, so $`G`$ has at most $`n-1`$ edges. But a connected graph on $`n`$ vertices has at least $`n-1`$ edges, so $`G`$ has exactly $`n-1`$ edges and $`f`$ is an isomorphism: $`G\cong P_n`$.
 
-So under this definition, **only paths have a cardinality**. A triangle $K_3$, a star $K_{1,3}$ or a cycle $C_4$ has no cardinality at all. (A quick check for the triangle: a homomorphism to a path would be a 2-coloring, since paths are bipartite, but a triangle can't be 2-colored.)
+So under this definition, **only paths have a cardinality**. A triangle $`K_3`$, a star $`K_{1,3}`$ or a cycle $`C_4`$ has no cardinality at all. (A quick check for the triangle: a homomorphism to a path would be a 2-coloring, since paths are bipartite, but a triangle can't be 2-colored.)
 
 **Ways to repair it**
-1. **Require only a surjection on vertices, not a homomorphism:** then every graph with $n$ vertices has cardinality $n$, but the graph structure plays no role, and we're back to Cantor's definition on vertex sets.
-2. **Reverse the map:** require an injective homomorphism $P_n\to G$ hitting every vertex, a Hamiltonian path. Then "$G$ has cardinality $n$" means $G$ has a Hamiltonian path, which is a structural property (and deciding it is NP-complete).
-3. **Use a spanning tree:** say $G$ has cardinality $n$ if it has a spanning tree that maps onto $P_n$ under a suitable map. Every connected graph has a spanning tree, but most trees aren't paths, so the same problem reappears one level down.
+1. **Require only a surjection on vertices, not a homomorphism:** then every graph with $`n`$ vertices has cardinality $`n`$, but the graph structure plays no role, and we're back to Cantor's definition on vertex sets.
+2. **Reverse the map:** require an injective homomorphism $`P_n\to G`$ hitting every vertex, a Hamiltonian path. Then "$`G`$ has cardinality $`n`$" means $`G`$ has a Hamiltonian path, which is a structural property (and deciding it is NP-complete).
+3. **Use a spanning tree:** say $`G`$ has cardinality $`n`$ if it has a spanning tree that maps onto $`P_n`$ under a suitable map. Every connected graph has a spanning tree, but most trees aren't paths, so the same problem reappears one level down.
 
 So the proposal is a beautiful number system but a very restrictive notion of cardinality. That's informative: structure-preserving maps measure *shape*, not *size*. Cardinality works for sets precisely because sets have no structure to preserve.
 
@@ -105,18 +105,18 @@ So the proposal is a beautiful number system but a very restrictive notion of ca
 
 ## Prompt 5
 
-**Zvi:** I think there is a problem: according to our scheme, disconnected graphs with @@M0@@ nodes do not have cardinality @@M1@@.
+**Zvi:** I think there is a problem: according to our scheme, disconnected graphs with $`n`$ nodes do not have cardinality $`n`$.
 
 **Claude:**
 
-Yes, and that's an important additional problem. The definition requires a surjective homomorphism from a *connected* graph onto a path, so disconnected graphs aren't covered at all. If we simply drop "connected", the situation improves only a little: a vertex-bijective homomorphism onto $P_n$ exists exactly when $G$ is a spanning subgraph of a path, that is, a disjoint union of paths (a "linear forest") laid end to end. So two disjoint edges would get cardinality 4, but a triangle plus an isolated vertex still gets none.
+Yes, and that's an important additional problem. The definition requires a surjective homomorphism from a *connected* graph onto a path, so disconnected graphs aren't covered at all. If we simply drop "connected", the situation improves only a little: a vertex-bijective homomorphism onto $`P_n`$ exists exactly when $`G`$ is a spanning subgraph of a path, that is, a disjoint union of paths (a "linear forest") laid end to end. So two disjoint edges would get cardinality 4, but a triangle plus an isolated vertex still gets none.
 
 So, together with the previous observation, the scheme as stated assigns a cardinality only to graphs isomorphic to paths, and leaves out:
 - every disconnected graph (your point), and even without the connectivity requirement, every disconnected graph that isn't a union of paths;
 - every connected graph that isn't a path (triangles, stars, cycles).
 
 **Possible fixes**
-1. **Edgeless graphs as numbers.** Let the numbers be $E_n$, $n$ isolated vertices, and the successor add an isolated vertex. A homomorphism $E_n\to G$ is any vertex map, so a bijective one exists exactly when $G$ has $n$ vertices. This works for all graphs, connected or not, but it ignores edges, which is Cantor's definition again.
+1. **Edgeless graphs as numbers.** Let the numbers be $`E_n`$, $`n`$ isolated vertices, and the successor add an isolated vertex. A homomorphism $`E_n\to G`$ is any vertex map, so a bijective one exists exactly when $`G`$ has $`n`$ vertices. This works for all graphs, connected or not, but it ignores edges, which is Cantor's definition again.
 2. **Count components and vertices separately.** Assign each graph a pair (number of vertices, number of components), or a multiset of path-numbers, one per component.
 3. **Use the path scheme for an ordinal notion, and a separate scheme for cardinality.** Paths naturally represent *order* (first, second, third along the path), which suggests paths are a model of ordinal numbers, while edgeless graphs are a model of cardinal numbers. In ordinary mathematics, finite ordinals and finite cardinals coincide, which hides the difference; in the graph civilization, the difference would be visible from the start.
 
@@ -177,19 +177,19 @@ theorem naturals_infinite' : ∀ n : ℕ, ∃ m : ℕ, m > n := by
 ```
 
 **How it works**
-- `intro n` fixes an arbitrary $n$.
+- `intro n` fixes an arbitrary $`n`$.
 - `induction n` splits into the base case and the step.
-- **Base case:** $m=1$ works because $1>0$, which is the lemma `Nat.one_pos`.
-- **Step:** the hypothesis `ih` gives some $m>k$. Then $m+1>k+1$, by `Nat.succ_lt_succ`, which turns $k<m$ into $k+1<m+1$.
+- **Base case:** $`m=1`$ works because $`1>0`$, which is the lemma `Nat.one_pos`.
+- **Step:** the hypothesis `ih` gives some $`m>k`$. Then $`m+1>k+1`$, by `Nat.succ_lt_succ`, which turns $`k<m`$ into $`k+1<m+1`$.
 
-**Without induction.** For any $n$, the number $n+1$ is larger:
+**Without induction.** For any $`n`$, the number $`n+1`$ is larger:
 ```lean
 theorem naturals_infinite'' : ∀ n : ℕ, ∃ m : ℕ, m > n :=
   fun n => ⟨n + 1, Nat.lt_succ_self n⟩
 ```
 or in tactic mode: `intro n; exact ⟨n + 1, by omega⟩`.
 
-The induction proof follows the requested idea; the direct proof shows that the statement doesn't really need induction, since the witness $n+1$ is explicit. Both are worth comparing with students, because the induction version is "proof by structure" and the direct version is "proof by construction".
+The induction proof follows the requested idea; the direct proof shows that the statement doesn't really need induction, since the witness $`n+1`$ is explicit. Both are worth comparing with students, because the induction version is "proof by structure" and the direct version is "proof by construction".
 
 As always, please run it in Lean; I can't execute it here.
 
@@ -225,7 +225,7 @@ endlstlisting
 
 **Claude:**
 
-Here's a proof for primes. The simplest uses Mathlib's version of Euclid's theorem, `Nat.exists_infinite_primes`, which says that for every $n$ there's a prime $p$ with $n\le p$:
+Here's a proof for primes. The simplest uses Mathlib's version of Euclid's theorem, `Nat.exists_infinite_primes`, which says that for every $`n`$ there's a prime $`p`$ with $`n\le p`$:
 
 ```lean
 import Mathlib
@@ -237,9 +237,9 @@ theorem primes_infinite' :
   exact ⟨p, hp, by omega⟩
 ```
 
-Applying the lemma to $n+1$ gives a prime $p\ge n+1$, that is $p>n$, and `omega` converts $n+1\le p$ into $p>n$.
+Applying the lemma to $`n+1`$ gives a prime $`p\ge n+1`$, that is $`p>n`$, and `omega` converts $`n+1\le p`$ into $`p>n`$.
 
-**A proof in the spirit of Euclid, without citing that lemma.** Take $N=n!+1$, and let $p$ be its smallest prime factor. If $p\le n$, then $p$ divides $n!$, and since it divides $n!+1$, it divides 1, which is impossible. So $p>n$.
+**A proof in the spirit of Euclid, without citing that lemma.** Take $`N=n!+1`$, and let $`p`$ be its smallest prime factor. If $`p\le n`$, then $`p`$ divides $`n!`$, and since it divides $`n!+1`$, it divides 1, which is impossible. So $`p>n`$.
 
 ```lean
 theorem primes_infinite_euclid :
@@ -262,6 +262,6 @@ theorem primes_infinite_euclid :
   exact hp.one_lt.ne' (Nat.dvd_one.mp h3)
 ```
 
-**Comparison with the previous theorem.** The structure is the same (for every $n$, exhibit something bigger), but the witness is no longer simply $n+1$: we need a construction ($n!+1$) and a property of it (its smallest prime factor exceeds $n$). Induction isn't the natural tool here; Euclid's argument is a direct construction.
+**Comparison with the previous theorem.** The structure is the same (for every $`n`$, exhibit something bigger), but the witness is no longer simply $`n+1`$: we need a construction ($`n!+1`$) and a property of it (its smallest prime factor exceeds $`n`$). Induction isn't the natural tool here; Euclid's argument is a direct construction.
 
 I haven't compiled these. The first is short and uses a standard Mathlib lemma; the second uses several lemmas whose names I believe are current (`Nat.minFac_prime`, `Nat.dvd_factorial`, `Nat.minFac_dvd`, `Nat.dvd_add_right`, `Nat.dvd_one`), but if any has been renamed, Lean's error message and `exact?` will point to the replacement.

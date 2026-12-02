@@ -16,9 +16,9 @@
 **Sidereal year.** About **365.25636 days** (365 d 6 h 9 min 10 s). This is the time the Earth takes to go once around the Sun relative to the distant stars.
 
 **Why they differ (about 20 min 24 s).** The Earth's rotation axis precesses like a slowly wobbling top, with a period of about 25,770 years. The equinox points therefore slide westward along the ecliptic by about 50.3″ per year, towards the oncoming Sun. The Sun reaches the next equinox slightly before it has completed a full circuit relative to the stars. The fraction of the orbit it skips is
-$$
+```math
 \frac{50.3''}{360^\circ}\approx3.9\times10^{-5},\qquad 3.9\times10^{-5}\times365.25\ \text{d}\approx0.0142\ \text{d}\approx20.4\ \text{min}.
-$$
+```
 
 Two smaller points are worth knowing:
 - **"The" tropical year is an average.** The interval from one March equinox to the next (about 365.24237 d today) differs by a minute or so from the interval between June solstices or September equinoxes. The reason is that the Earth's elliptical orbit and the precession of the perihelion make the Sun move at different speeds in different seasons. The number 365.24219 d is the mean over all points of the cycle.
@@ -36,20 +36,20 @@ Two smaller points are worth knowing:
 **Claude:**
 
 **The Julian rule** (Julius Caesar, 46 BCE, with the help of the astronomer Sosigenes): every year has 365 days, and every fourth year has 366. The mean year is
-$$
+```math
 365+\tfrac14=365.25\ \text{days}.
-$$
+```
 
 **The error** is
-$$
+```math
 365.25-365.24219=0.00781\ \text{d per year}\approx11\ \text{min }15\ \text{s per year}.
-$$
+```
 That is **0.78 days per century**, or one full day every **128 years**. The calendar year is too long, so the calendar falls behind the Sun: the equinox arrives on ever earlier calendar dates.
 
 **Accumulated drift.** From the Council of Nicaea (325 CE), when the March equinox fell on about March 21, to 1582, the drift was
-$$
+```math
 (1582-325)\times0.00781\approx9.8\ \text{days}.
-$$
+```
 By the 16th century the equinox was falling around March 11. This mattered to the Church because the date of Easter is tied to the spring equinox.
 
 ![Line falling from about 23 March in 45 BCE to 11 March in 1582.](fig/solar-civil-calendar-p02-1.svg)
@@ -67,9 +67,9 @@ By the 16th century the equinox was falling around March 11. This mattered to th
 
 1. **It removed ten days, once.** Thursday 4 October 1582 was followed by Friday 15 October 1582. The weekday cycle was not interrupted.
 2. **It changed the leap rule.** A year divisible by 4 is a leap year, *except* century years, which are leap years only if divisible by 400. So 1600 and 2000 were leap years; 1700, 1800 and 1900 were not. This gives 97 leap years in 400 years:
-$$
-365+\frac{97}{400}=365.2425\ \text{days}.
-$$
+   ```math
+   365+\frac{97}{400}=365.2425\ \text{days}.
+   ```
 3. **It reformed the Easter computus.** The ecclesiastical Moon tables were corrected as well, with "epacts" adjusted by solar and lunar equations.
 
 **Why ten days and not thirteen?** The aim was to restore the equinox to where it had been at the Council of Nicaea, about March 21, not where it had been in Caesar's time (about March 23). The drift from 325 to 1582 was about 9.8 days, rounded to 10.
@@ -77,9 +77,9 @@ $$
 **Adoption was slow.** Catholic countries switched in 1582–1584. Protestant German states followed in 1700, Britain and its colonies in 1752 (by then 11 days had to be dropped: 2 September was followed by 14 September), Russia in 1918 and Greece in 1923. This is why the "October Revolution" took place in November by the Gregorian calendar.
 
 **Residual error.** The mean Gregorian year exceeds the mean tropical year by
-$$
+```math
 365.2425-365.24219=0.00031\ \text{d}\approx27\ \text{s per year},
-$$
+```
 about one day in 3,200 years. Measured against the March-equinox year (365.24237 d), which is what the reformers actually cared about, the drift is only about one day in 8,000 years.
 
 
@@ -92,20 +92,20 @@ about one day in 3,200 years. Measured against the March-equinox year (365.24237
 **The Hebrew calendar is lunisolar.** Months follow the Moon; years follow the Sun.
 
 - **Months.** Each month begins near the new moon. The calendar uses a fixed mean lunation, the *molad* interval, of 29 days 12 hours and 793 *halakim* ("parts", 1 hour = 1080 parts):
-$$
-29+\frac{13753}{25920}=29.5305941\ \text{days}.
-$$
+  ```math
+  29+\frac{13753}{25920}=29.5305941\ \text{days}.
+  ```
 - **The problem.** Twelve lunar months make about 354.37 days, 10.9 days short of a solar year. A purely lunar calendar (like the Islamic one) lets every month, including Nisan, migrate through all seasons in about 33 years. The Torah requires Passover in the spring (*hodesh ha-aviv*, Deuteronomy 16:1).
 - **The fix: a 13th month.** In 7 out of every 19 years a leap month, Adar I, is inserted. These are years **3, 6, 8, 11, 14, 17 and 19** of the cycle.
 
 **Why 19 years? The Metonic cycle.** Meton of Athens (432 BCE), and Babylonian astronomers before him, noticed that
-$$
+```math
 235\ \text{lunar months}\approx19\ \text{solar years}:
-$$
-$$
+```
+```math
 235\times29.530594=6939.69\ \text{d},\qquad19\times365.24219=6939.60\ \text{d}.
-$$
-The two agree to about 2 hours. And $19\times12+7=235$, so 7 leap months in 19 years make the months and years come back into step.
+```
+The two agree to about 2 hours. And $`19\times12+7=235`$, so 7 leap months in 19 years make the months and years come back into step.
 
 The fixed arithmetic calendar used today is traditionally attributed to Hillel II (about 359 CE). It also contains postponement rules (*dehiyyot*), for example that Rosh Hashanah never falls on a Sunday, Wednesday or Friday. These shift individual years by a day or two but do not change the long-run mean.
 
@@ -121,18 +121,18 @@ The fixed arithmetic calendar used today is traditionally attributed to Hillel I
 **Claude:**
 
 **Gregorian.** Mean year 365.2425 d. Drift relative to the mean tropical year:
-$$
+```math
 +0.00031\ \text{d/yr}\ \Rightarrow\ 1\ \text{day per}\ \approx3{,}200\ \text{years}.
-$$
+```
 
 **Hebrew.** Mean year
-$$
+```math
 \frac{235}{19}\times29.5305941=365.24682\ \text{d}.
-$$
+```
 Drift relative to the mean tropical year:
-$$
+```math
 365.24682-365.24219=0.00463\ \text{d/yr}\ \Rightarrow\ 1\ \text{day per}\ \approx216\ \text{years}.
-$$
+```
 Relative to the March-equinox year (365.24237 d) the figure is about one day per 225 years.
 
 **Conclusion for the seasons.** The Gregorian calendar is about **15 times more accurate**. Since Hillel II (about 359 CE), the Hebrew calendar has drifted roughly 7–8 days later relative to the equinox. Passover is slowly moving towards summer. Without reform it would leave spring in a few tens of thousands of years, and long before that the leap-year schedule would no longer satisfy the traditional rule tying Nisan to the equinox.
@@ -172,12 +172,12 @@ Other calendars made different choices. The French Republican calendar (1793–1
 
 **Claude:**
 
-Yes. Take the fractional part of the mean tropical year, $x=0.242189$.
+Yes. Take the fractional part of the mean tropical year, $`x=0.242189`$.
 
 **Continued fraction.**
-$$
+```math
 0.242189=\cfrac{1}{4+\cfrac{1}{7+\cfrac{1}{1+\cfrac{1}{3+\cfrac{1}{40+\dots}}}}}=[0;4,7,1,3,40,\dots]
-$$
+```
 
 **Convergents and the leap rules they give:**
 
@@ -194,7 +194,7 @@ $$
 - **31/128** is astonishing on paper: a rule "leap every 4 years, except skip one every 128 years". It is accurate to a tenth of a second per year. But this accuracy is illusory. The tropical year itself changes by about half a second per century, and the average depends on whether you measure from the equinox or the solstice (differences of order a minute). Any rule better than about 1 day in 5,000–10,000 years is fitting noise.
 - **97/400 is not a convergent.** It is a deliberately "decimal" approximation: it is easy to apply (century years divisible by 400) and close enough to 8/33 in accuracy. Its large term 40 in the continued fraction tells you that 31/128 is a very good approximation, and 97/400 sits between the convergents 8/33 and 31/128 as a compromise.
 
-The convergents are the *best* rational approximations: no fraction with a smaller denominator approximates $x$ better. That is the mathematical content behind the question "what is the best leap-year cycle of length at most $N$?".
+The convergents are the *best* rational approximations: no fraction with a smaller denominator approximates $`x`$ better. That is the mathematical content behind the question "what is the best leap-year cycle of length at most $`N`$?".
 
 Here is the code I used:
 ```python
@@ -304,25 +304,25 @@ A good Mars calendar starts from four astronomical facts.
 
 1. **The sol (Martian solar day):** 24 h 39 min 35.244 s = 1.0274912 Earth days. This is the day colonists will live by.
 2. **The Martian tropical year:** about **668.59 sols** (686.97 Earth days) from one northern spring equinox to the next. Published values differ in the second decimal place (668.59 to 668.60), depending on which seasonal point is used. Mars' large eccentricity and fast perihelion precession make the choice matter more than on Earth.
-3. **The eccentricity is large (0.093).** The seasons are very unequal. In the northern hemisphere, spring lasts about 194 sols, summer 178, autumn 142 and winter 154. Equal-length months will not align with equal arcs of solar longitude ($L_s$), the angle Mars scientists use to label seasons.
-4. **Mars has no useful moon for months.** Phobos orbits in 7.7 h and Deimos in 30.3 h. A month will be a purely conventional unit (or tied to $L_s$).
+3. **The eccentricity is large (0.093).** The seasons are very unequal. In the northern hemisphere, spring lasts about 194 sols, summer 178, autumn 142 and winter 154. Equal-length months will not align with equal arcs of solar longitude ($`L_s`$), the angle Mars scientists use to label seasons.
+4. **Mars has no useful moon for months.** Phobos orbits in 7.7 h and Deimos in 30.3 h. A month will be a purely conventional unit (or tied to $`L_s`$).
 
 **The leap rule.** The fractional part is about 0.592. Its continued fraction gives the convergents
-$$
+```math
 \tfrac12,\quad\tfrac35,\quad\tfrac{13}{22},\quad\tfrac{16}{27},\ \dots
-$$
+```
 - 3/5 (three leap sols in five years) is accurate to about one sol per 125 Mars years.
-- A "decimal" rule in the Gregorian spirit: **a year has 669 sols if it is odd or divisible by 10; otherwise 668. Except: years divisible by 100 are common, unless divisible by 500.** That gives a mean of $0.5+0.1-0.01+0.002=0.592$, accurate to about one sol in 10,000 Mars years. This is the rule of the Darian calendar proposed by Thomas Gangale in the 1980s.
+- A "decimal" rule in the Gregorian spirit: **a year has 669 sols if it is odd or divisible by 10; otherwise 668. Except: years divisible by 100 are common, unless divisible by 500.** That gives a mean of $`0.5+0.1-0.01+0.002=0.592`$, accurate to about one sol in 10,000 Mars years. This is the rule of the Darian calendar proposed by Thomas Gangale in the 1980s.
 
 Given the uncertainty of the fourth decimal of the year length, anything finer than this is meaningless.
 
 **Months.** Two sensible options:
-- **24 months of 27–28 sols** (roughly two per Earth month), each almost one $L_s$ "half-sign". Easy for weekly life (four weeks of 7 sols), but the months drift relative to season boundaries because of the eccentricity.
-- **12 months defined by $L_s$ in 30° steps**, unequal in length (46 to 67 sols). This makes "the third month" always mean the same season, which matters for dust-storm season (near perihelion, $L_s\approx250^\circ$). It is more natural for farming and engineering, less natural for wages and rent.
+- **24 months of 27–28 sols** (roughly two per Earth month), each almost one $`L_s`$ "half-sign". Easy for weekly life (four weeks of 7 sols), but the months drift relative to season boundaries because of the eccentricity.
+- **12 months defined by $`L_s`$ in 30° steps**, unequal in length (46 to 67 sols). This makes "the third month" always mean the same season, which matters for dust-storm season (near perihelion, $`L_s\approx250^\circ`$). It is more natural for farming and engineering, less natural for wages and rent.
 
-**Epoch.** Mars scientists already count Mars Years from MY 1, which began at $L_s=0$ on 11 April 1955. That convention is worth adopting.
+**Epoch.** Mars scientists already count Mars Years from MY 1, which began at $`L_s=0`$ on 11 April 1955. That convention is worth adopting.
 
-My choice would be: 24 months of 28 sols, with the last month of each quarter shortened to 27 or 28 sols to fit the year, the Darian leap rule, MY numbering, and $L_s$ printed on every calendar page.
+My choice would be: 24 months of 28 sols, with the last month of each quarter shortened to 27 or 28 sols to fit the year, the Darian leap rule, MY numbering, and $`L_s`$ printed on every calendar page.
 
 ![Left: grouped bars of season lengths for Mars and Earth. Right: log-log points of leap rules and their accuracy.](fig/solar-civil-calendar-p09-1.svg)
 
@@ -331,18 +331,18 @@ My choice would be: 24 months of 28 sols, with the last month of each quarter sh
 
 ## Prompt 10
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The astronomical facts:
+**Universe $`\mathcal U`$.** The astronomical facts:
 - three incommensurable periods (day, lunation, tropical year);
 - precession, which separates the sidereal and tropical years;
 - the slow secular change of all of these.
 
 The core truth is that no integer rule can match an irrational ratio exactly, so every calendar is a rational approximation, and the continued fraction is the theory of the best ones.
 
-**Discourse $\mathcal D$.** Calendars are where astronomy meets institutions:
+**Discourse $`\mathcal D`$.** Calendars are where astronomy meets institutions:
 - Roman administration chose January 1;
 - the Church's concern for Easter forced the Gregorian reform;
 - the Torah's spring requirement forced the Metonic intercalation;
@@ -350,14 +350,14 @@ The core truth is that no integer rule can match an irrational ratio exactly, so
 
 The dialogue also corrected some common folk beliefs: that January 1 is astronomically meaningful, and that "ten days" came from Caesar's time (it came from Nicaea).
 
-**Learner $\mathcal L$.** The questions moved from definitions (Q1–Q3) to comparison (Q4–Q5), then to mathematical structure (Q7), computation (Q8) and design (Q9). Each step required using the previous one. The comparison question, "which calendar is more accurate?", was the pivot: the answer depends on whether one tracks the Sun or the Moon, which forced the learner to ask *what a calendar is for*.
+**Learner $`\mathcal L`$.** The questions moved from definitions (Q1–Q3) to comparison (Q4–Q5), then to mathematical structure (Q7), computation (Q8) and design (Q9). Each step required using the previous one. The comparison question, "which calendar is more accurate?", was the pivot: the answer depends on whether one tracks the Sun or the Moon, which forced the learner to ask *what a calendar is for*.
 
 **Dynamics.** The best movement was from **verification to construction**:
 - the continued fraction turned a table of historical rules into a theorem about best approximations;
 - the solstice program turned an abstract drift rate into a visible sawtooth;
 - the Mars design forced the learner to decide which facts matter.
 
-A useful self-correction emerged too: precision beyond about one day in 5,000–10,000 years is meaningless, because $\mathcal U$ itself is changing.
+A useful self-correction emerged too: precision beyond about one day in 5,000–10,000 years is meaningless, because $`\mathcal U`$ itself is changing.
 
 **What's missing.**
 - Checking the solstice program against published ephemerides, for example the U.S. Naval Observatory's tables (I checked 2000 only).

@@ -13,14 +13,14 @@
 
 Because a structure *generates* its true statements, explains why they're true, and lets you produce new ones; a list does none of this.
 
-1. **Compression.** The natural numbers with addition generate infinitely many true equations: $1+1=2$, $17+25=42$, and so on. A finite structure (Peano's axioms, or a definition of $+$ by recursion) contains all of them. A list can only ever hold finitely many.
-2. **Explanation.** In a structure, a fact is true *because* of other facts. $2+3=3+2$ is an instance of commutativity, which follows from the recursive definition by induction. A list says what is true, never why.
+1. **Compression.** The natural numbers with addition generate infinitely many true equations: $`1+1=2`$, $`17+25=42`$, and so on. A finite structure (Peano's axioms, or a definition of $`+`$ by recursion) contains all of them. A list can only ever hold finitely many.
+2. **Explanation.** In a structure, a fact is true *because* of other facts. $`2+3=3+2`$ is an instance of commutativity, which follows from the recursive definition by induction. A list says what is true, never why.
 3. **Prediction.** A learner who has the structure can derive facts they have never seen. That's the difference between understanding and memorization, and it's the human version of generalization in machine learning.
-4. **Consistency checking.** In a structure, new claims can be tested against the rest. If someone claims $7\times8=54$, the structure ($7\times8=7\times7+7=56$) refutes it. With a list, you can only check whether the claim is on the list.
+4. **Consistency checking.** In a structure, new claims can be tested against the rest. If someone claims $`7\times8=54`$, the structure ($`7\times8=7\times7+7=56`$) refutes it. With a list, you can only check whether the claim is on the list.
 5. **Transfer.** Structures can be recognized in other domains. The same group structure describes rotations of a square, permutations and symmetries of molecules. A list of facts about squares tells you nothing about molecules.
 6. **Error localization.** When a prediction fails, a structure tells you where to look: which axiom, which assumption, which composition. A list just contains a wrong entry.
 
-In terms of the simplex model, the universe $\mathcal{U}$ isn't a database of facts but a structure the learner tries to reconstruct, and the reconstruction is successful when it reproduces the facts *and* their relations.
+In terms of the simplex model, the universe $`\mathcal{U}`$ isn't a database of facts but a structure the learner tries to reconstruct, and the reconstruction is successful when it reproduces the facts *and* their relations.
 
 ![A shaded triangle with vertices A, B, C, arrows f and g along two sides and an orange arrow g∘f along the base.](fig/simplex-universe-p01-1.svg)
 
@@ -51,7 +51,7 @@ A useful rule: **objects are the states or configurations you want to describe, 
 - *Objects:* data types, program states, database contents.
 - *Transformations:* functions, programs, database transactions, refactorings (which transform programs into equivalent programs).
 
-**Composition** is the key test. If you can perform transformation $f$ and then transformation $g$, and the result is again a transformation of the same kind, $g\circ f$, then you've chosen objects and transformations well. Cascading two filters gives a filter; running two programs in sequence gives a program; applying two loads gives a load. This is exactly the structure of a category: objects, arrows between them, and associative composition with identities.
+**Composition** is the key test. If you can perform transformation $`f`$ and then transformation $`g`$, and the result is again a transformation of the same kind, $`g\circ f`$, then you've chosen objects and transformations well. Cascading two filters gives a filter; running two programs in sequence gives a program; applying two loads gives a load. This is exactly the structure of a category: objects, arrows between them, and associative composition with identities.
 
 **Higher structure.** Sometimes transformations between transformations matter: two programs that compute the same function, or two control laws that achieve the same behavior, are related by a "2-dimensional" relation (a proof of equivalence, or a homotopy between paths in a design space). That's where the simplicial picture in your model of the universe, with its higher-dimensional relations, becomes useful.
 
@@ -65,10 +65,10 @@ A useful rule: **objects are the states or configurations you want to describe, 
 Yes, there's a clear similarity, and the comparison helps clarify what your model does and doesn't assume.
 
 **A Markov chain** consists of:
-- a set of states $S$;
-- transition probabilities $P(x\to y)$ for $x,y\in S$, with $\sum_y P(x\to y)=1$;
+- a set of states $`S`$;
+- transition probabilities $`P(x\to y)`$ for $`x,y\in S`$, with $`\sum_y P(x\to y)=1`$;
 - the *Markov property*: the next state depends only on the current state, not on the history;
-- composition: the $n$-step transition probabilities are given by the matrix power $P^n$, by the Chapman–Kolmogorov equation $P^{m+n}=P^mP^n$.
+- composition: the $`n`$-step transition probabilities are given by the matrix power $`P^n`$, by the Chapman–Kolmogorov equation $`P^{m+n}=P^mP^n`$.
 
 **The similarity**
 - Both have *objects* (states) and *transformations* (transitions).
@@ -90,9 +90,9 @@ So a Markov chain is a special kind of universe model: one-dimensional, quantita
 
 **Claude:**
 
-That's a precise way to state it. In a Markov chain the mechanism of change is part of the model: the transition matrix tells you exactly how to compose steps, and $P^{m+n}=P^mP^n$ is a formula you can compute with. In your universe model, the existence of composites is asserted, but how they arise is not specified.
+That's a precise way to state it. In a Markov chain the mechanism of change is part of the model: the transition matrix tells you exactly how to compose steps, and $`P^{m+n}=P^mP^n`$ is a formula you can compute with. In your universe model, the existence of composites is asserted, but how they arise is not specified.
 
-Let me make this concrete in the language of quasi-categories. The inner Kan condition says: whenever you have arrows $f:x\to y$ and $g:y\to z$, there exists a 2-simplex filling the horn, with some third edge $h:x\to z$ that serves as a composite. But
+Let me make this concrete in the language of quasi-categories. The inner Kan condition says: whenever you have arrows $`f:x\to y`$ and $`g:y\to z`$, there exists a 2-simplex filling the horn, with some third edge $`h:x\to z`$ that serves as a composite. But
 - the filler is not unique, only unique up to higher homotopy; and
 - no formula is given for computing it.
 
@@ -115,9 +115,9 @@ So the model says "composition exists and is coherent", but not "here is the mec
 A classic example: planetary motion.
 
 **Geocentric model with epicycles (Ptolemy).** The Earth is fixed; planets move on small circles (epicycles) whose centers move on larger circles (deferents). With enough circles, this reproduces the observed positions of planets in the sky with good accuracy. Mathematically, it's a sum of uniform circular motions, essentially a Fourier series in the complex plane:
-$$
+```math
 z(t)=\sum_k r_k e^{i(\omega_k t+\phi_k)}.
-$$
+```
 
 **Heliocentric model with ellipses (Kepler and Newton).** The Sun is at a focus of each planet's elliptical orbit; motion follows Kepler's laws, derived from Newton's inverse-square law.
 
@@ -139,26 +139,26 @@ These two examples show two possibilities: structures that agree on observations
 
 Here's a simple algebraic example: the symmetries of an equilateral triangle.
 
-**Structure 1: geometric transformations.** The six rigid motions that map the triangle onto itself: the identity, rotations by $120^\circ$ and $240^\circ$, and three reflections. Composition is "do one motion, then another".
+**Structure 1: geometric transformations.** The six rigid motions that map the triangle onto itself: the identity, rotations by $`120^\circ`$ and $`240^\circ`$, and three reflections. Composition is "do one motion, then another".
 
-**Structure 2: permutations.** Label the vertices $1,2,3$. Each symmetry permutes the labels, so we get the symmetric group $S_3$ of all six permutations of $\{1,2,3\}$, with composition of permutations.
+**Structure 2: permutations.** Label the vertices $`1,2,3`$. Each symmetry permutes the labels, so we get the symmetric group $`S_3`$ of all six permutations of $`\{1,2,3\}`$, with composition of permutations.
 
 **Structure 3: a presentation by generators and relations.**
-$$
+```math
 D_3=\langle r,s\mid r^3=1,\ s^2=1,\ srs=r^{-1}\rangle,
-$$
-where $r$ is a rotation and $s$ a reflection.
+```
+where $`r`$ is a rotation and $`s`$ a reflection.
 
-**Structure 4: matrices.** The $2\times2$ real matrices
-$$
+**Structure 4: matrices.** The $`2\times2`$ real matrices
+```math
 R=\begin{pmatrix}\cos\frac{2\pi}{3}&-\sin\frac{2\pi}{3}\\ \sin\frac{2\pi}{3}&\cos\frac{2\pi}{3}\end{pmatrix},\qquad
 S=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
-$$
+```
 and their products, under matrix multiplication.
 
-All four describe the same "phenomenon", the symmetries of the triangle, and they're all isomorphic as groups. Yet each suggests different questions and generalizations: permutations generalize to $S_n$, presentations to combinatorial group theory, matrices to representation theory, and geometric motions to symmetry groups of other shapes.
+All four describe the same "phenomenon", the symmetries of the triangle, and they're all isomorphic as groups. Yet each suggests different questions and generalizations: permutations generalize to $`S_n`$, presentations to combinatorial group theory, matrices to representation theory, and geometric motions to symmetry groups of other shapes.
 
-A contrasting example, where the structures are *not* isomorphic: the integers modulo 4, $\mathbb{Z}/4$, and the Klein four-group $\mathbb{Z}/2\times\mathbb{Z}/2$. Both have four elements, both are commutative, and both describe some "four-state" phenomena. But in $\mathbb{Z}/4$ there's an element of order 4, and in the Klein group every non-identity element has order 2. If the observations you make only count elements, you can't tell them apart; you need an observation that tests the composition structure.
+A contrasting example, where the structures are *not* isomorphic: the integers modulo 4, $`\mathbb{Z}/4`$, and the Klein four-group $`\mathbb{Z}/2\times\mathbb{Z}/2`$. Both have four elements, both are commutative, and both describe some "four-state" phenomena. But in $`\mathbb{Z}/4`$ there's an element of order 4, and in the Klein group every non-identity element has order 2. If the observations you make only count elements, you can't tell them apart; you need an observation that tests the composition structure.
 
 
 ## Prompt 7
@@ -189,13 +189,13 @@ In short, memorizing consequences gives you answers to the questions you've seen
 
 A probability space is a good model for some aspects of the universe, but it doesn't capture what we want here by itself.
 
-**What a probability space provides.** Kolmogorov's triple $(\Omega,\mathcal{F},\mathbb{P})$: a set of outcomes, a $\sigma$-algebra of events and a measure assigning probabilities. It models uncertainty: what might happen and how likely it is.
+**What a probability space provides.** Kolmogorov's triple $`(\Omega,\mathcal{F},\mathbb{P})`$: a set of outcomes, a $`\sigma`$-algebra of events and a measure assigning probabilities. It models uncertainty: what might happen and how likely it is.
 
 **Why it isn't enough as a model of the universe for learning**
 1. **No transformations.** A probability space has outcomes and events, but no notion of *processes* that transform one object into another, or of composition. These are central for mathematics and engineering: functions, operations, proofs, dynamics.
-2. **No internal structure of outcomes.** The outcomes $\omega\in\Omega$ are typically unstructured points. To say that outcomes are numbers, graphs or programs, and to use their structure, you have to add it on top, as random variables, which map $\Omega$ to structured spaces.
-3. **Probability is about the learner's uncertainty or about frequency,** not about the structure itself. In Bayesian terms, probability lives in the learner's state of knowledge; in frequentist terms, in repeated experiments. Either way, it's better placed on an edge of the simplex, $(\mathcal{L},\mathcal{U})$, than in $\mathcal{U}$.
-4. **Deterministic mathematics.** That $2+2=4$ isn't a probabilistic fact. Much of the universe we teach is deterministic structure.
+2. **No internal structure of outcomes.** The outcomes $`\omega\in\Omega`$ are typically unstructured points. To say that outcomes are numbers, graphs or programs, and to use their structure, you have to add it on top, as random variables, which map $`\Omega`$ to structured spaces.
+3. **Probability is about the learner's uncertainty or about frequency,** not about the structure itself. In Bayesian terms, probability lives in the learner's state of knowledge; in frequentist terms, in repeated experiments. Either way, it's better placed on an edge of the simplex, $`(\mathcal{L},\mathcal{U})`$, than in $`\mathcal{U}`$.
+4. **Deterministic mathematics.** That $`2+2=4`$ isn't a probabilistic fact. Much of the universe we teach is deterministic structure.
 
 **When it is the right model.** When the phenomenon is itself random (quantum measurement, thermodynamic fluctuations, genetic drift) or when the question concerns frequencies. Even then, one usually needs both: a structured universe of states and transformations, and probability measures on it (a stochastic process is exactly such a combination).
 
@@ -254,13 +254,13 @@ So natural language's two great figures have mathematical counterparts in the mo
 
 **Claude:**
 
-In the model, the universe $\mathcal{U}$ is the structure to be learned, and the learner $\mathcal{L}$ holds an internal model that tries to reconstruct part of it. Their relationship, the edge $(\mathcal{L},\mathcal{U})$, has several aspects.
+In the model, the universe $`\mathcal{U}`$ is the structure to be learned, and the learner $`\mathcal{L}`$ holds an internal model that tries to reconstruct part of it. Their relationship, the edge $`(\mathcal{L},\mathcal{U})`$, has several aspects.
 
-1. **Access through experiments and observations.** The learner never sees $\mathcal{U}$ directly. They probe it: apply a transformation and observe the result, take a measurement, compute an example. Each probe reveals a small piece of the structure.
-2. **Reconstruction.** The learner builds an internal structure $M$, a model, and a correspondence between $M$ and the observed parts of $\mathcal{U}$. Ideally this correspondence preserves composition: if the learner predicts the result of doing $f$ then $g$, it should match what the universe does. In categorical terms, the learner seeks a functor (or a representation) from $\mathcal{U}$, or a fragment of it, into $M$.
+1. **Access through experiments and observations.** The learner never sees $`\mathcal{U}`$ directly. They probe it: apply a transformation and observe the result, take a measurement, compute an example. Each probe reveals a small piece of the structure.
+2. **Reconstruction.** The learner builds an internal structure $`M`$, a model, and a correspondence between $`M`$ and the observed parts of $`\mathcal{U}`$. Ideally this correspondence preserves composition: if the learner predicts the result of doing $`f`$ then $`g`$, it should match what the universe does. In categorical terms, the learner seeks a functor (or a representation) from $`\mathcal{U}`$, or a fragment of it, into $`M`$.
 3. **Partiality.** The reconstruction is always partial: the learner models a sub-structure relevant to their questions. Two learners can reconstruct different fragments.
 4. **Non-uniqueness.** The same observations are compatible with different internal structures, as we saw with Ptolemy and Newton. The learner chooses among them by further experiments, simplicity and generality.
-5. **Feedback loop.** Predictions that fail lead to revision of $M$. That's the learning dynamics.
+5. **Feedback loop.** Predictions that fail lead to revision of $`M`$. That's the learning dynamics.
 6. **Influence of the learner's priors.** What the learner already has (concepts, intuitions, tools from the discourse) determines which structures they can even consider.
 
 So the learner and the universe aren't symmetric: the universe constrains, the learner constructs. Learning is the construction of an internal structure that mirrors the universe's structure, through limited and indirect access, well enough to predict and act.
@@ -275,7 +275,7 @@ So the learner and the universe aren't symmetric: the universe constrains, the l
 Yes, the resemblance is real, and it's worth spelling out where it holds and where your model departs from Kant.
 
 **Where it's similar**
-- Kant distinguished *things in themselves* (noumena), which we can't know directly, from *appearances* (phenomena), which are shaped by our faculties. In your model, the universe $\mathcal{U}$ is never accessed directly; the learner knows it only through experiments and observations filtered by their own structure.
+- Kant distinguished *things in themselves* (noumena), which we can't know directly, from *appearances* (phenomena), which are shaped by our faculties. In your model, the universe $`\mathcal{U}`$ is never accessed directly; the learner knows it only through experiments and observations filtered by their own structure.
 - Kant argued that the mind contributes structure to experience: space and time as forms of intuition, and categories of understanding (causality, unity, plurality and others) that organize perceptions into knowledge. In your model, the learner's priors, concepts and tools shape which reconstructions are possible.
 - For Kant, knowledge requires both: "Thoughts without content are empty, intuitions without concepts are blind." In the simplex model, learning requires both the universe (content) and the learner's structure (concepts), joined along the edge.
 

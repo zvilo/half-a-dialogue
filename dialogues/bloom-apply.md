@@ -15,12 +15,12 @@ In the revised Bloom's taxonomy (Anderson and Krathwohl), **understanding** mean
 
 **The key differences**
 - **Direction.** Understanding is mostly receptive and explanatory: the learner can say what something means. Applying is productive: the learner uses it to get a result.
-- **Evidence.** Understanding is shown by explanations ("why does the chain rule have that form?"); applying is shown by performance ("compute the derivative of $\sin(x^2)$").
+- **Evidence.** Understanding is shown by explanations ("why does the chain rule have that form?"); applying is shown by performance ("compute the derivative of $`\sin(x^2)`$").
 - **Possible dissociation.** One can apply without understanding (running a procedure mechanically, as students often do with algorithms they memorized) and understand without being able to apply (explaining an idea but making errors in execution).
 
 **An example.** A student who understands the Pythagorean theorem can explain what it says and why it's true, perhaps with a dissection proof. A student who applies it can compute the distance between two points in the plane, or recognize that a ladder problem is a right-triangle problem. The second step, *recognizing* when to apply, is where much difficulty lies: it requires mapping a new situation onto the known structure.
 
-**In the simplex model,** understanding is a change in the learner's reconstruction $\widehat{\mathcal{U}}_L$; applying is using that reconstruction to act on a new case, along the edge $(\mathcal{L},\mathcal{U})$ (solving a real problem) or $(\mathcal{L},\mathcal{D})$ (solving an exercise). Application tests whether the reconstruction works outside the examples it was built from.
+**In the simplex model,** understanding is a change in the learner's reconstruction $`\widehat{\mathcal{U}}_L`$; applying is using that reconstruction to act on a new case, along the edge $`(\mathcal{L},\mathcal{U})`$ (solving a real problem) or $`(\mathcal{L},\mathcal{D})`$ (solving an exercise). Application tests whether the reconstruction works outside the examples it was built from.
 
 ![A six-level pyramid with the level "apply" highlighted in orange and a note beside it.](fig/bloom-apply-p01-1.svg)
 
@@ -35,7 +35,7 @@ In the revised Bloom's taxonomy (Anderson and Krathwohl), **understanding** mean
 
 They're two of the main ways, but I'd put it a bit differently: deduction is the core of applying, and induction is closer to understanding.
 
-**Deduction and applying.** Applying usually means taking a general rule and using it on a particular case: from "for all right triangles, $a^2+b^2=c^2$" to "this triangle, with legs 3 and 4, has hypotenuse 5". That's deduction, reasoning from general to particular. Executing an algorithm is also deductive: each step follows from the rules.
+**Deduction and applying.** Applying usually means taking a general rule and using it on a particular case: from "for all right triangles, $`a^2+b^2=c^2`$" to "this triangle, with legs 3 and 4, has hypotenuse 5". That's deduction, reasoning from general to particular. Executing an algorithm is also deductive: each step follows from the rules.
 
 **Induction and understanding.** Induction (empirical generalization) goes the other way: from particular cases to a general rule. A learner who sees many examples and extracts the pattern is *constructing understanding*, not applying. So induction belongs more naturally to the understanding stage, or to creation when the pattern is new.
 

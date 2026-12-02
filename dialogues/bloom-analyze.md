@@ -9,17 +9,17 @@
 
 **Zvi:** Analyzing can be separated into two kinds:
 
--  Comparing the sensing  @@M0@@ with the narrative @@M1@@.
+-  Comparing the sensing  $`\mathit{Sen}_{L}`$ with the narrative $`\mathit{Nar}_{L}`$.
 
--  Comparing two narratives @@M2@@.
+-  Comparing two narratives $`\mathit{Nar}_{L},\mathit{Nar}'_{L}`$.
 
 **Claude:**
 
 That's a clean division, and it corresponds to two classic activities: testing a story against evidence, and comparing stories with each other.
 
-**1. Comparing $\mathit{Sen}_L$ with $\mathit{Nar}_L$: narrative versus evidence.** The learner checks whether their narrative is consistent with what they sense. This is what a scientist does when comparing a theory's predictions with data, what a detective does with a suspect's account and the physical evidence, and what a historian does with a chronicle and archaeological findings. Analysis here means locating where the narrative and the signals agree and where they don't.
+**1. Comparing $`\mathit{Sen}_L`$ with $`\mathit{Nar}_L`$: narrative versus evidence.** The learner checks whether their narrative is consistent with what they sense. This is what a scientist does when comparing a theory's predictions with data, what a detective does with a suspect's account and the physical evidence, and what a historian does with a chronicle and archaeological findings. Analysis here means locating where the narrative and the signals agree and where they don't.
 
-**2. Comparing $\mathit{Nar}_L$ with $\mathit{Nar}'_L$: narrative versus narrative.** The learner compares two accounts: two theories, two proofs, two historical interpretations, or their own narrative and someone else's (including an LLM's). Analysis here means finding shared structure, points of conflict and differences in assumptions.
+**2. Comparing $`\mathit{Nar}_L`$ with $`\mathit{Nar}'_L`$: narrative versus narrative.** The learner compares two accounts: two theories, two proofs, two historical interpretations, or their own narrative and someone else's (including an LLM's). Analysis here means finding shared structure, points of conflict and differences in assumptions.
 
 **What each requires**
 - The first requires a *translation* between modalities: from distributed sensory signals to the sequential language of the narrative. Errors often arise in this translation itself.
@@ -34,7 +34,7 @@ That's a clean division, and it corresponds to two classic activities: testing a
 
 ## Prompt 2
 
-**Zvi:** When we compare the sensing  @@M0@@ with the narrative @@M1@@, the major problem is to reconstruct the order of events since sensing is a distributed phenomenon, while narrative is sequential.
+**Zvi:** When we compare the sensing  $`\mathit{Sen}_{L}`$ with the narrative $`\mathit{Nar}_{L}`$, the major problem is to reconstruct the order of events since sensing is a distributed phenomenon, while narrative is sequential.
 
 **Claude:**
 
@@ -56,7 +56,7 @@ In mathematical terms: sensing gives a partially ordered set of events, a narrat
 
 ## Prompt 3
 
-**Zvi:** When comparing two narratives @@M0@@, the main issue is finding the common thread between the narratives, the conflict between them, and judging which narrative is simpler and more aesthetic.
+**Zvi:** When comparing two narratives $`\mathit{Nar}_{L},\mathit{Nar}'_{L}`$, the main issue is finding the common thread between the narratives, the conflict between them, and judging which narrative is simpler and more aesthetic.
 
 **Claude:**
 

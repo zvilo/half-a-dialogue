@@ -9,7 +9,7 @@
 
 **Zvi:** How is recursion implemented in functional programming languages like Lisp or Haskell?
 
-(Show code examples and relate them to the @@M0@@-calculus.)
+(Show code examples and relate them to the $`\lambda`$-calculus.)
 
 **Claude:**
 
@@ -47,20 +47,20 @@ mySum = foldr (+) 0
 
 **How recursion works underneath.** In a typical implementation, each call pushes a frame on a call stack; the base case returns, and frames are popped as results combine. Functional compilers optimize tail calls into jumps, so tail-recursive functions run in constant stack space.
 
-**Relation to the $\lambda$-calculus.** In the pure $\lambda$-calculus, functions are anonymous, so a function can't refer to itself by name. Recursion is obtained through a **fixed-point combinator**, such as Curry's
-$$
+**Relation to the $`\lambda`$-calculus.** In the pure $`\lambda`$-calculus, functions are anonymous, so a function can't refer to itself by name. Recursion is obtained through a **fixed-point combinator**, such as Curry's
+```math
 Y=\lambda f.\,(\lambda x.\,f\,(x\,x))\,(\lambda x.\,f\,(x\,x)),
-$$
-which satisfies $Y\,F=F\,(Y\,F)$. To define factorial, write the non-recursive "step"
-$$
+```
+which satisfies $`Y\,F=F\,(Y\,F)`$. To define factorial, write the non-recursive "step"
+```math
 F=\lambda f.\,\lambda n.\ \mathtt{if}\ n=0\ \mathtt{then}\ 1\ \mathtt{else}\ n\cdot f(n-1),
-$$
-and set $\mathtt{fact}=Y\,F$. Then $\mathtt{fact}$ is a fixed point of $F$: it's the function that, when plugged into the step, gives itself back. In Haskell, the same idea is the library function `fix`:
+```
+and set $`\mathtt{fact}=Y\,F`$. Then $`\mathtt{fact}`$ is a fixed point of $`F`$: it's the function that, when plugged into the step, gives itself back. In Haskell, the same idea is the library function `fix`:
 ```haskell
 import Data.Function (fix)
 factorial = fix (\f n -> if n == 0 then 1 else n * f (n - 1))
 ```
-So named recursion in Lisp and Haskell is syntactic convenience over the fixed-point construction of the $\lambda$-calculus (in typed languages, `fix` or recursive definitions are built in, since $Y$ itself doesn't type-check in simply typed $\lambda$-calculus).
+So named recursion in Lisp and Haskell is syntactic convenience over the fixed-point construction of the $`\lambda`$-calculus (in typed languages, `fix` or recursive definitions are built in, since $`Y`$ itself doesn't type-check in simply typed $`\lambda`$-calculus).
 
 
 ## Prompt 2
@@ -202,7 +202,7 @@ def mergesort(a):
     m = len(a) // 2
     return merge(mergesort(a[:m]), mergesort(a[m:]))
 ```
-Its running time satisfies $T(n)=2T(n/2)+\Theta(n)$, so $T(n)=\Theta(n\log n)$ by the master theorem. It's stable and has guaranteed worst-case performance, at the cost of $\Theta(n)$ extra space.
+Its running time satisfies $`T(n)=2T(n/2)+\Theta(n)`$, so $`T(n)=\Theta(n\log n)`$ by the master theorem. It's stable and has guaranteed worst-case performance, at the cost of $`\Theta(n)`$ extra space.
 
 **Quicksort.** Choose a pivot, partition into smaller and larger elements, sort each part recursively.
 ```python
@@ -212,7 +212,7 @@ def quicksort(a):
     return (quicksort([x for x in a if x < p]) + [x for x in a if x == p]
             + quicksort([x for x in a if x > p]))
 ```
-With balanced partitions, $T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)$; in the worst case (always the smallest or largest pivot), $T(n)=T(n-1)+\Theta(n)=\Theta(n^2)$. With a random pivot, the expected time is $\Theta(n\log n)$. In practice it's usually the fastest comparison sort, working in place.
+With balanced partitions, $`T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)`$; in the worst case (always the smallest or largest pivot), $`T(n)=T(n-1)+\Theta(n)=\Theta(n^2)`$. With a random pivot, the expected time is $`\Theta(n\log n)`$. In practice it's usually the fastest comparison sort, working in place.
 
 **Backtracking.** Build a solution step by step, recursing on each choice and undoing it when it leads to a dead end. The eight queens problem:
 ```python
@@ -239,28 +239,28 @@ The recursion explores a search tree; pruning (rejecting invalid partial solutio
 
 **Claude:**
 
-The Fibonacci numbers, $F_0=0$, $F_1=1$, $F_{n}=F_{n-1}+F_{n-2}$, have the closed form (Binet's formula)
-$$
+The Fibonacci numbers, $`F_0=0`$, $`F_1=1`$, $`F_{n}=F_{n-1}+F_{n-2}`$, have the closed form (Binet's formula)
+```math
 F_n=\frac{\varphi^n-\psi^n}{\sqrt5},\qquad \varphi=\frac{1+\sqrt5}{2},\quad \psi=\frac{1-\sqrt5}{2}.
-$$
+```
 
-**Derivation.** Try solutions of the form $F_n=r^n$. Substituting into the recurrence gives $r^2=r+1$, the characteristic equation, with roots $\varphi$ and $\psi$. The general solution of the recurrence is $F_n=A\varphi^n+B\psi^n$. The initial conditions give
-$$
+**Derivation.** Try solutions of the form $`F_n=r^n`$. Substituting into the recurrence gives $`r^2=r+1`$, the characteristic equation, with roots $`\varphi`$ and $`\psi`$. The general solution of the recurrence is $`F_n=A\varphi^n+B\psi^n`$. The initial conditions give
+```math
 A+B=0,\qquad A\varphi+B\psi=1,
-$$
-so $A=\frac{1}{\varphi-\psi}=\frac{1}{\sqrt5}$ and $B=-\frac1{\sqrt5}$.
+```
+so $`A=\frac{1}{\varphi-\psi}=\frac{1}{\sqrt5}`$ and $`B=-\frac1{\sqrt5}`$.
 
-**Check:** $F_2=\frac{\varphi^2-\psi^2}{\sqrt5}=\frac{(\varphi-\psi)(\varphi+\psi)}{\sqrt5}=\frac{\sqrt5\cdot1}{\sqrt5}=1$. ✓
+**Check:** $`F_2=\frac{\varphi^2-\psi^2}{\sqrt5}=\frac{(\varphi-\psi)(\varphi+\psi)}{\sqrt5}=\frac{\sqrt5\cdot1}{\sqrt5}=1`$. ✓
 
 **Consequences**
-- Since $|\psi|<1$, $\psi^n\to0$, so $F_n$ is the integer nearest to $\frac{\varphi^n}{\sqrt5}$.
-- $\frac{F_{n+1}}{F_n}\to\varphi\approx1.618$, the golden ratio.
+- Since $`|\psi|<1`$, $`\psi^n\to0`$, so $`F_n`$ is the integer nearest to $`\frac{\varphi^n}{\sqrt5}`$.
+- $`\frac{F_{n+1}}{F_n}\to\varphi\approx1.618`$, the golden ratio.
 
 **Matrix form.**
-$$
+```math
 \begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}^n,
-$$
-and the eigenvalues of the matrix are $\varphi$ and $\psi$, which is another route to Binet's formula. The matrix form also gives an $O(\log n)$ algorithm by repeated squaring, which uses exact integer arithmetic and avoids the precision problems of computing with $\sqrt5$.
+```
+and the eigenvalues of the matrix are $`\varphi`$ and $`\psi`$, which is another route to Binet's formula. The matrix form also gives an $`O(\log n)`$ algorithm by repeated squaring, which uses exact integer arithmetic and avoids the precision problems of computing with $`\sqrt5`$.
 
 ![Left: a binary tree of calls F5, F4, F3 and so on. Right: exponential growth of naive calls versus a straight line for the memoised version.](fig/recursion-recursion-programming-languages-algorithms-p05-1.svg)
 
@@ -275,13 +275,13 @@ and the eigenvalues of the matrix are $\varphi$ and $\psi$, which is another rou
 
 For **linear recurrences with constant coefficients**, there's a complete algorithm. For general recurrences, no algorithm can exist, so the scope matters. Here's the algorithm for the linear case:
 
-**Input:** a recurrence $a_n=c_1a_{n-1}+c_2a_{n-2}+\cdots+c_ka_{n-k}$ and initial values $a_0,\dots,a_{k-1}$.
+**Input:** a recurrence $`a_n=c_1a_{n-1}+c_2a_{n-2}+\cdots+c_ka_{n-k}`$ and initial values $`a_0,\dots,a_{k-1}`$.
 
 **Algorithm**
-1. Form the characteristic polynomial $p(r)=r^k-c_1r^{k-1}-\cdots-c_k$.
-2. Find its roots $r_1,\dots,r_s$ with multiplicities $m_1,\dots,m_s$.
-3. The general solution is $a_n=\sum_{j=1}^{s}P_j(n)\,r_j^n$, where $P_j$ is a polynomial of degree less than $m_j$ with unknown coefficients.
-4. Solve the linear system given by the $k$ initial values for the unknown coefficients.
+1. Form the characteristic polynomial $`p(r)=r^k-c_1r^{k-1}-\cdots-c_k`$.
+2. Find its roots $`r_1,\dots,r_s`$ with multiplicities $`m_1,\dots,m_s`$.
+3. The general solution is $`a_n=\sum_{j=1}^{s}P_j(n)\,r_j^n`$, where $`P_j`$ is a polynomial of degree less than $`m_j`$ with unknown coefficients.
+4. Solve the linear system given by the $`k`$ initial values for the unknown coefficients.
 5. Output the formula.
 
 **Python with SymPy**
@@ -315,7 +315,7 @@ SymPy also has `rsolve`, which does this and handles some non-homogeneous terms.
 - *Non-homogeneous terms* (polynomial or exponential right-hand sides): add a particular solution, found by undetermined coefficients or generating functions.
 - *Recurrences with polynomial coefficients* (holonomic sequences): there are algorithms (Petkovšek's Hyper, 1992) that find all closed-form solutions of hypergeometric type, if they exist.
 
-**Limits.** For nonlinear recurrences there's no general algorithm, and often no closed form at all. The logistic map $x_{n+1}=rx_n(1-x_n)$ has closed forms only for special values of $r$ (for example $r=4$), and in general shows chaos. The Collatz recursion is a simple nonlinear recursion whose long-term behavior is unknown. And by a Turing-machine encoding, determining whether a general recursive definition even terminates is undecidable.
+**Limits.** For nonlinear recurrences there's no general algorithm, and often no closed form at all. The logistic map $`x_{n+1}=rx_n(1-x_n)`$ has closed forms only for special values of $`r`$ (for example $`r=4`$), and in general shows chaos. The Collatz recursion is a simple nonlinear recursion whose long-term behavior is unknown. And by a Turing-machine encoding, determining whether a general recursive definition even terminates is undecidable.
 
 
 ## Prompt 7

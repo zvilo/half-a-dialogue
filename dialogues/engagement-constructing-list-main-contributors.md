@@ -16,7 +16,7 @@ Here's a list of people who shaped graph algorithms, roughly in chronological or
 **Foundations of graph theory**
 - **Leonhard Euler** (1736): the Königsberg bridges problem, the first theorem of graph theory, and the criterion for Eulerian paths.
 - **Gustav Kirchhoff** (1847): spanning trees in electrical networks, and the matrix-tree theorem.
-- **Arthur Cayley** (1857, 1889): enumeration of trees; Cayley's formula $n^{n-2}$ for labeled trees.
+- **Arthur Cayley** (1857, 1889): enumeration of trees; Cayley's formula $`n^{n-2}`$ for labeled trees.
 - **William Rowan Hamilton** (1857): the Icosian game and Hamiltonian cycles.
 - **Dénes Kőnig** (1931, 1936): the first textbook of graph theory; Kőnig's theorem on bipartite matchings.
 - **Philip Hall** (1935): the marriage theorem.

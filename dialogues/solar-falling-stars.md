@@ -72,7 +72,7 @@ So falling stars end up as a very thin dust that coats the whole planet.
 
 **Meteorites are a tiny fraction.** Recoverable meteorites of 10 g or more add up to only of order **tonnes per year** worldwide (Bland et al. 1996). The occasional large body changes the long-run average, but rarely: a Tunguska-sized object (tens of metres, about 10⁵ t) arrives roughly once every few centuries to a millennium.
 
-A useful perspective: 40,000 t/yr over 4.5 billion years would add about $2\times10^{14}$ t, a layer only about 15 cm thick if spread over the whole Earth (at the current rate). The early Solar System, however, delivered far more.
+A useful perspective: 40,000 t/yr over 4.5 billion years would add about $`2\times10^{14}`$ t, a layer only about 15 cm thick if spread over the whole Earth (at the current rate). The early Solar System, however, delivered far more.
 
 ![Log-scale horizontal bars: about 40,000 t/yr of dust, 5,200 t/yr of micrometeorites at the ground, a few tonnes of meteorites.](fig/solar-falling-stars-p03-1.svg)
 
@@ -188,7 +188,7 @@ The logical pattern is worth noticing: a chemical anomaly → a quantitative clo
 
 **Claude:**
 
-All three, but in very unequal shares, and different materials go to different places. Take the Chicxulub impactor as the example: about 10 km across, at about 20 km/s, with kinetic energy of order $10^{23}$–$10^{24}$ J.
+All three, but in very unequal shares, and different materials go to different places. Take the Chicxulub impactor as the example: about 10 km across, at about 20 km/s, with kinetic energy of order $`10^{23}`$–$`10^{24}`$ J.
 
 **The impactor itself** is almost entirely **melted or vaporised** at contact. At such speeds the shock pressures exceed hundreds of gigapascals.
 - **A small fraction stays in the crater**, mixed into the melt sheet and breccia. Goderis et al. (2021) found an iridium-rich layer inside Chicxulub's peak-ring sequence.
@@ -247,21 +247,21 @@ So the giant-impact hypothesis is the consensus, but its details remain an activ
 
 Yes, as a first approximation, and it's the standard starting point.
 
-**The model.** Let $N(t)$ be the number of impacts producing craters of diameter $\ge D$ in time $t$. If impacts are independent and the rate $\lambda(D)$ is constant,
-$$
+**The model.** Let $`N(t)`$ be the number of impacts producing craters of diameter $`\ge D`$ in time $`t`$. If impacts are independent and the rate $`\lambda(D)`$ is constant,
+```math
 P(N(t)=k)=\frac{(\lambda t)^k}{k!}e^{-\lambda t},
-$$
-and the waiting time between impacts is exponential with mean $1/\lambda$.
+```
+and the waiting time between impacts is exponential with mean $`1/\lambda`$.
 
-**Estimating $\lambda$ for craters of 1 km or larger.**
-- Grieve and Shoemaker (1994) estimated the terrestrial rate for craters $\ge20$ km at about $5.5\times10^{-15}$ per km² per year (uncertain by a factor of about 2). Over the Earth's $5.1\times10^8$ km², that is one such crater every **~360,000 years**.
-- The cumulative size distribution scales roughly as $N(\ge D)\propto D^{-b}$ with $b\approx1.8$–$2$. Scaling from 20 km to 1 km multiplies the rate by $20^{1.8}\approx220$ to $20^2=400$.
+**Estimating $`\lambda`$ for craters of 1 km or larger.**
+- Grieve and Shoemaker (1994) estimated the terrestrial rate for craters $`\ge20`$ km at about $`5.5\times10^{-15}`$ per km² per year (uncertain by a factor of about 2). Over the Earth's $`5.1\times10^8`$ km², that is one such crater every **~360,000 years**.
+- The cumulative size distribution scales roughly as $`N(\ge D)\propto D^{-b}`$ with $`b\approx1.8`$–$`2`$. Scaling from 20 km to 1 km multiplies the rate by $`20^{1.8}\approx220`$ to $`20^2=400`$.
 - So **craters of 1 km or larger form once every ~900–1,600 years somewhere on the Earth**, and once every **~3,000–5,600 years on land**.
 - This is an order-of-magnitude result. A 1-km crater needs a stony impactor of about 50–100 m, or an iron of about 30–50 m. The atmosphere breaks up many of the stony ones, which lowers the 1-km rate somewhat, while the rate of Tunguska-like airbursts is higher (Brown et al. 2002). Meteor Crater, about 50,000 years old, is the youngest well-preserved example of this size.
 
-**Consequences of the Poisson model.** With $1/\lambda\approx1{,}600$ years:
-- the probability of at least one such impact in 100 years is $1-e^{-100/1600}\approx6\%$, and in 1,000 years about 46%;
-- the median waiting time is $\ln2/\lambda\approx1{,}100$ years, shorter than the mean, as always for an exponential distribution.
+**Consequences of the Poisson model.** With $`1/\lambda\approx1{,}600`$ years:
+- the probability of at least one such impact in 100 years is $`1-e^{-100/1600}\approx6\%`$, and in 1,000 years about 46%;
+- the median waiting time is $`\ln2/\lambda\approx1{,}100`$ years, shorter than the mean, as always for an exponential distribution.
 
 **Where the model fails.**
 1. **Overdispersion.** Asteroid break-ups create *showers*. The most famous is the break-up of the L-chondrite parent body 466 million years ago, which multiplied the meteorite flux for a few million years; fossil meteorites are found in Ordovician limestone in Sweden (Schmitz et al. 2001). A better model is a **Cox process** (doubly stochastic Poisson process) with a randomly varying rate.
@@ -297,11 +297,11 @@ The **index of dispersion** (variance/mean) is the simplest test. It is about 1 
 
 ## Prompt 11
 
-**Zvi:** Can you analyze the dialogue using the simplex model of learning @@M0@@?
+**Zvi:** Can you analyze the dialogue using the simplex model of learning $`(\mathcal{L},\mathcal{U},\mathcal{D})`$?
 
 **Claude:**
 
-**Universe $\mathcal U$.** The physical facts:
+**Universe $`\mathcal U`$.** The physical facts:
 - the size spectrum from dust to asteroids;
 - the influx (mostly dust, tens of thousands of tonnes a year);
 - terrestrial erasure processes;
@@ -310,14 +310,14 @@ The **index of dispersion** (variance/mean) is the simplest test. It is about 1 
 
 The firm results include the impact cause of the K–Pg boundary layer and the iron-poverty of the Moon. Real uncertainties remain: the exact influx (a factor of 10), the Deccan contribution, and the Moon's isotopic puzzle.
 
-**Discourse $\mathcal D$.** This dialogue sits on famous scientific narratives:
+**Discourse $`\mathcal D`$.** This dialogue sits on famous scientific narratives:
 - the Alvarez detective story;
 - the "Big Five" extinctions;
 - the giant-impact consensus.
 
 These narratives tend to be told as finished. The answers tried to mark where the discourse is overconfident: only one of the five extinctions has strong impact evidence, the influx is known only to a factor of several, and the Moon's isotopic similarity is still a crisis for the simplest version of the theory.
 
-**Learner $\mathcal L$.** The questions climbed a ladder:
+**Learner $`\mathcal L`$.** The questions climbed a ladder:
 - definitions (Q1);
 - processes (Q2–Q4);
 - biases (Q5), the conceptual pivot, where the learner asks why the *data* look the way they do rather than taking the map at face value;

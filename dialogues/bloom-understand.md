@@ -7,13 +7,13 @@
 
 ## Prompt 1
 
-**Zvi:** In the simplex model of learning, understanding is the ability to reduce the amount of stored information while maintaining the same potential global knowledge. It converts space to time. For example, if we forget that @@M0@@, we will have to compute @@M1@@ which will take a few seconds.
+**Zvi:** In the simplex model of learning, understanding is the ability to reduce the amount of stored information while maintaining the same potential global knowledge. It converts space to time. For example, if we forget that $`100+100=200`$, we will have to compute $`100+100=?`$ which will take a few seconds.
 
 **Claude:**
 
 That's an elegant definition, and it links understanding to compression and to a space–time trade-off from computer science.
 
-**Restating it.** Let $K$ be the learner's potential knowledge, all the facts they could produce on demand. Memorization stores many of them explicitly; understanding stores a generator (rules, structure) from which they can be computed. Understanding reduces stored information while keeping $K$ the same, at the cost of computation time.
+**Restating it.** Let $`K`$ be the learner's potential knowledge, all the facts they could produce on demand. Memorization stores many of them explicitly; understanding stores a generator (rules, structure) from which they can be computed. Understanding reduces stored information while keeping $`K`$ the same, at the cost of computation time.
 
 **The computer-science parallel.** This is the classic space–time trade-off. A lookup table of all sums up to 1000 takes about a million entries and answers instantly; the addition algorithm takes a few lines and answers in a few steps. Precomputed tables, caches and memoization move along this trade-off in either direction.
 
@@ -21,8 +21,8 @@ That's an elegant definition, and it links understanding to compression and to a
 
 **Refinements worth considering**
 1. **Not all compressions are understanding.** A zip file compresses a text without "understanding" it. Human understanding seems to require a compression that is also *usable*: the learner can apply it to new cases, explain it, and see why it works. Perhaps understanding is compression into a form that supports generalization and explanation.
-2. **The trade-off is tuned in practice.** Experts store a lot (they remember $100+100=200$ instantly) *and* have the generator. The expert's advantage is having both, and knowing when to compute and when to recall.
-3. **Understanding enlarges $K$.** Often understanding doesn't keep potential knowledge fixed but increases it: once you understand addition, you can compute sums you never saw. So the generator gives more than the table it replaces.
+2. **The trade-off is tuned in practice.** Experts store a lot (they remember $`100+100=200`$ instantly) *and* have the generator. The expert's advantage is having both, and knowing when to compute and when to recall.
+3. **Understanding enlarges $`K`$.** Often understanding doesn't keep potential knowledge fixed but increases it: once you understand addition, you can compute sums you never saw. So the generator gives more than the table it replaces.
 
 So I'd phrase it as: *understanding is replacing stored instances by a generator that reproduces them and extends to new ones, trading memory for computation.*
 
@@ -44,11 +44,11 @@ I'd place it at the top: **create**, which in the revised taxonomy of Anderson a
 **Why it's also understanding.** Einstein's creation was itself an act of understanding. He understood gravity in a new way, as curvature of spacetime. In the taxonomy, levels are cumulative: creating requires the lower levels, and in his case a new understanding was the product of the creation. So the categories aren't exclusive: creative understanding is understanding that no one had before.
 
 **What the simplex model adds.** Your observation about which vertices change gives a sharper criterion than Bloom's:
-- *Ordinary understanding:* the learner $\mathcal{L}$ changes; the discourse and the universe don't. The student who learns general relativity understands.
-- *Creation:* the discourse $\mathcal{D}$ changes too: a new narrative, a new theory, enters the shared knowledge. Einstein's 1915 papers changed physics.
+- *Ordinary understanding:* the learner $`\mathcal{L}`$ changes; the discourse and the universe don't. The student who learns general relativity understands.
+- *Creation:* the discourse $`\mathcal{D}`$ changes too: a new narrative, a new theory, enters the shared knowledge. Einstein's 1915 papers changed physics.
 - *Changing the universe "for humans":* the universe itself doesn't change, but the universe *as accessible to humans* does: new experiments become meaningful (gravitational lensing, gravitational waves), new technologies (GPS corrections) become possible.
 
-So creation, in your model, is a change that propagates from $\mathcal{L}$ to $\mathcal{D}$, and possibly to humanity's access to $\mathcal{U}$. Bloom's taxonomy classifies cognitive operations of an individual; it has no category for changing the shared discourse, which is exactly what discovery does.
+So creation, in your model, is a change that propagates from $`\mathcal{L}`$ to $`\mathcal{D}`$, and possibly to humanity's access to $`\mathcal{U}`$. Bloom's taxonomy classifies cognitive operations of an individual; it has no category for changing the shared discourse, which is exactly what discovery does.
 
 
 ## Prompt 3
@@ -84,7 +84,7 @@ Time enters understanding in several ways.
 
 **4. Understanding is tested over time.** Something understood persists and can be regenerated; something merely memorized fades. Delayed tests distinguish them.
 
-**5. Understanding often requires seeing processes in time.** Many concepts are inherently temporal: limits (what happens as $n\to\infty$), dynamics, algorithms (sequences of steps), narratives. Understanding them means being able to follow, in imagination, a process unfolding.
+**5. Understanding often requires seeing processes in time.** Many concepts are inherently temporal: limits (what happens as $`n\to\infty`$), dynamics, algorithms (sequences of steps), narratives. Understanding them means being able to follow, in imagination, a process unfolding.
 
 **6. Historical time.** Collective understanding develops over centuries. Learning the history of a concept, how and why it arose, often accelerates individual understanding, because it reveals the problems the concept was invented to solve.
 

@@ -27,7 +27,7 @@ Sensors are characterized by a few standard properties:
 - **Noise:** random fluctuations in the output.
 - **Selectivity:** how well it responds to the intended quantity and not to others.
 
-In the language of the simplex model, a sensor is part of the learner's interface on the edge $(\mathcal{L},\mathcal{U})$: it's the point where the universe is translated into the learner's internal signals.
+In the language of the simplex model, a sensor is part of the learner's interface on the edge $`(\mathcal{L},\mathcal{U})`$: it's the point where the universe is translated into the learner's internal signals.
 
 
 ## Prompt 2
@@ -44,7 +44,7 @@ Yes. Biological organisms are full of sensors, usually called receptors, and the
 - *Touch:* several mechanoreceptors (Meissner, Pacinian, Merkel, Ruffini) respond to different aspects of contact: light touch, vibration, pressure and stretch.
 - *Smell and taste:* chemoreceptors bind specific molecules.
 - *Proprioception:* muscle spindles and tendon organs report body position and force.
-- *Interoception:* sensors of internal state, such as blood pressure, CO$_2$ levels and temperature.
+- *Interoception:* sensors of internal state, such as blood pressure, CO$`_2`$ levels and temperature.
 
 **Beyond humans**
 Many animals have senses we lack: magnetoreception in birds and sea turtles, electroreception in sharks and platypuses, infrared sensing in pit vipers, ultraviolet vision in bees, echolocation in bats and dolphins.
@@ -63,7 +63,7 @@ Yes, and this is one of the most important properties of any sensor.
 
 **Response time and bandwidth.** Every sensor needs time to respond to a change. A thermometer immersed in hot water takes seconds to reach the new temperature; a photodiode responds in nanoseconds. A sensor's frequency response describes how well it follows signals of different frequencies: above some cutoff, fast changes are smoothed out.
 
-**Sampling.** Digital sensors sample at discrete times. The Nyquist–Shannon sampling theorem says that to reconstruct a signal of maximum frequency $f$, you must sample at more than $2f$; below that, fast changes masquerade as slow ones (aliasing). This is why wagon wheels in films can appear to spin backwards.
+**Sampling.** Digital sensors sample at discrete times. The Nyquist–Shannon sampling theorem says that to reconstruct a signal of maximum frequency $`f`$, you must sample at more than $`2f`$; below that, fast changes masquerade as slow ones (aliasing). This is why wagon wheels in films can appear to spin backwards.
 
 **Integration time.** Many sensors accumulate signal over a time window: a camera's exposure time, a Geiger counter's counting interval. Longer windows reduce noise but blur fast events, a basic trade-off between temporal resolution and sensitivity.
 
@@ -84,7 +84,7 @@ So each sensor has its own "clock", its own natural time window, and a multi-sen
 
 Right. Every sensor is a compromise, and there's no universal sensing device. The reasons are physical, not merely technical.
 
-**Light as the example.** The electromagnetic spectrum runs from radio waves (meters to kilometers) through microwaves, infrared, visible light, ultraviolet and X-rays to gamma rays (smaller than an atomic nucleus). Detecting radiation requires an interaction whose energy scale matches the photon's energy, $E=h\nu$:
+**Light as the example.** The electromagnetic spectrum runs from radio waves (meters to kilometers) through microwaves, infrared, visible light, ultraviolet and X-rays to gamma rays (smaller than an atomic nucleus). Detecting radiation requires an interaction whose energy scale matches the photon's energy, $`E=h\nu`$:
 - radio waves are detected with antennas, by inducing currents;
 - infrared, with bolometers (heating) or narrow-bandgap semiconductors;
 - visible light, with silicon photodiodes or the eye's photopigments;
@@ -111,14 +111,14 @@ A material that absorbs well at one energy is usually transparent or destructive
 Not all, but many do, and the reason is instructive.
 
 **Sensors with a resonance.** Any sensor that contains a mechanical or electrical system with mass and stiffness (or inductance and capacitance) behaves like an oscillator, and an oscillator has a natural frequency
-$$
+```math
 f_0=\frac{1}{2\pi}\sqrt{\frac{k}{m}}
-$$
+```
 for a mass–spring system. Accelerometers, microphones, seismometers and piezoelectric sensors all have resonances. Near the resonance, the response is amplified, sometimes enormously, which can be exploited (quartz crystal sensors, tuned antennas) or must be avoided (it distorts measurements). A microphone is usually designed so that its resonance lies above the audible band.
 
 **Biological resonance.** The cochlea is a beautiful example: the basilar membrane varies in stiffness along its length, so each position resonates at a different frequency. High frequencies peak near the base, low frequencies near the apex. Outer hair cells even amplify the motion actively, sharpening the tuning.
 
-**Sensors without a resonance in the usual sense.** A photodiode or a thermistor is better described as a first-order system: it has a characteristic *time constant* $\tau$ rather than a resonant frequency. Its response to a step change is an exponential approach, $1-e^{-t/\tau}$, with no oscillation and no peak in the frequency response. It acts as a low-pass filter with cutoff around $1/(2\pi\tau)$.
+**Sensors without a resonance in the usual sense.** A photodiode or a thermistor is better described as a first-order system: it has a characteristic *time constant* $`\tau`$ rather than a resonant frequency. Its response to a step change is an exponential approach, $`1-e^{-t/\tau}`$, with no oscillation and no peak in the frequency response. It acts as a low-pass filter with cutoff around $`1/(2\pi\tau)`$.
 
 So a better general statement is: **every sensor has a characteristic timescale**, either a time constant (first-order behavior) or a natural frequency with damping (second-order behavior), or a combination. Resonance is the special case of an underdamped second-order system.
 
@@ -304,4 +304,4 @@ In night dreams, the situation goes a step further than daydreaming: sensory inp
 
 **Memory and learning.** Sleep is important for learning. Slow-wave sleep is associated with consolidation of declarative memory, including replay of recent experiences, and REM sleep with emotional processing and possibly with integration of new knowledge with old. Whether dream *content* itself serves a function is debated.
 
-**In the terms of your model,** dreams are a state in which the edge $(\mathcal{L},\mathcal{U})$ is almost cut, and the learner runs an internal simulation using material from memory, with the internal judge mostly offline. Interestingly, that's a bit like an LLM generating text without grounding: fluent, associative and unchecked.
+**In the terms of your model,** dreams are a state in which the edge $`(\mathcal{L},\mathcal{U})`$ is almost cut, and the learner runs an internal simulation using material from memory, with the internal judge mostly offline. Interestingly, that's a bit like an LLM generating text without grounding: fluent, associative and unchecked.
