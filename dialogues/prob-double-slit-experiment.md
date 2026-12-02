@@ -23,7 +23,7 @@ The double-slit experiment is the cleanest demonstration that quantum objects be
 
 **Quantum description.** The state after the slits is a superposition $|\psi\rangle=\frac{1}{\sqrt2}(|1\rangle+|2\rangle)$, so the arrival probability is
 $$
-P(x)=\tfrac12|\psi_1(x)+\psi_2(x)|^2=\tfrac12|\psi_1|^2+\tfrac12|\psi_2|^2+\operatorname{Re}\big(\psi_1^*\psi_2\big).
+P(x)=\tfrac12|\psi_1(x)+\psi_2(x)|^2=\tfrac12|\psi_1|^2+\tfrac12|\psi_2|^2+\mathrm{Re}\big(\psi_1^*\psi_2\big).
 $$
 The last term is the interference term. Probability amplitudes add, not probabilities. If the paths become entangled with a detector, $|1\rangle|D_1\rangle+|2\rangle|D_2\rangle$ with $\langle D_1|D_2\rangle=0$, the cross term is multiplied by $\langle D_1|D_2\rangle$ and vanishes.
 

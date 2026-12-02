@@ -13,13 +13,13 @@
 
 The difference is that a triangle is a **closed walk** and $K_4$ isn't, so triangles are visible to traces of powers of $A$ (and hence to the eigenvalues), while $K_4$ is not.
 
-**Triangles.** $\#K_3=\frac16\operatorname{tr}(A^3)=\frac16\sum_i\lambda_i^3$. One matrix product gives it, so the cost is $O(n^\omega)$, with $\omega<2.372$. Alon, Yuster and Zwick extend this kind of trace argument to cycles of length up to 7, with correction terms for degenerate closed walks.
+**Triangles.** $\#K_3=\frac16\,\mathrm{tr}(A^3)=\frac16\sum_i\lambda_i^3$. One matrix product gives it, so the cost is $O(n^\omega)$, with $\omega<2.372$. Alon, Yuster and Zwick extend this kind of trace argument to cycles of length up to 7, with correction terms for degenerate closed walks.
 
 **$K_4$.** A $K_4$ has 6 edges and every vertex has degree 3; it's not a cycle, and no combination of closed-walk counts isolates it. The best algorithms reduce it to triangles in a bigger structure:
 - **Nešetřil–Poljak (1985):** to find $K_{3k}$, build a graph whose vertices are the $k$-cliques and look for triangles there. For $K_4$, split it as a vertex and a triangle, or as an edge and an edge: with rectangular matrix multiplication (Eisenbrand and Grandoni, 2004), $K_4$ can be detected and counted in $O(n^{\omega(1,2,1)})\approx O(n^{3.25})$, where $\omega(1,2,1)$ is the exponent for multiplying $n\times n^2$ by $n^2\times n$ matrices.
 - In sparse graphs with $m$ edges, $K_4$ takes $O(m^{(\omega+1)/2})$ (Kloks, Kratsch and Müller), versus $O(m^{2\omega/(\omega+1)})$ for triangles.
 
-**The conceptual reason.** $\hom(K_3,G)=\operatorname{tr}(A^3)$ is a contraction of a cycle of three matrices, which matrix multiplication handles. $\hom(K_4,G)$ is a contraction pattern with treewidth 3 (every index meets three others), and no single matrix product computes it. Fine-grained complexity treats this as a genuine gap: if $k$-clique could be solved much faster than $n^{\omega k/3}$, it would contradict the $k$-clique hypothesis.
+**The conceptual reason.** $\hom(K_3,G)=\mathrm{tr}(A^3)$ is a contraction of a cycle of three matrices, which matrix multiplication handles. $\hom(K_4,G)$ is a contraction pattern with treewidth 3 (every index meets three others), and no single matrix product computes it. Fine-grained complexity treats this as a genuine gap: if $k$-clique could be solved much faster than $n^{\omega k/3}$, it would contradict the $k$-clique hypothesis.
 
 And there's a sharper statement about eigenvalues specifically, which is your next question.
 
@@ -97,7 +97,7 @@ $$
 generalizes the graph Laplacian ($L_0=\partial_1\partial_1^T=D-A$). Its kernel is the homology $H_k$ (over $\mathbb{R}$), and its spectrum generalizes graph spectra. The up-part $\partial_{k+1}\partial_{k+1}^T$ is the "adjacency" between $k$-cells that share a $(k+1)$-coface.
 
 **What it gives you**
-- Counting through traces: $\operatorname{tr}\big((\partial_2\partial_2^T)^j\big)$ counts closed "face-walks" between edges through triangles, the analogue of closed walks.
+- Counting through traces: $\mathrm{tr}\big((\partial_2\partial_2^T)^j\big)$ counts closed "face-walks" between edges through triangles, the analogue of closed walks.
 - A matrix-tree theorem in each dimension (the simplicial version of Kirchhoff's theorem).
 - Holes of each dimension, via homology.
 
@@ -119,7 +119,7 @@ symmetric in $i,j,k$ (often normalized by $\frac12$ so that each face contribute
 **Eigenvalues: there's no single definition.** For a matrix, $Ax=\lambda x$. For a tensor, the natural map is $x\mapsto Tx^2$, with $(Tx^2)_i=\sum_{j,k}T_{ijk}x_jx_k$, which is quadratic, so we need to choose how to compare it with $x$:
 - **Z-eigenvalues** (Qi; Lim, 2005): $Tx^2=\lambda x$ with $\|x\|_2=1$. These are the critical values of the cubic form $T(x,x,x)$ on the unit sphere.
 - **H-eigenvalues** (Qi, 2005): $Tx^2=\lambda x^{[2]}$, where $x^{[2]}=(x_1^2,\dots,x_n^2)$. Both sides are homogeneous of degree 2, so this is a genuine homogeneous polynomial system.
-- **Cooper–Dutle spectrum (2012):** the eigenvalues in the H-sense over $\mathbb{C}$, with multiplicities defined via the **resultant**: the characteristic polynomial is $\phi(\lambda)=\operatorname{Res}\big(\lambda x^{[2]}-Tx^2\big)$, of degree $n\cdot2^{n-1}$. This gives a spectrum with multiplicities, like a matrix's.
+- **Cooper–Dutle spectrum (2012):** the eigenvalues in the H-sense over $\mathbb{C}$, with multiplicities defined via the **resultant**: the characteristic polynomial is $\phi(\lambda)=\mathrm{Res}\big(\lambda x^{[2]}-Tx^2\big)$, of degree $n\cdot2^{n-1}$. This gives a spectrum with multiplicities, like a matrix's.
 
 **What carries over:** a Perron–Frobenius theory for non-negative tensors (largest H-eigenvalue with a positive eigenvector), spectral bounds on chromatic number and independence number, and trace formulas that count sub-hypergraphs. **What doesn't:** there's no orthogonal diagonalization, the number of eigenvalues is exponential in $n$, and computing them is NP-hard in general (Hillar and Lim).
 
@@ -144,7 +144,7 @@ T_x=\sum_ix_iT_{i\cdot\cdot}
 $$
 is an ordinary symmetric matrix. For $x=e_i$, $T_{e_i}$ is the adjacency matrix of the **link of vertex $i$**: the graph whose edges $jk$ are the pairs with $ijk$ a face. Now ordinary spectral theory applies to each link, and "two vectors" means studying the family $\{T_x\}$, whose spectra vary with $x$.
 
-**Why this is useful.** Counting problems on 3-uniform hypergraphs often reduce to graph problems on links: for example, configurations of three faces around a vertex are triangles in a link graph, countable by $\operatorname{tr}(T_{e_i}^3)$. Also, the HOSVD (De Lathauwer, De Moor and Vandewalle) uses the matrix unfoldings of $T$, whose ordinary singular values are computable, as a practical substitute for tensor spectra.
+**Why this is useful.** Counting problems on 3-uniform hypergraphs often reduce to graph problems on links: for example, configurations of three faces around a vertex are triangles in a link graph, countable by $\mathrm{tr}(T_{e_i}^3)$. Also, the HOSVD (De Lathauwer, De Moor and Vandewalle) uses the matrix unfoldings of $T$, whose ordinary singular values are computable, as a practical substitute for tensor spectra.
 
 **The trade-off:** the joint problem in $(x,y,z)$ is still NP-hard in general, so the computational benefit comes from fixing one argument and working with matrices.
 
@@ -167,7 +167,7 @@ $$
 $$
 The inner sum counts (ordered) triangles $jkl$ in the link of $i$ that are themselves faces. So
 $$
-\#T_4=\frac14\sum_i\#\{\text{triangles of }\operatorname{link}(i)\text{ that are faces}\}.
+\#T_4=\frac14\sum_i\#\{\text{triangles of }\mathrm{link}(i)\text{ that are faces}\}.
 $$
 This is the 2-dimensional analogue of "a $K_4$ is a vertex plus a triangle in its neighborhood."
 
@@ -190,7 +190,7 @@ three faces around a common vertex $i$ (the vertex opposite the missing face). I
 
 **The analogy with graphs.** In a graph, a path of two edges $j-i-k$ (a "wedge") closes to a triangle iff the edge $jk$ is present. Here, three faces around $i$ close to a tetrahedron iff the face $jkl$ is present. In both cases the missing piece is determined by the others: it's the unique simplex that completes the boundary, since $\partial(\text{tetrahedron})=$ the sum of its four faces, and the boundary of the sum of three faces is the boundary of the fourth.
 
-**In link terms:** the three faces around $i$ form a triangle $jkl$ in $\operatorname{link}(i)$; completion asks whether that link triangle is also a face.
+**In link terms:** the three faces around $i$ form a triangle $jkl$ in $\mathrm{link}(i)$; completion asks whether that link triangle is also a face.
 
 
 ## Prompt 9
@@ -201,7 +201,7 @@ three faces around a common vertex $i$ (the vertex opposite the missing face). I
 
 **Counting open tetrahedra (three faces around a vertex)** reduces to counting triangles in the link graphs:
 $$
-\#\{\text{open configurations}\}=\sum_i\#K_3\big(\operatorname{link}(i)\big)=\frac16\sum_i\operatorname{tr}\big(T_{e_i}^3\big).
+\#\{\text{open configurations}\}=\sum_i\#K_3\big(\mathrm{link}(i)\big)=\frac16\sum_i\mathrm{tr}\big(T_{e_i}^3\big).
 $$
 Each configuration has a unique apex (the vertex shared by all three faces), so nothing is double counted. With matrix multiplication on each $n\times n$ link: $O(n\cdot n^\omega)=O(n^{\omega+1})\approx O(n^{3.37})$.
 

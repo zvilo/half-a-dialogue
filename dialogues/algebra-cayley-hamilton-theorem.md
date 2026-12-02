@@ -24,10 +24,10 @@ $$
 
 **Example.** For $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $p(\lambda)=\lambda^2-(a+d)\lambda+(ad-bc)$, and indeed
 $$
-A^2-(\operatorname{tr}A)A+(\det A)I=0 .
+A^2-(\mathrm{tr}\,A)A+(\det A)I=0 .
 $$
 
-**Why it's true (a sketch).** For diagonalizable $A=PDP^{-1}$, $p(A)=P\,p(D)\,P^{-1}$, and $p(D)$ is diagonal with entries $p(\lambda_i)=0$. Since diagonalizable matrices are dense (over $\mathbb{C}$), and $p(A)$ depends continuously on $A$, it holds for all matrices. A purely algebraic proof uses the adjugate: $(\lambda I-A)\operatorname{adj}(\lambda I-A)=p(\lambda)I$, and comparing coefficients of powers of $\lambda$ gives $p(A)=0$. (The tempting "proof" $p(A)=\det(AI-A)=\det0=0$ is wrong, because it substitutes a matrix into a determinant of matrices.)
+**Why it's true (a sketch).** For diagonalizable $A=PDP^{-1}$, $p(A)=P\,p(D)\,P^{-1}$, and $p(D)$ is diagonal with entries $p(\lambda_i)=0$. Since diagonalizable matrices are dense (over $\mathbb{C}$), and $p(A)$ depends continuously on $A$, it holds for all matrices. A purely algebraic proof uses the adjugate: $(\lambda I-A)\,\mathrm{adj}(\lambda I-A)=p(\lambda)I$, and comparing coefficients of powers of $\lambda$ gives $p(A)=0$. (The tempting "proof" $p(A)=\det(AI-A)=\det0=0$ is wrong, because it substitutes a matrix into a determinant of matrices.)
 
 **Consequences**
 - Every power $A^m$ with $m\ge n$ is a linear combination of $I,A,\dots,A^{n-1}$.
@@ -230,7 +230,7 @@ with $v_i\in\ker P(\lambda_i)$, and terms $t^me^{\lambda t}$ for repeated roots.
 | shift $V_n\mapsto V_{n+1}$ | derivative $x\mapsto\dot x$ |
 | $V_n=M^nV_0$ | $y(t)=e^{Mt}y(0)$ |
 | solutions $\lambda^nv$ | solutions $e^{\lambda t}v$ |
-| stability: $|\lambda_i|<1$ | stability: $\operatorname{Re}\lambda_i<0$ |
+| stability: $|\lambda_i|<1$ | stability: $\mathrm{Re}\,\lambda_i<0$ |
 | $z$-transform | Laplace transform |
 
 The example from mechanics is $M\ddot x+C\dot x+Kx=0$ (mass, damping, stiffness), with $P(\lambda)=\lambda^2M+\lambda C+K$, the quadratic eigenvalue problem.
@@ -332,7 +332,7 @@ The Bergman kernel on the diagonal gives the hyperbolic metric: the Bergman metr
 
 **3. "Hyperbolic" in dynamics.** A linear map $A$ is called hyperbolic if it has no eigenvalues on the unit circle. Then the space splits into stable and unstable subspaces, and $(I-A)^{-1}$ exists (since 1 isn't an eigenvalue). But for the series $\sum A^n$ to converge we need all eigenvalues inside the circle, which is the purely contracting case, a special hyperbolic case.
 
-**4. Hyperbolic matrices in $SL(2,\mathbb{R})$**, with $|\operatorname{tr}|>2$, correspond to hyperbolic isometries of the hyperbolic plane (translations along a geodesic).
+**4. Hyperbolic matrices in $SL(2,\mathbb{R})$**, with $|\mathrm{tr}|>2$, correspond to hyperbolic isometries of the hyperbolic plane (translations along a geodesic).
 
 So the strongest connection is the first: the geometric series kernel is the Szegő kernel of the disk, and its square, the Bergman kernel, defines the hyperbolic metric.
 

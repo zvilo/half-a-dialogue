@@ -16,7 +16,7 @@ $$
 P(X=1)=p,\qquad P(X=0)=1-p .
 $$
 - Mean: $\mathbb E[X]=p$.
-- Variance: $\operatorname{Var}(X)=p(1-p)$, largest at $p=\frac12$.
+- Variance: $\mathrm{Var}(X)=p(1-p)$, largest at $p=\frac12$.
 - Examples: a coin flip, whether a patient responds to a treatment, whether a bit is corrupted in transmission.
 
 It's named after Jacob Bernoulli, whose *Ars Conjectandi* (1713) proved the first law of large numbers for repeated such trials. Every random event $A$ defines a Bernoulli variable, its indicator $\mathbf 1_A$, with $p=P(A)$, which is why Bernoulli variables are the building blocks of probability.
@@ -35,8 +35,8 @@ $$
 The binomial coefficient counts which $k$ of the $n$ trials succeed, and $p^k(1-p)^{n-k}$ is the probability of each such pattern.
 
 **Consequences of the sum structure**
-- $\mathbb E[S_n]=np$ and $\operatorname{Var}(S_n)=np(1-p)$, by adding the means and (thanks to independence) the variances.
-- $\operatorname{Bin}(n,p)+\operatorname{Bin}(m,p)=\operatorname{Bin}(n+m,p)$ for independent variables.
+- $\mathbb E[S_n]=np$ and $\mathrm{Var}(S_n)=np(1-p)$, by adding the means and (thanks to independence) the variances.
+- $\mathrm{Bin}(n,p)+\mathrm{Bin}(m,p)=\mathrm{Bin}(n+m,p)$ for independent variables.
 - For large $n$, $S_n$ is approximately normal, $N\big(np,np(1-p)\big)$ (de Moivre–Laplace theorem, the first central limit theorem).
 
 So Bernoulli is the case $n=1$ of the binomial, and the binomial is the sum of Bernoullis.
@@ -56,7 +56,7 @@ $$
 $$
 *Sketch:* $\binom nkp^k\approx\frac{n^k}{k!}\frac{\lambda^k}{n^k}=\frac{\lambda^k}{k!}$ and $(1-\frac\lambda n)^{n-k}\to e^{-\lambda}$.
 
-**Properties.** Mean and variance both equal $\lambda$; independent Poissons add ($\operatorname{Poi}(\lambda)+\operatorname{Poi}(\mu)=\operatorname{Poi}(\lambda+\mu)$). The quality of the approximation is quantified by Le Cam's inequality: the total variation distance is at most $np^2$.
+**Properties.** Mean and variance both equal $\lambda$; independent Poissons add ($\mathrm{Poi}(\lambda)+\mathrm{Poi}(\mu)=\mathrm{Poi}(\lambda+\mu)$). The quality of the approximation is quantified by Le Cam's inequality: the total variation distance is at most $np^2$.
 
 **Interpretation: rare events.** The number of rare events in a large population, or in a fixed time window when events occur independently at a constant rate, is approximately Poisson. That makes it the counting distribution of the **Poisson process**, where waiting times between events are exponential.
 
@@ -331,11 +331,11 @@ In the LP picture this has a nice reading: tilting the distribution of $v$ towar
 
 **Claude:**
 
-Not directly, because linear programming needs an order ($v^\top x\le$ something), and the complex numbers aren't ordered. If you take a complex direction $v\in\mathbb{C}^d$ and maximize $\operatorname{Re}\langle v,x\rangle$, you just get a real LP in $\mathbb{R}^{2d}$.
+Not directly, because linear programming needs an order ($v^\top x\le$ something), and the complex numbers aren't ordered. If you take a complex direction $v\in\mathbb{C}^d$ and maximize $\mathrm{Re}\,\langle v,x\rangle$, you just get a real LP in $\mathbb{R}^{2d}$.
 
-**The natural "unitary" version is semidefinite programming.** Replace vectors by Hermitian matrices and the polytope by the set of **density matrices** $\{\rho\succeq0,\ \operatorname{Tr}\rho=1\}$ (the quantum analogue of the probability simplex). Take a random Hermitian objective $C=UDU^\dagger$ with $U$ Haar-random and solve
+**The natural "unitary" version is semidefinite programming.** Replace vectors by Hermitian matrices and the polytope by the set of **density matrices** $\{\rho\succeq0,\ \mathrm{Tr}\,\rho=1\}$ (the quantum analogue of the probability simplex). Take a random Hermitian objective $C=UDU^\dagger$ with $U$ Haar-random and solve
 $$
-\max_\rho\ \operatorname{Tr}(C\rho).
+\max_\rho\ \mathrm{Tr}(C\rho).
 $$
 The optimum is $\lambda_{\max}(C)$, attained at the pure state $\rho^*=|\psi\rangle\langle\psi|$ onto the top eigenvector.
 

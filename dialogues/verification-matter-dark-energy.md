@@ -122,9 +122,9 @@ So the force field is given by the zeta function, and the tidal (shear) field, w
 
 **Jacobi form.** For the square lattice, $g_3=0$ and the roots of $4t^3-g_2t$ are $e_1=\frac{\sqrt{g_2}}{2}$, $e_2=0$, $e_3=-\frac{\sqrt{g_2}}{2}$. Then
 $$
-\wp(z)=e_3+\frac{e_1-e_3}{\operatorname{sn}^2\!\big(\sqrt{e_1-e_3}\,z\mid m\big)},\qquad m=\frac{e_2-e_3}{e_1-e_3}=\frac12,
+\wp(z)=e_3+\frac{e_1-e_3}{\mathrm{sn}^2\!\big(\sqrt{e_1-e_3}\,z\mid m\big)},\qquad m=\frac{e_2-e_3}{e_1-e_3}=\frac12,
 $$
-the "lemniscatic" case. So the tidal field can be written entirely with $\operatorname{sn}$ at modulus $m=\frac12$.
+the "lemniscatic" case. So the tidal field can be written entirely with $\mathrm{sn}$ at modulus $m=\frac12$.
 
 **A physical remark.** The background term $-\frac{\pi\kappa}{2L^2}|z|^2$ is a repulsive quadratic potential. It's mathematically forced by periodicity, and it has the same form as the Newtonian limit of a cosmological constant, $\Phi_\Lambda=-\frac{\Lambda c^2}{6}r^2$. So in this lattice model, making the infinite universe of masses well defined requires a uniform repulsive term that looks like dark energy. That's an analogy, not a derivation, but it fits the theme of this section nicely.
 
@@ -375,11 +375,11 @@ with field $\partial_x\Phi-i\partial_y\Phi=\kappa\big(\zeta(z)-\frac{\pi}{L^2}\b
 
 **Jacobi form.** With $e_1=\frac{\sqrt{g_2}}{2}$, $e_2=0$, $e_3=-\frac{\sqrt{g_2}}{2}$, $\lambda=\sqrt{e_1-e_3}$, $u=\lambda z$ and $m=\frac12$:
 $$
-\wp(z)-e_3=\frac{\lambda^2}{\operatorname{sn}^2(u\mid m)},\quad
-\wp(z)-e_1=\frac{\lambda^2}{\operatorname{sc}^2(u\mid m)},\quad
-\wp(z)-e_2=\frac{\lambda^2\operatorname{dn}^2(u\mid m)}{\operatorname{sn}^2(u\mid m)},
+\wp(z)-e_3=\frac{\lambda^2}{\mathrm{sn}^2(u\mid m)},\quad
+\wp(z)-e_1=\frac{\lambda^2}{\mathrm{sc}^2(u\mid m)},\quad
+\wp(z)-e_2=\frac{\lambda^2\mathrm{dn}^2(u\mid m)}{\mathrm{sn}^2(u\mid m)},
 $$
-and $\frac{\wp-e_1}{\wp-e_2}=\operatorname{cd}^2(u\mid m)$. These give the tidal field, the second derivatives of $\Phi$, through Jacobi functions; the potential itself, being an integral of these, is most naturally expressed through $\sigma$ (or through theta functions).
+and $\frac{\wp-e_1}{\wp-e_2}=\mathrm{cd}^2(u\mid m)$. These give the tidal field, the second derivatives of $\Phi$, through Jacobi functions; the potential itself, being an integral of these, is most naturally expressed through $\sigma$ (or through theta functions).
 
 ```mathematica
 L = 4; kappa = 1;
@@ -418,4 +418,4 @@ DensityPlot[Phi[x, y], {x, 0.01, 2 L}, {y, 0.01, 2 L}, PlotPoints -> 60,
 2. The five consistency checks compare the Jacobi expressions with `WeierstrassP`; they should all vanish.
 3. The periodicity check confirms that the quadratic term cancels the quasi-periodicity of $\sigma$; if it doesn't vanish, the coefficient $\pi/(2L^2)$ or the half-period convention is off, and that's the first thing to fix.
 
-I haven't executed this code. The identities relating $\wp$ to $\operatorname{sn}$, $\operatorname{cn}$ and $\operatorname{dn}$ are standard (for example, in the NIST Digital Library of Mathematical Functions, Chapter 23), and the built-in checks are there so that any convention mismatch shows up immediately.
+I haven't executed this code. The identities relating $\wp$ to $\mathrm{sn}$, $\mathrm{cn}$ and $\mathrm{dn}$ are standard (for example, in the NIST Digital Library of Mathematical Functions, Chapter 23), and the built-in checks are there so that any convention mismatch shows up immediately.

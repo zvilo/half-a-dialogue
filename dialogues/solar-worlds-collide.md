@@ -118,7 +118,7 @@ $$
 > **The craters lie on an arc of the circle $\Pi\cap S^2$**, on the hemisphere facing the incoming fragments.
 
 - It is a **great circle** only if $\ell$ passes through the projection of the Earth's centre, that is, if the line of fragments is aimed at the centre.
-- Otherwise it is a small circle, at distance $\operatorname{dist}(0,\ell)$ from the centre.
+- Otherwise it is a small circle, at distance $\mathrm{dist}(0,\ell)$ from the centre.
 - Fragments with $|\mathbf b_i|\ge R$ miss.
 
 **Spacing.** Equally spaced fragments do *not* give equally spaced craters. Near the sub-radiant point (where the fragments hit head-on) the spacing on the ground equals the spacing of the $\mathbf b_i$. Towards the limb it is stretched by the factor $R/\sqrt{R^2-b^2}$, because the impacts become grazing. The orthographic projection, run backwards, describes exactly this distortion.

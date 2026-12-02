@@ -58,7 +58,7 @@ $L$ is **geometric**.
 |---|---|
 | $P(\text{server idle})$ | $1-\rho$ |
 | $\mathbb E[L]$ | $\dfrac{\rho}{1-\rho}$ |
-| $\operatorname{Var}(L)$ | $\dfrac{\rho}{(1-\rho)^2}$ |
+| $\mathrm{Var}(L)$ | $\dfrac{\rho}{(1-\rho)^2}$ |
 | $\mathbb E[L_q]$ | $\dfrac{\rho^2}{1-\rho}$ |
 | $\mathbb E[W]$ | $\dfrac{1}{\mu-\lambda}$ |
 | $\mathbb E[W_q]$ | $\dfrac{\rho}{\mu-\lambda}$ |
@@ -82,7 +82,7 @@ The domain matters. $M_L(s)$ is finite only for $s<-\ln\rho$, and the singularit
 
 **Moments from it.** Writing $K_L(s)=\ln M_L(s)=\ln(1-\rho)-\ln(1-\rho e^s)$:
 $$
-K_L'(0)=\frac{\rho}{1-\rho}=\mathbb E[L],\qquad K_L''(0)=\frac{\rho}{(1-\rho)^2}=\operatorname{Var}(L).
+K_L'(0)=\frac{\rho}{1-\rho}=\mathbb E[L],\qquad K_L''(0)=\frac{\rho}{(1-\rho)^2}=\mathrm{Var}(L).
 $$
 
 The probability generating function, the more common object for counts, is the same function with $z=e^s$:
@@ -174,7 +174,7 @@ $$
 - $k=1$: $\mathbb E[L]=\lambda\mathbb E[W]$. This is ordinary Little's law.
 - $k=2$: $\mathbb E[L^2]-\mathbb E[L]=\lambda^2\mathbb E[W^2]$. Equivalently, for the variance,
 $$
-\operatorname{Var}(L)=\lambda\,\mathbb E[W]+\lambda^2\operatorname{Var}(W).
+\mathrm{Var}(L)=\lambda\,\mathbb E[W]+\lambda^2\mathrm{Var}(W).
 $$
 This is the law of total variance for the Poisson mixture: Poisson noise plus the variability of $W$.
 - $k=3$: $\mathbb E[L^3]=\lambda\mathbb E[W]+3\lambda^2\mathbb E[W^2]+\lambda^3\mathbb E[W^3]$.
@@ -194,7 +194,7 @@ The criticism is fair, with one correction to the wording.
 
 **A correction first.** M/M/1 has light (exponential) tails, but it is *not* well concentrated in the sense of fluctuations being small compared with the mean. Its coefficient of variation is
 $$
-\frac{\sqrt{\operatorname{Var}L}}{\mathbb E L}=\frac{\sqrt{\rho}/(1-\rho)}{\rho/(1-\rho)}=\frac{1}{\sqrt\rho}\ \ge 1 ,
+\frac{\sqrt{\mathrm{Var}\,L}}{\mathbb E L}=\frac{\sqrt{\rho}/(1-\rho)}{\rho/(1-\rho)}=\frac{1}{\sqrt\rho}\ \ge 1 ,
 $$
 so the standard deviation is always at least the mean. What M/M/1 has is an **exponentially decaying tail**: $P(L\ge n)=\rho^n$ and $P(W>t)=e^{-(\mu-\lambda)t}$. All moments are finite, and very long delays are astronomically rare.
 

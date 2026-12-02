@@ -56,7 +56,7 @@ $$
 $$
 equal and opposite, as for two equal masses approaching each other symmetrically. As $t\to\frac14$, the speeds diverge: the roots hit each other infinitely fast, like a square-root singularity.
 
-**After the collision** ($t>\frac14$), $a_{1,2}=-\frac12\pm\frac{i}{2}\sqrt{4t-1}$, so the roots move apart along the vertical line $\operatorname{Re}z=-\frac12$, still with opposite velocities $\dot a_{1,2}=\pm\frac{i}{\sqrt{4t-1}}$. The momentum is still zero.
+**After the collision** ($t>\frac14$), $a_{1,2}=-\frac12\pm\frac{i}{2}\sqrt{4t-1}$, so the roots move apart along the vertical line $\mathrm{Re}\,z=-\frac12$, still with opposite velocities $\dot a_{1,2}=\pm\frac{i}{\sqrt{4t-1}}$. The momentum is still zero.
 
 **Why it's conserved.** The conservation law here comes from the structure of the family: the coefficient of $z$ is held fixed while only the constant term changes. Any family $z^n+c_1z^{n-1}+\cdots$ with $c_1$ constant conserves the sum of the roots, and that's the analogue of momentum conservation. If $c_1$ changed with $t$, the center of mass would move, which corresponds to an external force. So Vieta's formulas play the role of the conservation laws, and which coefficients are fixed decides which quantities are conserved.
 
@@ -75,7 +75,7 @@ Something new, I'd say: it's neither elastic nor plastic.
 
 **Not plastic.** In a plastic collision the bodies stick together. Here they meet at $t=\frac14$ (a double root) and immediately separate again.
 
-**Not elastic.** In an elastic head-on collision of equal masses in one dimension, the bodies exchange velocities and move back along the same line. Here they leave along a *perpendicular* line: the roots come in along the real axis and go out along the line $\operatorname{Re}z=-\frac12$. And kinetic energy, if defined as $\frac12m(|\dot a_1|^2+|\dot a_2|^2)=\frac{m}{|1-4t|}$, isn't conserved: it diverges at the collision and decreases afterwards.
+**Not elastic.** In an elastic head-on collision of equal masses in one dimension, the bodies exchange velocities and move back along the same line. Here they leave along a *perpendicular* line: the roots come in along the real axis and go out along the line $\mathrm{Re}\,z=-\frac12$. And kinetic energy, if defined as $\frac12m(|\dot a_1|^2+|\dot a_2|^2)=\frac{m}{|1-4t|}$, isn't conserved: it diverges at the collision and decreases afterwards.
 
 **What it is.** A 90° scattering: two bodies approach head-on along one direction and leave along the orthogonal direction. Remarkably, this happens in real physics: in the abelian Higgs model, two vortices colliding head-on scatter at right angles (studied by Ruback in 1988 and Samols in 1992), and two magnetic monopoles do the same (Atiyah and Hitchin). In those cases the reason is the same as here: the positions of the vortices are best described as the roots of a polynomial, and near a collision a double root splits as $\pm\sqrt{t-t_0}$, which rotates the direction by 90° as $t-t_0$ changes sign.
 
@@ -231,7 +231,7 @@ Here's an example of each, all with momentum (the center of mass) conserved and 
 3. **Orthogonal collision:** the roots of $z^2-(1-t)$, $a_{1,2}=\pm\sqrt{1-t}$, real for $t<1$ and purely imaginary for $t>1$. They come in along the real axis and leave along the imaginary axis. Center of mass at 0.
 4. **$\pi/3$ triple collision:** roots of $z^3-(1-t)$. Three bodies on rays at angles $0,\pm\frac{2\pi}{3}$ coming in, leaving along the rays rotated by $\frac\pi3$. Center of mass at 0. (Before the collision, the motion is radial along three rays, so "one-dimensional" per body.)
 5. **Annihilation (seen on the real line):** the same roots of $z^2-(1-t)$, considered only as *real* roots: two real roots for $t<1$, none for $t>1$. On the real line they annihilate; in $\mathbb{C}$, this is the orthogonal collision of item 3.
-6. **Passing through (KdV solitons):** two solitons $u=2\kappa^2\operatorname{sech}^2(\kappa(x-4\kappa^2t))$ of different speeds overlap and emerge unchanged, with only a phase shift. Momentum $\int u\,dx$ and energy $\int u^2\,dx$ are conserved exactly, along with infinitely many further integrals.
+6. **Passing through (KdV solitons):** two solitons $u=2\kappa^2\mathrm{sech}^2(\kappa(x-4\kappa^2t))$ of different speeds overlap and emerge unchanged, with only a phase shift. Momentum $\int u\,dx$ and energy $\int u^2\,dx$ are conserved exactly, along with infinitely many further integrals.
 7. **Avoided crossing:** eigenvalues of $\begin{pmatrix}t&\varepsilon\\\varepsilon&-t\end{pmatrix}$, namely $\pm\sqrt{t^2+\varepsilon^2}$. They approach to distance $2\varepsilon$ and repel without meeting. Their sum (trace) is 0 throughout.
 
 In examples 3–5 and 7, the "momentum" conservation is the fixed trace or fixed sum of roots, which comes from holding the subleading coefficient constant.
@@ -285,7 +285,7 @@ then $P$ is quasi-homogeneous with weights $(a,b)$. Taking $\lambda=e^{i\theta}$
 $$
 J=\langle\dot\gamma,X\rangle,\qquad X=(iax,\,iby),
 $$
-is conserved. Writing it out, $J=a\,\operatorname{Im}(\bar x\dot x)+b\,\operatorname{Im}(\bar y\dot y)$ (up to sign convention): the angular momentum of the two complex coordinates, weighted by $a$ and $b$.
+is conserved. Writing it out, $J=a\,\mathrm{Im}(\bar x\dot x)+b\,\mathrm{Im}(\bar y\dot y)$ (up to sign convention): the angular momentum of the two complex coordinates, weighted by $a$ and $b$.
 
 **Non-holomorphic polynomials** in $|x|^2$ and $|y|^2$, like the one you mention next, are invariant under *two* independent rotations, $x\mapsto e^{i\alpha}x$ and $y\mapsto e^{i\beta}y$, and have two angular momenta.
 
@@ -330,7 +330,7 @@ depends only on $|x|^2$ and $|y|^2$, so it has a large symmetry group, and its l
 
 **Conservation laws for geodesics.** Take geodesic motion on $S_t$ with the metric induced from $\mathbb{C}^2=\mathbb{R}^4$. Each continuous symmetry is an isometry, so by Noether's theorem there are two conserved angular momenta:
 $$
-J_x=\operatorname{Im}(\bar x\,\dot x),\qquad J_y=\operatorname{Im}(\bar y\,\dot y),
+J_x=\mathrm{Im}(\bar x\,\dot x),\qquad J_y=\mathrm{Im}(\bar y\,\dot y),
 $$
 together with the energy $E=\frac12(|\dot x|^2+|\dot y|^2)$. Since $S_t$ is three-dimensional and $E$, $J_x$, $J_y$ are three independent conserved quantities in involution, **the geodesic flow is completely integrable** (in the Liouville sense), like geodesics on a surface of revolution with Clairaut's relation.
 

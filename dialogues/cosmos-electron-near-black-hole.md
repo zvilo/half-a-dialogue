@@ -73,9 +73,9 @@ $$
 $$
 On Earth's surface the effect is about $7\times10^{-10}$, enough that GPS satellites (higher up, where clocks run faster) must correct about $+45\,\mu$s per day for it.
 
-**Effect on light.** Light emitted by a static source at $r$ with frequency $\nu_{\rm em}$ arrives at infinity with
+**Effect on light.** Light emitted by a static source at $r$ with frequency $\nu_{\mathrm{em}}$ arrives at infinity with
 $$
-\nu_\infty=\nu_{\rm em}\sqrt{1-\frac{r_s}{r}},\qquad 1+z=\frac{1}{\sqrt{1-r_s/r}} .
+\nu_\infty=\nu_{\mathrm{em}}\sqrt{1-\frac{r_s}{r}},\qquad 1+z=\frac{1}{\sqrt{1-r_s/r}} .
 $$
 - At $r=4r_s$: $1+z\approx1.15$.
 - At $r=1.01\,r_s$: $1+z\approx10$.
@@ -103,7 +103,7 @@ Lorentz contraction depends on *who* measures. Consider an electron (a small sph
 1. **In its own rest frame** (a freely falling local inertial frame), the sphere remains a sphere, apart from **tidal deformation**: stretched radially and squeezed sideways ("spaghettification"). For a small electron and a large black hole this is negligible at the horizon.
 2. **Measured by a local static observer** at radius $r$ (hovering with rockets), the electron passes at speed $v=c\sqrt{r_s/r}$, so $\gamma=(1-r_s/r)^{-1/2}$. Its **radial** dimension is contracted by
 $$
-\frac{L_{\rm radial}}{L_0}=\sqrt{1-\frac{r_s}{r}},
+\frac{L_{\mathrm{radial}}}{L_0}=\sqrt{1-\frac{r_s}{r}},
 $$
 while transverse dimensions are unchanged. Near the horizon, $\gamma\to\infty$, and static observers measure an ever-thinner pancake. Static observers can't exist at or inside $r_s$, though, so this limit is never reached.
 3. **Measured by an observer falling alongside** at a slightly different speed: only a small relative velocity, hence little contraction. There is no absolute shape, only shapes relative to frames.

@@ -76,7 +76,7 @@ Very differently, because dark matter can't lose energy by radiating.
 **Dark matter** (if it interacts only gravitationally) is collisionless. It can't radiate or cool, so it stays in an extended, roughly **spherical (or triaxial) halo**:
 - **Size:** about 10 times the radius of the visible disk. The Milky Way's halo extends to about 200–300 kpc.
 - **Profile:** simulations give the Navarro–Frenk–White profile, $\rho(r)\propto\big[(r/r_s)(1+r/r_s)^2\big]^{-1}$. It falls like $r^{-1}$ near the centre and like $r^{-3}$ far out. In between, it behaves like $r^{-2}$ (an isothermal sphere), which is what produces flat rotation curves.
-- **Mass:** about 85–95% of a galaxy's total mass, but spread so thinly that its *local* density is tiny. Near the Sun, $\rho_{\rm DM}\approx0.3$–$0.4$ GeV/cm³, about one proton mass per three cubic centimetres. That is roughly $10^{-2}\,M_\odot/\text{pc}^3$, compared with about $0.1\,M_\odot/\text{pc}^3$ for stars and gas in the disk.
+- **Mass:** about 85–95% of a galaxy's total mass, but spread so thinly that its *local* density is tiny. Near the Sun, $\rho_{\mathrm{DM}}\approx0.3$–$0.4$ GeV/cm³, about one proton mass per three cubic centimetres. That is roughly $10^{-2}\,M_\odot/\text{pc}^3$, compared with about $0.1\,M_\odot/\text{pc}^3$ for stars and gas in the disk.
 - **Substructure:** smaller subhalos orbit inside, some hosting dwarf galaxies.
 
 **Consequences:**
@@ -94,11 +94,11 @@ Very differently, because dark matter can't lose energy by radiating.
 
 An interesting thought experiment. Let me make it precise, because the answer comes out cleanly: we would infer **Newton's law plus a Hooke-type term**, whose sign and strength depend on $\alpha$.
 
-**Assumptions.** On the scale of interest, model dark matter and dark energy as uniform backgrounds with densities $\rho_{\rm DM}$ and $\rho_\Lambda$, and ratio $\alpha=\rho_{\rm DM}/\rho_\Lambda$. Dark energy has pressure $p=-\rho_\Lambda c^2$. In general relativity, the "active gravitational mass density" is $\rho+3p/c^2$. For dark energy it is $-2\rho_\Lambda$, which is *repulsive*.
+**Assumptions.** On the scale of interest, model dark matter and dark energy as uniform backgrounds with densities $\rho_{\mathrm{DM}}$ and $\rho_\Lambda$, and ratio $\alpha=\rho_{\mathrm{DM}}/\rho_\Lambda$. Dark energy has pressure $p=-\rho_\Lambda c^2$. In general relativity, the "active gravitational mass density" is $\rho+3p/c^2$. For dark energy it is $-2\rho_\Lambda$, which is *repulsive*.
 
 **Newtonian limit.** Around a body of (visible) mass $M$, the acceleration at distance $r$ is
 $$
-g(r)=-\frac{GM}{r^2}-\frac{4\pi G}{3}\rho_{\rm DM}\,r+\frac{8\pi G}{3}\rho_\Lambda\,r
+g(r)=-\frac{GM}{r^2}-\frac{4\pi G}{3}\rho_{\mathrm{DM}}\,r+\frac{8\pi G}{3}\rho_\Lambda\,r
 =-\frac{GM}{r^2}\ +\ \frac{4\pi G}{3}\rho_\Lambda\,(2-\alpha)\,r .
 $$
 So someone who knew only about $M$ would infer the law
@@ -111,9 +111,9 @@ $$
 
 **Cosmic value.** $\alpha\approx\Omega_c/\Omega_\Lambda\approx0.39<2$, so on the largest scales the net effect is repulsive. That is the accelerating expansion we observe.
 
-**Local value.** $\rho_{\rm DM}\approx7\times10^{-22}$ kg/m³, while $\rho_\Lambda\approx6\times10^{-27}$ kg/m³, so $\alpha_l\approx10^{5}\gg2$. The extra term is attractive, with $k\approx2\times10^{-31}$ s⁻². Compare the Sun's pull at 1 AU, $GM_\odot/r^3\approx4\times10^{-14}$ s⁻²: the correction is about $10^{-17}$ of Newtonian gravity. A Newton in our solar system would infer an exact inverse-square law, as Newton did.
+**Local value.** $\rho_{\mathrm{DM}}\approx7\times10^{-22}$ kg/m³, while $\rho_\Lambda\approx6\times10^{-27}$ kg/m³, so $\alpha_l\approx10^{5}\gg2$. The extra term is attractive, with $k\approx2\times10^{-31}$ s⁻². Compare the Sun's pull at 1 AU, $GM_\odot/r^3\approx4\times10^{-14}$ s⁻²: the correction is about $10^{-17}$ of Newtonian gravity. A Newton in our solar system would infer an exact inverse-square law, as Newton did.
 
-**At galactic scales**, the dark matter is not uniform but concentrated in halos with $\rho\propto r^{-2}$. That gives $M_{\rm DM}(<r)\propto r$, and an inferred law $g\approx-\frac{GM}{r^2}-\frac{v_\infty^2}{r}$: an extra $1/r$ force. That is precisely the flat-rotation-curve law that MOND tries to explain by modifying gravity itself.
+**At galactic scales**, the dark matter is not uniform but concentrated in halos with $\rho\propto r^{-2}$. That gives $M_{\mathrm{DM}}(<r)\propto r$, and an inferred law $g\approx-\frac{GM}{r^2}-\frac{v_\infty^2}{r}$: an extra $1/r$ force. That is precisely the flat-rotation-curve law that MOND tries to explain by modifying gravity itself.
 
 **The lesson.** The law we infer depends on the *ratio* of the hidden components *on the scale we observe*: inverse-square in the solar system, an extra $1/r$ in galaxies, an extra repulsive $+r$ term cosmologically. Without knowing about dark components, we would conclude that "gravity is scale-dependent".
 
@@ -191,9 +191,9 @@ $$
 $$
 
 **Geometry** is set by the total density:
-- $\Omega_{\rm total}>1$: closed, positively curved (a 3-sphere);
-- $\Omega_{\rm total}=1$: flat;
-- $\Omega_{\rm total}<1$: open, negatively curved (hyperbolic).
+- $\Omega_{\mathrm{total}}>1$: closed, positively curved (a 3-sphere);
+- $\Omega_{\mathrm{total}}=1$: flat;
+- $\Omega_{\mathrm{total}}<1$: open, negatively curved (hyperbolic).
 
 Observationally, $\Omega_k=0.001\pm0.002$ (Planck plus BAO): **flat** to within 0.2%. Inflation predicts exactly this.
 

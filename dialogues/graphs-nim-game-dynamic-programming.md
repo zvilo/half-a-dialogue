@@ -19,7 +19,7 @@
 
 **Example.** Heaps $3,4,5$: $011\oplus100\oplus101=010\ne0$, so the first player wins, e.g. by reducing 3 to $3\oplus2=1$, leaving $1,4,5$ with nim-sum 0.
 
-**Why it matters: Sprague–Grundy theory.** Every impartial game (both players have the same moves, last move wins) is equivalent to a single Nim heap of some size, its **Grundy value** $g(P)=\operatorname{mex}\{g(P'):P\to P'\}$ (mex = smallest non-negative integer not in the set). A sum of games has Grundy value equal to the XOR of the parts. So Nim is the universal model of impartial games, and computing Grundy values by dynamic programming over positions solves any such game.
+**Why it matters: Sprague–Grundy theory.** Every impartial game (both players have the same moves, last move wins) is equivalent to a single Nim heap of some size, its **Grundy value** $g(P)=\mathrm{mex}\{g(P'):P\to P'\}$ (mex = smallest non-negative integer not in the set). A sum of games has Grundy value equal to the XOR of the parts. So Nim is the universal model of impartial games, and computing Grundy values by dynamic programming over positions solves any such game.
 
 ![Two 16x16 heat maps of nim-sums with orange squares marking zeros: a diagonal on the left, a scattered symmetric pattern on the right.](fig/graphs-nim-game-dynamic-programming-p01-1.svg)
 

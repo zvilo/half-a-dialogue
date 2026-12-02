@@ -9,9 +9,9 @@ p(A)=A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I=0 .
 $$</p>
 <p><strong>Example.</strong> For $A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}$, $p(\lambda)=\lambda^2-(a+d)\lambda+(ad-bc)$, and indeed
 $$
-A^2-(\operatorname{tr}A)A+(\det A)I=0 .
+A^2-(\mathrm{tr}\,A)A+(\det A)I=0 .
 $$</p>
-<p><strong>Why it's true (a sketch).</strong> For diagonalizable $A=PDP^{-1}$, $p(A)=P\,p(D)\,P^{-1}$, and $p(D)$ is diagonal with entries $p(\lambda_i)=0$. Since diagonalizable matrices are dense (over $\mathbb{C}$), and $p(A)$ depends continuously on $A$, it holds for all matrices. A purely algebraic proof uses the adjugate: $(\lambda I-A)\operatorname{adj}(\lambda I-A)=p(\lambda)I$, and comparing coefficients of powers of $\lambda$ gives $p(A)=0$. (The tempting "proof" $p(A)=\det(AI-A)=\det0=0$ is wrong, because it substitutes a matrix into a determinant of matrices.)</p>
+<p><strong>Why it's true (a sketch).</strong> For diagonalizable $A=PDP^{-1}$, $p(A)=P\,p(D)\,P^{-1}$, and $p(D)$ is diagonal with entries $p(\lambda_i)=0$. Since diagonalizable matrices are dense (over $\mathbb{C}$), and $p(A)$ depends continuously on $A$, it holds for all matrices. A purely algebraic proof uses the adjugate: $(\lambda I-A)\,\mathrm{adj}(\lambda I-A)=p(\lambda)I$, and comparing coefficients of powers of $\lambda$ gives $p(A)=0$. (The tempting "proof" $p(A)=\det(AI-A)=\det0=0$ is wrong, because it substitutes a matrix into a determinant of matrices.)</p>
 <p><strong>Consequences</strong>
 - Every power $A^m$ with $m\ge n$ is a linear combination of $I,A,\dots,A^{n-1}$.
 - If $\det A\ne0$, then $A^{-1}=-\frac{1}{c_0}\big(A^{n-1}+c_{n-1}A^{n-2}+\cdots+c_1I\big)$.
@@ -153,7 +153,7 @@ with $v_i\in\ker P(\lambda_i)$, and terms $t^me^{\lambda t}$ for repeated roots.
 </tr>
 <tr>
 <td>stability: $|\lambda_i|&lt;1$</td>
-<td>stability: $\operatorname{Re}\lambda_i&lt;0$</td>
+<td>stability: $\mathrm{Re}\,\lambda_i&lt;0$</td>
 </tr>
 <tr>
 <td>$z$-transform</td>
@@ -214,7 +214,7 @@ related to hyperbolic geometry?</p></div></div><div class="claude"><div class="w
 <p>The Bergman kernel on the diagonal gives the hyperbolic metric: the Bergman metric $ds^2=\partial\bar\partial\log K(z,z)$ is, up to a constant factor, the Poincaré metric $\frac{4|dz|^2}{(1-|z|^2)^2}$, whose geodesics are the arcs orthogonal to the boundary circle. So $\frac{1}{1-z\bar w}$ and its square are directly tied to hyperbolic geometry of the disk. And your next suggestion, the kernel $\frac{1}{(1-A)^2}$, is the Bergman-type kernel.</p>
 <p><strong>2. Möbius transformations.</strong> The map $z\mapsto\frac1{1-z}$ is a Möbius transformation of order 3 ($z\mapsto\frac1{1-z}\mapsto1-\frac1z\mapsto z$), an elliptic element of $PSL(2,\mathbb{Z})$, the modular group, which acts by isometries on the hyperbolic plane.</p>
 <p><strong>3. "Hyperbolic" in dynamics.</strong> A linear map $A$ is called hyperbolic if it has no eigenvalues on the unit circle. Then the space splits into stable and unstable subspaces, and $(I-A)^{-1}$ exists (since 1 isn't an eigenvalue). But for the series $\sum A^n$ to converge we need all eigenvalues inside the circle, which is the purely contracting case, a special hyperbolic case.</p>
-<p><strong>4. Hyperbolic matrices in $SL(2,\mathbb{R})$</strong>, with $|\operatorname{tr}|&gt;2$, correspond to hyperbolic isometries of the hyperbolic plane (translations along a geodesic).</p>
+<p><strong>4. Hyperbolic matrices in $SL(2,\mathbb{R})$</strong>, with $|\mathrm{tr}|&gt;2$, correspond to hyperbolic isometries of the hyperbolic plane (translations along a geodesic).</p>
 <p>So the strongest connection is the first: the geometric series kernel is the Szegő kernel of the disk, and its square, the Bergman kernel, defines the hyperbolic metric.</p></div><details class="refs"><summary>References for prompt 12</summary><ol><li>Håkan Hedenmalm, Boris Korenblum, Kehe Zhu. “Theory of Bergman Spaces”. Springer. 2000.</li><li>Tristan Needham. “Visual Complex Analysis”. Oxford University Press. 1997.</li></ol></details></div></section><section class="turn" id="algebra-cayley-hamilton-theorem-p13"><div class="you"><span class="no">13</span><div class="who">Zvi</div><div class="ptext"><p>What does a hyperbolic differential equation look like?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>A hyperbolic differential equation is a partial differential equation whose solutions propagate along characteristics at finite speed, like waves. The model is the <strong>wave equation</strong>:
 $$
 \frac{\partial^2u}{\partial t^2}=c^2\Big(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}\Big).

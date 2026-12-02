@@ -38,14 +38,14 @@ meaning it's linear in each argument separately: $(\alpha A+\beta A')\times B=\a
 
 The universal-algebra view sees the standard matrix product as an instance of the most basic operation in algebra: composition of structure-preserving maps.
 
-**Endomorphisms.** For any algebraic structure $X$ (a vector space, a group, an abelian group, a module), an *endomorphism* is a structure-preserving map $X\to X$. The set $\operatorname{End}(X)$ is closed under composition, which is associative and has the identity map as unit. So $\operatorname{End}(X)$ is always a monoid.
+**Endomorphisms.** For any algebraic structure $X$ (a vector space, a group, an abelian group, a module), an *endomorphism* is a structure-preserving map $X\to X$. The set $\mathrm{End}(X)$ is closed under composition, which is associative and has the identity map as unit. So $\mathrm{End}(X)$ is always a monoid.
 
-**For abelian groups and vector spaces,** endomorphisms can also be added pointwise, $(f+g)(x)=f(x)+g(x)$, and composition distributes over addition. So $\operatorname{End}(V)$ is a **ring** (in fact an $F$-algebra for a vector space $V$). Choosing a basis of $V=F^n$ identifies $\operatorname{End}(V)$ with $M_n(F)$, and composition with the matrix product. So the matrix product is "composition in coordinates".
+**For abelian groups and vector spaces,** endomorphisms can also be added pointwise, $(f+g)(x)=f(x)+g(x)$, and composition distributes over addition. So $\mathrm{End}(V)$ is a **ring** (in fact an $F$-algebra for a vector space $V$). Choosing a basis of $V=F^n$ identifies $\mathrm{End}(V)$ with $M_n(F)$, and composition with the matrix product. So the matrix product is "composition in coordinates".
 
 **Why this matters**
-- *Every* associative unital algebra embeds in some endomorphism ring: an algebra $\mathcal{A}$ acts on itself by left multiplication, $a\mapsto L_a$, $L_a(x)=ax$, and this is an injective homomorphism $\mathcal{A}\to\operatorname{End}(\mathcal{A})$ (the regular representation). So associative algebras are, up to isomorphism, subalgebras of matrix algebras. This is the algebraic analogue of Cayley's theorem for groups.
-- The structure of $\operatorname{End}(V)$ is very rigid: $M_n(F)$ is a *simple* algebra (no nontrivial two-sided ideals), and Wedderburn's theorem says every finite-dimensional simple algebra over $F$ is a matrix algebra $M_k(D)$ over a division algebra $D$.
-- Modules over a ring $R$ are the same thing as homomorphisms $R\to\operatorname{End}(M)$, which is representation theory.
+- *Every* associative unital algebra embeds in some endomorphism ring: an algebra $\mathcal{A}$ acts on itself by left multiplication, $a\mapsto L_a$, $L_a(x)=ax$, and this is an injective homomorphism $\mathcal{A}\to\mathrm{End}(\mathcal{A})$ (the regular representation). So associative algebras are, up to isomorphism, subalgebras of matrix algebras. This is the algebraic analogue of Cayley's theorem for groups.
+- The structure of $\mathrm{End}(V)$ is very rigid: $M_n(F)$ is a *simple* algebra (no nontrivial two-sided ideals), and Wedderburn's theorem says every finite-dimensional simple algebra over $F$ is a matrix algebra $M_k(D)$ over a division algebra $D$.
+- Modules over a ring $R$ are the same thing as homomorphisms $R\to\mathrm{End}(M)$, which is representation theory.
 
 So in this view, the standard matrix product isn't one choice among many; it's the canonical product that comes from composition, and other products are either special subalgebras or different algebraic structures on the same vector space.
 
@@ -217,8 +217,8 @@ so $L_A$ has matrix entries $(L_A)_{kj}=\sum_iT^k{}_{ij}a_i$. Similarly, right m
 **The general product as a matrix action.** Then $V(A\times X)=L_A\,V(X)$: every product of two matrices can be computed as an ordinary matrix–vector product with the $n^2\times n^2$ matrix $L_A$.
 
 **Examples**
-- *Standard product:* with column-stacking $\operatorname{vec}$, $\operatorname{vec}(AX)=(I_n\otimes A)\operatorname{vec}(X)$, so $L_A=I_n\otimes A$ (block diagonal with $n$ copies of $A$).
-- *Hadamard product:* $L_A=\operatorname{diag}(V(A))$, a diagonal matrix with the entries of $A$.
+- *Standard product:* with column-stacking $\mathrm{vec}$, $\mathrm{vec}(AX)=(I_n\otimes A)\,\mathrm{vec}(X)$, so $L_A=I_n\otimes A$ (block diagonal with $n$ copies of $A$).
+- *Hadamard product:* $L_A=\mathrm{diag}(V(A))$, a diagonal matrix with the entries of $A$.
 
 The map $A\mapsto L_A$ is linear, and for an associative product it's a homomorphism: $L_{A\times B}=L_AL_B$. This is the regular representation, and it's the bridge between an arbitrary associative product and ordinary linear algebra.
 
@@ -245,7 +245,7 @@ $$
 
 *Hadamard product:*
 $$
-L(A)=\operatorname{diag}(a_{11},a_{12},a_{21},a_{22}).
+L(A)=\mathrm{diag}(a_{11},a_{12},a_{21},a_{22}).
 $$
 
 ![Three heat-map matrices: A, the 4x4 Kronecker product A tensor I, and I tensor A transpose, with entries printed.](fig/algebra-matrix-products-determinants-p11-1.svg)
@@ -349,7 +349,7 @@ With the point product, the eigenvalue problem $A\circ X=\lambda X$ is completel
 
 **Eigenvalue equation.** $a_{ij}x_{ij}=\lambda x_{ij}$ for all $i,j$. So for each entry, either $x_{ij}=0$ or $\lambda=a_{ij}$.
 
-**Eigenvalues:** the entries $a_{ij}$ of $A$ (the eigenvalues of $L(A)=\operatorname{diag}(V(A))$).
+**Eigenvalues:** the entries $a_{ij}$ of $A$ (the eigenvalues of $L(A)=\mathrm{diag}(V(A))$).
 
 **Eigenvectors (eigen-matrices):** for the eigenvalue $\lambda=a_{ij}$, the elementary matrix $E_{ij}$ (a 1 in position $(i,j)$, zeros elsewhere). If several entries are equal, any combination of the corresponding $E_{ij}$ is an eigen-matrix.
 

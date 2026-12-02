@@ -1,5 +1,5 @@
 <header class="dh"><p class="crumb">High-Dimensional Geometry</p><h2>Helly and Carathéodory Theorems</h2><p class="meta">15 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="geometry-helly-caratheodory-theorems-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to talk about the Helly and Carathéodory theorems.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>These are two of the three classical theorems of combinatorial convexity. The third, Radon's theorem, connects them.</p>
-<p><strong>Carathéodory's theorem (1907).</strong> If $x\in\operatorname{conv}(X)$ for $X\subseteq\mathbb R^d$, then $x$ is a convex combination of at most $d+1$ points of $X$.
+<p><strong>Carathéodory's theorem (1907).</strong> If $x\in\mathrm{conv}(X)$ for $X\subseteq\mathbb R^d$, then $x$ is a convex combination of at most $d+1$ points of $X$.
 - <em>Proof idea:</em> if $x=\sum_{i=1}^k\lambda_ix_i$ with $k\ge d+2$, the points are affinely dependent: $\sum\mu_ix_i=0$ with $\sum\mu_i=0$ and $\mu\neq0$. Move along $\lambda-t\mu$ until one coefficient hits zero.
 - <em>Meaning:</em> convex hulls are unions of simplices, and $d+1$ is the "dimension" of convex combinations.</p>
 <p><strong>Radon's theorem (1921).</strong> Any $d+2$ points in $\mathbb R^d$ can be split into two groups whose convex hulls intersect.
@@ -65,7 +65,7 @@
 <tbody>
 <tr>
 <td><strong>Carathéodory</strong></td>
-<td>a point of $\operatorname{conv}X$ is a convex combination of $\le d+1$ points of $X$</td>
+<td>a point of $\mathrm{conv}\,X$ is a convex combination of $\le d+1$ points of $X$</td>
 <td>$d+1$</td>
 <td>affine dependence</td>
 </tr>
@@ -96,7 +96,7 @@ In a Hadamard manifold, $d(\cdot,x)^2$ is strictly geodesically convex, so $b(w)
 $$
 K(X)=\{b(w):w\in\Delta\}.
 $$
-In $\mathbb R^d$, $b(w)=\sum w_ix_i$ and $K(X)=\operatorname{conv}X$.</p>
+In $\mathbb R^d$, $b(w)=\sum w_ix_i$ and $K(X)=\mathrm{conv}\,X$.</p>
 <p><strong>Theorem (Carathéodory for Karcher hulls).</strong> Every $b\in K(X)$ is the Karcher mean, with suitable weights, of at most $d+1$ points of $X$.</p>
 <p><strong>Proof.</strong> The mean $b$ is characterised by the first-order condition
 $$
@@ -135,7 +135,7 @@ where $\log_b=\exp_b^{-1}$. So $0$ is a convex combination of the vectors $v_i=\
 - <strong>Flats:</strong> maximal abelian subalgebras $\mathfrak a\subseteq\mathfrak p$ exponentiate to totally geodesic copies of $\mathbb R^r$, where $r$ is the rank. The <strong>Weyl group</strong> acts on $\mathfrak a$ by reflections, and the permutohedra from our earlier discussion reappear as convex hulls of Weyl orbits (Kostant's convexity theorem).</p>
 <p><strong>Examples:</strong>
 - $\mathbb H^n=SO(n,1)/SO(n)$, of rank 1, with negative curvature.
-- $P_n=GL(n,\mathbb R)/O(n)$, the positive definite matrices with metric $\operatorname{tr}\big((A^{-1}dA)^2\big)$, of rank $n$. Its geodesics are $A^{1/2}e^{tX}A^{1/2}$. Its Karcher mean is the <strong>matrix geometric mean</strong>, widely used for covariance matrices in statistics, radar and brain–computer interfaces (Bhatia 2007).</p>
+- $P_n=GL(n,\mathbb R)/O(n)$, the positive definite matrices with metric $\mathrm{tr}\big((A^{-1}dA)^2\big)$, of rank $n$. Its geodesics are $A^{1/2}e^{tX}A^{1/2}$. Its Karcher mean is the <strong>matrix geometric mean</strong>, widely used for covariance matrices in statistics, radar and brain–computer interfaces (Bhatia 2007).</p>
 <p><strong>Beyond symmetric spaces.</strong> Heintze (1974) showed that every <em>homogeneous</em> negatively curved manifold is a solvable Lie group with a left-invariant metric. Its Lie algebra has a derivation whose eigenvalues all have positive real part. So homogeneous Hadamard manifolds are classified by Lie-algebraic data too.</p>
 <p>For our LP discussion: in a symmetric space, geodesics, convexity and Busemann functions are all computable by matrix exponentials. This is the setting where "LP on Hadamard manifolds" is most concrete.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>Sigurdur Helgason. “Differential Geometry, Lie Groups, and Symmetric Spaces”. Academic Press. 1978.</li><li>Ernst Heintze. “On Homogeneous Manifolds of Negative Curvature”. Mathematische Annalen. 1974.</li><li>Rajendra Bhatia. “Positive Definite Matrices”. Princeton University Press. 2007.</li></ol></details></div></section><section class="turn" id="geometry-helly-caratheodory-theorems-p11"><div class="you"><span class="no">11</span><div class="who">Zvi</div><div class="ptext"><p>Why not use the geodesic distance as the objective function?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>You can, and it gives a perfectly good convex program. But it plays the role of a <em>quadratic</em>, or norm, objective, not a <em>linear</em> one. Here is the distinction.</p>
 <p><strong>Distance to a point: convex, like $\|x-p\|$.</strong> In a Hadamard manifold, $x\mapsto d(x,p)$ is geodesically convex and $d(x,p)^2$ is strictly convex. So
@@ -192,7 +192,7 @@ $$
 ordered by divisibility: $\mathbb F_{q^m}\subseteq\mathbb F_{q^n}$ if and only if $m\mid n$. It is countably infinite, yet every element lies in a finite subfield.
 - <strong>Its absolute Galois group</strong> is the profinite completion of $\mathbb Z$:
 $$
-\operatorname{Gal}(\overline{\mathbb F}_q/\mathbb F_q)\cong\hat{\mathbb Z}=\varprojlim_n\mathbb Z/n\mathbb Z ,
+\mathrm{Gal}(\overline{\mathbb F}_q/\mathbb F_q)\cong\hat{\mathbb Z}=\varprojlim_n\mathbb Z/n\mathbb Z ,
 $$
 topologically generated by Frobenius.</p>
 <p><strong>Does the closure help with convexity?</strong> No: $\overline{\mathbb F}_q$ still has characteristic $p$, so it still can't be ordered. Contrast this with the reals. The real closure of an ordered field (Artin–Schreier) is exactly the right setting for LP and convexity, and by Tarski's transfer principle, linear and semialgebraic geometry over any real closed field behaves like geometry over $\mathbb R$. So the natural "closure" for convexity is the <em>real</em> closure, not the algebraic one.</p>

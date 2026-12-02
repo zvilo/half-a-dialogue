@@ -26,7 +26,7 @@ This is the characteristic equation, a polynomial of degree $n$, so an $n\times 
 **Example.** $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $\det(A-\lambda I)=(2-\lambda)^2-1=0$ gives $\lambda=1,3$, with eigenvectors $(1,-1)$ and $(1,1)$.
 
 **Facts worth knowing**
-- $\sum\lambda_i=\operatorname{tr}A$ and $\prod\lambda_i=\det A$.
+- $\sum\lambda_i=\mathrm{tr}\,A$ and $\prod\lambda_i=\det A$.
 - If $A$ has $n$ independent eigenvectors, it's diagonalizable: $A=PDP^{-1}$.
 - Real symmetric matrices have real eigenvalues and orthogonal eigenvectors (the spectral theorem).
 - Geometrically, eigenvectors are the axes along which a linear transformation is a pure stretch; in dynamics, $A^n v=\lambda^nv$, so eigenvalues govern growth and decay.
@@ -49,7 +49,7 @@ Two matrices have the same eigenvalues (with the same multiplicities) exactly wh
 
 **When they do coincide.** If both matrices are diagonalizable, then same eigenvalues (with multiplicity) implies similar. For normal matrices, same eigenvalues implies unitarily similar.
 
-**Practical tests.** Equality of $\operatorname{tr}(A^k)=\operatorname{tr}(B^k)$ for $k=1,\dots,n$ is equivalent to equality of characteristic polynomials (over $\mathbb{C}$, by Newton's identities), and is often easy to check.
+**Practical tests.** Equality of $\mathrm{tr}(A^k)=\mathrm{tr}(B^k)$ for $k=1,\dots,n$ is equivalent to equality of characteristic polynomials (over $\mathbb{C}$, by Newton's identities), and is often easy to check.
 
 **In graph theory,** graphs whose adjacency matrices have the same eigenvalues are called *cospectral*; non-isomorphic cospectral graphs exist, which is the subject of the eigenvalue section of the book's graph chapter.
 
@@ -298,9 +298,9 @@ For principal minors, the answer is yes, and the proof is short. For non-princip
 
 **Principal minors ($i=j$).** $A_{i,i}$ is the compression $V^*AV$ of $A$ to the coordinate subspace orthogonal to $e_i$, with $V$ an isometry. Its eigenvalues lie in its numerical range $W(A_{i,i})=\{x^*A_{i,i}x:\ \|x\|=1\}$, and
 $$
-W(A_{i,i})\subseteq W(A)=\operatorname{Conv}(\lambda_1,\dots,\lambda_n),
+W(A_{i,i})\subseteq W(A)=\mathrm{Conv}(\lambda_1,\dots,\lambda_n),
 $$
-where the inclusion holds because $x^*A_{i,i}x=(Vx)^*A(Vx)$, and the equality holds because $A$ is normal (Toeplitz–Hausdorff, and the numerical range of a normal matrix is the convex hull of its eigenvalues). So every eigenvalue of $A_{i,i}$ lies in $\operatorname{Conv}(\lambda_1,\dots,\lambda_n)$. In fact this holds for compressions to any subspace.
+where the inclusion holds because $x^*A_{i,i}x=(Vx)^*A(Vx)$, and the equality holds because $A$ is normal (Toeplitz–Hausdorff, and the numerical range of a normal matrix is the convex hull of its eigenvalues). So every eigenvalue of $A_{i,i}$ lies in $\mathrm{Conv}(\lambda_1,\dots,\lambda_n)$. In fact this holds for compressions to any subspace.
 
 **Non-principal minors ($i\ne j$).** $A_{i,j}$ isn't a compression of $A$, and the argument fails. Its eigenvalues can lie outside the convex hull. A quick example: take $A$ to be the cyclic shift permutation matrix on three coordinates, $Ae_1=e_2$, $Ae_2=e_3$, $Ae_3=e_1$, with eigenvalues the cube roots of unity, whose convex hull is a triangle containing 0 in its interior, with vertices on the circle. Deleting row 3 and column 2 leaves the minor $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, with eigenvalues $\pm1$, and $-1$ is outside the triangle (the triangle's leftmost points have real part $-\frac12$).
 
@@ -317,7 +317,7 @@ With the polar (closest unitary) factor, the question changes in an important wa
 
 **Closest unitary matrix.** For a matrix $M$, the closest unitary matrix in the Frobenius (or operator) norm is the unitary factor $U$ of the polar decomposition $M=UH$, with $H=(M^*M)^{1/2}$; if $M=W\Sigma V^*$ is a singular value decomposition, $U=WV^*$. Call it $UA_{i,j}$.
 
-**The issue with the Euclidean convex hull.** The eigenvalues of $UA_{i,j}$ lie *on* the unit circle. A point on the unit circle can belong to the Euclidean convex hull of other points on the circle only if it coincides with one of them, because points of the circle are extreme points of the disk. So, with the ordinary (Euclidean) convex hull, the answer is generically "no": the eigenvalues of $UA_{i,j}$ will almost never coincide exactly with eigenvalues of $A$, so they won't be in $\operatorname{Conv}(\lambda_1,\dots,\lambda_n)$. In that sense almost any example is a counterexample.
+**The issue with the Euclidean convex hull.** The eigenvalues of $UA_{i,j}$ lie *on* the unit circle. A point on the unit circle can belong to the Euclidean convex hull of other points on the circle only if it coincides with one of them, because points of the circle are extreme points of the disk. So, with the ordinary (Euclidean) convex hull, the answer is generically "no": the eigenvalues of $UA_{i,j}$ will almost never coincide exactly with eigenvalues of $A$, so they won't be in $\mathrm{Conv}(\lambda_1,\dots,\lambda_n)$. In that sense almost any example is a counterexample.
 
 That suggests the Euclidean hull isn't the right notion for this question. A natural replacement is the convex hull *on the circle*: the smallest arc containing the eigenvalues. Would you like to use that?
 

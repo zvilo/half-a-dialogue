@@ -89,7 +89,7 @@ So the principle is consistent with classical mechanics in these models. The cos
 
 **The mathematics (Deutsch's model).** A quantum system interacts with a copy of itself on a closed timelike curve. The state $\sigma$ on the CTC must be self-consistent:
 $$
-\sigma=\operatorname{Tr}_{\rm CR}\big[U(\rho\otimes\sigma)U^\dagger\big],
+\sigma=\mathrm{Tr}_{\mathrm{CR}}\big[U(\rho\otimes\sigma)U^\dagger\big],
 $$
 where $\rho$ is the incoming chronology-respecting state and $U$ the interaction. Such a **fixed-point density matrix $\sigma$ always exists**, by Brouwer/Schauder: the map is a continuous map from the convex compact set of density matrices to itself.
 
@@ -141,7 +141,7 @@ Yes. There is a precise common structure: **Lawvere's fixed-point theorem** (196
 **Contrapositive:** if some $g:Y\to Y$ has **no** fixed point, then no such surjection exists. This single statement yields:
 - **Cantor's theorem** ($Y=\{0,1\}$, $g=$ negation): there is no surjection $A\to\mathcal P(A)$.
 - **The liar paradox and Tarski's undefinability of truth:** if a language could define its own truth predicate, the negation map would need a fixed point, a sentence equivalent to its own negation. Contradiction.
-- **Gödel's first incompleteness theorem:** the diagonal lemma constructs a sentence $G$ with $G\leftrightarrow\neg\operatorname{Prov}(\ulcorner G\urcorner)$, a fixed point of "is not provable". Since that map *does* have a fixed point (self-reference is possible in arithmetic), the conclusion is that provability can't coincide with truth.
+- **Gödel's first incompleteness theorem:** the diagonal lemma constructs a sentence $G$ with $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$, a fixed point of "is not provable". Since that map *does* have a fixed point (self-reference is possible in arithmetic), the conclusion is that provability can't coincide with truth.
 - **Turing's halting problem:** the same diagonal construction.
 
 **The grandfather paradox fits the same template.** A CTC makes the future "talk to" the past: the state at the end of the loop determines the state at its start. That is the self-reference. The grandfather mechanism ("if he lives, kill him") is a **fixed-point-free map** on the possible states (it is negation). By the Lawvere/diagonal logic, no consistent history exists, exactly as no consistent truth value exists for the liar sentence.

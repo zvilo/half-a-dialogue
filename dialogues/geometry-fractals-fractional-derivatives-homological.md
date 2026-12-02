@@ -15,7 +15,7 @@
 
 **Hausdorff dimension.** For $F\subseteq\mathbb R^n$ and $s\ge0$, the $s$-dimensional Hausdorff measure is
 $$
-\mathcal H^s(F)=\lim_{\delta\to0}\ \inf\Big\{\sum_i(\operatorname{diam}U_i)^s:\ F\subseteq\bigcup U_i,\ \operatorname{diam}U_i<\delta\Big\}.
+\mathcal H^s(F)=\lim_{\delta\to0}\ \inf\Big\{\sum_i(\mathrm{diam}\,U_i)^s:\ F\subseteq\bigcup U_i,\ \mathrm{diam}\,U_i<\delta\Big\}.
 $$
 There is a critical value where $\mathcal H^s$ jumps from $\infty$ to $0$. That value is
 $$
@@ -397,7 +397,7 @@ Here is a compact version of the paper. It contains the definitions, the main th
 
 **Fractional Boundaries: Dimension-Interpolating Paths from a Square to Its Boundary**
 
-**Abstract.** We introduce admissible fractional boundary paths: nested, Hausdorff-continuous families $H(t)$ of compact sets with $H(0)=Q=[0,1]^2$, $H(1)=\partial Q$ and $\dim_HH(t)=\dim_BH(t)=2-t$. Such a path defines fractional boundary operators $\partial_s$ satisfying the semigroup law. We prove that admissible paths exist, that their intermediate sets are always connected and anchored to $\partial Q$, and that their first Čech cohomology need not be determined by the order $t$. We characterise the possible cohomological profiles $r(t)=\operatorname{rank}\check H^1(H(t))$ by monotonicity and continuity conditions coming from Alexander duality, and we prove a symmetry obstruction: no intermediate set of a path from the disk to the circle can be rotation-invariant, while dihedral symmetry is attainable.
+**Abstract.** We introduce admissible fractional boundary paths: nested, Hausdorff-continuous families $H(t)$ of compact sets with $H(0)=Q=[0,1]^2$, $H(1)=\partial Q$ and $\dim_HH(t)=\dim_BH(t)=2-t$. Such a path defines fractional boundary operators $\partial_s$ satisfying the semigroup law. We prove that admissible paths exist, that their intermediate sets are always connected and anchored to $\partial Q$, and that their first Čech cohomology need not be determined by the order $t$. We characterise the possible cohomological profiles $r(t)=\mathrm{rank}\,\check H^1(H(t))$ by monotonicity and continuity conditions coming from Alexander duality, and we prove a symmetry obstruction: no intermediate set of a path from the disk to the circle can be rotation-invariant, while dihedral symmetry is attainable.
 
 **1. Definitions.** $\mathcal K(Q)$ denotes the compact subsets of $Q$ with the Hausdorff metric $d_H$. A path $H:[0,1]\to\mathcal K(Q)$ is **admissible** if
 - (A1) $H(0)=Q$ and $H(1)=\partial Q$;
@@ -405,7 +405,7 @@ Here is a compact version of the paper. It contains the definitions, the main th
 - (A3) $H$ is continuous;
 - (A4) $\dim_HH(t)=\dim_BH(t)=2-t$.
 
-The **fractional boundary** of order $s$ along $H$ is $\partial^H_s(H(t))=H(t+s)$. **The profile** of $H$ is $r_H(t)=\operatorname{rank}\check H^1(H(t);\mathbb Z)\in\{0,1,2,\dots,\aleph_0\}$.
+The **fractional boundary** of order $s$ along $H$ is $\partial^H_s(H(t))=H(t+s)$. **The profile** of $H$ is $r_H(t)=\mathrm{rank}\,\check H^1(H(t);\mathbb Z)\in\{0,1,2,\dots,\aleph_0\}$.
 
 **2. Existence.**
 

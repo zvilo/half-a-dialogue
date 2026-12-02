@@ -30,7 +30,7 @@ $L$ is <strong>geometric</strong>.</p>
 |---|---|
 | $P(\text{server idle})$ | $1-\rho$ |
 | $\mathbb E[L]$ | $\dfrac{\rho}{1-\rho}$ |
-| $\operatorname{Var}(L)$ | $\dfrac{\rho}{(1-\rho)^2}$ |
+| $\mathrm{Var}(L)$ | $\dfrac{\rho}{(1-\rho)^2}$ |
 | $\mathbb E[L_q]$ | $\dfrac{\rho^2}{1-\rho}$ |
 | $\mathbb E[W]$ | $\dfrac{1}{\mu-\lambda}$ |
 | $\mathbb E[W_q]$ | $\dfrac{\rho}{\mu-\lambda}$ |</p>
@@ -42,7 +42,7 @@ $$
 The domain matters. $M_L(s)$ is finite only for $s&lt;-\ln\rho$, and the singularity at $s=\ln(1/\rho)$ encodes the exponential tail $P(L\ge n)=\rho^n$.</p>
 <p><strong>Moments from it.</strong> Writing $K_L(s)=\ln M_L(s)=\ln(1-\rho)-\ln(1-\rho e^s)$:
 $$
-K_L'(0)=\frac{\rho}{1-\rho}=\mathbb E[L],\qquad K_L''(0)=\frac{\rho}{(1-\rho)^2}=\operatorname{Var}(L).
+K_L'(0)=\frac{\rho}{1-\rho}=\mathbb E[L],\qquad K_L''(0)=\frac{\rho}{(1-\rho)^2}=\mathrm{Var}(L).
 $$</p>
 <p>The probability generating function, the more common object for counts, is the same function with $z=e^s$:
 $$
@@ -98,7 +98,7 @@ $$</p>
 - $k=1$: $\mathbb E[L]=\lambda\mathbb E[W]$. This is ordinary Little's law.
 - $k=2$: $\mathbb E[L^2]-\mathbb E[L]=\lambda^2\mathbb E[W^2]$. Equivalently, for the variance,
 $$
-\operatorname{Var}(L)=\lambda\,\mathbb E[W]+\lambda^2\operatorname{Var}(W).
+\mathrm{Var}(L)=\lambda\,\mathbb E[W]+\lambda^2\mathrm{Var}(W).
 $$
 This is the law of total variance for the Poisson mixture: Poisson noise plus the variability of $W$.
 - $k=3$: $\mathbb E[L^3]=\lambda\mathbb E[W]+3\lambda^2\mathbb E[W^2]+\lambda^3\mathbb E[W^3]$.</p>
@@ -106,7 +106,7 @@ This is the law of total variance for the Poisson mixture: Poisson noise plus th
 <p><strong>A caution:</strong> these hold under the same assumptions as the distributional law (Poisson arrivals, FCFS or more generally no overtaking, stationarity). Ordinary Little's law ($k=1$) needs far less. A useful consequence: $\mathbb E[L^k]&lt;\infty$ if and only if $\mathbb E[W^k]&lt;\infty$, which becomes relevant for your next question.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Julian Keilson, L. D. Servi. “A Distributional Form of Little&#x27;s Law”. Operations Research Letters. 1988.</li><li>Dimitris Bertsimas, Daisuke Nakazato. “The Distributional Little&#x27;s Law and Its Applications”. Operations Research. 1995.</li></ol></details></div></section><section class="turn" id="prob-queueing-theory-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>One of the main criticisms of $M/M/1$ is that it is well concentrated, i.e., it has exponential decay, while in practice many queueing systems have heavy-tailed distributions. Can you elaborate on this behavior?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The criticism is fair, with one correction to the wording.</p>
 <p><strong>A correction first.</strong> M/M/1 has light (exponential) tails, but it is <em>not</em> well concentrated in the sense of fluctuations being small compared with the mean. Its coefficient of variation is
 $$
-\frac{\sqrt{\operatorname{Var}L}}{\mathbb E L}=\frac{\sqrt{\rho}/(1-\rho)}{\rho/(1-\rho)}=\frac{1}{\sqrt\rho}\ \ge 1 ,
+\frac{\sqrt{\mathrm{Var}\,L}}{\mathbb E L}=\frac{\sqrt{\rho}/(1-\rho)}{\rho/(1-\rho)}=\frac{1}{\sqrt\rho}\ \ge 1 ,
 $$
 so the standard deviation is always at least the mean. What M/M/1 has is an <strong>exponentially decaying tail</strong>: $P(L\ge n)=\rho^n$ and $P(W&gt;t)=e^{-(\mu-\lambda)t}$. All moments are finite, and very long delays are astronomically rare.</p>
 <p><strong>What real systems often show.</strong> Measurements of computer and communication systems repeatedly found <strong>heavy tails</strong>, $P(X&gt;x)\approx c\,x^{-\alpha}$:

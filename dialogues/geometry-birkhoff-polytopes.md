@@ -105,7 +105,7 @@ In tensor language:
 
 **Its polytope, and the tensor Birkhoff question.** Define the tensor permutation polytope
 $$
-\mathcal T_n=\operatorname{conv}\{T_{\sigma,\tau}:\sigma,\tau\in S_n\}\subset\mathbb R^n\otimes\mathbb R^n\otimes\mathbb R^n .
+\mathcal T_n=\mathrm{conv}\{T_{\sigma,\tau}:\sigma,\tau\in S_n\}\subset\mathbb R^n\otimes\mathbb R^n\otimes\mathbb R^n .
 $$
 The natural "tensor Birkhoff–von Neumann statement" would be:
 $$
@@ -133,7 +133,7 @@ For order-$k$ tensors in $(\mathbb R^n)^{\otimes k}$, here is what generalises, 
 - **Planar ("$k$-dimensional permutations", Linial–Luria):** 0/1 arrays with exactly one 1 on every line. For $k=2$ these are permutation matrices; for $k=3$, Latin squares; for higher $k$, Latin hypercubes.
 
 **What generalises (the true theorems):**
-1. **Vertices of the convex hull.** $\operatorname{conv}(\text{permutation tensors})$ has exactly the permutation tensors as vertices. This holds because they are 0/1 points (proof in my next answer).
+1. **Vertices of the convex hull.** $\mathrm{conv}(\text{permutation tensors})$ has exactly the permutation tensors as vertices. This holds because they are 0/1 points (proof in my next answer).
 2. **Integer points of the relaxation.** The only integer points of the stochastic relaxation are the permutation tensors.
 3. **Projection.** The axial polytope projects onto the product of Birkhoff polytopes $B_n^{\,k-1}$, via the pairwise marginals with the first index.
 4. **A transport formulation.** The relaxation is the **multi-marginal optimal transport** polytope with uniform marginals. Optimisation over it is an LP. Its integrality gap is the price of moving from two marginals to $k$ (Pass 2015).
@@ -145,7 +145,7 @@ For order-$k$ tensors in $(\mathbb R^n)^{\otimes k}$, here is what generalises, 
 
 **The precise generalisation:**
 $$
-\operatorname{conv}\{\text{permutation tensors}\}\ \subsetneq\ \{X\ge0:\text{all marginal sums}=1\}\qquad(k\ge3),
+\mathrm{conv}\{\text{permutation tensors}\}\ \subsetneq\ \{X\ge0:\text{all marginal sums}=1\}\qquad(k\ge3),
 $$
 with equality for $k=2$ only. That is the Birkhoff–von Neumann theorem plus its exact failure.
 
@@ -158,15 +158,15 @@ with equality for $k=2$ only. That is the Birkhoff–von Neumann theorem plus it
 
 It depends on how you define the tensor permutohedron, and the two definitions give different answers.
 
-**Definition A: the convex hull, $\mathcal T_n=\operatorname{conv}\{T_{\sigma,\tau}\}$. Then yes:** its extreme points are exactly the permutation tensors.
-- *Every extreme point is a permutation tensor:* the extreme points of $\operatorname{conv}(S)$ always lie in $S$, for any finite $S$.
+**Definition A: the convex hull, $\mathcal T_n=\mathrm{conv}\{T_{\sigma,\tau}\}$. Then yes:** its extreme points are exactly the permutation tensors.
+- *Every extreme point is a permutation tensor:* the extreme points of $\mathrm{conv}(S)$ always lie in $S$, for any finite $S$.
 - *Every permutation tensor is an extreme point:* each $T_{\sigma,\tau}$ is a 0/1 point, and 0/1 points are extreme points of the unit cube $[0,1]^{n^3}$. An extreme point of a convex set that lies in a smaller convex subset is extreme there too, and $\mathcal T_n\subseteq[0,1]^{n^3}$.
 
 This holds for *any* family of 0/1 tensors, which is why it's easy. All the depth is in the inequality description.
 
 **Definition B: the linear relaxation (nonnegativity plus plane sums equal to 1). Then no:** it has additional fractional extreme points for every $n\ge2$ (axial case) and $n\ge3$ (planar case), as in the examples.
 
-So the honest statement is: *the extreme points of $\operatorname{conv}\{T_{\sigma,\tau}\}$ are exactly the permutation tensors, but this convex hull is not the set cut out by the natural stochastic constraints*. For matrices both definitions coincide. That coincidence is precisely the content of the Birkhoff–von Neumann theorem.
+So the honest statement is: *the extreme points of $\mathrm{conv}\{T_{\sigma,\tau}\}$ are exactly the permutation tensors, but this convex hull is not the set cut out by the natural stochastic constraints*. For matrices both definitions coincide. That coincidence is precisely the content of the Birkhoff–von Neumann theorem.
 
 
 ## Prompt 7
@@ -175,7 +175,7 @@ So the honest statement is: *the extreme points of $\operatorname{conv}\{T_{\sig
 
 **Claude:**
 
-Here is a Lean 4 / Mathlib formalisation of the theorem for Definition A: **the extreme points of $\operatorname{conv}\{T_{\sigma,\tau}\}$ are exactly the permutation tensors**. The proof follows the argument above: 0/1 points are extreme in the cube, and the convex hull sits inside the cube.
+Here is a Lean 4 / Mathlib formalisation of the theorem for Definition A: **the extreme points of $\mathrm{conv}\{T_{\sigma,\tau}\}$ are exactly the permutation tensors**. The proof follows the argument above: 0/1 points are extreme in the cube, and the convex hull sits inside the cube.
 
 *Caveat:* I wrote this carefully against Mathlib's convexity API, but I could not compile it in this environment. Mathlib lemma names change over time, and `nlinarith` steps sometimes need small hints. Treat it as a close draft, not as checked code.
 
@@ -252,8 +252,8 @@ theorem extremePoints_tensorPolytope (n : ℕ) :
 ```
 
 **What the proof uses from Mathlib:**
-- `extremePoints_convexHull_subset`: extreme points of $\operatorname{conv}A$ lie in $A$;
-- `inter_extremePoints_subset_extremePoints_of_subset`: if $B\subseteq A$, then $B\cap\operatorname{ext}(A)\subseteq\operatorname{ext}(B)$;
+- `extremePoints_convexHull_subset`: extreme points of $\mathrm{conv}\,A$ lie in $A$;
+- `inter_extremePoints_subset_extremePoints_of_subset`: if $B\subseteq A$, then $B\cap\mathrm{ext}(A)\subseteq\mathrm{ext}(B)$;
 - `convexHull_min` and `subset_convexHull`.
 
 **Note:** the theorem formalises Definition A. The interesting *negative* statement, that the stochastic relaxation has other vertices, would be formalised by exhibiting the explicit half-integral tensor for $n=2$ and checking linear algebra. That is straightforward but tedious, and I'd treat it as a separate lemma.
@@ -267,15 +267,15 @@ theorem extremePoints_tensorPolytope (n : ℕ) :
 
 This is a good property to examine, because it's exactly where matrices and tensors part ways. Let me separate what is automatically true from what would be needed.
 
-**What is automatically true.** For *any* polytope $\operatorname{conv}(S)$ with $S$ finite, every face is $\operatorname{conv}(S\cap H)$ for its supporting hyperplane $H$. So every face of $\mathcal T_n$ is the convex hull of *some subset* of permutation tensors. In that weak sense, "faces are tensor polytopes" always holds.
+**What is automatically true.** For *any* polytope $\mathrm{conv}(S)$ with $S$ finite, every face is $\mathrm{conv}(S\cap H)$ for its supporting hyperplane $H$. So every face of $\mathcal T_n$ is the convex hull of *some subset* of permutation tensors. In that weak sense, "faces are tensor polytopes" always holds.
 
-**The strong version, which is what makes Birkhoff work.** In $B_n$, every face is the convex hull of *all* permutation matrices supported in a pattern: $F_G=\operatorname{conv}\{P_\sigma:\operatorname{supp}P_\sigma\subseteq G\}$ for a bipartite graph $G$. That's why $x\ge0$ plus line sums suffices. You can show:
+**The strong version, which is what makes Birkhoff work.** In $B_n$, every face is the convex hull of *all* permutation matrices supported in a pattern: $F_G=\mathrm{conv}\{P_\sigma:\mathrm{supp}\,P_\sigma\subseteq G\}$ for a bipartite graph $G$. That's why $x\ge0$ plus line sums suffices. You can show:
 
-> **Claim.** Every face of $\operatorname{conv}(S)$ is "pattern-defined" (of the form $\operatorname{conv}\{T\in S:\operatorname{supp}T\subseteq Z\}$) **if and only if** $\operatorname{conv}(S)=\{x\ge0\}\cap\operatorname{aff}(S)$, i.e., the nonnegativity inequalities alone describe it.
+> **Claim.** Every face of $\mathrm{conv}(S)$ is "pattern-defined" (of the form $\mathrm{conv}\{T\in S:\mathrm{supp}\,T\subseteq Z\}$) **if and only if** $\mathrm{conv}(S)=\{x\ge0\}\cap\mathrm{aff}(S)$, i.e., the nonnegativity inequalities alone describe it.
 
 *Proof sketch.* A pattern-defined face is the intersection of the facets $x_e\ge0$, $e\notin Z$. If every facet is pattern-defined, every facet is a nonnegativity facet. Conversely, faces of a polytope cut out by $x\ge0$ are intersections of such facets.
 
-**For tensors the strong version fails.** For $n=3$ (axial), $\mathcal T_3$ and its relaxation have the same affine hull (both 20-dimensional), but the relaxation has fractional vertices. So $\mathcal T_3\neq\{x\ge0\}\cap\operatorname{aff}$. By the claim, $\mathcal T_3$ has facets, and hence faces, that are **not** pattern-defined. They are the Balas–Saltzman-type facets, such as clique inequalities, which involve sums of entries rather than single entries.
+**For tensors the strong version fails.** For $n=3$ (axial), $\mathcal T_3$ and its relaxation have the same affine hull (both 20-dimensional), but the relaxation has fractional vertices. So $\mathcal T_3\neq\{x\ge0\}\cap\mathrm{aff}$. By the claim, $\mathcal T_3$ has facets, and hence faces, that are **not** pattern-defined. They are the Balas–Saltzman-type facets, such as clique inequalities, which involve sums of entries rather than single entries.
 
 So your property is the right one, and it is exactly equivalent to the polytope being described by simple linear constraints. But it holds for matrices and fails for tensors with $n\ge3$. That is the geometric form of "3-dimensional matching is hard".
 
@@ -294,7 +294,7 @@ Z=\{(i,j,k):\ (i,j)\in G_1,\ (i,k)\in G_2\}.
 $$
 Then
 $$
-\operatorname{conv}\{T_{\sigma,\tau}:\ \sigma\in\mathrm{PM}(G_1),\ \tau\in\mathrm{PM}(G_2)\}
+\mathrm{conv}\{T_{\sigma,\tau}:\ \sigma\in\mathrm{PM}(G_1),\ \tau\in\mathrm{PM}(G_2)\}
 $$
 is a face of $\mathcal T_n$ (pattern-defined by $Z$), where $\mathrm{PM}(G)$ denotes the perfect matchings of $G$. Equivalently, it is the preimage of the face $F_{G_1}\times F_{G_2}$ of $B_n\times B_n$ under the marginal projection, and preimages of faces under linear projections are faces. So every pair of Birkhoff faces ("tensor product of faces") gives a face of $\mathcal T_n$. This mirrors the permutohedron, whose faces are products of smaller permutohedra (ordered set partitions).
 
@@ -314,22 +314,22 @@ is a face of $\mathcal T_n$ (pattern-defined by $Z$), where $\mathrm{PM}(G)$ den
 
 There is a clean connection, and it explains why the permutohedron is easy while the tensor polytope is hard.
 
-**1. The permutohedron is a Coxeter polytope.** $\Pi_n=\operatorname{conv}(S_n\cdot p)$, where $S_n=A_{n-1}$ acts on $\mathbb R^n$ by its **reflection representation**. Every reflection group $W$ has its $W$-permutohedron $\operatorname{conv}(W\cdot p)$. Its faces are described by cosets of parabolic subgroups, and its optimisation is a greedy algorithm. This is why the permutohedron has a beautiful face description.
+**1. The permutohedron is a Coxeter polytope.** $\Pi_n=\mathrm{conv}(S_n\cdot p)$, where $S_n=A_{n-1}$ acts on $\mathbb R^n$ by its **reflection representation**. Every reflection group $W$ has its $W$-permutohedron $\mathrm{conv}(W\cdot p)$. Its faces are described by cosets of parabolic subgroups, and its optimisation is a greedy algorithm. This is why the permutohedron has a beautiful face description.
 
-**2. The Birkhoff polytope is an orbit polytope, but not of a reflection representation.** $B_n=\operatorname{conv}\{(\sigma,\tau)\cdot I\}$ for $S_n\times S_n$ acting on $\mathbb R^n\otimes\mathbb R^n$ by $X\mapsto P_\sigma XP_\tau^{T}$. This tensor-product representation is **not** generated by reflections. $B_n$ is nevertheless nice, because of bipartite matching (total unimodularity), not because of Coxeter theory.
+**2. The Birkhoff polytope is an orbit polytope, but not of a reflection representation.** $B_n=\mathrm{conv}\{(\sigma,\tau)\cdot I\}$ for $S_n\times S_n$ acting on $\mathbb R^n\otimes\mathbb R^n$ by $X\mapsto P_\sigma XP_\tau^{T}$. This tensor-product representation is **not** generated by reflections. $B_n$ is nevertheless nice, because of bipartite matching (total unimodularity), not because of Coxeter theory.
 
-**3. The tensor polytope is an orbit polytope of $S_n^3$.** $\mathcal T_n=\operatorname{conv}\{(\mathrm{id},\sigma,\tau)\cdot D\}$, where $D=\sum_ie_i\otimes e_i\otimes e_i$ and $S_n^3$ acts on $(\mathbb R^n)^{\otimes3}$. This is again a non-reflection representation, now with no matching structure to rescue it.
+**3. The tensor polytope is an orbit polytope of $S_n^3$.** $\mathcal T_n=\mathrm{conv}\{(\mathrm{id},\sigma,\tau)\cdot D\}$, where $D=\sum_ie_i\otimes e_i\otimes e_i$ and $S_n^3$ acts on $(\mathbb R^n)^{\otimes3}$. This is again a non-reflection representation, now with no matching structure to rescue it.
 
 So: **reflection representation gives a Coxeter permutohedron (easy); tensor representations give permutation polytopes (Guralnick–Perkinson; Baumeister et al.), which are easy only with extra structure.**
 
 **4. The Coxeter generalisation of Birkhoff itself.** Take the convex hull of a Weyl group $W$ in its reflection representation, as matrices. For $W=B_n$ (signed permutation matrices), the analogue of Birkhoff–von Neumann holds:
 $$
-\operatorname{conv}\{\text{signed permutation matrices}\}=\{X:\ |X|\ \text{is doubly substochastic}\},
+\mathrm{conv}\{\text{signed permutation matrices}\}=\{X:\ |X|\ \text{is doubly substochastic}\},
 $$
 where $|X|$ is the entrywise absolute value. So "Coxeter Birkhoff theorems" exist for the classical groups, at the matrix level.
 
 **5. The deepest link: Schur–Horn, Kostant, and the tensor version.**
-- **Schur–Horn:** the diagonals of Hermitian matrices with spectrum $\lambda$ fill the permutohedron $\Pi(\lambda)$. Doubly stochastic matrices are the bridge: $\operatorname{diag}(U\Lambda U^*)=B\lambda$, where $B=(|u_{ij}|^2)\in B_n$.
+- **Schur–Horn:** the diagonals of Hermitian matrices with spectrum $\lambda$ fill the permutohedron $\Pi(\lambda)$. Doubly stochastic matrices are the bridge: $\mathrm{diag}(U\Lambda U^*)=B\lambda$, where $B=(|u_{ij}|^2)\in B_n$.
 - **Kostant's convexity theorem** generalises this to all compact Lie groups. Projections of coadjoint orbits are $W$-permutohedra, for $W$ the Weyl group (a Coxeter group).
 - **Tensors: moment polytopes and the quantum marginal problem.** For a tensor in $\mathbb C^n\otimes\mathbb C^n\otimes\mathbb C^n$, the possible triples of spectra of its three one-body marginals form a convex polytope, the **moment polytope** (Kirwan's convexity theorem; Klyachko's solution of the quantum marginal problem). It is the true "tensor analogue" of Schur–Horn. Its facets are governed by Weyl groups $S_n^3$ and Schubert calculus. **Tensor scaling** (Bürgisser, Franks, Garg, Oliveira, Walter & Wigderson 2018) is the tensor analogue of Sinkhorn scaling into $B_n$.
 

@@ -78,7 +78,7 @@ X_t=B_t-tB_1+t\,e,\qquad 0\le t\le1 .
 $$
 It is Gaussian, with
 $$
-\mathbb E X_t=te,\qquad \operatorname{Cov}(X_s,X_t)=s(1-t)\ \ (s\le t),\qquad \operatorname{Var}X_t=t(1-t).
+\mathbb E X_t=te,\qquad \mathrm{Cov}(X_s,X_t)=s(1-t)\ \ (s\le t),\qquad \mathrm{Var}\,X_t=t(1-t).
 $$
 The uncertainty is largest in the middle and vanishes at both ends.
 
@@ -90,7 +90,7 @@ for a Brownian motion $W$. The drift pulls the process toward the target, and ha
 $$
 X_t=te+(1-t)\int_0^t\frac{dW_s}{1-s},
 $$
-and you can check that $\operatorname{Var}=(1-t)^2\int_0^t\frac{ds}{(1-s)^2}=t(1-t)$. ✓
+and you can check that $\mathrm{Var}=(1-t)^2\int_0^t\frac{ds}{(1-s)^2}=t(1-t)$. ✓
 
 **Where the drift comes from.** Doob's $h$-transform. Conditioning Brownian motion on $B_1=e$ multiplies the law by $h(t,x)=\varphi_{1-t}(e-x)$, where $\varphi_s$ is the $\mathcal N(0,s)$ density. The new drift is
 $$
@@ -159,7 +159,7 @@ Taking expectations, with $m_1=te$, gives $m_2'=\frac{2(te^2-m_2)}{1-t}+1$. The 
 $$
 M_t=\frac{X_t-e}{1-t}=-e+\int_0^t\frac{dW_s}{1-s}
 $$
-is a martingale, with $\operatorname{Var}M_t=\frac t{1-t}\to\infty$. It is the rescaled distance to the target, and it measures how hard the bridge has to pull.
+is a martingale, with $\mathrm{Var}\,M_t=\frac t{1-t}\to\infty$. It is the rescaled distance to the target, and it measures how hard the bridge has to pull.
 
 
 ## Prompt 6
@@ -252,9 +252,9 @@ More generally, for an endpoint with mean $\mu$, $\mathbb E[X_t]=t\mu$: the mean
 
 The bridge part $B_t-tB_1$ is independent of $U$, so the variances add:
 $$
-\operatorname{Var}[BU(t)]=\underbrace{t(1-t)}_{\text{bridge}}+\underbrace{t^2\operatorname{Var}U}_{\text{endpoint}}=t(1-t)+\frac{t^2}{3}=t-\frac23t^2 .
+\mathrm{Var}[BU(t)]=\underbrace{t(1-t)}_{\text{bridge}}+\underbrace{t^2\mathrm{Var}\,U}_{\text{endpoint}}=t(1-t)+\frac{t^2}{3}=t-\frac23t^2 .
 $$
-At $t=0$ it is $0$, and at $t=1$ it is $\frac13=\operatorname{Var}U$. The derivative $1-\frac43t$ vanishes at $t=\frac34$, so the variance peaks there at $\frac38$ and then shrinks slightly to $\frac13$. Unlike the ordinary bridge, it does not collapse at the end, because the uniform endpoint keeps spread $1/3$.
+At $t=0$ it is $0$, and at $t=1$ it is $\frac13=\mathrm{Var}\,U$. The derivative $1-\frac43t$ vanishes at $t=\frac34$, so the variance peaks there at $\frac38$ and then shrinks slightly to $\frac13$. Unlike the ordinary bridge, it does not collapse at the end, because the uniform endpoint keeps spread $1/3$.
 
 ![Three curves on [0,1]: a straight dashed line, a symmetric arch, and an orange arch peaking at t = 0.75.](fig/prob-stochastic-integration-p09-1.svg)
 
@@ -330,11 +330,11 @@ $$
 Then
 $$
 M_{X_t}(s)=M_f\big((1-t)s\big)\,M_f(ts)\,e^{\frac{s^2t(1-t)}{2}},\qquad
-\operatorname{Var}X_t=\big((1-t)^2+t^2\big)\sigma_f^2+t(1-t).
+\mathrm{Var}\,X_t=\big((1-t)^2+t^2\big)\sigma_f^2+t(1-t).
 $$
-**A pretty special case.** If $f=\mathcal N(0,\frac12)$, then $\operatorname{Var}X_t=\frac12$ for all $t$, and
+**A pretty special case.** If $f=\mathcal N(0,\frac12)$, then $\mathrm{Var}\,X_t=\frac12$ for all $t$, and
 $$
-\operatorname{Cov}(X_s,X_t)=\tfrac12-\tfrac12|t-s| .
+\mathrm{Cov}(X_s,X_t)=\tfrac12-\tfrac12|t-s| .
 $$
 The process is **stationary** and has the law of the **Slepian process** $\frac{1}{\sqrt2}(B_{t+1}-B_t)$, normalised Brownian increments over a sliding unit window. For other $f$ the intermediate marginals differ from $f$: the variance dips in the middle if $\sigma_f^2>\frac12$, and rises if $\sigma_f^2<\frac12$.
 
@@ -346,11 +346,11 @@ where the potential $a$ is fixed by the marginal condition $\int\pi(x,y)\,dy=f(x
 
 **Gaussian example.** With $f=\mathcal N(0,\sigma^2)$ the coupling is Gaussian, with
 $$
-\operatorname{Cov}(X_0,X_1)=c=\frac{\sqrt{1+4\sigma^4}-1}{2},
+\mathrm{Cov}(X_0,X_1)=c=\frac{\sqrt{1+4\sigma^4}-1}{2},
 $$
 so
 $$
-\operatorname{Var}X_t=\big((1-t)^2+t^2\big)\sigma^2+2t(1-t)\,c+t(1-t).
+\mathrm{Var}\,X_t=\big((1-t)^2+t^2\big)\sigma^2+2t(1-t)\,c+t(1-t).
 $$
 For $\sigma^2=\frac12$, $c=\frac{\sqrt2-1}{2}\approx0.21$: the ends are *positively correlated*, unlike Option A, because staying near your starting point is cheaper for Brownian motion than travelling.
 

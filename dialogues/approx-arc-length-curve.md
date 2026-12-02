@@ -158,7 +158,7 @@ with $E=r_u\cdot r_u$, $F=r_u\cdot r_v$, $G=r_v\cdot r_v$ (the first fundamental
 
 For a parametrized $d$-dimensional surface $r:D\subset\mathbb{R}^d\to\mathbb{R}^n$ with Jacobian matrix $J=\big(r_{u_1},\dots,r_{u_d}\big)$ ($n\times d$):
 $$
-\operatorname{Vol}_d=\int_D\sqrt{\det\big(J^TJ\big)}\;du_1\cdots du_d .
+\mathrm{Vol}_d=\int_D\sqrt{\det\big(J^TJ\big)}\;du_1\cdots du_d .
 $$
 $J^TJ$ is the **Gram matrix** of the tangent vectors, $(r_{u_i}\cdot r_{u_j})$, and $\sqrt{\det}$ is the $d$-dimensional volume of the parallelepiped they span.
 

@@ -15,15 +15,15 @@ In a paper read to the Royal Society in 1783 (published 1784), the English clerg
 
 **His reasoning (Newtonian, with corpuscular light).** Light was thought of as particles subject to gravity. A particle launched from the surface of a star of mass $M$ and radius $R$ escapes only if its speed exceeds the escape velocity
 $$
-v_{\rm esc}=\sqrt{\frac{2GM}{R}} .
+v_{\mathrm{esc}}=\sqrt{\frac{2GM}{R}} .
 $$
-Setting $v_{\rm esc}=c$ gives the critical radius
+Setting $v_{\mathrm{esc}}=c$ gives the critical radius
 $$
 R=\frac{2GM}{c^2},
 $$
 which, by coincidence, is the same formula as the Schwarzschild radius in general relativity.
 
-**His numbers.** Michell considered a star with the **same density as the Sun**. Escape velocity scales with radius at fixed density ($v_{\rm esc}\propto R$). He concluded that a star about **500 times the Sun's radius** would hold back its light: light "would be made to return towards it by its own proper gravity".
+**His numbers.** Michell considered a star with the **same density as the Sun**. Escape velocity scales with radius at fixed density ($v_{\mathrm{esc}}\propto R$). He concluded that a star about **500 times the Sun's radius** would hold back its light: light "would be made to return towards it by its own proper gravity".
 
 **His remarkable insights:**
 - Such "dark stars" would be **invisible**, but could be detected **through their gravitational effect on companions in binary systems**. That is exactly how stellar black holes were first found (Cygnus X-1, 1970s).
@@ -148,7 +148,7 @@ the Schwarzschild radius becomes comparable to the Planck length ($1.6\times10^{
 
 **Evaporation time.** Hawking radiation makes a black hole lose mass at a rate proportional to $M^{-2}$. Integrating, and counting only photon emission:
 $$
-t_{\rm evap}=\frac{5120\pi G^2M^3}{\hbar c^4}\approx8.4\times10^{-17}\ \text{s}\times\Big(\frac{M}{1\ \text{kg}}\Big)^3 .
+t_{\mathrm{evap}}=\frac{5120\pi G^2M^3}{\hbar c^4}\approx8.4\times10^{-17}\ \text{s}\times\Big(\frac{M}{1\ \text{kg}}\Big)^3 .
 $$
 | mass | evaporation time |
 |---|---|
@@ -181,7 +181,7 @@ This is one of the major open problems, sharpened recently by the James Webb Spa
 
 **Why it's hard.** Accretion is limited by radiation pressure (the **Eddington limit**). At that limit, with radiative efficiency $\epsilon\approx0.1$, a black hole grows exponentially with an e-folding (Salpeter) time
 $$
-t_{\rm Sal}\approx0.45\ \text{Gyr}\times\frac{\epsilon}{1-\epsilon}\approx50\ \text{Myr}.
+t_{\mathrm{Sal}}\approx0.45\ \text{Gyr}\times\frac{\epsilon}{1-\epsilon}\approx50\ \text{Myr}.
 $$
 Growing from a $100\,M_\odot$ stellar seed to $10^9\,M_\odot$ takes $\ln(10^7)\approx16$ e-folds, about **800 Myr of uninterrupted Eddington accretion**. That is barely possible at $z\approx7$, and impossible for the JWST objects at $z\approx10$.
 
@@ -190,7 +190,7 @@ Growing from a $100\,M_\odot$ stellar seed to $10^9\,M_\odot$ takes $\ln(10^7)\a
 2. **Super-Eddington accretion:** in dense, gas-rich environments, radiation can be trapped and advected inward ("slim disks"), allowing growth faster than Eddington for episodes.
 3. **Mergers:** runaway collisions in dense star clusters build intermediate-mass seeds.
 4. **Primordial black holes as seeds:** born massive, with a head start.
-5. **Lower radiative efficiency** (slowly spinning holes) shortens $t_{\rm Sal}$.
+5. **Lower radiative efficiency** (slowly spinning holes) shortens $t_{\mathrm{Sal}}$.
 
 The JWST results favour **heavy seeds and/or super-Eddington growth**. How common each channel is, and how the "little red dots" fit in, are among the most active questions in astrophysics today.
 
@@ -213,4 +213,4 @@ In the simplex model, the dialogue looks like this:
 - **Historical scaffolding worked well.** Starting from Michell lets the learner see which parts of a theory survive revision (the formula, the binary detection method) and which do not (the mechanism). That is a classic example of how $\mathcal D$ evolves under pressure from $\mathcal U$.
 - **Questions 6–7 brought in a different kind of knowledge:** *risk reasoning*. The LHC safety argument is an argument from observation (white dwarfs and neutron stars survive), not from theory. It is a valuable lesson in how scientists reason when a theory (Hawking radiation) is unverified.
 - **Question 8 ended at the live frontier**, where $\mathcal U$ (JWST) is currently ahead of $\mathcal D$. The learner can see a discourse being revised in real time.
-- **What could strengthen the $\mathcal L$–$\mathcal U$ edge:** computing things directly. For example: Michell's 500-solar-radius figure from $v_{\rm esc}\propto R$ at fixed density; the evaporation-time table from $t\propto M^3$; or the Eddington growth time from $10^2$ to $10^9\,M_\odot$. Each is a few lines of arithmetic, and would turn received facts into reconstructed ones.
+- **What could strengthen the $\mathcal L$–$\mathcal U$ edge:** computing things directly. For example: Michell's 500-solar-radius figure from $v_{\mathrm{esc}}\propto R$ at fixed density; the evaporation-time table from $t\propto M^3$; or the Eddington growth time from $10^2$ to $10^9\,M_\odot$. Each is a few lines of arithmetic, and would turn received facts into reconstructed ones.

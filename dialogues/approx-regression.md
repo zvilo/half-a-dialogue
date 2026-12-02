@@ -245,7 +245,7 @@ $$
 - $\hat\sigma^2$ is biased; the unbiased estimator is $s^2=\frac1{n-1}\sum(x_i-\bar x)^2$. For large $n$ the difference is negligible.
 - These are also the method-of-moments estimators (match the first two moments).
 - $(\bar x,s^2)$ are sufficient statistics: they contain all the information in the sample about $(\mu,\sigma)$.
-- They're efficient: their variances achieve (or, for $s^2$, asymptotically achieve) the Cramér–Rao bound, $\operatorname{Var}(\hat\mu)=\sigma^2/n$ and $\operatorname{Var}(\hat\sigma)\approx\sigma^2/(2n)$.
+- They're efficient: their variances achieve (or, for $s^2$, asymptotically achieve) the Cramér–Rao bound, $\mathrm{Var}(\hat\mu)=\sigma^2/n$ and $\mathrm{Var}(\hat\sigma)\approx\sigma^2/(2n)$.
 
 **Uncertainty.** Confidence intervals: $\bar x\pm t_{n-1,0.975}\,s/\sqrt n$ for $\mu$; for $\sigma^2$, use $(n-1)s^2/\sigma^2\sim\chi^2_{n-1}$.
 

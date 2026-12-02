@@ -28,7 +28,7 @@ The first term is the integral $\int_0^m\sqrt x\,dx$; the second is the trapezoi
 
 **Accuracy.** With these five terms, the error at $m=10$ is about $3\times10^{-9}$, and at $m=1000$ it's below $10^{-11}$, so the asymptotic formula is effectively exact for practical purposes.
 
-**Why the constant is $\zeta(-\frac12)$.** For $\operatorname{Re}s>1$, $\sum_{i\le m}i^{-s}\to\zeta(s)$. For other $s$, the partial sums diverge, but after subtracting the growing terms predicted by Euler–Maclaurin, what remains tends to $\zeta(s)$ analytically continued. That's one of the most concrete meanings of the values of the zeta function at negative arguments.
+**Why the constant is $\zeta(-\frac12)$.** For $\mathrm{Re}\,s>1$, $\sum_{i\le m}i^{-s}\to\zeta(s)$. For other $s$, the partial sums diverge, but after subtracting the growing terms predicted by Euler–Maclaurin, what remains tends to $\zeta(s)$ analytically continued. That's one of the most concrete meanings of the values of the zeta function at negative arguments.
 
 ![Left: the sum and its leading term nearly coincide. Right: log-log error falling along a dotted line of slope minus one half.](fig/recursion-conversation-dynamics-p01-1.svg)
 
@@ -41,13 +41,13 @@ The first term is the integral $\int_0^m\sqrt x\,dx$; the second is the trapezoi
 
 **Claude:**
 
-**Definition.** For $\operatorname{Re}s>1$ and $a>0$, the Hurwitz zeta function is
+**Definition.** For $\mathrm{Re}\,s>1$ and $a>0$, the Hurwitz zeta function is
 $$
 \zeta(s,a)=\sum_{n=0}^\infty\frac{1}{(n+a)^s}.
 $$
 For $a=1$ it's the Riemann zeta function, $\zeta(s,1)=\zeta(s)$. It extends to a meromorphic function of $s$ on the whole complex plane, with a single simple pole at $s=1$, with residue 1. One way to see the continuation is the integral representation
 $$
-\zeta(s,a)=\frac{1}{\Gamma(s)}\int_0^\infty\frac{t^{s-1}e^{-at}}{1-e^{-t}}\,dt\qquad(\operatorname{Re}s>1),
+\zeta(s,a)=\frac{1}{\Gamma(s)}\int_0^\infty\frac{t^{s-1}e^{-at}}{1-e^{-t}}\,dt\qquad(\mathrm{Re}\,s>1),
 $$
 together with a Hankel contour, or the Euler–Maclaurin formula, which gives the continuation explicitly.
 
@@ -103,7 +103,7 @@ Yes. Using Binet's formula $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$ with $\varphi=\
 $$
 \zeta_F(s)=\sum_{n=1}^\infty\frac{1}{F_n^{\,s}}.
 $$
-Since $F_n\sim\frac{\varphi^n}{\sqrt5}$ grows exponentially, the series converges for every $s$ with $\operatorname{Re}s>0$, much better than the Riemann zeta function.
+Since $F_n\sim\frac{\varphi^n}{\sqrt5}$ grows exponentially, the series converges for every $s$ with $\mathrm{Re}\,s>0$, much better than the Riemann zeta function.
 
 **A series that continues it to the whole plane.** Write $F_n^{-s}=5^{s/2}\varphi^{-ns}\big(1-(-1)^n\varphi^{-2n}\big)^{-s}$ and expand with the binomial series $(1-x)^{-s}=\sum_k\binom{s+k-1}{k}x^k$. Summing the geometric series over $n$ gives
 $$
@@ -130,7 +130,7 @@ I checked both numbers by summing the series directly and with the formula above
 
 Yes. The standard route is the Mellin transform, which works for any zeta function of a sequence.
 
-**Integral form.** For $\operatorname{Re}s>0$, $\Gamma(s)\lambda^{-s}=\int_0^\infty t^{s-1}e^{-\lambda t}\,dt$. Summing over $\lambda=F_n$,
+**Integral form.** For $\mathrm{Re}\,s>0$, $\Gamma(s)\lambda^{-s}=\int_0^\infty t^{s-1}e^{-\lambda t}\,dt$. Summing over $\lambda=F_n$,
 $$
 \zeta_F(s)=\frac{1}{\Gamma(s)}\int_0^\infty t^{s-1}\,\Theta_F(t)\,dt,\qquad \Theta_F(t)=\sum_{n=1}^\infty e^{-F_nt},
 $$
@@ -138,7 +138,7 @@ where the interchange of sum and integral is justified by monotone convergence f
 
 **Comparison with Riemann.** For the Riemann zeta function, the analogous "theta" is $\sum_ne^{-nt}=\frac{1}{e^t-1}$, which has a simple closed form and a Laurent expansion at $t=0$, and that's what gives the analytic continuation. For Fibonacci numbers, $\Theta_F(t)$ is a *lacunary* series (the exponents grow exponentially), with no closed form; its behavior as $t\to0$ is like $\frac{\ln(1/t)}{\ln\varphi}$, roughly the number of Fibonacci numbers below $1/t$, with small oscillations. Those oscillations are the integral-side reflection of the poles off the real axis.
 
-**An integral built from Binet's formula.** Alternatively, each term of the series from the previous answer has an integral form, since $\frac{1}{\varphi^{s+2k}-(-1)^k}$ is a geometric sum. But the cleanest statement of the analytic continuation is the series itself rather than an integral. So in practice: the Mellin integral defines $\zeta_F$ for $\operatorname{Re}s>0$, and the binomial series continues it everywhere.
+**An integral built from Binet's formula.** Alternatively, each term of the series from the previous answer has an integral form, since $\frac{1}{\varphi^{s+2k}-(-1)^k}$ is a geometric sum. But the cleanest statement of the analytic continuation is the series itself rather than an integral. So in practice: the Mellin integral defines $\zeta_F$ for $\mathrm{Re}\,s>0$, and the binomial series continues it everywhere.
 
 
 ## Prompt 6

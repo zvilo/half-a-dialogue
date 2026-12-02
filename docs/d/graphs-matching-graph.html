@@ -14,19 +14,19 @@ $$
 For $n=4$: $2!\cdot2!=4$; for $n=5$: $2!\cdot3!=12$.</p>
 <p><strong>In general,</strong> restrictions are described by a 0/1 matrix $M$ with $m_{ij}=1$ if $i$ may be mapped to $j$ (equivalently, a bipartite graph). The number of allowed bijections is
 $$
-\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)}=\operatorname{per}(M),
+\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)}=\mathrm{per}(M),
 $$
 the <strong>permanent</strong> of $M$. When the restrictions split into independent blocks (as in the even/odd example, where $M$ is block diagonal after reordering), the permanent is the product of the blocks' permanents. In general there's no such simplification, and that's the subject of your next question.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain to me what a permanent is? How hard is it to compute it?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The <strong>permanent</strong> of an $n\times n$ matrix $M$ is
 $$
-\operatorname{per}(M)=\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)},
+\mathrm{per}(M)=\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)},
 $$
-the same formula as the determinant but <strong>without the signs</strong> $\operatorname{sgn}(\sigma)$. For a 0/1 matrix it counts perfect matchings of the corresponding bipartite graph (the restricted bijections).</p>
+the same formula as the determinant but <strong>without the signs</strong> $\mathrm{sgn}(\sigma)$. For a 0/1 matrix it counts perfect matchings of the corresponding bipartite graph (the restricted bijections).</p>
 <p><strong>How hard is it?</strong> Surprisingly, much harder than the determinant.
 - The determinant takes $O(n^3)$ by Gaussian elimination, because the signs allow cancellation and row operations.
 - <strong>Valiant (1979)</strong> proved that computing the permanent of a 0/1 matrix is <strong>#P-complete</strong>: as hard as counting the solutions of any NP problem. So no polynomial algorithm is expected.
 - The best exact algorithm is <strong>Ryser's formula</strong> (1963), via inclusion–exclusion:
 $$
-\operatorname{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
+\mathrm{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
 $$
 computable in $O(2^nn)$ time with Gray-code ordering; feasible up to $n\approx30$–$40$.
 - <strong>Approximation is easy for non-negative matrices:</strong> Jerrum, Sinclair and Vigoda (2004) gave a randomized polynomial-time approximation scheme (an FPRAS), using Markov chain Monte Carlo.
@@ -39,7 +39,7 @@ which is described by a bipartite graph $G(V=A\cup B,E)$. Clearly, any bijection
 \begin{equation}
      f^{-1}:B\rightarrow A
     \end{equation}
-which is also a bijection. I would like you to construct an equation saying that the number of bijection functions from $A$ to $B$ with the restriction described by the graph $G(V=A\cup B,E)$ is equal to the number of bijections from $B$ to $A$ with the restriction described by the graph $G(V=A\cup B,E)$. Clearly, the way to prove this equation is described in the prompt. But without knowing the prompt, this equation becomes very hard to prove.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's an equation of that kind. The natural identity is $\operatorname{per}(M)=\operatorname{per}(M^T)$: bijections $A\to B$ allowed by the graph correspond to bijections $B\to A$ (their inverses) allowed by the same graph, and $M^T$ is the restriction matrix seen from $B$. Stated as permanents it's too transparent, so write both sides with <strong>Ryser's formula</strong>: summing over subsets of columns on one side and subsets of rows on the other,
+which is also a bijection. I would like you to construct an equation saying that the number of bijection functions from $A$ to $B$ with the restriction described by the graph $G(V=A\cup B,E)$ is equal to the number of bijections from $B$ to $A$ with the restriction described by the graph $G(V=A\cup B,E)$. Clearly, the way to prove this equation is described in the prompt. But without knowing the prompt, this equation becomes very hard to prove.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's an equation of that kind. The natural identity is $\mathrm{per}(M)=\mathrm{per}(M^T)$: bijections $A\to B$ allowed by the graph correspond to bijections $B\to A$ (their inverses) allowed by the same graph, and $M^T$ is the restriction matrix seen from $B$. Stated as permanents it's too transparent, so write both sides with <strong>Ryser's formula</strong>: summing over subsets of columns on one side and subsets of rows on the other,
 $$
 \sum_{S\subseteq[n]}(-1)^{|S|}\prod_{i=1}^n\Big(\sum_{j\in S}m_{ij}\Big)\;=\;\sum_{S\subseteq[n]}(-1)^{|S|}\prod_{j=1}^n\Big(\sum_{i\in S}m_{ij}\Big).
 $$
@@ -58,11 +58,11 @@ p_i(x_1,\dots,x_n)=\sum_{j:(i,j)\in E}x_j ,\qquad P=\prod_{i=1}^np_i .
 $$
 Expanding $P$ chooses one target $j=f(i)$ for each $i$ and produces $\prod_ix_{f(i)}$, which equals $x_1x_2\cdots x_n$ iff $f$ hits every target exactly once, i.e. $f$ is a bijection. So
 $$
-[x_1x_2\cdots x_n]\ \prod_{i=1}^n\Big(\sum_{j:(i,j)\in E}x_j\Big)=\#\{\text{restricted bijections }A\to B\}=\operatorname{per}(M).
+[x_1x_2\cdots x_n]\ \prod_{i=1}^n\Big(\sum_{j:(i,j)\in E}x_j\Big)=\#\{\text{restricted bijections }A\to B\}=\mathrm{per}(M).
 $$
 In the other direction, with $q_j(y)=\sum_{i:(i,j)\in E}y_i$,
 $$
-[y_1y_2\cdots y_n]\ \prod_{j=1}^n\Big(\sum_{i:(i,j)\in E}y_i\Big)=\#\{\text{restricted bijections }B\to A\}=\operatorname{per}(M^T),
+[y_1y_2\cdots y_n]\ \prod_{j=1}^n\Big(\sum_{i:(i,j)\in E}y_i\Big)=\#\{\text{restricted bijections }B\to A\}=\mathrm{per}(M^T),
 $$
 and the equation is that these two coefficients are equal.</p>
 <p>(If you want to keep a single variable per factor with targets in exponents, use the Kronecker substitution $x^{2^j}$: the coefficient of $x^{2+4+\dots+2^n}$ in $\prod_i\sum_jx^{2^j}$ counts bijections, because a sum of $n$ powers of 2 has $n$ binary ones only if they're distinct.)</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Compare the previous version of the question with the following one: “

@@ -206,7 +206,7 @@ Right. The formula I wrote was the **special case of convex polytopes**, whose b
 $$
 \boxed{\;\sum_{i\ge0}(-1)^if_i=\chi(X)=\sum_{i\ge0}(-1)^ib_i(X)\;}
 $$
-where $b_i=\operatorname{rank}H_i(X;\mathbb Q)$ are the **Betti numbers**. They count holes by dimension:
+where $b_i=\mathrm{rank}\,H_i(X;\mathbb Q)$ are the **Betti numbers**. They count holes by dimension:
 - $b_0$: connected components;
 - $b_1$: independent loops ("tunnels", 1-dimensional holes);
 - $b_2$: enclosed voids (2-dimensional holes);
@@ -309,7 +309,7 @@ and they are what make $\partial^2=0$. W. Mayer replaced $-1$ by a primitive $N$
 $$
 \partial_\zeta=\sum_k\zeta^k\,\partial_k\qquad\Longrightarrow\qquad\partial_\zeta^{\,N}=0 .
 $$
-With $\zeta=\sqrt{-1}$, you get $\partial_i^{\,4}=0$: an **$N$-complex** with $N=4$, and homology groups $\ker\partial^k/\operatorname{im}\partial^{4-k}$. This is exactly "replace $(-1)$ by $\sqrt{-1}$". In modern form, $N$-complexes appear in Kapranov's "$q$-analogue of homological algebra" and in Dubois-Violette's work, related to quantum groups at roots of unity.
+With $\zeta=\sqrt{-1}$, you get $\partial_i^{\,4}=0$: an **$N$-complex** with $N=4$, and homology groups $\ker\partial^k/\mathrm{im}\,\partial^{4-k}$. This is exactly "replace $(-1)$ by $\sqrt{-1}$". In modern form, $N$-complexes appear in Kapranov's "$q$-analogue of homological algebra" and in Dubois-Violette's work, related to quantum groups at roots of unity.
 
 **Setting 2: in the alternating sum over cohomology, which gives the signature.** Evaluate the Poincaré polynomial $P_X(t)=\sum b_kt^k$ at $t=\sqrt{-1}$. For a compact Kähler manifold of even complex dimension whose cohomology is all of type $(p,p)$ (projective spaces, Grassmannians, flag varieties, anything with a cell decomposition into complex cells), the **Hodge index theorem** gives
 $$
@@ -332,13 +332,13 @@ In the right sense, yes. There are three ways the alternating sum becomes an int
 
 **1. Gauss–Bonnet–Chern: $\chi$ as an integral of curvature.** For a closed Riemannian manifold of even dimension $2m$:
 $$
-\chi(M)=\frac{1}{(2\pi)^m}\int_M\operatorname{Pf}(\Omega),
+\chi(M)=\frac{1}{(2\pi)^m}\int_M\mathrm{Pf}(\Omega),
 $$
-where $\operatorname{Pf}(\Omega)$ is the Pfaffian of the curvature form. For surfaces this is $\chi=\frac1{2\pi}\int K\,dA$. The combinatorial alternating sum over cells becomes an integral over the manifold. The $\sqrt{-1}$ version has its own analogue, the **Hirzebruch signature theorem**: $\sigma(M)=\int_ML(p_1,p_2,\dots)$, an integral of Pontryagin forms.
+where $\mathrm{Pf}(\Omega)$ is the Pfaffian of the curvature form. For surfaces this is $\chi=\frac1{2\pi}\int K\,dA$. The combinatorial alternating sum over cells becomes an integral over the manifold. The $\sqrt{-1}$ version has its own analogue, the **Hirzebruch signature theorem**: $\sigma(M)=\int_ML(p_1,p_2,\dots)$, an integral of Pontryagin forms.
 
 **2. Euler calculus: integrating *with respect to* $\chi$.** The Euler characteristic is additive, $\chi(A\cup B)=\chi(A)+\chi(B)-\chi(A\cap B)$, so it is a (finitely additive) measure on definable sets. One can define $\int f\,d\chi=\sum_kk\,\chi(\{f=k\})$ for constructible functions (Viro, Schapira). This is used, for example, to count targets from sensor data (Baryshnikov & Ghrist). Here the sum over cells literally becomes an integral.
 
-**3. Infinite-dimensional complexes: $L^2$-Euler characteristics.** For infinite complexes with a group action (covering spaces), the dimensions $f_i$ are infinite. Replace them by **von Neumann dimensions**, which are real numbers computed by a trace, a kind of integral over the group (Atiyah 1976). The $L^2$-Betti numbers satisfy $\sum(-1)^ib_i^{(2)}=\chi$ of the quotient. For truly infinite-dimensional spaces (infinite-dimensional simplices, Hilbert manifolds), the naive alternating sum diverges. It is either regularised (Abel or zeta-function summation of $f_X(-1)$) or replaced by an index: the **Fredholm index** of an operator, $\dim\ker-\dim\operatorname{coker}$, is the infinite-dimensional Euler characteristic.
+**3. Infinite-dimensional complexes: $L^2$-Euler characteristics.** For infinite complexes with a group action (covering spaces), the dimensions $f_i$ are infinite. Replace them by **von Neumann dimensions**, which are real numbers computed by a trace, a kind of integral over the group (Atiyah 1976). The $L^2$-Betti numbers satisfy $\sum(-1)^ib_i^{(2)}=\chi$ of the quotient. For truly infinite-dimensional spaces (infinite-dimensional simplices, Hilbert manifolds), the naive alternating sum diverges. It is either regularised (Abel or zeta-function summation of $f_X(-1)$) or replaced by an index: the **Fredholm index** of an operator, $\dim\ker-\dim\mathrm{coker}$, is the infinite-dimensional Euler characteristic.
 
 So "sum to integral" is right in spirit. Curvature integrals compute $\chi$, Euler calculus integrates with $\chi$, and traces and indices take over in infinite dimensions.
 
@@ -353,7 +353,7 @@ There are several concrete connections, through **supersymmetry, index theorems 
 
 **1. The Witten index is the Euler characteristic.** In supersymmetric quantum mechanics on a manifold $M$, states are differential forms. Bosons are the even forms and fermions the odd forms, so $(-1)^F$ is the form-degree parity. Witten (1982) showed that
 $$
-\operatorname{Tr}\big((-1)^Fe^{-\beta H}\big)=\chi(M),
+\mathrm{Tr}\big((-1)^Fe^{-\beta H}\big)=\chi(M),
 $$
 independently of $\beta$: non-zero-energy bosons and fermions cancel in pairs, so only harmonic forms (homology) survive. Here the $(-1)^i$ of Euler–Poincaré is *fermion parity*. Letting $\beta\to0$ gives Gauss–Bonnet–Chern, and $\beta\to\infty$ gives the Betti numbers. Deforming $H$ by a Morse function gives the Morse inequalities ("Supersymmetry and Morse theory").
 
@@ -405,7 +405,7 @@ Honestly, **for plain topology we don't need it, and it doesn't work**. The sign
 **When $\sqrt{-1}$ appears legitimately:**
 1. **In the boundary operator (Mayer homology):** $\partial_{\sqrt{-1}}^{\,4}=0$. A nice structure, but Spanier (1949) showed that Mayer homology is determined by ordinary homology, so there are no new invariants.
 2. **With extra geometric structure (complex or Kähler):** weighting cohomology by $\sqrt{-1}^{\,k}$ computes the **signature**, a genuinely new invariant (Hodge index theorem, signature operator). It needs more than a cell structure: it uses Poincaré duality and orientation, or a complex structure.
-3. **With symmetry:** if a complex has a symmetry $g$ of order 4, the equivariant (Lefschetz) count $\sum(-1)^j\operatorname{tr}(g\mid C_j)$ has fourth roots of unity among its terms, and it counts fixed points.
+3. **With symmetry:** if a complex has a symmetry $g$ of order 4, the equivariant (Lefschetz) count $\sum(-1)^j\mathrm{tr}(g\mid C_j)$ has fourth roots of unity among its terms, and it counts fixed points.
 
 **Summary:** $(-1)^j$ is the unique topological weighting. $\sqrt{-1}^{\,j}$ is worth using when there is additional structure (a complex structure, duality or a $\mathbb Z/4$ symmetry), and then it measures something other than $\chi$, typically the signature.
 

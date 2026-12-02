@@ -125,7 +125,7 @@ X=\sum_{k=1}^\infty b_k2^{-k}\qquad(\text{using }b_1,b_2,\dots\text{ as binary d
 $$
 
 **What distribution is it?** It's a probability measure $\mu$ on $[0,1]$ with these properties:
-- **Mean $\frac12$** (by the symmetry $0\leftrightarrow1$) and **variance $\frac5{36}\approx0.139$**, larger than the uniform's $\frac1{12}$ (consecutive digits are positively correlated, with $\operatorname{Cov}(b_j,b_k)=\frac14\cdot2^{-|j-k|}$).
+- **Mean $\frac12$** (by the symmetry $0\leftrightarrow1$) and **variance $\frac5{36}\approx0.139$**, larger than the uniform's $\frac1{12}$ (consecutive digits are positively correlated, with $\mathrm{Cov}(b_j,b_k)=\frac14\cdot2^{-|j-k|}$).
 - **No atoms** (every single sequence has probability 0), so its CDF is continuous.
 - **Full support:** every dyadic interval has positive probability, because all transitions are possible.
 - **Singular with respect to Lebesgue measure.** By the ergodic theorem, $\mu$-almost every $x$ has digit pairs "00, 01, 10, 11" with frequencies $\frac38,\frac18,\frac18,\frac38$, while Lebesgue-almost every $x$ (normal numbers) has frequencies $\frac14$ each. These two sets are disjoint, so the measures are mutually singular.
@@ -305,7 +305,7 @@ Then
 $$
 M(t)=\tfrac12\Big(Q_0\big(\tfrac t2\big)+e^{t/2}Q_1\big(\tfrac t2\big)\Big).
 $$
-**Moments** follow by differentiating at 0: $\mathbb E[X]=\frac12$, $\operatorname{Var}(X)=\frac5{36}$. I checked the recursion numerically against a Monte Carlo simulation with 400,000 samples: $M(1)=1.76513$ (simulation $1.76501$), $M(3)=7.72962$ ($7.72798$), $M(-2)=0.477057$ ($0.477076$).
+**Moments** follow by differentiating at 0: $\mathbb E[X]=\frac12$, $\mathrm{Var}(X)=\frac5{36}$. I checked the recursion numerically against a Monte Carlo simulation with 400,000 samples: $M(1)=1.76513$ (simulation $1.76501$), $M(3)=7.72962$ ($7.72798$), $M(-2)=0.477057$ ($0.477076$).
 
 
 ## Prompt 14
@@ -316,7 +316,7 @@ $$
 
 Yes: iterating the recursion gives an **infinite matrix product**. Write $Q(s)=(Q_0(s),Q_1(s))^\top$ and
 $$
-K(s)=P\cdot\operatorname{diag}\big(1,e^{s/2}\big)=\begin{pmatrix}\frac34&\frac14e^{s/2}\\[2pt]\frac14&\frac34e^{s/2}\end{pmatrix}.
+K(s)=P\cdot\mathrm{diag}\big(1,e^{s/2}\big)=\begin{pmatrix}\frac34&\frac14e^{s/2}\\[2pt]\frac14&\frac34e^{s/2}\end{pmatrix}.
 $$
 The recursion is $Q(s)=K(s)\,Q(s/2)$, so
 $$

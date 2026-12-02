@@ -163,7 +163,7 @@ Yes, and the way out is to notice that the five dimensions aren't directions in 
 $$
 \{d\text{ orbitals}\}\cong\{\text{traceless symmetric }3\times3\text{ matrices}\},
 $$
-which is 5-dimensional ($6$ entries minus 1 trace condition). Now diagonalize: every such $Q$ is $R\,\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)R^T$ for a rotation $R$, with $\lambda_1+\lambda_2+\lambda_3=0$. So
+which is 5-dimensional ($6$ entries minus 1 trace condition). Now diagonalize: every such $Q$ is $R\,\mathrm{diag}(\lambda_1,\lambda_2,\lambda_3)R^T$ for a rotation $R$, with $\lambda_1+\lambda_2+\lambda_3=0$. So
 $$
 5=\underbrace{3}_{\text{rotation}}+\underbrace{2}_{\text{eigenvalues with sum }0}.
 $$
@@ -187,7 +187,7 @@ The function $r^2f(r)$ has angular part constant, so it belongs to $l=0$, the $s
 
 Under rotations, the 6-dimensional space of quadratic polynomials splits as
 $$
-\operatorname{Span}\{x^2,y^2,z^2,xy,xz,yz\}=\underbrace{H_2}_{l=2,\ \dim5}\ \oplus\ \underbrace{\operatorname{Span}\{r^2\}}_{l=0,\ \dim1}.
+\mathrm{Span}\{x^2,y^2,z^2,xy,xz,yz\}=\underbrace{H_2}_{l=2,\ \dim5}\ \oplus\ \underbrace{\mathrm{Span}\{r^2\}}_{l=0,\ \dim1}.
 $$
 
 **Why $x^2$, $y^2$, $z^2$ aren't orbitals individually.** $x^2=\tfrac13r^2+\tfrac13(2x^2-y^2-z^2)$ mixes $l=0$ and $l=2$, so it isn't a state of definite angular momentum. The $d$ orbitals use the traceless combinations $x^2-y^2$ and $2z^2-x^2-y^2$ instead. The mixed products $xy,xz,yz$ are already traceless, so they appear unchanged.
@@ -204,15 +204,15 @@ Yes, with one refinement.
 
 **The quotient works.** As representations of the rotation group,
 $$
-\operatorname{Span}\{x^2,y^2,z^2,xy,xz,yz\}\big/\operatorname{Span}\{x^2+y^2+z^2\}\ \cong\ H_2,
+\mathrm{Span}\{x^2,y^2,z^2,xy,xz,yz\}\big/\mathrm{Span}\{x^2+y^2+z^2\}\ \cong\ H_2,
 $$
-a 5-dimensional irreducible representation. The quotient is well defined because $\operatorname{Span}\{r^2\}$ is rotation invariant.
+a 5-dimensional irreducible representation. The quotient is well defined because $\mathrm{Span}\{r^2\}$ is rotation invariant.
 
 **The refinement: a subspace is the concrete model.** Physical states are functions, and an element of the quotient is a class of functions (a quadratic modulo multiples of $r^2$), not a single function. The concrete realization is the subspace of harmonic polynomials,
 $$
-H_2=\{\text{quadratics }h:\ \Delta h=0\}=\{\mathbf x^TQ\mathbf x:\ \operatorname{tr}Q=0\},
+H_2=\{\text{quadratics }h:\ \Delta h=0\}=\{\mathbf x^TQ\mathbf x:\ \mathrm{tr}\,Q=0\},
 $$
-which is a complement to $\operatorname{Span}\{r^2\}$. Each class in the quotient contains exactly one harmonic polynomial: subtract the right multiple of $r^2$ to make the trace zero. So:
+which is a complement to $\mathrm{Span}\{r^2\}$. Each class in the quotient contains exactly one harmonic polynomial: subtract the right multiple of $r^2$ to make the trace zero. So:
 - **quotient** = the abstract model (what remains after removing $l=0$);
 - **harmonic subspace** = the concrete orbitals.
 
@@ -249,19 +249,19 @@ Each is harmonic; for example, $\Delta[z(5z^2-3r^2)]=\Delta(2z^3-3x^2z-3y^2z)=12
 
 **Claude:**
 
-Yes, if you specify how $\operatorname{Sym}^{k-2}$ sits inside $\operatorname{Sym}^k$. Identify homogeneous polynomials of degree $k$ in $x,y,z$ with $\operatorname{Sym}^k(\mathbb{R}^3)$ (strictly, of the dual space), and embed $\operatorname{Sym}^{k-2}$ by multiplication by $r^2=x^2+y^2+z^2$. Then
+Yes, if you specify how $\mathrm{Sym}^{k-2}$ sits inside $\mathrm{Sym}^k$. Identify homogeneous polynomials of degree $k$ in $x,y,z$ with $\mathrm{Sym}^k(\mathbb{R}^3)$ (strictly, of the dual space), and embed $\mathrm{Sym}^{k-2}$ by multiplication by $r^2=x^2+y^2+z^2$. Then
 $$
-H_k\ \cong\ \operatorname{Sym}^k(\mathbb{R}^3)\big/\,r^2\operatorname{Sym}^{k-2}(\mathbb{R}^3),
+H_k\ \cong\ \mathrm{Sym}^k(\mathbb{R}^3)\big/\,r^2\mathrm{Sym}^{k-2}(\mathbb{R}^3),
 $$
 and
 $$
 \dim H_k=\binom{k+2}{2}-\binom{k}{2}=2k+1 .
 $$
-The embedding matters: without it, "$\operatorname{Sym}^k/\operatorname{Sym}^{k-2}$" isn't defined, since $\operatorname{Sym}^{k-2}$ isn't a subspace of $\operatorname{Sym}^k$ in any canonical way. Multiplication by $r^2$ is the rotation-invariant choice (it's the only degree-2 invariant).
+The embedding matters: without it, "$\mathrm{Sym}^k/\mathrm{Sym}^{k-2}$" isn't defined, since $\mathrm{Sym}^{k-2}$ isn't a subspace of $\mathrm{Sym}^k$ in any canonical way. Multiplication by $r^2$ is the rotation-invariant choice (it's the only degree-2 invariant).
 
 **The full decomposition.** Iterating gives
 $$
-\operatorname{Sym}^k(\mathbb{R}^3)=H_k\oplus r^2H_{k-2}\oplus r^4H_{k-4}\oplus\cdots,
+\mathrm{Sym}^k(\mathbb{R}^3)=H_k\oplus r^2H_{k-2}\oplus r^4H_{k-4}\oplus\cdots,
 $$
 so polynomials of degree $k$ contain angular momenta $k,k-2,k-4,\dots$. For $k=3$: $10=7+3$ ($f$ plus $p$); for $k=4$: $15=9+5+1$ ($g$ plus $d$ plus $s$).
 
@@ -276,7 +276,7 @@ In a 2-dimensional universe, the rotation group is $SO(2)$, the circle, and the 
 
 **Angular part.** Harmonic polynomials in $x,y$ of degree $l$ are spanned by
 $$
-\operatorname{Re}(x+iy)^l=r^l\cos(l\theta),\qquad\operatorname{Im}(x+iy)^l=r^l\sin(l\theta),
+\mathrm{Re}(x+iy)^l=r^l\cos(l\theta),\qquad\mathrm{Im}(x+iy)^l=r^l\sin(l\theta),
 $$
 so the count is $\binom{l+1}{1}-\binom{l-1}{1}=2$ for $l\ge1$, and 1 for $l=0$. Every "subshell" beyond $s$ has exactly two orbitals, $\cos l\theta$ and $\sin l\theta$, or in complex form $e^{\pm il\theta}$.
 
@@ -346,16 +346,16 @@ In both readings, the analogue of "$2l+1$" is replaced by something depending on
 
 **Claude:**
 
-With the direct sum written as you have it, no: that quotient has the wrong dimension. The reason is that the spaces $r^2\operatorname{Sym}^{l-2},\ r^4\operatorname{Sym}^{l-4},\dots$ are **nested**, not independent:
+With the direct sum written as you have it, no: that quotient has the wrong dimension. The reason is that the spaces $r^2\mathrm{Sym}^{l-2},\ r^4\mathrm{Sym}^{l-4},\dots$ are **nested**, not independent:
 $$
-r^2\operatorname{Sym}^{l-2}\ \supset\ r^4\operatorname{Sym}^{l-4}\ \supset\ r^6\operatorname{Sym}^{l-6}\ \supset\cdots,
+r^2\mathrm{Sym}^{l-2}\ \supset\ r^4\mathrm{Sym}^{l-4}\ \supset\ r^6\mathrm{Sym}^{l-6}\ \supset\cdots,
 $$
-because $r^4p=r^2(r^2p)$. So $r^2\operatorname{Sym}^{l-2}$ already contains all the others, and the correct quotient removes it alone:
+because $r^4p=r^2(r^2p)$. So $r^2\mathrm{Sym}^{l-2}$ already contains all the others, and the correct quotient removes it alone:
 $$
-V_l=\operatorname{Sym}^l(\mathbb{R}^3)\big/r^2\operatorname{Sym}^{l-2}(\mathbb{R}^3),\qquad\dim V_l=\binom{l+2}2-\binom l2=2l+1 .
+V_l=\mathrm{Sym}^l(\mathbb{R}^3)\big/r^2\mathrm{Sym}^{l-2}(\mathbb{R}^3),\qquad\dim V_l=\binom{l+2}2-\binom l2=2l+1 .
 $$
 
-**What goes wrong with the direct sum.** Treating $\operatorname{Sym}^{l-2}\oplus\operatorname{Sym}^{l-4}\oplus\cdots$ as independent subtracts the inner pieces more than once:
+**What goes wrong with the direct sum.** Treating $\mathrm{Sym}^{l-2}\oplus\mathrm{Sym}^{l-4}\oplus\cdots$ as independent subtracts the inner pieces more than once:
 $$
 \binom{l+2}{2}-\binom{l}{2}-\binom{l-2}{2}-\cdots
 $$
@@ -363,9 +363,9 @@ For $l=2,3$ it gives the right answers (5 and 7) because only one term is subtra
 
 **The correct direct sum** uses harmonic pieces, which are independent:
 $$
-r^2\operatorname{Sym}^{l-2}=r^2H_{l-2}\oplus r^4H_{l-4}\oplus\cdots,
+r^2\mathrm{Sym}^{l-2}=r^2H_{l-2}\oplus r^4H_{l-4}\oplus\cdots,
 $$
-so you can also write $V_l=\operatorname{Sym}^l/(r^2H_{l-2}\oplus r^4H_{l-4}\oplus\cdots)$, with dimension $\binom{l+2}2-\sum_{j\ge1}(2(l-2j)+1)=2l+1$.
+so you can also write $V_l=\mathrm{Sym}^l/(r^2H_{l-2}\oplus r^4H_{l-4}\oplus\cdots)$, with dimension $\binom{l+2}2-\sum_{j\ge1}(2(l-2j)+1)=2l+1$.
 
 
 ## Prompt 16
@@ -377,15 +377,15 @@ so you can also write $V_l=\operatorname{Sym}^l/(r^2H_{l-2}\oplus r^4H_{l-4}\opl
 
 Yes, with two clarifications that make it precise.
 
-1. **Identify symmetric tensors with polynomials.** $\operatorname{Sym}^k(\mathbb{R}^3)$, the symmetric tensors of degree $k$, is isomorphic to the homogeneous polynomials of degree $k$ in three variables (on the dual space, which the Euclidean metric identifies with $\mathbb{R}^3$).
-2. **Embed $\operatorname{Sym}^{k-2}$ using the metric.** The map is "multiply by the metric tensor": $T\mapsto g\odot T$, where $g=\sum_ie_i\otimes e_i$ corresponds to $r^2=x^2+y^2+z^2$.
+1. **Identify symmetric tensors with polynomials.** $\mathrm{Sym}^k(\mathbb{R}^3)$, the symmetric tensors of degree $k$, is isomorphic to the homogeneous polynomials of degree $k$ in three variables (on the dual space, which the Euclidean metric identifies with $\mathbb{R}^3$).
+2. **Embed $\mathrm{Sym}^{k-2}$ using the metric.** The map is "multiply by the metric tensor": $T\mapsto g\odot T$, where $g=\sum_ie_i\otimes e_i$ corresponds to $r^2=x^2+y^2+z^2$.
 
 Then the orbitals of angular momentum $k$ are
 $$
-\operatorname{Sym}^k(\mathbb{R}^3)\big/\big(g\odot\operatorname{Sym}^{k-2}(\mathbb{R}^3)\big),\qquad\dim=2k+1 .
+\mathrm{Sym}^k(\mathbb{R}^3)\big/\big(g\odot\mathrm{Sym}^{k-2}(\mathbb{R}^3)\big),\qquad\dim=2k+1 .
 $$
 
-**The dual description: traceless tensors.** Instead of a quotient, take the kernel of the contraction (trace) $\operatorname{tr}:\operatorname{Sym}^k\to\operatorname{Sym}^{k-2}$, which contracts two indices with the metric. The kernel is the space of **traceless symmetric tensors** of rank $k$, and it's isomorphic to the quotient. For polynomials, the trace is the Laplacian, so traceless tensors are harmonic polynomials.
+**The dual description: traceless tensors.** Instead of a quotient, take the kernel of the contraction (trace) $\mathrm{tr}:\mathrm{Sym}^k\to\mathrm{Sym}^{k-2}$, which contracts two indices with the metric. The kernel is the space of **traceless symmetric tensors** of rank $k$, and it's isomorphic to the quotient. For polynomials, the trace is the Laplacian, so traceless tensors are harmonic polynomials.
 
 | $k$ | traceless symmetric tensors | name | orbitals |
 |---|---|---|---|
@@ -422,9 +422,9 @@ Very much so. The decomposition into harmonic pieces of degree $l$, dimension $2
 
 No, quotienting doesn't forbid those states. It removes them from the count **for angular momentum $l$**, because they belong to lower angular momentum.
 
-An element of $r^2\operatorname{Sym}^{l-2}$ is $r^2p(x,y,z)$, and its angular dependence is that of $p$, which is a mixture of angular momenta $l-2,l-4,\dots$. Multiplying by $r^2$ changes only the radial behavior, not the angular one. So in $\operatorname{Sym}^l$, these are polynomials of degree $l$ that "look like" lower-$l$ orbitals.
+An element of $r^2\mathrm{Sym}^{l-2}$ is $r^2p(x,y,z)$, and its angular dependence is that of $p$, which is a mixture of angular momenta $l-2,l-4,\dots$. Multiplying by $r^2$ changes only the radial behavior, not the angular one. So in $\mathrm{Sym}^l$, these are polynomials of degree $l$ that "look like" lower-$l$ orbitals.
 
-In the hydrogen atom, the angular functions of $r^2\operatorname{Sym}^{l-2}$ are present as states, labeled by their true angular momentum $l-2,l-4,\dots$, with their own radial functions. For example, in the shell $n=3$:
+In the hydrogen atom, the angular functions of $r^2\mathrm{Sym}^{l-2}$ are present as states, labeled by their true angular momentum $l-2,l-4,\dots$, with their own radial functions. For example, in the shell $n=3$:
 - $l=2$: five $3d$ orbitals, angular part from $H_2$;
 - $l=0$: one $3s$ orbital, whose angular part is the constant, which is $r^2$ divided by $r^2$.
 
@@ -437,9 +437,9 @@ The quotient says only that $r^2$ isn't a sixth $d$ orbital; it doesn't say ther
 
 **Claude:**
 
-Yes. The pieces removed from $\operatorname{Sym}^l$ are counted in the lower $V$'s, so every state is used exactly once:
+Yes. The pieces removed from $\mathrm{Sym}^l$ are counted in the lower $V$'s, so every state is used exactly once:
 $$
-\operatorname{Sym}^l(\mathbb{R}^3)=V_l\oplus r^2V_{l-2}\oplus r^4V_{l-4}\oplus\cdots
+\mathrm{Sym}^l(\mathbb{R}^3)=V_l\oplus r^2V_{l-2}\oplus r^4V_{l-4}\oplus\cdots
 $$
 (with $V_j\cong H_j$).
 

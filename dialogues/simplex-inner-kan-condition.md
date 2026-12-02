@@ -243,6 +243,6 @@ Constraints that involve three or more elements *jointly*, and that can't be red
 
 **7. Social and voting paradoxes.** In Condorcet's paradox, each pairwise majority preference is consistent, but together they form a cycle (A beats B, B beats C, C beats A), so no consistent global ranking exists. The obstruction is a property of the triple.
 
-**8. Triangles in graphs.** Whether three people are mutual friends depends on all three edges; counting triangles is a 2-dimensional quantity, as the book's graph chapter explores with $\operatorname{Tr}(A^3)$.
+**8. Triangles in graphs.** Whether three people are mutual friends depends on all three edges; counting triangles is a 2-dimensional quantity, as the book's graph chapter explores with $\mathrm{Tr}(A^3)$.
 
 The general pattern: **pairwise consistency doesn't imply global consistency**, and the gap is measured by higher-dimensional structure. Cohomology is the mathematical tool that measures exactly this gap.

@@ -111,7 +111,7 @@ Approximate $y(x)\approx\sum_{j=0}^Nc_j\phi_j(x)$ in some basis (polynomials, sp
 $$
 \min_{c,\,t}\ t\quad\text{subject to}\quad -t\le\sum_jc_j(L\phi_j)(x_i)-r(x_i)\le t,\quad i=1,\dots,M,
 $$
-plus the boundary conditions as linear equalities. That's an LP in the variables $(c,t)$. Minimizing $\sum_i|{\rm residual}_i|$ instead also gives an LP ($L_1$ fit).
+plus the boundary conditions as linear equalities. That's an LP in the variables $(c,t)$. Minimizing $\sum_i|{\mathrm{residual}}_i|$ instead also gives an LP ($L_1$ fit).
 
 **Why LP rather than least squares?**
 - The max-norm error is often what you want to guarantee.

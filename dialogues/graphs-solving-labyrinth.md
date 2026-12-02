@@ -62,7 +62,7 @@ $$
 $$
 with period $p_e$, phase $\varphi_e$, and a set $O_e$ of open phases. Rotating walls, doors that open every few seconds, bridges that rise and fall are all instances. Moving along an open edge takes one time unit; the walker may also **wait** in place (or, in a harder variant, may not).
 
-**Solving: the time-expanded graph.** Let $L=\operatorname{lcm}_e(p_e)$; the whole maze repeats with period $L$. Define states $(v,\tau)$ with $\tau=t\bmod L$. From $(v,\tau)$:
+**Solving: the time-expanded graph.** Let $L=\mathrm{lcm}_e(p_e)$; the whole maze repeats with period $L$. Define states $(v,\tau)$ with $\tau=t\bmod L$. From $(v,\tau)$:
 - **wait:** go to $(v,\tau+1)$;
 - **move:** go to $(w,\tau+1)$ if edge $vw$ is open at time $\tau$.
 

@@ -59,7 +59,7 @@ So the previous analysis applies coordinate by coordinate.</p>
 - A coordinate with zero component along the dominant eigenvector sees the next eigenvalue instead.
 - If the dominant eigenvalues form a complex pair, the clean picture breaks: in an experiment with $a_n=1.5^n\cos n+0.3\cdot0.5^n$, the roots scattered over a wide annulus (moduli from about 1.0 to 7.3 for $N=30$), with no convergence to the circle of radius 1.5.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Roger A. Horn, Charles R. Johnson. “Matrix Analysis”. Cambridge University Press. 2013.</li><li>Morris Marden. “Geometry of Polynomials”. American Mathematical Society. 1966.</li></ol></details></div></section><section class="turn" id="approx-circles-roots-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Suppose that I'd like to find an empty square centered at the origin instead of an empty circle.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For a square centered at the origin with axis-parallel sides, the natural measure is the $L_\infty$ norm: the open square of half-side $s$ is $\{z=x+iy:\ \max(|x|,|y|)&lt;s\}$. So the largest empty square has half-side
 $$
-s^*=\min_j\|z_j\|_\infty=\min_j\max\big(|\operatorname{Re}z_j|,|\operatorname{Im}z_j|\big),
+s^*=\min_j\|z_j\|_\infty=\min_j\max\big(|\mathrm{Re}\,z_j|,|\mathrm{Im}\,z_j|\big),
 $$
 over the roots $z_j$.</p>
 <p><strong>Algorithm.</strong> Compute the roots as before and take the minimum of $\max(|x_j|,|y_j|)$. Cost: root finding plus $O(N)$.</p>

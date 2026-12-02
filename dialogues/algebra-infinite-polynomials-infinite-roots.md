@@ -344,7 +344,7 @@ Yes, and the symmetry makes it clean.
 
 **The set of roots.** $r_m=\{zs:\ z\in\mathbb{Z},\ s\in\mu_m\}$ consists of $0$ and the points $ns$ with $n\ge1$, $s\in\pm\mu_m$. Since $-\mu_m=\mu_m$ when $m$ is even, and $\mu_m\cup(-\mu_m)=\mu_{2m}$ when $m$ is odd,
 $$
-r_m=\{0\}\cup\{n\,s:\ n\ge1,\ s\in\mu_M\},\qquad M=\operatorname{lcm}(m,2).
+r_m=\{0\}\cup\{n\,s:\ n\ge1,\ s\in\mu_M\},\qquad M=\mathrm{lcm}(m,2).
 $$
 So the roots lie on $M$ rays, at integer distances from the origin.
 
@@ -443,7 +443,7 @@ For $J_0$ (with $t_k=1/j_{0,k}^2$, $p_1=1/4$, $p_2=1/32$): $32^{1/4}\le j_{0,1}\
 
 **4. Trace of an inverse matrix.** If $p(x)=\det(xI-A)=\sum a_ix^i$, the eigenvalues are the roots, so
 $$
-\operatorname{tr}(A^{-1})=\sum_i\frac1{\lambda_i}=-\frac{a_1}{a_0},
+\mathrm{tr}(A^{-1})=\sum_i\frac1{\lambda_i}=-\frac{a_1}{a_0},
 $$
 computable from the characteristic polynomial without inverting $A$.
 

@@ -55,7 +55,7 @@ $$
 X=\sum_{k=1}^\infty b_k2^{-k}\qquad(\text{using }b_1,b_2,\dots\text{ as binary digits}).
 $$</p>
 <p><strong>What distribution is it?</strong> It's a probability measure $\mu$ on $[0,1]$ with these properties:
-- <strong>Mean $\frac12$</strong> (by the symmetry $0\leftrightarrow1$) and <strong>variance $\frac5{36}\approx0.139$</strong>, larger than the uniform's $\frac1{12}$ (consecutive digits are positively correlated, with $\operatorname{Cov}(b_j,b_k)=\frac14\cdot2^{-|j-k|}$).
+- <strong>Mean $\frac12$</strong> (by the symmetry $0\leftrightarrow1$) and <strong>variance $\frac5{36}\approx0.139$</strong>, larger than the uniform's $\frac1{12}$ (consecutive digits are positively correlated, with $\mathrm{Cov}(b_j,b_k)=\frac14\cdot2^{-|j-k|}$).
 - <strong>No atoms</strong> (every single sequence has probability 0), so its CDF is continuous.
 - <strong>Full support:</strong> every dyadic interval has positive probability, because all transitions are possible.
 - <strong>Singular with respect to Lebesgue measure.</strong> By the ergodic theorem, $\mu$-almost every $x$ has digit pairs "00, 01, 10, 11" with frequencies $\frac38,\frac18,\frac18,\frac38$, while Lebesgue-almost every $x$ (normal numbers) has frequencies $\frac14$ each. These two sets are disjoint, so the measures are mutually singular.</p>
@@ -156,9 +156,9 @@ Then
 $$
 M(t)=\tfrac12\Big(Q_0\big(\tfrac t2\big)+e^{t/2}Q_1\big(\tfrac t2\big)\Big).
 $$
-<strong>Moments</strong> follow by differentiating at 0: $\mathbb E[X]=\frac12$, $\operatorname{Var}(X)=\frac5{36}$. I checked the recursion numerically against a Monte Carlo simulation with 400,000 samples: $M(1)=1.76513$ (simulation $1.76501$), $M(3)=7.72962$ ($7.72798$), $M(-2)=0.477057$ ($0.477076$).</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>Patrick Billingsley. “Probability and Measure”. Wiley. 1995.</li></ol></details></div></section><section class="turn" id="prob-probabilities-measure-theory-p14"><div class="you"><span class="no">14</span><div class="who">Zvi</div><div class="ptext"><p>Can you give a formula for the moment generating function of $z$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes: iterating the recursion gives an <strong>infinite matrix product</strong>. Write $Q(s)=(Q_0(s),Q_1(s))^\top$ and
+<strong>Moments</strong> follow by differentiating at 0: $\mathbb E[X]=\frac12$, $\mathrm{Var}(X)=\frac5{36}$. I checked the recursion numerically against a Monte Carlo simulation with 400,000 samples: $M(1)=1.76513$ (simulation $1.76501$), $M(3)=7.72962$ ($7.72798$), $M(-2)=0.477057$ ($0.477076$).</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>Patrick Billingsley. “Probability and Measure”. Wiley. 1995.</li></ol></details></div></section><section class="turn" id="prob-probabilities-measure-theory-p14"><div class="you"><span class="no">14</span><div class="who">Zvi</div><div class="ptext"><p>Can you give a formula for the moment generating function of $z$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes: iterating the recursion gives an <strong>infinite matrix product</strong>. Write $Q(s)=(Q_0(s),Q_1(s))^\top$ and
 $$
-K(s)=P\cdot\operatorname{diag}\big(1,e^{s/2}\big)=\begin{pmatrix}\frac34&amp;\frac14e^{s/2}\\[2pt]\frac14&amp;\frac34e^{s/2}\end{pmatrix}.
+K(s)=P\cdot\mathrm{diag}\big(1,e^{s/2}\big)=\begin{pmatrix}\frac34&amp;\frac14e^{s/2}\\[2pt]\frac14&amp;\frac34e^{s/2}\end{pmatrix}.
 $$
 The recursion is $Q(s)=K(s)\,Q(s/2)$, so
 $$

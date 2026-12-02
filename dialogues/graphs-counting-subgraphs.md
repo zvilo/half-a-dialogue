@@ -24,10 +24,10 @@ $$
 
 **The key property: powers count walks.** $(A^k)_{ij}$ is the number of walks of length $k$ from $i$ to $j$. Proof by induction: $(A^{k+1})_{ij}=\sum_l(A^k)_{il}a_{lj}$ sums over the last step. Consequences:
 - $(A^2)_{ii}=d_i$, the degree of $i$.
-- $\operatorname{tr}(A^k)$ counts closed walks of length $k$.
+- $\mathrm{tr}(A^k)$ counts closed walks of length $k$.
 - $\mathbf 1^TA^k\mathbf 1$ counts all walks of length $k$.
 
-**Spectrum.** Since $A$ is real symmetric, it has real eigenvalues $\lambda_1\ge\dots\ge\lambda_n$, and $\operatorname{tr}(A^k)=\sum_i\lambda_i^k$. Spectral graph theory reads graph structure from these eigenvalues.
+**Spectrum.** Since $A$ is real symmetric, it has real eigenvalues $\lambda_1\ge\dots\ge\lambda_n$, and $\mathrm{tr}(A^k)=\sum_i\lambda_i^k$. Spectral graph theory reads graph structure from these eigenvalues.
 
 
 ## Prompt 2
@@ -80,12 +80,12 @@ For $n=2$: no arc, one arc (both directions are isomorphic), or both arcs.
 
 **The formula.**
 $$
-\#\text{triangles}=\frac{\operatorname{tr}(A^3)}{6}.
+\#\text{triangles}=\frac{\mathrm{tr}(A^3)}{6}.
 $$
-**Why.** $\operatorname{tr}(A^3)=\sum_i(A^3)_{ii}$ counts closed walks of length 3. In a simple graph, a closed walk of length 3 must visit three distinct vertices (no loops, and going back and forth takes an even number of steps), so it's a triangle. Each triangle gives 6 closed walks: 3 starting vertices times 2 directions.
+**Why.** $\mathrm{tr}(A^3)=\sum_i(A^3)_{ii}$ counts closed walks of length 3. In a simple graph, a closed walk of length 3 must visit three distinct vertices (no loops, and going back and forth takes an even number of steps), so it's a triangle. Each triangle gives 6 closed walks: 3 starting vertices times 2 directions.
 
 **Efficient computation.**
-1. Compute $A^2$, then only the diagonal of $A^2\cdot A$: $\operatorname{tr}(A^3)=\sum_{i,j}(A^2)_{ij}a_{ji}$, which costs $O(n^2)$ after $A^2$. Equivalently, $\sum_{\{i,j\}\in E}(A^2)_{ij}$ counts each triangle 3 times: once per edge, with $(A^2)_{ij}$ = the number of common neighbors.
+1. Compute $A^2$, then only the diagonal of $A^2\cdot A$: $\mathrm{tr}(A^3)=\sum_{i,j}(A^2)_{ij}a_{ji}$, which costs $O(n^2)$ after $A^2$. Equivalently, $\sum_{\{i,j\}\in E}(A^2)_{ij}$ counts each triangle 3 times: once per edge, with $(A^2)_{ij}$ = the number of common neighbors.
 2. So the cost is dominated by one matrix multiplication.
 
 For sparse graphs, a combinatorial method is better: order vertices by degree, and for each edge $(u,v)$ with $u$ before $v$, intersect the "forward" neighbor lists. That counts each triangle exactly once.
@@ -124,17 +124,17 @@ Yes, and in fact the formula doesn't even need the no-triangle assumption.
 
 (Triangles can't appear in a closed walk of length 4.) Summing over $v$:
 $$
-\operatorname{tr}(A^4)=\sum_vd_v^2+\sum_ud_u(d_u-1)+8\,c_4=2\sum_vd_v^2-2m+8\,c_4 .
+\mathrm{tr}(A^4)=\sum_vd_v^2+\sum_ud_u(d_u-1)+8\,c_4=2\sum_vd_v^2-2m+8\,c_4 .
 $$
 So
 $$
-c_4=\frac{\operatorname{tr}(A^4)-2\sum_vd_v^2+2m}{8},
+c_4=\frac{\mathrm{tr}(A^4)-2\sum_vd_v^2+2m}{8},
 $$
 where $m$ is the number of edges.
 
-**Check.** The 4-cycle: $\operatorname{tr}(A^4)=\sum\lambda^4=2^4+0+0+(-2)^4=32$, $\sum d^2=16$, $m=4$, so $c_4=(32-32+8)/8=1$. I also verified the formula against brute-force counting on 200 random graphs.
+**Check.** The 4-cycle: $\mathrm{tr}(A^4)=\sum\lambda^4=2^4+0+0+(-2)^4=32$, $\sum d^2=16$, $m=4$, so $c_4=(32-32+8)/8=1$. I also verified the formula against brute-force counting on 200 random graphs.
 
-**Cost:** the same as triangles, one matrix product plus $O(n^2)$, since $\operatorname{tr}(A^4)=\sum_{i,j}\big((A^2)_{ij}\big)^2$.
+**Cost:** the same as triangles, one matrix product plus $O(n^2)$, since $\mathrm{tr}(A^4)=\sum_{i,j}\big((A^2)_{ij}\big)^2$.
 
 
 ## Prompt 7
@@ -145,7 +145,7 @@ where $m$ is the number of edges.
 
 The idea extends using **non-backtracking walks**.
 
-**The problem with $\operatorname{tr}(A^k)$.** For $k\ge4$, closed walks of length $k$ include walks that go back and forth along edges (tree-like walks), not just cycles. Under the assumption that there are no cycles shorter than $k$ (girth $\ge k$), these tree-like walks are the only non-cycle closed walks, so we need to remove exactly them.
+**The problem with $\mathrm{tr}(A^k)$.** For $k\ge4$, closed walks of length $k$ include walks that go back and forth along edges (tree-like walks), not just cycles. Under the assumption that there are no cycles shorter than $k$ (girth $\ge k$), these tree-like walks are the only non-cycle closed walks, so we need to remove exactly them.
 
 **Non-backtracking walks.** A walk is non-backtracking if it never immediately reverses an edge ($v_{t+1}\ne v_{t-1}$). Let $A_t$ count non-backtracking walks of length $t$ between each pair of vertices. Then
 $$
@@ -155,7 +155,7 @@ where $D$ is the diagonal degree matrix. ($A_2=A^2-D$ removes the $d_i$ walks $i
 
 **The count.** If the girth is at least $k$, a closed non-backtracking walk of length $k$ is a $k$-cycle traversed from some starting point in some direction. (Any closed non-backtracking walk contains a cycle of length at most its own length; a tail would require a shorter cycle.) So
 $$
-c_k=\frac{\operatorname{tr}(A_k)}{2k}\qquad(\text{girth}\ge k).
+c_k=\frac{\mathrm{tr}(A_k)}{2k}\qquad(\text{girth}\ge k).
 $$
 
 **Check.** The Petersen graph has girth 5, and the formula gives $c_5=12$, matching brute-force enumeration.
@@ -173,7 +173,7 @@ That's what the recursion in my answer does, and let me make the correspondence 
 - $A_2=A^2-D$: the diagonal of $A^2$ is $d_i$, which is precisely the number of walks $i\to j\to i$, the "length-2 cycles." Subtracting $D$ removes all of them.
 - $A_{t+1}=A_tA-A_{t-1}(D-I)$: the product $A_tA$ extends each non-backtracking walk by one step in every possible way. For a walk ending $\dots\to x\to j$, one of the extensions steps back to $x$, which is a backtrack. The term $A_{t-1}(D-I)$ counts exactly those immediate reversals (with a correction for $t=1$ built into the recursion) and removes them.
 
-So walks that use an edge twice in a row are never counted, at any length, and walks that retrace a path (go $k'$ steps out and come back) are excluded because their turning point is a backtrack. Under the girth assumption, what remains in $\operatorname{tr}(A_k)$ is exactly $2k$ times the number of $k$-cycles.
+So walks that use an edge twice in a row are never counted, at any length, and walks that retrace a path (go $k'$ steps out and come back) are excluded because their turning point is a backtrack. Under the girth assumption, what remains in $\mathrm{tr}(A_k)$ is exactly $2k$ times the number of $k$-cycles.
 
 What the recursion does *not* exclude is a walk that goes around a shorter cycle; that's why the girth assumption is needed.
 
@@ -184,19 +184,19 @@ What the recursion does *not* exclude is a walk that goes around a shorter cycle
 
 **Claude:**
 
-**With powers of $A$ alone: impossible in general.** A formula $c_k=\sum_j\alpha_j\operatorname{tr}(A^j)$ would depend only on the spectrum of $A$. But $K_{1,4}$ (a star) and $C_4\cup K_1$ (a 4-cycle plus an isolated vertex) are both triangle-free, have the same spectrum $\{2,0,0,0,-2\}$, and have $c_4=0$ and $c_4=1$. So no combination of $\operatorname{tr}(A^j)$ counts 4-cycles, even with the girth assumption.
+**With powers of $A$ alone: impossible in general.** A formula $c_k=\sum_j\alpha_j\mathrm{tr}(A^j)$ would depend only on the spectrum of $A$. But $K_{1,4}$ (a star) and $C_4\cup K_1$ (a 4-cycle plus an isolated vertex) are both triangle-free, have the same spectrum $\{2,0,0,0,-2\}$, and have $c_4=0$ and $c_4=1$. So no combination of $\mathrm{tr}(A^j)$ counts 4-cycles, even with the girth assumption.
 
 **With powers of $L$ alone: also impossible.** I searched for a counterexample and found one: $P_2\times P_3$ (the $2\times3$ grid, a "domino") together with a disjoint edge, versus $K_{2,3}$ together with a disjoint path on 3 vertices. Both are triangle-free on 8 vertices with the same Laplacian spectrum $\{0,0,1,2,2,3,3,5\}$, but the first has two 4-cycles and the second has three.
 
-**Mixing $A$ and $L$ works for $c_4$.** Since $\operatorname{tr}(L)=\sum d_i=2m$ and $\operatorname{tr}(L^2)=\sum d_i^2+2m$, the formula from before becomes
+**Mixing $A$ and $L$ works for $c_4$.** Since $\mathrm{tr}(L)=\sum d_i=2m$ and $\mathrm{tr}(L^2)=\sum d_i^2+2m$, the formula from before becomes
 $$
-c_4=\frac{\operatorname{tr}(A^4)-2\operatorname{tr}(L^2)+3\operatorname{tr}(L)}{8},
+c_4=\frac{\mathrm{tr}(A^4)-2\,\mathrm{tr}(L^2)+3\,\mathrm{tr}(L)}{8},
 $$
-valid for every simple graph. (Check: $C_4$ has $\operatorname{tr}(A^4)=32$, Laplacian eigenvalues $0,2,2,4$, so $(32-48+24)/8=1$; $K_{1,4}$ has $\operatorname{tr}(A^4)=32$, Laplacian eigenvalues $0,1,1,1,5$, so $(32-56+24)/8=0$.) I verified it on 100 random graphs.
+valid for every simple graph. (Check: $C_4$ has $\mathrm{tr}(A^4)=32$, Laplacian eigenvalues $0,2,2,4$, so $(32-48+24)/8=1$; $K_{1,4}$ has $\mathrm{tr}(A^4)=32$, Laplacian eigenvalues $0,1,1,1,5$, so $(32-56+24)/8=0$.) I verified it on 100 random graphs.
 
-**In general,** the correct formula $c_k=\operatorname{tr}(A_k)/(2k)$ is a trace of a polynomial in the non-commuting matrices $A$ and $D$, not in $A$ alone. For **$d$-regular graphs**, $D=dI$ commutes with everything, and then $A_k=q_k(A)$ is a genuine polynomial: $q_0=1$, $q_1=x$, $q_2=x^2-d$, $q_{t+1}=xq_t-(d-1)q_{t-1}$. So for regular graphs of girth $\ge k$,
+**In general,** the correct formula $c_k=\mathrm{tr}(A_k)/(2k)$ is a trace of a polynomial in the non-commuting matrices $A$ and $D$, not in $A$ alone. For **$d$-regular graphs**, $D=dI$ commutes with everything, and then $A_k=q_k(A)$ is a genuine polynomial: $q_0=1$, $q_1=x$, $q_2=x^2-d$, $q_{t+1}=xq_t-(d-1)q_{t-1}$. So for regular graphs of girth $\ge k$,
 $$
-c_k=\frac{1}{2k}\sum_j\alpha_j\operatorname{tr}(A^j),\qquad q_k(x)=\sum_j\alpha_jx^j,
+c_k=\frac{1}{2k}\sum_j\alpha_j\mathrm{tr}(A^j),\qquad q_k(x)=\sum_j\alpha_jx^j,
 $$
 and equivalently in powers of $L=dI-A$.
 
@@ -222,10 +222,10 @@ Then $(W_t)_{ij}$ counts walks of length $t$ from $i$ to $j$ that **never return
 
 **Algorithm.**
 1. Compute $W_1,\dots,W_{k-1}$ with $\circ$.
-2. $F_k=\operatorname{tr}(W_{k-1}A)$ counts closed walks of length $k$ whose **first return** to the starting vertex happens at step $k$.
+2. $F_k=\mathrm{tr}(W_{k-1}A)$ counts closed walks of length $k$ whose **first return** to the starting vertex happens at step $k$.
 3. Output $F_k/(2k)$.
 
-**What it gets right.** For $k=3$: $W_2=A^2-D$ (exactly $A\circ A$), and $\operatorname{tr}(W_2A)=\operatorname{tr}(A^3)$, so the output is the triangle count. For every $k$, all $k$-cycles are counted correctly ($2k$ first-return walks per cycle), and the walks $i\to j\to i$ are excluded. In fact, for **odd** $k$ with no shorter cycles, the output is exact: a closed walk of odd length contains an odd cycle, which must then have length exactly $k$, so the walk is the cycle.
+**What it gets right.** For $k=3$: $W_2=A^2-D$ (exactly $A\circ A$), and $\mathrm{tr}(W_2A)=\mathrm{tr}(A^3)$, so the output is the triangle count. For every $k$, all $k$-cycles are counted correctly ($2k$ first-return walks per cycle), and the walks $i\to j\to i$ are excluded. In fact, for **odd** $k$ with no shorter cycles, the output is exact: a closed walk of odd length contains an odd cycle, which must then have length exactly $k$, so the walk is the cycle.
 
 **What it doesn't remove.** $\circ$ forbids returning to the *start*, not revisiting other vertices. For **even** $k\ge4$, first-return walks also include tree-like walks such as $i\to a\to b\to a\to i$, which go out and come back without passing through $i$. So for even $k$ this output overcounts, and a further correction is needed.
 
@@ -248,9 +248,9 @@ where $p_{k-1}(i,j)$ is the number of **simple** paths of length $k-1$ from $i$ 
 - **In general,** counting simple paths of length $k-1$ is hard: it's #W[1]-hard with parameter $k$, and exact algorithms are exponential in $k$ (inclusion–exclusion, or color coding in $2^{O(k)}n^{\omega}$ for approximate counting).
 - **Under your assumption (no cycles shorter than $k$),** it's easy: a non-backtracking walk of length $\le k-1$ that revisited a vertex would contain a cycle of length $<k$, so **simple paths of length $k-1$ are exactly the non-backtracking walks of length $k-1$**. Therefore $p_{k-1}(i,j)=(A_{k-1})_{ij}$ from the non-backtracking recursion, and
 $$
-c_k=\frac{\operatorname{tr}(A\,A_{k-1})}{2k}.
+c_k=\frac{\mathrm{tr}(A\,A_{k-1})}{2k}.
 $$
-This agrees with $\operatorname{tr}(A_k)/(2k)$, because $AA_{k-1}=A_k+(D-I)A_{k-2}$ and the girth assumption makes $\operatorname{tr}\big((D-I)A_{k-2}\big)=0$ for $k\ge3$.
+This agrees with $\mathrm{tr}(A_k)/(2k)$, because $AA_{k-1}=A_k+(D-I)A_{k-2}$ and the girth assumption makes $\mathrm{tr}\big((D-I)A_{k-2}\big)=0$ for $k\ge3$.
 
 
 ## Prompt 12
@@ -269,11 +269,11 @@ Then $B=M-J$ is the **non-backtracking matrix**: $B_{(u\to v),(v\to w)}=1$ iff $
 
 **Counting cycles.**
 $$
-c_k=\frac{\operatorname{tr}(B^k)}{2k}\qquad\text{whenever }\ \text{girth}\le k<2\cdot\text{girth}.
+c_k=\frac{\mathrm{tr}(B^k)}{2k}\qquad\text{whenever }\ \text{girth}\le k<2\cdot\text{girth}.
 $$
-$\operatorname{tr}(B^k)$ counts closed walks that are non-backtracking even across the end (the last edge doesn't reverse the first), so tails are excluded. A closed walk of this kind that isn't a cycle must go around at least two cycles, so its length is at least twice the girth.
+$\mathrm{tr}(B^k)$ counts closed walks that are non-backtracking even across the end (the last edge doesn't reverse the first), so tails are excluded. A closed walk of this kind that isn't a cycle must go around at least two cycles, so its length is at least twice the girth.
 
-**Checks.** On the Petersen graph (girth 5), $\operatorname{tr}(B^k)/(2k)$ gives 12, 10, 15, 20 for $k=5,6,8,9$, all matching brute force, while the vertex formula $\operatorname{tr}(A_k)/(2k)$ fails at $k=8,9$ (it gives 22 and 33, because it allows tails around shorter cycles). On 935 tests with random graphs and all $k$ in the range above, the edge formula matched brute force every time.
+**Checks.** On the Petersen graph (girth 5), $\mathrm{tr}(B^k)/(2k)$ gives 12, 10, 15, 20 for $k=5,6,8,9$, all matching brute force, while the vertex formula $\mathrm{tr}(A_k)/(2k)$ fails at $k=8,9$ (it gives 22 and 33, because it allows tails around shorter cycles). On 935 tests with random graphs and all $k$ in the range above, the edge formula matched brute force every time.
 
 This is also the matrix in the Ihara zeta function of the graph, which you'll meet again below.
 
@@ -416,7 +416,7 @@ $$
 $$
 S_G(x)=\sum_v(1+x)^{d_v}=\sum_{s\ge0}\Big(\sum_v\binom{d_v}{s}\Big)x^s,
 $$
-so the coefficient of $x^s$ counts stars $K_{1,s}$ for $s\ge2$ (with the edge count doubled at $s=1$ and $n$ at $s=0$). In matrix form, $S_G(x)=\operatorname{tr}\big((1+x)^D\big)$, with $D$ the degree matrix.
+so the coefficient of $x^s$ counts stars $K_{1,s}$ for $s\ge2$ (with the edge count doubled at $s=1$ and $n$ at $s=0$). In matrix form, $S_G(x)=\mathrm{tr}\big((1+x)^D\big)$, with $D$ the degree matrix.
 
 **Example.** $K_{1,3}$ itself has degrees $3,1,1,1$: $S(x)=(1+x)^3+3(1+x)=4+6x+3x^2+x^3$, so it contains three $K_{1,2}$'s and one $K_{1,3}$.
 
@@ -429,11 +429,11 @@ so the coefficient of $x^s$ counts stars $K_{1,s}$ for $s\ge2$ (with the edge co
 
 Yes, in the sense that for every fixed graph $H$, the number of copies of $H$ in $G$ is a polynomial in the entries $a_{ij}$:
 $$
-N_H(G)=\frac{1}{|\operatorname{Aut}(H)|}\sum_{\varphi:V(H)\hookrightarrow V(G)}\ \prod_{\{u,w\}\in E(H)}a_{\varphi(u)\varphi(w)},
+N_H(G)=\frac{1}{|\mathrm{Aut}(H)|}\sum_{\varphi:V(H)\hookrightarrow V(G)}\ \prod_{\{u,w\}\in E(H)}a_{\varphi(u)\varphi(w)},
 $$
 summing over injective maps. It has degree $|E(H)|$ and is invariant under relabeling the vertices of $G$.
 
-**Homomorphism counts** are often nicer: $\hom(H,G)=\sum_{\varphi}\prod a_{\varphi(u)\varphi(w)}$ over *all* maps (not necessarily injective). Then $\hom(C_k,G)=\operatorname{tr}(A^k)$ and $\hom(P_k,G)=\mathbf1^TA^{k}\mathbf1$ (walks). Subgraph counts and homomorphism counts determine each other by Möbius inversion over the quotients of $H$ (Lovász): the triangle and $C_4$ formulas are small instances of this.
+**Homomorphism counts** are often nicer: $\hom(H,G)=\sum_{\varphi}\prod a_{\varphi(u)\varphi(w)}$ over *all* maps (not necessarily injective). Then $\hom(C_k,G)=\mathrm{tr}(A^k)$ and $\hom(P_k,G)=\mathbf1^TA^{k}\mathbf1$ (walks). Subgraph counts and homomorphism counts determine each other by Möbius inversion over the quotients of $H$ (Lovász): the triangle and $C_4$ formulas are small instances of this.
 
 **Generating polynomials for families.** For whole families of subgraphs there are classical polynomials: stars (as above), spanning forests ($\det(I+xL)$, below), matchings (the matching polynomial), independent sets, and cycles (through the Ihara zeta function). But a polynomial with a *short formula*, like a determinant, exists only for special families: there's no determinant formula for matchings in general graphs, because counting perfect matchings is #P-complete (Valiant), even though it's a polynomial in the $a_{ij}$.
 
@@ -446,7 +446,7 @@ summing over injective maps. It has degree $|E(H)|$ and is invariant under relab
 
 It's reasonable when $H$ has small **treewidth** (for homomorphism counts) or small **vertex cover** (for subgraph counts).
 
-- **Homomorphisms.** $\hom(H,G)$ can be computed in $O(n^{\operatorname{tw}(H)+1})$ time by dynamic programming over a tree decomposition of $H$. Cycles have treewidth 2, so $\hom(C_k,G)=\operatorname{tr}(A^k)$ is cheap, as we saw.
+- **Homomorphisms.** $\hom(H,G)$ can be computed in $O(n^{\mathrm{tw}(H)+1})$ time by dynamic programming over a tree decomposition of $H$. Cycles have treewidth 2, so $\hom(C_k,G)=\mathrm{tr}(A^k)$ is cheap, as we saw.
 - **Subgraph copies.** Counting copies of $H$ requires the homomorphism counts of all quotients of $H$ (its "spasm"), and the complexity is governed by the largest treewidth among them (Curticapean, Dell and Marx, 2017). For a class of patterns, counting is fixed-parameter tractable exactly when the patterns have **bounded vertex-cover number** (Curticapean and Marx, 2014); otherwise it's #W[1]-hard.
 
 **Examples**
@@ -538,9 +538,9 @@ $$
 $$
 is the **Ihara zeta function**, a product over primitive closed non-backtracking cycles (up to rotation). Taking logarithms,
 $$
-\log\zeta_G(u)=\sum_{k\ge1}\frac{N_k}{k}u^k,\qquad N_k=\operatorname{tr}(B_{\rm H}^k),
+\log\zeta_G(u)=\sum_{k\ge1}\frac{N_k}{k}u^k,\qquad N_k=\mathrm{tr}(B_{\mathrm{H}}^k),
 $$
-where $B_{\rm H}$ is Hashimoto's non-backtracking matrix from before. So with $B=D-I$ the quadratic determinant is the generating function of exactly the non-backtracking closed walks we used to count cycles. The quadratic term is what makes the walks non-backtracking. In terms of $L=D-A$: $I-uA+u^2(D-I)=(1-u^2)I+uL-u(1-u)D$.
+where $B_{\mathrm{H}}$ is Hashimoto's non-backtracking matrix from before. So with $B=D-I$ the quadratic determinant is the generating function of exactly the non-backtracking closed walks we used to count cycles. The quadratic term is what makes the walks non-backtracking. In terms of $L=D-A$: $I-uA+u^2(D-I)=(1-u^2)I+uL-u(1-u)D$.
 
 **3. Regular graphs.** If $G$ is $d$-regular, $D=dI$, and everything is a polynomial in $A$ (or $L$); then $\det(I+xL+x^2B)$ with $B$ a polynomial in $L$ factors over the eigenvalues: $\prod_i(1+x\mu_i+x^2\beta(\mu_i))$.
 
@@ -606,7 +606,7 @@ over spanning subgraphs $F$ whose components are all unicyclic with an **odd** c
 
 **Generating version.** $\det(I+xQ)$ expands over spanning subgraphs whose components are rooted trees or odd-unicyclic graphs, so its coefficients count structures built from trees and odd cycles.
 
-**What signs can't do.** For walks of a *fixed* length $k$, the sign is just $(-1)^k$, so it adds nothing to $\operatorname{tr}(A^k)$ or to the non-backtracking counts. The parity information becomes useful when cycles of different lengths are mixed, as in determinants and forest expansions. And counting all odd cycles of every length is #P-hard in general, so no determinant can do that exactly.
+**What signs can't do.** For walks of a *fixed* length $k$, the sign is just $(-1)^k$, so it adds nothing to $\mathrm{tr}(A^k)$ or to the non-backtracking counts. The parity information becomes useful when cycles of different lengths are mixed, as in determinants and forest expansions. And counting all odd cycles of every length is #P-hard in general, so no determinant can do that exactly.
 
 
 ## Prompt 24
@@ -617,7 +617,7 @@ over spanning subgraphs $F$ whose components are all unicyclic with an **odd** c
 
 Let me make the objects precise, because there are three algebras of increasing size here.
 
-**1. The spectral algebra.** Polynomials in the entries $a_{ij}$ that are invariant under orthogonal conjugation $A\mapsto UAU^T$ are generated by the traces $\operatorname{tr}(A^j)$, $j=1,\dots,n$ (equivalently, by the symmetric functions of the eigenvalues). In graph terms, $\operatorname{tr}(A^j)=\hom(C_j,G)$, closed walks. This algebra sees exactly what the spectrum sees.
+**1. The spectral algebra.** Polynomials in the entries $a_{ij}$ that are invariant under orthogonal conjugation $A\mapsto UAU^T$ are generated by the traces $\mathrm{tr}(A^j)$, $j=1,\dots,n$ (equivalently, by the symmetric functions of the eigenvalues). In graph terms, $\mathrm{tr}(A^j)=\hom(C_j,G)$, closed walks. This algebra sees exactly what the spectrum sees.
 
 **2. Walk algebra (adding a multilinear functional).** If you also apply a fixed linear functional to polynomials in $A$, such as the sum of all entries $f(X)=\mathbf1^TX\mathbf1$, you get walk counts $\mathbf1^TA^j\mathbf1=\hom(P_j,G)$, and products and combinations of them. These are determined by the "main" eigenvalues (those with eigenvectors not orthogonal to $\mathbf 1$) and the corresponding projections of $\mathbf1$, and they're among the invariants captured by color refinement (1-dimensional Weisfeiler–Leman): graphs that color refinement can't distinguish have equal homomorphism counts from all trees (Dvořák), in particular equal walk counts.
 

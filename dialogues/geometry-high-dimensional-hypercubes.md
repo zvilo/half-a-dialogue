@@ -179,7 +179,7 @@ $$
 
 **Where in $[\frac12,1]$?** The lower bound $\frac12$ per identification would require every glued vertex to still sit only on 4-faces. That would mean the identified vertices lie within distance about $2$ of each other, which essentially never happens for random vertices at distance $\approx d/2$. So I expect $c$ to be close to 1, roughly one handle per identification. But I haven't proved that, so the safe statement is the bracket.
 
-**Concentration.** $m$ is a sum of i.i.d. terms with variance $\operatorname{Var}((Y-1)_+)=O(1)$, so $m=2.05n\pm O(\sqrt n)$. The excess genus is concentrated too.
+**Concentration.** $m$ is a sum of i.i.d. terms with variance $\mathrm{Var}((Y-1)_+)=O(1)$, so $m=2.05n\pm O(\sqrt n)$. The excess genus is concentrated too.
 
 
 ## Prompt 8
@@ -190,7 +190,7 @@ $$
 
 A small correction to the record first. I didn't claim the glued graph is bipartite. In the genus bound I used only that it has (w.h.p.) no faces shorter than 4, and I noted there that gluing vertices of opposite parity destroys bipartiteness. But your point is right and worth making precise: **w.h.p. the glued graph is not bipartite**, and its chromatic number is 3.
 
-**Why it's not bipartite.** Gluing $u$ and $v$ creates an odd cycle exactly when $\operatorname{dist}(u,v)$ is odd, that is, when $u$ and $v$ have different weight parity. For a word with $Y$ random vertices, all of them have the same parity with probability $2^{-(Y-1)}$. Averaging over $Y\sim\mathrm{Poisson}(\lambda)$:
+**Why it's not bipartite.** Gluing $u$ and $v$ creates an odd cycle exactly when $\mathrm{dist}(u,v)$ is odd, that is, when $u$ and $v$ have different weight parity. For a word with $Y$ random vertices, all of them have the same parity with probability $2^{-(Y-1)}$. Averaging over $Y\sim\mathrm{Poisson}(\lambda)$:
 $$
 q:=\mathbb E\big[2^{-(Y-1)_+}\big]=e^{-\lambda}+\sum_{y\ge1}e^{-\lambda}\frac{\lambda^y}{y!}2^{1-y}=2e^{-\lambda/2}-e^{-\lambda}.
 $$
@@ -234,7 +234,7 @@ What it *cannot* tell you: anything about context, syntax, or the actual geometr
 
 **Short answer:** gluing barely shrinks the diameter. The expected diameter is
 $$
-\mathbb E[\operatorname{diam}(G')]=d-\Theta\!\big(\sqrt{d\log(n/d)}\big)\quad\text{(heuristic, for }d\ll n\ll2^{d/2}).
+\mathbb E[\mathrm{diam}(G')]=d-\Theta\!\big(\sqrt{d\log(n/d)}\big)\quad\text{(heuristic, for }d\ll n\ll2^{d/2}).
 $$
 **Why.** Without gluing the diameter is $d$, attained by complementary pairs $x,\bar x$. A glued pair $(u,v)$ gives the shortcut $x\to u\Rightarrow v\to\bar x$, of length $d-\big(d(x,v)-d(x,u)\big)$. The saving is $|d(x,u)-d(x,v)|$, a sum of about $d/2$ signs determined by $x$, so of order $\sqrt d$.
 - **For a typical $x$**, the best of $m\approx2n$ glued pairs saves about $\sqrt{d/2}\cdot\sqrt{2\ln m}=\sqrt{d\ln m}$.

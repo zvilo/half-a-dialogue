@@ -334,15 +334,15 @@ It depends on the definition and the base point, and the answer differs in an in
 
 **With base point $0$ (Riemann–Liouville or Caputo):** $e^x$ is *not* a fixed point. For example,
 $$
-D^{1/2}_0e^x=e^x\operatorname{erf}(\sqrt{x})+\frac{1}{\sqrt{\pi x}} .
+D^{1/2}_0e^x=e^x\mathrm{erf}(\sqrt{x})+\frac{1}{\sqrt{\pi x}} .
 $$
 The fixed point is a Mittag-Leffler function:
 $$
-E_{1/2}\big(x^{1/2}\big)=\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\frac k2+1\big)}=e^x\big(1+\operatorname{erf}\sqrt{x}\big),
+E_{1/2}\big(x^{1/2}\big)=\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\frac k2+1\big)}=e^x\big(1+\mathrm{erf}\,\sqrt{x}\big),
 $$
 which is a fixed point of the Caputo half derivative. For the Riemann–Liouville half derivative, the fixed point is slightly different (it includes a term $x^{-1/2}/\sqrt\pi$), as I can show if you'd like.
 
-So: $e^x$ for the Weyl derivative, and $e^x(1+\operatorname{erf}\sqrt{x})$ for the Caputo derivative based at $0$.
+So: $e^x$ for the Weyl derivative, and $e^x(1+\mathrm{erf}\,\sqrt{x})$ for the Caputo derivative based at $0$.
 
 
 ## Prompt 12
@@ -361,13 +361,13 @@ c_{i-1}=c_i\,\frac{\Gamma(i/2+1)}{\Gamma\big((i-1)/2+1\big)} ,
 $$
 so $c_i=\dfrac{c_0}{\Gamma(i/2+1)}$. With $c_0=1$:
 $$
-f_{1/2}(x)=\sum_{i=0}^\infty\frac{x^{i/2}}{\Gamma(i/2+1)}=E_{1/2}\big(\sqrt x\big)=e^x\big(1+\operatorname{erf}\sqrt x\big).
+f_{1/2}(x)=\sum_{i=0}^\infty\frac{x^{i/2}}{\Gamma(i/2+1)}=E_{1/2}\big(\sqrt x\big)=e^x\big(1+\mathrm{erf}\,\sqrt x\big).
 $$
-The even terms give $\sum x^k/k!=e^x$, and the odd terms give $e^x\operatorname{erf}\sqrt x$. The fixed-point space is one-dimensional, spanned by this function.
+The even terms give $\sum x^k/k!=e^x$, and the odd terms give $e^x\mathrm{erf}\,\sqrt x$. The fixed-point space is one-dimensional, spanned by this function.
 
 **Riemann–Liouville half derivative.** Now $D^{1/2}1=x^{-1/2}/\sqrt\pi$, so the term $i=0$ doesn't disappear; it produces a $x^{-1/2}$ term. Allowing $i=-1$ in the series fixes this:
 $$
-g(x)=\sum_{i=-1}^{\infty}\frac{x^{i/2}}{\Gamma(i/2+1)}=\frac{1}{\sqrt{\pi x}}+e^x\big(1+\operatorname{erf}\sqrt x\big),
+g(x)=\sum_{i=-1}^{\infty}\frac{x^{i/2}}{\Gamma(i/2+1)}=\frac{1}{\sqrt{\pi x}}+e^x\big(1+\mathrm{erf}\,\sqrt x\big),
 $$
 and since $D^{1/2}x^{-1/2}=\frac{\Gamma(1/2)}{\Gamma(0)}x^{-1}=0$, one checks $D^{1/2}g=g$. So for Riemann–Liouville, the fixed point has a singular term at $0$.
 
@@ -426,9 +426,9 @@ for some @@M2@@. Clearly, this is a continuous function on the positive real num
 
 **Claude:**
 
-Let's compute the Taylor series of $f_{1/2}(x)=e^x\big(1+\operatorname{erf}\sqrt{x}\big)$ at $x=1$. There's a neat shortcut through a differential equation.
+Let's compute the Taylor series of $f_{1/2}(x)=e^x\big(1+\mathrm{erf}\,\sqrt{x}\big)$ at $x=1$. There's a neat shortcut through a differential equation.
 
-**A first-order equation for $f_{1/2}$.** Since $\frac{d}{dx}\operatorname{erf}\sqrt{x}=\frac{e^{-x}}{\sqrt{\pi x}}$,
+**A first-order equation for $f_{1/2}$.** Since $\frac{d}{dx}\mathrm{erf}\,\sqrt{x}=\frac{e^{-x}}{\sqrt{\pi x}}$,
 $$
 f_{1/2}'(x)=f_{1/2}(x)+\frac{1}{\sqrt{\pi x}} .
 $$
@@ -439,7 +439,7 @@ f_{1/2}^{(k)}(x)=f_{1/2}(x)+\sum_{j=0}^{k-1}\frac{d^j}{dx^j}\frac{1}{\sqrt{\pi x
 $$
 with $(-1)!!=1$. At $x=1$:
 $$
-f_{1/2}^{(k)}(1)=f_{1/2}(1)+\frac{1}{\sqrt\pi}\sum_{j=0}^{k-1}(-1)^j\frac{(2j-1)!!}{2^j},\qquad f_{1/2}(1)=e\,(1+\operatorname{erf}1)\approx5.00898 .
+f_{1/2}^{(k)}(1)=f_{1/2}(1)+\frac{1}{\sqrt\pi}\sum_{j=0}^{k-1}(-1)^j\frac{(2j-1)!!}{2^j},\qquad f_{1/2}(1)=e\,(1+\mathrm{erf}\,1)\approx5.00898 .
 $$
 
 **The series.**
@@ -474,7 +474,7 @@ I computed these values numerically; it's worth confirming them with `Series[Exp
 
 **Claude:**
 
-Let's check, using the series $f(x)=e^x\big(1+\operatorname{erf}\sqrt x\big)=\sum_{i\ge0}\varphi_i(x)$ with $\varphi_i(x)=\dfrac{x^{i/2}}{\Gamma(i/2+1)}$, base point $0$.
+Let's check, using the series $f(x)=e^x\big(1+\mathrm{erf}\,\sqrt x\big)=\sum_{i\ge0}\varphi_i(x)$ with $\varphi_i(x)=\dfrac{x^{i/2}}{\Gamma(i/2+1)}$, base point $0$.
 
 **The half derivative of each term.** By the power rule,
 $$
@@ -494,9 +494,9 @@ D^{1/2}f=\frac{1}{\sqrt{\pi x}}+f,
 $$
 so $f$ is a fixed point only up to the singular term, consistent with the earlier remark.
 
-**A closed-form cross-check.** Split $f=e^x+e^x\operatorname{erf}\sqrt x$. Known Riemann–Liouville results (base $0$) are
+**A closed-form cross-check.** Split $f=e^x+e^x\mathrm{erf}\,\sqrt x$. Known Riemann–Liouville results (base $0$) are
 $$
-D^{1/2}e^x=e^x\operatorname{erf}\sqrt x+\frac{1}{\sqrt{\pi x}},\qquad D^{1/2}\big(e^x\operatorname{erf}\sqrt x\big)=e^x .
+D^{1/2}e^x=e^x\mathrm{erf}\,\sqrt x+\frac{1}{\sqrt{\pi x}},\qquad D^{1/2}\big(e^x\mathrm{erf}\,\sqrt x\big)=e^x .
 $$
 Adding them gives $D^{1/2}f=f+\frac{1}{\sqrt{\pi x}}$, matching the series computation. Note how the two pieces swap roles, like $\cosh$ and $\sinh$ under $d/dx$.
 
@@ -534,14 +534,14 @@ Here is the summary for the Caputo half derivative with base point $0$.
 
 **Solution:**
 $$
-f(x)=c\,E_{1/2}\big(x^{1/2}\big)=c\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\frac k2+1\big)}=c\,e^{x}\big(1+\operatorname{erf}\sqrt x\big)=c\,e^x\operatorname{erfc}\big(-\sqrt x\big).
+f(x)=c\,E_{1/2}\big(x^{1/2}\big)=c\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\frac k2+1\big)}=c\,e^{x}\big(1+\mathrm{erf}\,\sqrt x\big)=c\,e^x\mathrm{erfc}\big(-\sqrt x\big).
 $$
 
 **Properties**
 - The solution space is one-dimensional, parametrized by $f(0)$.
 - Termwise: ${}^{C}\!D^{1/2}\varphi_k=\varphi_{k-1}$ and ${}^{C}\!D^{1/2}\varphi_0=0$, where $\varphi_k=\frac{x^{k/2}}{\Gamma(k/2+1)}$.
 - It satisfies the ordinary equation $f'=f+\frac{c}{\sqrt{\pi x}}$.
-- Large $x$: $f(x)\approx2c\,e^{x}$, since $\operatorname{erf}\sqrt x\to1$.
+- Large $x$: $f(x)\approx2c\,e^{x}$, since $\mathrm{erf}\,\sqrt x\to1$.
 
 **General order $0<r\le1$:** the Caputo fixed point with $f(0)=c$ is $f(x)=c\,E_r(x^r)$, where $E_r(z)=\sum_k\frac{z^k}{\Gamma(rk+1)}$. For $r=1$ this is $e^x$; for $r=1/2$ it's the function above. More generally, ${}^{C}\!D^{r}f=\lambda f$ has solution $c\,E_r(\lambda x^r)$, which is the fractional analogue of $e^{\lambda x}$.
 
@@ -574,9 +574,9 @@ f_1(x)=\sum_{k\ge0}(-1)^k\varphi_{2k}=\sum_{k\ge0}\frac{(-1)^kx^k}{k!}=e^{-x}.
 $$
 2. $a_0=0,\ a_1=1$:
 $$
-f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\operatorname{erfi}\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),
+f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\mathrm{erfi}\,\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),
 $$
-where $\operatorname{erfi}$ is the imaginary error function and $F(z)=\frac{\sqrt\pi}{2}e^{-z^2}\operatorname{erfi}(z)$ is Dawson's function.
+where $\mathrm{erfi}$ is the imaginary error function and $F(z)=\frac{\sqrt\pi}{2}e^{-z^2}\mathrm{erfi}(z)$ is Dawson's function.
 
 **The analogy with $\cos$ and $\sin$.**
 $$
@@ -600,9 +600,9 @@ I am looking for a relationship between @@M2@@  and @@M3@@ similar to
 
 **Claude:**
 
-Good question. With your normalization, $f_2=\frac{\sqrt\pi}{2}e^{-x}\operatorname{erfi}(\sqrt x)$, which is Dawson's function $F(\sqrt x)$. It's $\frac{\sqrt\pi}{2}$ times the $f_2$ I wrote above, so it's the same solution up to scaling. I'll write $g_2=e^{-x}\operatorname{erfi}\sqrt x$ for my normalization, so that $D^{1/2}g_2=f_1$ and $D^{1/2}f_1=-g_2$.
+Good question. With your normalization, $f_2=\frac{\sqrt\pi}{2}e^{-x}\mathrm{erfi}(\sqrt x)$, which is Dawson's function $F(\sqrt x)$. It's $\frac{\sqrt\pi}{2}$ times the $f_2$ I wrote above, so it's the same solution up to scaling. I'll write $g_2=e^{-x}\mathrm{erfi}\,\sqrt x$ for my normalization, so that $D^{1/2}g_2=f_1$ and $D^{1/2}f_1=-g_2$.
 
-**The Pythagorean identity doesn't carry over.** Compute $f_1^2+g_2^2=e^{-2x}\big(1+\operatorname{erfi}^2\sqrt x\big)$:
+**The Pythagorean identity doesn't carry over.** Compute $f_1^2+g_2^2=e^{-2x}\big(1+\mathrm{erfi}^2\sqrt x\big)$:
 
 | $x$ | 0 | 0.5 | 1 | 2 | 5 | 10 |
 |---|---|---|---|---|---|---|
@@ -614,7 +614,7 @@ It starts at 1 and decays to 0, roughly like $\frac{1}{\pi x}$ for large $x$. No
 
 **Identities that do hold**
 1. The derivative relations: $D^{1/2}g_2=f_1$, $D^{1/2}f_1=-g_2$.
-2. The complex form: $f_1+ig_2=E_{1/2}(i\sqrt x)=e^{-x}\operatorname{erfc}(-i\sqrt x)$.
+2. The complex form: $f_1+ig_2=E_{1/2}(i\sqrt x)=e^{-x}\mathrm{erfc}(-i\sqrt x)$.
 3. Ordinary-derivative relations: $f_1'=-f_1$ and, from Dawson's equation $F'(z)=1-2zF(z)$, $g_2'=-g_2+\frac{1}{\sqrt{\pi x}}$, which links them through the same $\frac{1}{\sqrt{\pi x}}$ term that appeared in the fixed-point problem.
 
 So the analogue of the trigonometric *derivative* structure survives, but the analogue of $\sin^2+\cos^2=1$ doesn't, and the reason is precisely the failure of the Leibniz rule for fractional derivatives.
@@ -628,13 +628,13 @@ So the analogue of the trigonometric *derivative* structure survives, but the an
 
 Taken literally, $y=x^2$ means $x=\sqrt y$, and the solutions become
 $$
-f_1=e^{-\sqrt y},\qquad g_2=e^{-\sqrt y}\operatorname{erfi}\big(y^{1/4}\big),
+f_1=e^{-\sqrt y},\qquad g_2=e^{-\sqrt y}\mathrm{erfi}\big(y^{1/4}\big),
 $$
 which is less natural, since fourth roots appear.
 
 I suspect the more useful substitution is the reverse, $x=y^2$, that is $y=\sqrt x$, because the series are in powers of $\sqrt x$. Then everything becomes an ordinary power series in $y$:
 $$
-f_1=e^{-y^2},\qquad g_2=e^{-y^2}\operatorname{erfi}(y)=\frac{2}{\sqrt\pi}F(y),
+f_1=e^{-y^2},\qquad g_2=e^{-y^2}\mathrm{erfi}(y)=\frac{2}{\sqrt\pi}F(y),
 $$
 where $F$ is Dawson's function, and your normalization $\frac{\sqrt\pi}{2}g_2$ is exactly $F(y)$.
 

@@ -45,7 +45,7 @@ Equivalently, it is the centred Gaussian process with covariance $\mathbb E[B_sB
 
 There are two different, and both beautiful, senses in which Möbius maps are symmetries of Brownian motion: one acts on **space** (in the plane), the other on **time**.
 
-**1. Space: conformal invariance of planar Brownian motion (Lévy).** Identify $\mathbb R^2$ with $\mathbb C$ and let $f$ be analytic. By Itô's formula, $f(B_t)$ has no drift, because the real and imaginary parts of $f$ are harmonic and $\Delta\operatorname{Re}f=0$. Its two coordinates have equal quadratic variation and zero covariation, by the Cauchy–Riemann equations. Hence
+**1. Space: conformal invariance of planar Brownian motion (Lévy).** Identify $\mathbb R^2$ with $\mathbb C$ and let $f$ be analytic. By Itô's formula, $f(B_t)$ has no drift, because the real and imaginary parts of $f$ are harmonic and $\Delta\mathrm{Re}\,f=0$. Its two coordinates have equal quadratic variation and zero covariation, by the Cauchy–Riemann equations. Hence
 $$
 f(B_t)=\tilde B\!\left(\int_0^t|f'(B_s)|^2\,ds\right),
 $$
@@ -83,7 +83,7 @@ It depends on which way you compose, and in which dimension.
 - **On the real line:** **no**, unless $f$ is affine. Itô's formula gives $df(B)=f'(B)\,dB+\tfrac12 f''(B)\,dt$. For a non-affine Möbius map the drift $\tfrac12f''\neq0$, and no time change removes a drift. In 1D, conformal symmetry collapses to $x\mapsto ax+b$.
 - **In dimension $d\ge3$:** an inversion $x\mapsto x/|x|^2$ maps Brownian motion to a time change of a *conditioned* Brownian motion (a Doob $h$-transform with $h(x)=|x|^{2-d}$). That is close to a symmetry, but not one.
 
-**$B(f(t))$, a Möbius map on time:** **no**, not by itself. A Möbius time change destroys the variance law $\operatorname{Var}B_t=t$: $\operatorname{Var}B(f(t))=f(t)$. You need the multiplier from before, $(ct+d)\,B(f(t))$, and even then the result is in general a different Gaussian Markov process, such as a Brownian bridge, not Brownian motion. The Möbius maps that send Brownian motion to Brownian motion this way are only:
+**$B(f(t))$, a Möbius map on time:** **no**, not by itself. A Möbius time change destroys the variance law $\mathrm{Var}\,B_t=t$: $\mathrm{Var}\,B(f(t))=f(t)$. You need the multiplier from before, $(ct+d)\,B(f(t))$, and even then the result is in general a different Gaussian Markov process, such as a Brownian bridge, not Brownian motion. The Möbius maps that send Brownian motion to Brownian motion this way are only:
 $$
 t\mapsto c\,t\ \ (\text{with factor }c^{-1/2})\qquad\text{and}\qquad t\mapsto 1/t\ \ (\text{with factor }t).
 $$
@@ -181,9 +181,9 @@ Here $d^2a$ is Lebesgue measure on $\mathbb C$. Equivalently, $G=KAN$ with $K=PS
 **The dictionary between the two languages:**
 | Möbius language | hyperbolic language |
 |---|---|
-| elliptic ($\lvert\operatorname{tr}\rvert<2$) | rotation about a point |
-| parabolic ($\lvert\operatorname{tr}\rvert=2$) | rotation about an ideal boundary point |
-| hyperbolic ($\lvert\operatorname{tr}\rvert>2$) | translation along a geodesic |
+| elliptic ($\lvert\mathrm{tr}\,\rvert<2$) | rotation about a point |
+| parabolic ($\lvert\mathrm{tr}\,\rvert=2$) | rotation about an ideal boundary point |
+| hyperbolic ($\lvert\mathrm{tr}\,\rvert>2$) | translation along a geodesic |
 | circles orthogonal to $\mathbb R$ | geodesics |
 | discrete subgroup (Fuchsian, Kleinian) | tiling, hyperbolic surface or 3-manifold |
 | limit set of a Kleinian group | fractal boundary set |
@@ -222,7 +222,7 @@ For Brownian motion, this is why the previous construction worked. Brownian moti
 
 **Claude:**
 
-Brownian motion is **not stationary** ($\operatorname{Var}B_t=t$ grows), so the classical Wiener–Khinchin spectral density doesn't apply directly. There are three precise ways to talk about its spectrum, plus a fourth, multifractal sense.
+Brownian motion is **not stationary** ($\mathrm{Var}\,B_t=t$ grows), so the classical Wiener–Khinchin spectral density doesn't apply directly. There are three precise ways to talk about its spectrum, plus a fourth, multifractal sense.
 
 **1. The power spectrum $1/f^2$ ("brown noise").** Brownian motion is the integral of white noise, which has a flat spectrum. Integration divides the spectrum by $\omega^2$:
 $$

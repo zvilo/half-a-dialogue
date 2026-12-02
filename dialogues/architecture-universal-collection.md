@@ -738,7 +738,7 @@ Three restatements for the example:
 
 **Claude:**
 
-A natural quantum analogue of our example is the counting of **bosonic states**. The number of ways to place $k$ indistinguishable bosons in $n$ single-particle states is $\binom{n+k-1}{k}$, exactly our iterated sum. This is the dimension of the symmetric power $\operatorname{Sym}^k(\mathbb{C}^n)$, the $k$-boson subspace of the Fock space.
+A natural quantum analogue of our example is the counting of **bosonic states**. The number of ways to place $k$ indistinguishable bosons in $n$ single-particle states is $\binom{n+k-1}{k}$, exactly our iterated sum. This is the dimension of the symmetric power $\mathrm{Sym}^k(\mathbb{C}^n)$, the $k$-boson subspace of the Fock space.
 
 So the quantum version of "iterated summation" is symmetrization: the iterated sum counts a basis of the symmetric tensors. Fermions give the antisymmetric analogue $\binom{n}{k}$, the dimension of $\Lambda^k(\mathbb{C}^n)$. The relation $\binom{-n}{k}=(-1)^k\binom{n+k-1}{k}$ is a formal "boson–fermion duality" between the two counts, which reappears in representation theory as the duality between symmetric and exterior powers.
 

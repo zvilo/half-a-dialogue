@@ -93,7 +93,7 @@ So the previous analysis applies coordinate by coordinate.
 
 For a square centered at the origin with axis-parallel sides, the natural measure is the $L_\infty$ norm: the open square of half-side $s$ is $\{z=x+iy:\ \max(|x|,|y|)<s\}$. So the largest empty square has half-side
 $$
-s^*=\min_j\|z_j\|_\infty=\min_j\max\big(|\operatorname{Re}z_j|,|\operatorname{Im}z_j|\big),
+s^*=\min_j\|z_j\|_\infty=\min_j\max\big(|\mathrm{Re}\,z_j|,|\mathrm{Im}\,z_j|\big),
 $$
 over the roots $z_j$.
 

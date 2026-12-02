@@ -37,8 +37,8 @@ $$
 b\,r^3-r+a=0 .
 $$
 **Counting roots.** By Descartes' rule of signs ($+,-,+$), there are 0 or 2 positive roots, and exactly 1 negative root (unphysical).
-- **Two positive roots** $r_{\rm bh}<r_c$ when $0<27a^2b<4$, i.e. $9\Lambda(GM/c^2)^2<1$:
-  - $r_{\rm bh}$: the **black-hole event horizon**;
+- **Two positive roots** $r_{\mathrm{bh}}<r_c$ when $0<27a^2b<4$, i.e. $9\Lambda(GM/c^2)^2<1$:
+  - $r_{\mathrm{bh}}$: the **black-hole event horizon**;
   - $r_c$: the **cosmological horizon**, beyond which objects recede faster than light can return.
   Between them, $f>0$: this is the static region where observers can hover.
 - **One double root** when $27a^2b=4$ (the extremal, or Nariai, case).
@@ -46,7 +46,7 @@ $$
 
 **Approximate values** when $\Lambda$ is small ($a^2b\ll1$, as for every real black hole):
 $$
-r_{\rm bh}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big),\qquad r_c\approx\sqrt{3/\Lambda}-\frac{r_s}{2}.
+r_{\mathrm{bh}}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big),\qquad r_c\approx\sqrt{3/\Lambda}-\frac{r_s}{2}.
 $$
 For our universe, $\sqrt{3/\Lambda}\approx1.7\times10^{26}$ m, about 17.5 billion light-years.
 
@@ -67,7 +67,7 @@ f(r_s)=1-1-\frac{\Lambda r_s^2}{3}=-\frac{\Lambda r_s^2}{3}<0 .
 $$
 Since $f<0$ there, $r_s$ already lies inside the black-hole horizon, not in the static region. The true black-hole horizon sits slightly **outside** $r_s$:
 $$
-r_{\rm bh}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big).
+r_{\mathrm{bh}}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big).
 $$
 The repulsion of dark energy partially counteracts gravity near the hole, so the point where escape becomes impossible moves outward. Equivalently, the cubic's root is pushed up.
 
@@ -86,7 +86,7 @@ Utterly negligible for any astrophysical black hole. It matters only for black h
 
 When $27a^2b\to4$ (that is, $9\Lambda M^2=1$ in units $G=c=1$), the black-hole horizon and the cosmological horizon move toward each other and **merge** at
 $$
-r_{\rm bh}=r_c=3M=\frac{3GM}{c^2}=\frac{1}{\sqrt\Lambda}.
+r_{\mathrm{bh}}=r_c=3M=\frac{3GM}{c^2}=\frac{1}{\sqrt\Lambda}.
 $$
 This is the **Nariai limit**. The static region between the horizons shrinks to nothing, and the near-horizon geometry becomes $dS_2\times S^2$ (the Nariai solution).
 
@@ -136,18 +136,18 @@ There is a natural coincidence of scales: $M_{\max}$ is of the same order as the
 
 **For Schwarzschild**, circular photon orbits are at $r=3GM/c^2=1.5\,r_s$ (the photon sphere).
 
-**For Schwarzschild–de Sitter:** the radial equation for light is $\dot r^2+V_{\rm eff}(r)=E^2/L^2$, with
+**For Schwarzschild–de Sitter:** the radial equation for light is $\dot r^2+V_{\mathrm{eff}}(r)=E^2/L^2$, with
 $$
-V_{\rm eff}=\frac{f(r)}{r^2}=\frac{1}{r^2}-\frac{a}{r^3}-b .
+V_{\mathrm{eff}}=\frac{f(r)}{r^2}=\frac{1}{r^2}-\frac{a}{r^3}-b .
 $$
-Circular photon orbits are where $V_{\rm eff}'(r)=0$:
+Circular photon orbits are where $V_{\mathrm{eff}}'(r)=0$:
 $$
--\frac{2}{r^3}+\frac{3a}{r^4}=0\quad\Longrightarrow\quad r_{\rm ph}=\frac32a=\frac{3GM}{c^2}.
+-\frac{2}{r^3}+\frac{3a}{r^4}=0\quad\Longrightarrow\quad r_{\mathrm{ph}}=\frac32a=\frac{3GM}{c^2}.
 $$
 **The cosmological constant drops out.** The term $-b$ is constant, so it disappears from the derivative. **The photon sphere is exactly where it is without dark energy.**
 
 **What dark energy *does* change:**
-- **The critical impact parameter** (the shadow size measured by a static observer, and the bending angle): $b_c^{-2}=V_{\rm eff}(r_{\rm ph})=\frac{1}{27M^2}-\frac\Lambda3$ (in units $G=c=1$), so the shadow's angular size depends on $\Lambda$ and on the observer's position. This has been discussed for lensing in SdS (Rindler & Ishak 2007), with a subtle and debated observable effect.
+- **The critical impact parameter** (the shadow size measured by a static observer, and the bending angle): $b_c^{-2}=V_{\mathrm{eff}}(r_{\mathrm{ph}})=\frac{1}{27M^2}-\frac\Lambda3$ (in units $G=c=1$), so the shadow's angular size depends on $\Lambda$ and on the observer's position. This has been discussed for lensing in SdS (Rindler & Ishak 2007), with a subtle and debated observable effect.
 - **The time-like orbits** of massive particles: the innermost stable circular orbit shifts slightly, and there is an *outermost* stable orbit, beyond which dark-energy repulsion wins.
 
 So dark energy leaves the photon sphere untouched, but alters what observers measure around it.
@@ -233,7 +233,7 @@ In the simplex model, the dialogue looks like this:
 **Learner $\mathcal L$.** You, asking a sequence of sharp, checkable questions: Is the horizon still at $r_s$? What if the horizons merge? How big is that mass? Does dark energy move the photon sphere?
 
 **Dynamics:**
-- **The questions had definite answers that could be derived, not just quoted.** Each answer came with a derivation (the cubic's roots, $f(r_s)<0$, $V'_{\rm eff}=0$) that the learner could reproduce. This makes the $\mathcal L$–$\mathcal D$ edge strong: the knowledge is reconstructible.
+- **The questions had definite answers that could be derived, not just quoted.** Each answer came with a derivation (the cubic's roots, $f(r_s)<0$, $V'_{\mathrm{eff}}=0$) that the learner could reproduce. This makes the $\mathcal L$–$\mathcal D$ edge strong: the knowledge is reconstructible.
 - **Two "surprises" carried most of the learning value:**
   - the maximal mass $M_{\max}=c^2/(3G\sqrt\Lambda)$ is comparable to the mass of the observable universe (a quarter of its baryons);
   - the photon sphere is *independent* of $\Lambda$.

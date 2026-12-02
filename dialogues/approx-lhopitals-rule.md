@@ -55,9 +55,9 @@ Yes, this is a natural definition, and it turns L'Hôpital's rule into an algori
 
 **Definition.** For $f$ with $f(x)\to0$ or $\to\infty$ as $x\to a$,
 $$
-\operatorname{ord}_a(f)=\lim_{x\to a}\frac{\log|f(x)|}{\log|x-a|},
+\mathrm{ord}_a(f)=\lim_{x\to a}\frac{\log|f(x)|}{\log|x-a|},
 $$
-when the limit exists. If $f(x)=c(x-a)^k(1+o(1))$ with $c\ne0$, then $\operatorname{ord}_a(f)=k$. Positive order means a zero; negative order means a pole.
+when the limit exists. If $f(x)=c(x-a)^k(1+o(1))$ with $c\ne0$, then $\mathrm{ord}_a(f)=k$. Positive order means a zero; negative order means a pole.
 
 **The logarithmic-derivative form.** If $f(x)=(x-a)^kh(x)$ with $h(a)\ne0$ and $h$ differentiable, then
 $$
@@ -67,11 +67,11 @@ This is the "appropriate case." By L'Hôpital applied to $\frac{\log|f|}{\log|x-
 
 **Quotients.** Since $\log|f/g|=\log|f|-\log|g|$, if both orders exist,
 $$
-\operatorname{ord}_a\Big(\frac fg\Big)=\operatorname{ord}_a(f)-\operatorname{ord}_a(g).
+\mathrm{ord}_a\Big(\frac fg\Big)=\mathrm{ord}_a(f)-\mathrm{ord}_a(g).
 $$
-So $\operatorname{ord}_a$ is a valuation, like the order of a zero of a polynomial or the $p$-adic valuation of a rational number.
+So $\mathrm{ord}_a$ is a valuation, like the order of a zero of a polynomial or the $p$-adic valuation of a rational number.
 
-**The algorithm, for $f,g$ analytic at $a$ with $f(a)=g(a)=0$.** Let $k=\operatorname{ord}_a f$, $m=\operatorname{ord}_a g$.
+**The algorithm, for $f,g$ analytic at $a$ with $f(a)=g(a)=0$.** Let $k=\mathrm{ord}_a f$, $m=\mathrm{ord}_a g$.
 - $k=m$: the limit is $\dfrac{f^{(k)}(a)}{g^{(k)}(a)}$, after $k$ applications.
 - $k>m$: the limit is 0.
 - $k<m$: the limit is $\pm\infty$ (or doesn't exist, if the sign depends on the side).
@@ -92,12 +92,12 @@ Thus, we can determine in advance how many times L'Hôpital's rule needs to be a
 The first half is right, but the count isn't: the number of applications is the **smaller** order, not the larger one.
 
 **Check with examples.**
-- $f=x^3$, $g=x$ ($\operatorname{ord}f=3>\operatorname{ord}g=1$): one application gives $\dfrac{3x^2}{1}\to0$. Done after 1 step, not 3. After one step the denominator is non-zero at 0, so the form is no longer indeterminate.
-- $f=x$, $g=x^3$ ($\operatorname{ord}f=1<\operatorname{ord}g=3$): one application gives $\dfrac{1}{3x^2}\to\infty$. Again 1 step, not 3: the numerator stops vanishing.
+- $f=x^3$, $g=x$ ($\mathrm{ord}\,f=3>\mathrm{ord}\,g=1$): one application gives $\dfrac{3x^2}{1}\to0$. Done after 1 step, not 3. After one step the denominator is non-zero at 0, so the form is no longer indeterminate.
+- $f=x$, $g=x^3$ ($\mathrm{ord}\,f=1<\mathrm{ord}\,g=3$): one application gives $\dfrac{1}{3x^2}\to\infty$. Again 1 step, not 3: the numerator stops vanishing.
 
 **The rule.** Each application lowers both orders by 1, and the form stops being $\frac00$ as soon as one of them reaches 0. So the number of applications is
 $$
-N=\min\big(\operatorname{ord}_a f,\ \operatorname{ord}_a g\big),
+N=\min\big(\mathrm{ord}_a f,\ \mathrm{ord}_a g\big),
 $$
 and after $N$ steps:
 - if $k=m$: both are non-zero, limit $=f^{(k)}(a)/g^{(k)}(a)$;
@@ -136,7 +136,7 @@ So fractional orders are where L'Hôpital's rule stops being the right tool and 
 
 **Claude:**
 
-Yes, under natural conditions, and it's a pleasing generalization: **a derivative of order $\operatorname{ord}$, applied once, replaces $\operatorname{ord}$ applications.**
+Yes, under natural conditions, and it's a pleasing generalization: **a derivative of order $\mathrm{ord}$, applied once, replaces $\mathrm{ord}$ applications.**
 
 **Why.** Use the Riemann–Liouville derivative based at $a$. For powers,
 $$
@@ -166,7 +166,7 @@ There's also a simpler operator that does the same job: $\dfrac{d}{dt}$ with $t=
 
 Then L'Hôpital's rule can't help at all, because no number of derivatives changes an infinite order.
 
-**Example.** $f(x)=e^{-1/x}$ at $0^+$: every derivative is $e^{-1/x}$ times a polynomial in $1/x$, so all derivatives tend to 0. The function is **flat**: it vanishes faster than every power, $\operatorname{ord}_0(f)=\infty$. For $\dfrac{e^{-1/x}}{(1+x)e^{-1/x}}$, repeated differentiation produces ever more complicated expressions of the same type, and the process never reaches a non-zero denominator.
+**Example.** $f(x)=e^{-1/x}$ at $0^+$: every derivative is $e^{-1/x}$ times a polynomial in $1/x$, so all derivatives tend to 0. The function is **flat**: it vanishes faster than every power, $\mathrm{ord}_0(f)=\infty$. For $\dfrac{e^{-1/x}}{(1+x)e^{-1/x}}$, repeated differentiation produces ever more complicated expressions of the same type, and the process never reaches a non-zero denominator.
 
 Sometimes one application happens to work, by simplification: for $f=e^{-1/x}$, $g=e^{-2/x}$, $\dfrac{f'}{g'}=\dfrac{e^{1/x}}{2}\to\infty$. But the counting interpretation is gone.
 
@@ -215,7 +215,7 @@ D_\infty f=x^2e^{1/x}\Big(\frac{e^{-1/x}(1+x)}{x^2}+e^{-1/x}\Big)=1+x+x^2\to1,
 $$
 so the limit is 1, as it should be.
 
-**The pattern.** $\frac{d}{dx}$, $D^\alpha$ and $D_\infty$ are all "derivative with respect to the leading scale": $\varphi=x-a$, $\varphi=(x-a)^\alpha$, $\varphi=e^{-1/x}$. In general $D_\varphi=\dfrac{1}{\varphi'}\dfrac{d}{dx}$, $\operatorname{ord}_\varphi(f)=\lim\dfrac{\log|f|}{\log|\varphi|}$, and integer orders in $\varphi$ count applications of $D_\varphi$. For $e^{-k/x}=t^k$, the order is $k$, and you'd apply $D_\infty$ $k$ times.
+**The pattern.** $\frac{d}{dx}$, $D^\alpha$ and $D_\infty$ are all "derivative with respect to the leading scale": $\varphi=x-a$, $\varphi=(x-a)^\alpha$, $\varphi=e^{-1/x}$. In general $D_\varphi=\dfrac{1}{\varphi'}\dfrac{d}{dx}$, $\mathrm{ord}_\varphi(f)=\lim\dfrac{\log|f|}{\log|\varphi|}$, and integer orders in $\varphi$ count applications of $D_\varphi$. For $e^{-k/x}=t^k$, the order is $k$, and you'd apply $D_\infty$ $k$ times.
 
 
 ## Prompt 8

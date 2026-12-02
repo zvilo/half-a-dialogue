@@ -36,7 +36,7 @@ Quantum mechanics predicts up to $2\sqrt2$ for the Bell state (Tsirelson's bound
 
 **The Gibbs (thermal) state.** A system with Hamiltonian $H$ in equilibrium with a heat bath at temperature $T$ is described by the density matrix
 $$
-\rho_\beta=\frac{e^{-\beta H}}{Z},\qquad Z=\operatorname{Tr}e^{-\beta H},\qquad\beta=\frac{1}{k_BT}.
+\rho_\beta=\frac{e^{-\beta H}}{Z},\qquad Z=\mathrm{Tr}\,e^{-\beta H},\qquad\beta=\frac{1}{k_BT}.
 $$
 It maximises entropy at fixed average energy. Low-energy states are weighted more heavily at low $T$.
 
@@ -62,7 +62,7 @@ A simple example: two spins with an interaction $J\,\vec\sigma_A\cdot\vec\sigma_
 
 **Bakshi, Liu, Moitra and Tang (2024), "High-Temperature Gibbs States are Unentangled and Efficiently Preparable."**
 
-**The result.** For a local Hamiltonian $H$ on a graph of maximum degree $\mathfrak d$, the Gibbs state $\rho=e^{-\beta H}/\operatorname{Tr}e^{-\beta H}$ is **separable** (a classical probability distribution over product states) for all
+**The result.** For a local Hamiltonian $H$ on a graph of maximum degree $\mathfrak d$, the Gibbs state $\rho=e^{-\beta H}/\mathrm{Tr}\,e^{-\beta H}$ is **separable** (a classical probability distribution over product states) for all
 $$
 \beta<\frac{1}{c\,\mathfrak d},
 $$
@@ -144,7 +144,7 @@ So hot environments don't destroy the entanglement that emergent-gravity proposa
 | "high temperature" means above the interaction scale, $T\gtrsim c\,\mathfrak d\,\lVert H_a\rVert$ | the relevant scale is Planckian; astrophysical $T$ is $10^{-25}$–$10^{-17}$ of it |
 | the conclusion concerns the global thermal state of a lattice | the relevant entanglement is UV vacuum entanglement across surfaces, which persists in thermal states |
 
-**How to see the mismatch quantitatively.** Model a field on a lattice with spacing $\epsilon$. Each site's local energy scale is about $\hbar c/\epsilon$. For the theorem to apply, you would need $k_BT\gtrsim\hbar c/\epsilon$, so the temperature must reach the **cutoff** scale. With $\epsilon\sim\ell_P$, that means $T\gtrsim T_{\rm Planck}$. Exactly at that temperature, we already expect classical spacetime (and the emergent-gravity picture itself) to break down.
+**How to see the mismatch quantitatively.** Model a field on a lattice with spacing $\epsilon$. Each site's local energy scale is about $\hbar c/\epsilon$. For the theorem to apply, you would need $k_BT\gtrsim\hbar c/\epsilon$, so the temperature must reach the **cutoff** scale. With $\epsilon\sim\ell_P$, that means $T\gtrsim T_{\mathrm{Planck}}$. Exactly at that temperature, we already expect classical spacetime (and the emergent-gravity picture itself) to break down.
 
 **So the argument is valid only in a trivial sense.** At Planckian temperatures, entanglement could indeed be destroyed, and spacetime would cease to be classical. That is a *consistent* prediction, not a refutation: the emergent-gravity picture itself says that geometry dissolves when entanglement is removed (Van Raamsdonk). Below the Planck temperature, which covers every astrophysical and cosmological environment we observe, the theorem says nothing about this entanglement.
 

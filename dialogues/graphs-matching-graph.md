@@ -49,7 +49,7 @@ For $n=4$: $2!\cdot2!=4$; for $n=5$: $2!\cdot3!=12$.
 
 **In general,** restrictions are described by a 0/1 matrix $M$ with $m_{ij}=1$ if $i$ may be mapped to $j$ (equivalently, a bipartite graph). The number of allowed bijections is
 $$
-\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)}=\operatorname{per}(M),
+\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)}=\mathrm{per}(M),
 $$
 the **permanent** of $M$. When the restrictions split into independent blocks (as in the even/odd example, where $M$ is block diagonal after reordering), the permanent is the product of the blocks' permanents. In general there's no such simplification, and that's the subject of your next question.
 
@@ -62,16 +62,16 @@ the **permanent** of $M$. When the restrictions split into independent blocks (a
 
 The **permanent** of an $n\times n$ matrix $M$ is
 $$
-\operatorname{per}(M)=\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)},
+\mathrm{per}(M)=\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)},
 $$
-the same formula as the determinant but **without the signs** $\operatorname{sgn}(\sigma)$. For a 0/1 matrix it counts perfect matchings of the corresponding bipartite graph (the restricted bijections).
+the same formula as the determinant but **without the signs** $\mathrm{sgn}(\sigma)$. For a 0/1 matrix it counts perfect matchings of the corresponding bipartite graph (the restricted bijections).
 
 **How hard is it?** Surprisingly, much harder than the determinant.
 - The determinant takes $O(n^3)$ by Gaussian elimination, because the signs allow cancellation and row operations.
 - **Valiant (1979)** proved that computing the permanent of a 0/1 matrix is **#P-complete**: as hard as counting the solutions of any NP problem. So no polynomial algorithm is expected.
 - The best exact algorithm is **Ryser's formula** (1963), via inclusion–exclusion:
 $$
-\operatorname{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
+\mathrm{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
 $$
 computable in $O(2^nn)$ time with Gray-code ordering; feasible up to $n\approx30$–$40$.
 - **Approximation is easy for non-negative matrices:** Jerrum, Sinclair and Vigoda (2004) gave a randomized polynomial-time approximation scheme (an FPRAS), using Markov chain Monte Carlo.
@@ -90,7 +90,7 @@ which is also a bijection. I would like you to construct an equation saying that
 
 **Claude:**
 
-Here's an equation of that kind. The natural identity is $\operatorname{per}(M)=\operatorname{per}(M^T)$: bijections $A\to B$ allowed by the graph correspond to bijections $B\to A$ (their inverses) allowed by the same graph, and $M^T$ is the restriction matrix seen from $B$. Stated as permanents it's too transparent, so write both sides with **Ryser's formula**: summing over subsets of columns on one side and subsets of rows on the other,
+Here's an equation of that kind. The natural identity is $\mathrm{per}(M)=\mathrm{per}(M^T)$: bijections $A\to B$ allowed by the graph correspond to bijections $B\to A$ (their inverses) allowed by the same graph, and $M^T$ is the restriction matrix seen from $B$. Stated as permanents it's too transparent, so write both sides with **Ryser's formula**: summing over subsets of columns on one side and subsets of rows on the other,
 $$
 \sum_{S\subseteq[n]}(-1)^{|S|}\prod_{i=1}^n\Big(\sum_{j\in S}m_{ij}\Big)\;=\;\sum_{S\subseteq[n]}(-1)^{|S|}\prod_{j=1}^n\Big(\sum_{i\in S}m_{ij}\Big).
 $$
@@ -123,11 +123,11 @@ p_i(x_1,\dots,x_n)=\sum_{j:(i,j)\in E}x_j ,\qquad P=\prod_{i=1}^np_i .
 $$
 Expanding $P$ chooses one target $j=f(i)$ for each $i$ and produces $\prod_ix_{f(i)}$, which equals $x_1x_2\cdots x_n$ iff $f$ hits every target exactly once, i.e. $f$ is a bijection. So
 $$
-[x_1x_2\cdots x_n]\ \prod_{i=1}^n\Big(\sum_{j:(i,j)\in E}x_j\Big)=\#\{\text{restricted bijections }A\to B\}=\operatorname{per}(M).
+[x_1x_2\cdots x_n]\ \prod_{i=1}^n\Big(\sum_{j:(i,j)\in E}x_j\Big)=\#\{\text{restricted bijections }A\to B\}=\mathrm{per}(M).
 $$
 In the other direction, with $q_j(y)=\sum_{i:(i,j)\in E}y_i$,
 $$
-[y_1y_2\cdots y_n]\ \prod_{j=1}^n\Big(\sum_{i:(i,j)\in E}y_i\Big)=\#\{\text{restricted bijections }B\to A\}=\operatorname{per}(M^T),
+[y_1y_2\cdots y_n]\ \prod_{j=1}^n\Big(\sum_{i:(i,j)\in E}y_i\Big)=\#\{\text{restricted bijections }B\to A\}=\mathrm{per}(M^T),
 $$
 and the equation is that these two coefficients are equal.
 

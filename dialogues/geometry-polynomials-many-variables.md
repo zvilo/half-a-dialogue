@@ -17,7 +17,7 @@ p(z)=a_n\prod_{k=1}^n(z-z_k),
 $$
 so it has exactly $n$ roots counted with multiplicity. In algebraic language, $\mathbb C$ is **algebraically closed**.
 
-**Over $\mathbb R$.** A real polynomial need not have real roots ($x^2+1$). But its complex roots come in **conjugate pairs**: if $p(z)=0$ then $p(\bar z)=\overline{p(z)}=0$. Pairing $(z-w)(z-\bar w)=z^2-2\operatorname{Re}(w)z+|w|^2$ gives:
+**Over $\mathbb R$.** A real polynomial need not have real roots ($x^2+1$). But its complex roots come in **conjugate pairs**: if $p(z)=0$ then $p(\bar z)=\overline{p(z)}=0$. Pairing $(z-w)(z-\bar w)=z^2-2\,\mathrm{Re}(w)z+|w|^2$ gives:
 - every real polynomial factors into real **linear** factors and real **irreducible quadratic** factors (with negative discriminant);
 - the number of real roots has the **same parity** as the degree, so odd-degree real polynomials always have a real root (also clear from the intermediate value theorem).
 

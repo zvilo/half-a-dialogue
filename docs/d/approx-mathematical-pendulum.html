@@ -73,10 +73,10 @@ $$</p>
 $$
 \omega_0t=\int_0^\varphi\frac{d\phi}{\sqrt{1-k^2\sin^2\phi}}=F(\varphi,k),
 $$
-the incomplete elliptic integral of the first kind. Inverting gives $\varphi=\operatorname{am}(\omega_0t,k)$, the Jacobi amplitude, and $\sin\varphi=\operatorname{sn}(\omega_0t,k)$.</p>
+the incomplete elliptic integral of the first kind. Inverting gives $\varphi=\mathrm{am}(\omega_0t,k)$, the Jacobi amplitude, and $\sin\varphi=\mathrm{sn}(\omega_0t,k)$.</p>
 <p><strong>Solution (oscillation, $\theta_0&lt;\pi$, starting at $\theta=0$ moving upward):</strong>
 $$
-\theta(t)=2\arcsin\big(k\,\operatorname{sn}(\omega_0t,k)\big),\qquad k=\sin\frac{\theta_0}{2}.
+\theta(t)=2\arcsin\big(k\,\mathrm{sn}(\omega_0t,k)\big),\qquad k=\sin\frac{\theta_0}{2}.
 $$</p>
 <p><strong>Period.</strong>
 $$
@@ -85,7 +85,7 @@ $$
 where $K(k)=F(\pi/2,k)$ is the complete elliptic integral. For small $\theta_0$, $K\to\pi/2$ and $T\to2\pi\sqrt{l/g}$.</p>
 <p><strong>Other regimes</strong>
 - <strong>Separatrix</strong> ($\theta_0=\pi$, $k=1$): $\theta(t)=4\arctan(e^{\omega_0t})-\pi$, taking infinite time to approach the top.
-- <strong>Rotation</strong> (energy above the top): $\theta(t)=2\operatorname{am}\big(\omega_0t/\kappa,\kappa\big)$ with $\kappa&lt;1$ determined by the energy, $\kappa^2=\dfrac{2\omega_0^2}{\frac12\dot\theta^2_{\text{bottom}}}$.</p>
+- <strong>Rotation</strong> (energy above the top): $\theta(t)=2\,\mathrm{am}\big(\omega_0t/\kappa,\kappa\big)$ with $\kappa&lt;1$ determined by the energy, $\kappa^2=\dfrac{2\omega_0^2}{\frac12\dot\theta^2_{\text{bottom}}}$.</p>
 <p><img alt="Curve rising slowly from 1 and then steeply near 180 degrees, with a dashed quadratic approximation." src="fig/approx-mathematical-pendulum-p04-1.svg" /></p>
 <p><em>Figure 2. Period of the mathematical pendulum relative to 2π√(l/g), from the complete elliptic integral K (computed with the arithmetic–geometric mean, T/T₀ = 1/AGM(1, cos(θ₀/2))). It is 18% longer at 90° and diverges as the amplitude approaches 180°.</em></p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Can you write explicitly $K(k)$, the complete elliptic integral?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$$
 K(k)=\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}=\int_0^1\frac{dt}{\sqrt{(1-t^2)(1-k^2t^2)}}\qquad(0\le k&lt;1).
@@ -97,7 +97,7 @@ $$
 In hypergeometric notation, $K(k)=\frac\pi2\,{}_2F_1\big(\tfrac12,\tfrac12;1;k^2\big)$.</p>
 <p><strong>Arithmetic–geometric mean (fast computation).</strong> Gauss discovered
 $$
-K(k)=\frac{\pi}{2\,\operatorname{AGM}\big(1,\sqrt{1-k^2}\big)},
+K(k)=\frac{\pi}{2\,\mathrm{AGM}\big(1,\sqrt{1-k^2}\big)},
 $$
 where the AGM iterates $a\leftarrow\frac{a+b}{2}$, $b\leftarrow\sqrt{ab}$, which converges quadratically. A few iterations give machine precision. (It's the same arithmetic-mean idea as the rectangle algorithm for square roots.)</p>
 <p><strong>Pendulum period expansion.</strong> With $k=\sin\frac{\theta_0}2$:
@@ -137,26 +137,26 @@ $$
 a pendulum with frequency $\omega_\alpha=\sqrt{g\alpha/l}$.</p>
 <p><strong>Solution (oscillation around $\theta=0$, amplitude $\theta_0&lt;\pi/\alpha$):</strong>
 $$
-\theta(t)=\frac2\alpha\arcsin\big(k\,\operatorname{sn}(\omega_\alpha t,k)\big),\qquad k=\sin\frac{\alpha\theta_0}{2},\qquad T=\frac{4K(k)}{\omega_\alpha}=4\sqrt{\frac{l}{g\alpha}}\,K(k).
+\theta(t)=\frac2\alpha\arcsin\big(k\,\mathrm{sn}(\omega_\alpha t,k)\big),\qquad k=\sin\frac{\alpha\theta_0}{2},\qquad T=\frac{4K(k)}{\omega_\alpha}=4\sqrt{\frac{l}{g\alpha}}\,K(k).
 $$</p>
 <p><strong>Interpretation</strong>
 - The force has period $2\pi/\alpha$ in $\theta$, so there are stable equilibria at $\theta=2\pi j/\alpha$ and unstable ones at $\theta=(2j+1)\pi/\alpha$. Larger $\alpha$ means more, narrower potential wells, and faster small oscillations ($\omega_\alpha\propto\sqrt\alpha$).
 - <strong>$\alpha&lt;0$:</strong> $\sin(\alpha\theta)=-\sin(|\alpha|\theta)$, so $\theta=0$ becomes unstable (an inverted pendulum) and the stable equilibria are at $\theta=\pi/|\alpha|+2\pi j/|\alpha|$; shifting $\theta$ by $\pi/|\alpha|$ reduces it to the case above.
 - <strong>$\alpha=0$:</strong> no force; uniform motion.
 - If $\theta$ is a true angle (on a circle), $\alpha$ should be an integer for the force to be single-valued; for non-integer $\alpha$, $\theta$ lives on the line.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>In general, any continuous periodic function $f$ can be approximated by a Fourier series. I'd like to have the same statement, but instead of sine and cosine, use the Jacobi elliptic functions.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, and there's a clean way to do it: Fourier series in the <strong>amplitude variable</strong>.</p>
-<p><strong>The key fact.</strong> $\operatorname{sn}(u,k)=\sin\big(\operatorname{am}(u,k)\big)$ and $\operatorname{cn}(u,k)=\cos\big(\operatorname{am}(u,k)\big)$, where $\operatorname{am}$ is an increasing bijection from $[0,4K)$ onto $[0,2\pi)$, with $\frac{d}{du}\operatorname{am}(u)=\operatorname{dn}(u)$.</p>
-<p><strong>Statement.</strong> Let $f$ be continuous with period $4K$. Then $f$ can be uniformly approximated by polynomials in $\operatorname{sn}u$ and $\operatorname{cn}u$, and if $f$ is smooth (say $C^1$), it has a uniformly convergent expansion
+<p><strong>The key fact.</strong> $\mathrm{sn}(u,k)=\sin\big(\mathrm{am}(u,k)\big)$ and $\mathrm{cn}(u,k)=\cos\big(\mathrm{am}(u,k)\big)$, where $\mathrm{am}$ is an increasing bijection from $[0,4K)$ onto $[0,2\pi)$, with $\frac{d}{du}\mathrm{am}(u)=\mathrm{dn}(u)$.</p>
+<p><strong>Statement.</strong> Let $f$ be continuous with period $4K$. Then $f$ can be uniformly approximated by polynomials in $\mathrm{sn}\,u$ and $\mathrm{cn}\,u$, and if $f$ is smooth (say $C^1$), it has a uniformly convergent expansion
 $$
-f(u)=\frac{a_0}2+\sum_{n\ge1}\Big(a_n\cos\big(n\operatorname{am}u\big)+b_n\sin\big(n\operatorname{am}u\big)\Big),
+f(u)=\frac{a_0}2+\sum_{n\ge1}\Big(a_n\cos\big(n\,\mathrm{am}\,u\big)+b_n\sin\big(n\,\mathrm{am}\,u\big)\Big),
 $$
 with
 $$
-a_n=\frac1\pi\int_0^{4K}f(u)\cos\big(n\operatorname{am}u\big)\operatorname{dn}(u)\,du,\qquad b_n=\frac1\pi\int_0^{4K}f(u)\sin\big(n\operatorname{am}u\big)\operatorname{dn}(u)\,du .
+a_n=\frac1\pi\int_0^{4K}f(u)\cos\big(n\,\mathrm{am}\,u\big)\,\mathrm{dn}(u)\,du,\qquad b_n=\frac1\pi\int_0^{4K}f(u)\sin\big(n\,\mathrm{am}\,u\big)\,\mathrm{dn}(u)\,du .
 $$
-Each basis function is a polynomial in the Jacobi functions: $\cos(n\operatorname{am}u)=T_n(\operatorname{cn}u)$ and $\sin(n\operatorname{am}u)=\operatorname{sn}u\;U_{n-1}(\operatorname{cn}u)$, with Chebyshev polynomials $T_n,U_{n-1}$.</p>
-<p><strong>Proof.</strong> Substitute $\varphi=\operatorname{am}u$: $g(\varphi)=f(u)$ is $2\pi$-periodic and continuous, so ordinary Fourier theory applies to $g$, and $d\varphi=\operatorname{dn}(u)\,du$ gives the weight. Density of polynomials in $\operatorname{sn},\operatorname{cn}$ also follows from Stone–Weierstrass, since $(\operatorname{sn},\operatorname{cn})$ separates points of the period.</p>
-<p><strong>Orthogonality.</strong> The functions are orthogonal with respect to the weight $\operatorname{dn}(u)\,du$, not $du$. For $k\to0$, $\operatorname{am}u\to u$, $\operatorname{dn}\to1$, and this is the usual Fourier series.</p>
-<p><strong>An alternative with weight $du$.</strong> The periodic eigenfunctions of the Lamé equation $y''+\big(h-\nu(\nu+1)k^2\operatorname{sn}^2u\big)y=0$ form a complete orthogonal system on a period with the ordinary weight $du$, by Sturm–Liouville theory for periodic problems. They're the most "elliptic" analogue of sines and cosines, but less explicit.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li><li>F. M. Arscott. “Periodic Differential Equations: An Introduction to Mathieu, Lamé, and Allied Functions”. Pergamon Press. 1964.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>So now we can combine the Fourier series of the Jacobi elliptic functions together with the solution of the equation
+Each basis function is a polynomial in the Jacobi functions: $\cos(n\,\mathrm{am}\,u)=T_n(\mathrm{cn}\,u)$ and $\sin(n\,\mathrm{am}\,u)=\mathrm{sn}\,u\;U_{n-1}(\mathrm{cn}\,u)$, with Chebyshev polynomials $T_n,U_{n-1}$.</p>
+<p><strong>Proof.</strong> Substitute $\varphi=\mathrm{am}\,u$: $g(\varphi)=f(u)$ is $2\pi$-periodic and continuous, so ordinary Fourier theory applies to $g$, and $d\varphi=\mathrm{dn}(u)\,du$ gives the weight. Density of polynomials in $\mathrm{sn},\mathrm{cn}$ also follows from Stone–Weierstrass, since $(\mathrm{sn},\mathrm{cn})$ separates points of the period.</p>
+<p><strong>Orthogonality.</strong> The functions are orthogonal with respect to the weight $\mathrm{dn}(u)\,du$, not $du$. For $k\to0$, $\mathrm{am}\,u\to u$, $\mathrm{dn}\,\to1$, and this is the usual Fourier series.</p>
+<p><strong>An alternative with weight $du$.</strong> The periodic eigenfunctions of the Lamé equation $y''+\big(h-\nu(\nu+1)k^2\mathrm{sn}^2u\big)y=0$ form a complete orthogonal system on a period with the ordinary weight $du$, by Sturm–Liouville theory for periodic problems. They're the most "elliptic" analogue of sines and cosines, but less explicit.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li><li>F. M. Arscott. “Periodic Differential Equations: An Introduction to Mathieu, Lamé, and Allied Functions”. Pergamon Press. 1964.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>So now we can combine the Fourier series of the Jacobi elliptic functions together with the solution of the equation
 \begin{equation}
     l m \frac{d^2 \theta}{ d t^2}= -m g \sin(\alpha \theta)
 \end{equation}

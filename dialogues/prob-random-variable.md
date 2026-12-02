@@ -55,7 +55,7 @@ An interesting thought experiment. First, a caveat: the axiom of choice is an ax
 
 The same logic carries over, with a few points specific to quantum theory.
 
-**The structure.** States are density operators $\rho$ on a Hilbert space $\mathcal H$; an observable is a self-adjoint operator $A$ with spectral measure $E_A$; measuring $A$ gives a random outcome with distribution $P(A\in B)=\operatorname{Tr}(\rho E_A(B))$ for Borel sets $B\subseteq\mathbb R$. So the measurement outcome is a real random variable whose law is defined on Borel sets.
+**The structure.** States are density operators $\rho$ on a Hilbert space $\mathcal H$; an observable is a self-adjoint operator $A$ with spectral measure $E_A$; measuring $A$ gives a random outcome with distribution $P(A\in B)=\mathrm{Tr}(\rho E_A(B))$ for Borel sets $B\subseteq\mathbb R$. So the measurement outcome is a real random variable whose law is defined on Borel sets.
 
 **Where choice enters**
 - For **separable** Hilbert spaces (all the ones used in physics), orthonormal bases exist by countable constructions (Gram–Schmidt), and the spectral theorem and Gleason's theorem can be proved in ZF + dependent choice.

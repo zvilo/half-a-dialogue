@@ -23,7 +23,7 @@ $$
 (t+\varphi_e)\bmod p_e\in O_e,
 $$
 with period $p_e$, phase $\varphi_e$, and a set $O_e$ of open phases. Rotating walls, doors that open every few seconds, bridges that rise and fall are all instances. Moving along an open edge takes one time unit; the walker may also <strong>wait</strong> in place (or, in a harder variant, may not).</p>
-<p><strong>Solving: the time-expanded graph.</strong> Let $L=\operatorname{lcm}_e(p_e)$; the whole maze repeats with period $L$. Define states $(v,\tau)$ with $\tau=t\bmod L$. From $(v,\tau)$:
+<p><strong>Solving: the time-expanded graph.</strong> Let $L=\mathrm{lcm}_e(p_e)$; the whole maze repeats with period $L$. Define states $(v,\tau)$ with $\tau=t\bmod L$. From $(v,\tau)$:
 - <strong>wait:</strong> go to $(v,\tau+1)$;
 - <strong>move:</strong> go to $(w,\tau+1)$ if edge $vw$ is open at time $\tau$.</p>
 <p>Run <strong>BFS</strong> from $(s,0)$ until reaching any $(\text{exit},\tau)$. The BFS depth is the earliest arrival time, and the path gives the route with its waiting times.</p>

@@ -263,7 +263,7 @@ From $x_0=1$: $x_1=-0.5$, $x_2=-5$, $x_3=1.75$, $x_4\approx-0.0909$, $x_5=-2.3$,
 
 Right, it doesn't converge, and we can say exactly what it does instead.
 
-**The matrix of the map.** $M(x)=\dfrac{x-2}{x+1}$ corresponds to the matrix $\begin{pmatrix}1&-2\\1&1\end{pmatrix}$, with trace 2 and determinant 3. A real Möbius map is elliptic when $\operatorname{tr}^2<4\det$; here $4<12$, so it's elliptic: a rotation, with no real fixed point.
+**The matrix of the map.** $M(x)=\dfrac{x-2}{x+1}$ corresponds to the matrix $\begin{pmatrix}1&-2\\1&1\end{pmatrix}$, with trace 2 and determinant 3. A real Möbius map is elliptic when $\mathrm{tr}^2<4\det$; here $4<12$, so it's elliptic: a rotation, with no real fixed point.
 
 **The rotation angle.** The eigenvalues are $1\pm i\sqrt2$, with argument $\varphi=\arctan\sqrt2\approx54.74^\circ$. On the real projective line (which is a circle), $M$ is conjugate to rotation by $2\varphi$, and
 $$

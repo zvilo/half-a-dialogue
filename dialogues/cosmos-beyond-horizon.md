@@ -86,7 +86,7 @@ The surface of last scattering is at a comoving distance of about 45.5 Gly, just
 
 **Neutrinos.**
 - They stopped interacting with the hot plasma about **1 second** after the Big Bang (temperature about 1 MeV). That left a **cosmic neutrino background** (CνB) with a predicted temperature of $T_\nu=(4/11)^{1/3}T_\gamma\approx1.95$ K.
-- **Indirect evidence** is strong: the CMB power spectrum and Big Bang nucleosynthesis both measure its effect (the effective number of neutrino species $N_{\rm eff}\approx3$).
+- **Indirect evidence** is strong: the CMB power spectrum and Big Bang nucleosynthesis both measure its effect (the effective number of neutrino species $N_{\mathrm{eff}}\approx3$).
 - **Direct detection** is extremely hard (the neutrinos carry about $10^{-4}$ eV). Proposals such as PTOLEMY (neutrino capture on tritium) aim at it.
 - Supernova neutrinos (SN 1987A) show that neutrino astronomy is possible, but not yet for the cosmic background.
 

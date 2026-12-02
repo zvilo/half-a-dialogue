@@ -99,11 +99,11 @@ $$
 $$
 \omega_0t=\int_0^\varphi\frac{d\phi}{\sqrt{1-k^2\sin^2\phi}}=F(\varphi,k),
 $$
-the incomplete elliptic integral of the first kind. Inverting gives $\varphi=\operatorname{am}(\omega_0t,k)$, the Jacobi amplitude, and $\sin\varphi=\operatorname{sn}(\omega_0t,k)$.
+the incomplete elliptic integral of the first kind. Inverting gives $\varphi=\mathrm{am}(\omega_0t,k)$, the Jacobi amplitude, and $\sin\varphi=\mathrm{sn}(\omega_0t,k)$.
 
 **Solution (oscillation, $\theta_0<\pi$, starting at $\theta=0$ moving upward):**
 $$
-\theta(t)=2\arcsin\big(k\,\operatorname{sn}(\omega_0t,k)\big),\qquad k=\sin\frac{\theta_0}{2}.
+\theta(t)=2\arcsin\big(k\,\mathrm{sn}(\omega_0t,k)\big),\qquad k=\sin\frac{\theta_0}{2}.
 $$
 
 **Period.**
@@ -114,7 +114,7 @@ where $K(k)=F(\pi/2,k)$ is the complete elliptic integral. For small $\theta_0$,
 
 **Other regimes**
 - **Separatrix** ($\theta_0=\pi$, $k=1$): $\theta(t)=4\arctan(e^{\omega_0t})-\pi$, taking infinite time to approach the top.
-- **Rotation** (energy above the top): $\theta(t)=2\operatorname{am}\big(\omega_0t/\kappa,\kappa\big)$ with $\kappa<1$ determined by the energy, $\kappa^2=\dfrac{2\omega_0^2}{\frac12\dot\theta^2_{\text{bottom}}}$.
+- **Rotation** (energy above the top): $\theta(t)=2\,\mathrm{am}\big(\omega_0t/\kappa,\kappa\big)$ with $\kappa<1$ determined by the energy, $\kappa^2=\dfrac{2\omega_0^2}{\frac12\dot\theta^2_{\text{bottom}}}$.
 
 ![Curve rising slowly from 1 and then steeply near 180 degrees, with a dashed quadratic approximation.](fig/approx-mathematical-pendulum-p04-1.svg)
 
@@ -139,7 +139,7 @@ In hypergeometric notation, $K(k)=\frac\pi2\,{}_2F_1\big(\tfrac12,\tfrac12;1;k^2
 
 **Arithmetic–geometric mean (fast computation).** Gauss discovered
 $$
-K(k)=\frac{\pi}{2\,\operatorname{AGM}\big(1,\sqrt{1-k^2}\big)},
+K(k)=\frac{\pi}{2\,\mathrm{AGM}\big(1,\sqrt{1-k^2}\big)},
 $$
 where the AGM iterates $a\leftarrow\frac{a+b}{2}$, $b\leftarrow\sqrt{ab}$, which converges quadratically. A few iterations give machine precision. (It's the same arithmetic-mean idea as the rectangle algorithm for square roots.)
 
@@ -200,7 +200,7 @@ a pendulum with frequency $\omega_\alpha=\sqrt{g\alpha/l}$.
 
 **Solution (oscillation around $\theta=0$, amplitude $\theta_0<\pi/\alpha$):**
 $$
-\theta(t)=\frac2\alpha\arcsin\big(k\,\operatorname{sn}(\omega_\alpha t,k)\big),\qquad k=\sin\frac{\alpha\theta_0}{2},\qquad T=\frac{4K(k)}{\omega_\alpha}=4\sqrt{\frac{l}{g\alpha}}\,K(k).
+\theta(t)=\frac2\alpha\arcsin\big(k\,\mathrm{sn}(\omega_\alpha t,k)\big),\qquad k=\sin\frac{\alpha\theta_0}{2},\qquad T=\frac{4K(k)}{\omega_\alpha}=4\sqrt{\frac{l}{g\alpha}}\,K(k).
 $$
 
 **Interpretation**
@@ -218,23 +218,23 @@ $$
 
 Yes, and there's a clean way to do it: Fourier series in the **amplitude variable**.
 
-**The key fact.** $\operatorname{sn}(u,k)=\sin\big(\operatorname{am}(u,k)\big)$ and $\operatorname{cn}(u,k)=\cos\big(\operatorname{am}(u,k)\big)$, where $\operatorname{am}$ is an increasing bijection from $[0,4K)$ onto $[0,2\pi)$, with $\frac{d}{du}\operatorname{am}(u)=\operatorname{dn}(u)$.
+**The key fact.** $\mathrm{sn}(u,k)=\sin\big(\mathrm{am}(u,k)\big)$ and $\mathrm{cn}(u,k)=\cos\big(\mathrm{am}(u,k)\big)$, where $\mathrm{am}$ is an increasing bijection from $[0,4K)$ onto $[0,2\pi)$, with $\frac{d}{du}\mathrm{am}(u)=\mathrm{dn}(u)$.
 
-**Statement.** Let $f$ be continuous with period $4K$. Then $f$ can be uniformly approximated by polynomials in $\operatorname{sn}u$ and $\operatorname{cn}u$, and if $f$ is smooth (say $C^1$), it has a uniformly convergent expansion
+**Statement.** Let $f$ be continuous with period $4K$. Then $f$ can be uniformly approximated by polynomials in $\mathrm{sn}\,u$ and $\mathrm{cn}\,u$, and if $f$ is smooth (say $C^1$), it has a uniformly convergent expansion
 $$
-f(u)=\frac{a_0}2+\sum_{n\ge1}\Big(a_n\cos\big(n\operatorname{am}u\big)+b_n\sin\big(n\operatorname{am}u\big)\Big),
+f(u)=\frac{a_0}2+\sum_{n\ge1}\Big(a_n\cos\big(n\,\mathrm{am}\,u\big)+b_n\sin\big(n\,\mathrm{am}\,u\big)\Big),
 $$
 with
 $$
-a_n=\frac1\pi\int_0^{4K}f(u)\cos\big(n\operatorname{am}u\big)\operatorname{dn}(u)\,du,\qquad b_n=\frac1\pi\int_0^{4K}f(u)\sin\big(n\operatorname{am}u\big)\operatorname{dn}(u)\,du .
+a_n=\frac1\pi\int_0^{4K}f(u)\cos\big(n\,\mathrm{am}\,u\big)\,\mathrm{dn}(u)\,du,\qquad b_n=\frac1\pi\int_0^{4K}f(u)\sin\big(n\,\mathrm{am}\,u\big)\,\mathrm{dn}(u)\,du .
 $$
-Each basis function is a polynomial in the Jacobi functions: $\cos(n\operatorname{am}u)=T_n(\operatorname{cn}u)$ and $\sin(n\operatorname{am}u)=\operatorname{sn}u\;U_{n-1}(\operatorname{cn}u)$, with Chebyshev polynomials $T_n,U_{n-1}$.
+Each basis function is a polynomial in the Jacobi functions: $\cos(n\,\mathrm{am}\,u)=T_n(\mathrm{cn}\,u)$ and $\sin(n\,\mathrm{am}\,u)=\mathrm{sn}\,u\;U_{n-1}(\mathrm{cn}\,u)$, with Chebyshev polynomials $T_n,U_{n-1}$.
 
-**Proof.** Substitute $\varphi=\operatorname{am}u$: $g(\varphi)=f(u)$ is $2\pi$-periodic and continuous, so ordinary Fourier theory applies to $g$, and $d\varphi=\operatorname{dn}(u)\,du$ gives the weight. Density of polynomials in $\operatorname{sn},\operatorname{cn}$ also follows from Stone–Weierstrass, since $(\operatorname{sn},\operatorname{cn})$ separates points of the period.
+**Proof.** Substitute $\varphi=\mathrm{am}\,u$: $g(\varphi)=f(u)$ is $2\pi$-periodic and continuous, so ordinary Fourier theory applies to $g$, and $d\varphi=\mathrm{dn}(u)\,du$ gives the weight. Density of polynomials in $\mathrm{sn},\mathrm{cn}$ also follows from Stone–Weierstrass, since $(\mathrm{sn},\mathrm{cn})$ separates points of the period.
 
-**Orthogonality.** The functions are orthogonal with respect to the weight $\operatorname{dn}(u)\,du$, not $du$. For $k\to0$, $\operatorname{am}u\to u$, $\operatorname{dn}\to1$, and this is the usual Fourier series.
+**Orthogonality.** The functions are orthogonal with respect to the weight $\mathrm{dn}(u)\,du$, not $du$. For $k\to0$, $\mathrm{am}\,u\to u$, $\mathrm{dn}\,\to1$, and this is the usual Fourier series.
 
-**An alternative with weight $du$.** The periodic eigenfunctions of the Lamé equation $y''+\big(h-\nu(\nu+1)k^2\operatorname{sn}^2u\big)y=0$ form a complete orthogonal system on a period with the ordinary weight $du$, by Sturm–Liouville theory for periodic problems. They're the most "elliptic" analogue of sines and cosines, but less explicit.
+**An alternative with weight $du$.** The periodic eigenfunctions of the Lamé equation $y''+\big(h-\nu(\nu+1)k^2\mathrm{sn}^2u\big)y=0$ form a complete orthogonal system on a period with the ordinary weight $du$, by Sturm–Liouville theory for periodic problems. They're the most "elliptic" analogue of sines and cosines, but less explicit.
 
 
 ## Prompt 9
