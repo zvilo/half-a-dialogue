@@ -122,6 +122,10 @@ for a mass–spring system. Accelerometers, microphones, seismometers and piezoe
 
 So a better general statement is: **every sensor has a characteristic timescale**, either a time constant (first-order behavior) or a natural frequency with damping (second-order behavior), or a combination. Resonance is the special case of an underdamped second-order system.
 
+![Three resonance curves on log axes with peaks of increasing height and narrowness at frequency ratio 1.](fig/simplex-sensing-p05-1.svg)
+
+*Figure 1. Response of a generic second-order sensor (a mass on a spring, a membrane, a circuit) to signals of different frequencies. A sharp resonance (high Q) gives great sensitivity in a narrow band and slow response in time; a damped sensor (low Q) is broad but less sensitive. No sensor is universal, as prompt 4 says.*
+
 
 ## Prompt 6
 

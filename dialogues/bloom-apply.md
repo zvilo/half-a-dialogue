@@ -22,6 +22,10 @@ In the revised Bloom's taxonomy (Anderson and Krathwohl), **understanding** mean
 
 **In the simplex model,** understanding is a change in the learner's reconstruction $\widehat{\mathcal{U}}_L$; applying is using that reconstruction to act on a new case, along the edge $(\mathcal{L},\mathcal{U})$ (solving a real problem) or $(\mathcal{L},\mathcal{D})$ (solving an exercise). Application tests whether the reconstruction works outside the examples it was built from.
 
+![A six-level pyramid with the level "apply" highlighted in orange and a note beside it.](fig/bloom-apply-p01-1.svg)
+
+*Figure 1. Bloom's revised taxonomy (remember, understand, apply, analyze, evaluate, create), with the level discussed in this dialogue highlighted and the reading of it proposed in the user's prompts.*
+
 
 ## Prompt 2
 

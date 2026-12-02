@@ -48,6 +48,10 @@ Good choice: the double-slit experiment touches all three vertices, so it makes 
 
 **So the apparatus is a meeting point:** its matter is from $\mathcal{U}$, its design from $\mathcal{D}$, and its construction and adjustment from $\mathcal{L}$. In the model, this suggests an experimental apparatus is a structure that maps a question from the discourse, through a learner's construction, onto a physical arrangement in the universe. That's a 2-dimensional configuration, involving all three edges, which I'd say is exactly why experiments are so powerful for learning: they close the triangle.
 
+![Pipeline of boxes: source, double slit, screen, learner sensing, with the first three marked as part of the universe.](fig/simplex-experiments-access-universe-p02-1.svg)
+
+*Figure 1. Young's double-slit experiment in the book's model: the source, the apparatus and the detector belong to the universe, and the experiment acts as a morphism from a state to an observable record; only the record reaches the learner's sensing. Repetition turns single clicks into the interference pattern.*
+
 
 ## Prompt 3
 

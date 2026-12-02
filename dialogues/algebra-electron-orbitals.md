@@ -123,6 +123,10 @@ Yes: **five** $d$ orbitals ($m=-2,-1,0,1,2$), holding 10 electrons with spin. In
 
 The 10 $d$ electrons explain the width of the transition-metal block of the periodic table (10 columns), and the 14 $f$ electrons the lanthanide and actinide rows.
 
+![Five small polar diagrams: a dumbbell with a ring, and four four-leaf clovers in different orientations, lobes coloured by sign.](fig/algebra-electron-orbitals-p05-1.svg)
+
+*Figure 1. Cross-sections of the five real l = 2 angular functions. The six quadratic monomials x², y², z², xy, xz, yz span a 6-dimensional space, but x² + y² + z² = r² is spherically symmetric (it belongs to l = 0), leaving 2l + 1 = 5 independent d orbitals.*
+
 
 ## Prompt 6
 
@@ -285,6 +289,10 @@ where $R=13.6$ eV, and shell $n$ contains $l=0,\dots,n-1$, so $1+2(n-1)=2n-1$ or
 - *True 2D electrostatics* (Gauss's law in two dimensions): the potential is logarithmic, $V\propto\ln r$. It's confining: all states are bound, the spectrum goes up without limit, and there's no ionization.
 
 **A 2D periodic table** (1/r model, with spin, ignoring screening): shells hold $2(2n-1)=2,6,10,14,\dots$ electrons, so the closed-shell totals are $2,8,18,32,\dots$, the 3D shell sizes $2n^2$ appearing as cumulative sums. Real 2D chemistry would differ further because screening would reorder the levels, as it does in 3D.
+
+![Grouped bars: 1, 3, 5, 7, 9 for three dimensions and 1, 2, 2, 2, 2 for two dimensions.](fig/algebra-electron-orbitals-p12-1.svg)
+
+*Figure 2. In three dimensions the harmonic polynomials of degree l form a space of dimension 2l + 1 (1, 3, 5, 7, …). In a two-dimensional universe the angular functions are just cos lφ and sin lφ, so every level beyond s has exactly two orbitals, and chemistry would be very different.*
 
 
 ## Prompt 13

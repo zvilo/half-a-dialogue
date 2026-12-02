@@ -151,6 +151,10 @@ if __name__ == "__main__":
 
 Running it prints the $7\times7$ table of $\mathrm{ExpVal}(i,j)$; for example $\mathrm{ExpVal}(2,2)=1.27778$, $\mathrm{ExpVal}(0,6)=1.25$, $\mathrm{ExpVal}(6,6)=2.10961$. The `lru_cache` memoizes the recursion; since every turn reduces the pip count, there are no cycles.
 
+![Scatter of expected rolls versus pip count, coloured by number of checkers, lying above a dashed straight line.](fig/graphs-backgammon-stochastic-dynamic-programming-p03-1.svg)
+
+*Figure 1. Expected number of rolls to bear off, computed exactly by stochastic dynamic programming for every position with up to six checkers on the home points (924 positions), choosing at each roll the move that minimises the expected remaining rolls. The pip count divided by the average roll (8.17 pips) is a good guide; extra checkers add "wastage", pushing points above the line.*
+
 
 ## Prompt 4
 

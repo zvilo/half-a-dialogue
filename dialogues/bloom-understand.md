@@ -26,6 +26,10 @@ That's an elegant definition, and it links understanding to compression and to a
 
 So I'd phrase it as: *understanding is replacing stored instances by a generator that reproduces them and extends to new ones, trading memory for computation.*
 
+![A six-level pyramid with the level "understand" highlighted in orange and a note beside it.](fig/bloom-understand-p01-1.svg)
+
+*Figure 1. Bloom's revised taxonomy (remember, understand, apply, analyze, evaluate, create), with the level discussed in this dialogue highlighted and the reading of it proposed in the user's prompts.*
+
 
 ## Prompt 2
 

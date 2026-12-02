@@ -98,6 +98,10 @@ The left side multiplies **row sums restricted to column sets**; the right side 
 
 Numerical check with a random $4\times4$ restriction matrix: both sides give $(-1)^4\cdot7$, i.e. 7 restricted bijections in each direction, matching brute-force enumeration.
 
+![Bipartite graph with four nodes on each side, grey allowed edges and one orange perfect matching.](fig/graphs-matching-graph-p05-1.svg)
+
+*Figure 1. Allowed pairs (grey) between two sets of four elements, here i → j allowed when i and j have the same parity or differ by at most 1. The bijections that respect the restrictions are the perfect matchings of this bipartite graph (one in orange), and their number is the permanent of the 0–1 matrix, which is #P-hard to compute in general.*
+
 
 ## Prompt 6
 

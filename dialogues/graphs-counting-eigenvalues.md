@@ -48,6 +48,10 @@ for both. I verified this numerically, and both have 48 edges and 32 triangles.
 
 **Stronger.** Strongly regular graphs with equal parameters can't be distinguished even by the 2-dimensional Weisfeiler–Leman algorithm, so the $K_4$ count isn't determined by any invariant of that strength either, including all homomorphism counts from graphs of treewidth at most 2.
 
+![Two small graphs: a star with four leaves and a square with an isolated vertex, each with the same spectrum printed below.](fig/graphs-counting-eigenvalues-p02-1.svg)
+
+*Figure 1. The smallest cospectral pair: the star K₁,₄ and a 4-cycle plus an isolated vertex have the same adjacency eigenvalues (2, 0, 0, 0, −2), yet one has a 4-cycle and the other none. Closed walks, and hence triangle counts, are determined by the spectrum, but cycles of length 4 and more are not.*
+
 
 ## Prompt 3
 

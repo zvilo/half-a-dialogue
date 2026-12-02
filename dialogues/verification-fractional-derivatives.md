@@ -75,6 +75,10 @@ which agrees with Riemann–Liouville for reasonable $f$.
 
 The essential new feature in every definition is the **base point** $a$: the half derivative depends on the values of $f$ on the whole interval $[a,x]$, not only near $x$.
 
+![Three solid curves for the half derivatives of x, x squared and x cubed, with the original powers dotted.](fig/verification-fractional-derivatives-p02-1.svg)
+
+*Figure 1. Half derivatives of x, x² and x³ with base point 0, from D$^{1/2}$x$^β$ = Γ(β+1)/Γ(β+½) x$^{β−½}$. Applying it twice gives the ordinary derivative; for powers the result looks local, but in general the half derivative depends on the whole interval from the base point.*
+
 
 ## Prompt 3
 
@@ -369,6 +373,10 @@ and since $D^{1/2}x^{-1/2}=\frac{\Gamma(1/2)}{\Gamma(0)}x^{-1}=0$, one checks $D
 
 So your form $\sum c_ix^{i/2}$ is exactly right, with $c_i=1/\Gamma(i/2+1)$ for Caputo.
 
+![Log-scale plot: orange curve for the fixed point lying above the dashed blue e^x curve, with series points on it.](fig/verification-fractional-derivatives-p12-1.svg)
+
+*Figure 2. With base point 0, e$^x$ is not a fixed point of the half derivative; the series Σ x$^{i/2}$/Γ(i/2+1) = e$^x$(1 + erf √x) is, because each term is the half derivative of the next. The two agree in growth but differ by the factor 1 + erf √x, which tends to 2.*
+
 
 ## Prompt 13
 
@@ -577,6 +585,10 @@ $$
 exactly as $\frac{d}{dx}\sin=\cos$ and $\frac{d}{dx}\cos=-\sin$. And $f_1+if_2=E_{1/2}\big(i\sqrt x\big)$, the analogue of $e^{ix}=\cos x+i\sin x$.
 
 **A difference from the classical case.** Here $D^{1/2}D^{1/2}$ is not the ordinary second derivative in disguise: $e^{-x}$ satisfies $f''=f$, not $f''=-f$. The fractional "harmonic oscillator" $D^{1/2}D^{1/2}f=-f$ behaves like a first-order relaxation equation: on these series, $D^{1/2}D^{1/2}f=f'-\frac{a_1}{\sqrt{\pi x}}$, so the equation reads $f'=-f+\frac{a_1}{\sqrt{\pi x}}$, and its solutions decay instead of oscillating.
+
+![Blue decaying exponential and an orange curve rising to a peak near x = 1 and then decaying slowly.](fig/verification-fractional-derivatives-p19-1.svg)
+
+*Figure 3. The two series solutions of the half-derivative "harmonic" equation with the sequential Caputo derivative. The even series is e$^{−x}$ (the ordinary equation f′ = −f); the odd series equals e$^{−x}$ erfi(√x) (a multiple of Dawson's function of √x): it rises and then decays slowly like 1/√(πx) instead of oscillating.*
 
 
 ## Prompt 20

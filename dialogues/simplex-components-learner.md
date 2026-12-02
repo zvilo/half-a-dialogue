@@ -29,6 +29,10 @@ In the simplex $(\mathcal{L},\mathcal{U},\mathcal{D})$, the learner $\mathcal{L}
 
 So $\mathcal{L}$ can be described, abstractly, as a system with an internal model $M$, channels to $\mathcal{U}$ and $\mathcal{D}$, an update rule that revises $M$, and a drive that determines which updates are pursued. Whether the learner is a child, a scientist or a neural network changes the details, not the structure.
 
+![A left-to-right pipeline: universe, sensors, attention schema and narrative, language, discourse.](fig/simplex-components-learner-p01-1.svg)
+
+*Figure 1. The learner in the book's model has exactly three components: sensing (input from the universe), the narrative produced by the attention schema in an inner language, and the language Π$_L$ that translates the narrative for others in the discourse D. Psychology, memory and motivation live inside these components rather than as extra ones.*
+
 
 ## Prompt 2
 

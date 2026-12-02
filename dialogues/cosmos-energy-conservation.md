@@ -64,6 +64,10 @@ $$
 
 So the honest answer is: **curl-free at every moment, but not conservative**, because the potential is time-dependent.
 
+![Left: two mirror-image exponential position curves and a flat line at zero. Right: potential energy rising from -2 to 0.](fig/cosmos-energy-conservation-p03-1.svg)
+
+*Figure 1. The dialogue's thought experiment. The force on a body at x = 0 is zero at all times, yet its potential energy U = −2GMm·2⁻ᵗ rises towards zero: the field is time-dependent, so energy of the body alone is not conserved (∂U/∂t ≠ 0); the moving masses do the bookkeeping.*
+
 
 ## Prompt 4
 
@@ -120,6 +124,10 @@ In the usual sense, **no**, and the photon is the clearest example.
 - **"Gravitational energy"** (with care): one can try to assign negative energy to the gravitational field so that the total is conserved. But in general relativity such assignments are coordinate-dependent pseudotensors, so this is bookkeeping, not a physical law.
 
 **Local conservation does hold:** $\nabla_\mu T^{\mu\nu}=0$ (next questions). What fails is the passage from local to global.
+
+![Three straight log-log lines: steep orange, less steep blue and flat violet.](fig/cosmos-energy-conservation-p06-1.svg)
+
+*Figure 2. Energy densities against the scale factor. Matter is only diluted; radiation is diluted and each photon is redshifted, so it falls faster; the vacuum energy density stays constant, so the energy in a comoving volume grows. In general relativity there is no global energy conservation law for an expanding universe.*
 
 
 ## Prompt 7

@@ -23,6 +23,10 @@ Two matrices commute when $AB=BA$, that is, when the commutator $[A,B]=AB-BA$ is
 
 The set of matrices commuting with a given $A$, its centralizer, is a subalgebra of dimension at least $n$, with equality exactly when $A$ is non-derogatory.
 
+![Unit circle with two ellipses (blue and orange) whose axes align with two dashed eigen-directions.](fig/algebra-two-dimensional-cayley-hamilton-p01-1.svg)
+
+*Figure 1. Two commuting symmetric matrices, A and B = A² − A + I (a polynomial in A, so AB = BA). Both stretch the unit circle into ellipses whose axes lie along the same two eigenvector directions. For diagonalisable matrices with distinct eigenvalues, commuting is equivalent to sharing eigenvectors, which is where the ideal of polynomial relations between A and B begins.*
+
 
 ## Prompt 2
 

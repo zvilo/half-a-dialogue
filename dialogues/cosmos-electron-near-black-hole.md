@@ -18,6 +18,10 @@ The Schwarzschild radius is $r_s=2GM/c^2$:
 
 A useful scaling: $r_s\approx3\ \text{km}\times(M/M_\odot)$. The density needed to form a black hole falls like $M^{-2}$. A supermassive black hole of $10^9\,M_\odot$ has a mean density (mass divided by the volume inside $r_s$) lower than that of water.
 
+![Two log-scale bars: Sun about 3 km, Earth about 9 mm.](fig/cosmos-electron-near-black-hole-p01-1.svg)
+
+*Figure 1. The Schwarzschild radius r$_s$ = 2GM/c²: about 2.95 km for the Sun and 8.9 mm for the Earth.*
+
 
 ## Prompt 2
 
@@ -82,6 +86,10 @@ $$
 - The received power falls exponentially at late times: an extra Doppler redshift from the infall, plus the photon-arrival delay, give the $e^{-t/\tau}$ fading with $\tau=2r_s/c$.
 
 The **same factor** governs the black hole's temperature (Tolman): local temperatures near the horizon are blueshifted, and the Hawking temperature measured at infinity is redshifted.
+
+![Blue curve rising from 0 at r = 1 towards 1; orange curve falling from infinity towards 1.](fig/cosmos-electron-near-black-hole-p04-1.svg)
+
+*Figure 2. Gravitational time dilation for a static emitter: its clocks run at √(1 − r$_s$/r) of a distant clock, so its light is redshifted by the inverse factor, which diverges at the horizon. A falling object fades and reddens; it never visibly crosses.*
 
 
 ## Prompt 5
@@ -217,6 +225,10 @@ if __name__ == "__main__":
 - **Near the horizon the sphere darkens and reddens** (the redshift factor falls to about $0.48$ at $1.2\,r_s$) and appears projected against the shadow.
 
 In the last case the sphere ($0.4\,r_s$ radius at $1.2\,r_s$) actually straddles the horizon. Treat it as illustrative. A Doppler factor for a moving (infalling) sphere could be added by multiplying by the local special-relativistic Doppler shift. The run takes under a minute on a laptop at $161\times161$ pixels.
+
+![Three square images: black shadow disc in each, with the sphere image becoming an arc hugging the shadow as it gets closer.](fig/cosmos-electron-near-black-hole-p08-1.svg)
+
+*Figure 3. Output of the dialogue's ray tracer (exact light paths in the Schwarzschild metric). Near the hole the sphere's image is stretched into an arc around the shadow and a faint secondary image appears on the other side; its light is dimmed by the redshift factor.*
 
 
 ## Prompt 9

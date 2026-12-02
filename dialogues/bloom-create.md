@@ -33,6 +33,10 @@ I think so, yes. Creation requires changing more than the learner, but not neces
 
 So yes, the learner can create without changing $\mathcal{U}$: discovery changes the learner and the discourse; invention also changes the universe.
 
+![A six-level pyramid with the level "create" highlighted in orange and a note beside it.](fig/bloom-create-p01-1.svg)
+
+*Figure 1. Bloom's revised taxonomy (remember, understand, apply, analyze, evaluate, create), with the level discussed in this dialogue highlighted and the reading of it proposed in the user's prompts.*
+
 
 ## Prompt 2
 
@@ -49,6 +53,10 @@ The reasoning: if only the learner changes, it's learning, even if the learner's
 2. **Degrees of creativity.** Margaret Boden distinguishes *P-creativity* (psychologically new to the individual) from *H-creativity* (historically new). In the simplex model, P-creativity is a change in $\mathcal{L}$ that feels like creation from the inside; H-creativity is a change that propagates to $\mathcal{D}$. That matches the two-vertex criterion neatly.
 
 So I'd state the criterion as: *creation is a change in the learner that propagates to the discourse; invention is creation that also changes the universe.*
+
+![Triangle with L and D highlighted in orange and U in light blue, with an explanation beside it.](fig/bloom-create-p02-1.svg)
+
+*Figure 2. One reading of the suggestion discussed in prompt 2: creating changes two of the three components of the learning simplex, here the learner (new understanding) and the discourse (a new text, theory or work), while the universe may remain as it was. Prompt 3 tests this against du Sautoy's criteria for creativity.*
 
 
 ## Prompt 3

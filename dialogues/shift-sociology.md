@@ -83,6 +83,10 @@ Some ways to resolve it:
 
 So the synthesis might be: *the canon is learned in order to leave it.* The university's role is to guide students to the edge of the canon and teach them how to behave there, which is exactly where both research and entrepreneurship happen.
 
+![Three boxes in a triangle: thesis, antithesis and synthesis with arrows between them.](fig/shift-sociology-p03-1.svg)
+
+*Figure 1. The Hegelian frame of prompt 3: the established university (thesis) meets the LLM revolution (antithesis); the dialogue asks what reaction and synthesis will follow. The diagram only shows the frame; the dialogue discusses possible syntheses.*
+
 
 ## Prompt 4
 

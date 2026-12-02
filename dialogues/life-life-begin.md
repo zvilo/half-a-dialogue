@@ -95,6 +95,10 @@ I converted these redshifts to cosmic time with the standard cosmological model 
 
 So the entire universe was at the temperature of liquid water for about **6 million years**, from about 10 to 17 million years after the Big Bang. This matches the calculation of Loeb (2014), who called it "the habitable epoch of the early universe".
 
+![Falling log-log line of temperature versus age with a shaded band between 273 and 373 K and the matching time window.](fig/life-life-begin-p04-1.svg)
+
+*Figure 1. Temperature of the cosmic background, T = 2.7255 K (1 + z), against cosmic time in the standard model (Planck parameters). Between about 10 and 17 million years after the Big Bang the radiation everywhere was between 0 °C and 100 °C.*
+
 
 ## Prompt 5
 
@@ -169,6 +173,10 @@ So the temperature of the background radiation sets the **conditions** (liquid w
 So on the Earth, life appeared within **a few hundred million years** at most, possibly less. Some researchers have argued that the key steps could have taken only millions of years under favourable conditions (Lazcano and Miller 1994), while others think much longer.
 
 **Verdict.** Six million years is short compared with the upper bound from the Earth, but not obviously too short. More serious than time are the conditions: a planet would need heavy elements and a free-energy source. As we saw, these were almost certainly absent nearly everywhere at that epoch.
+
+![Two log-scale bars: about 6 million years and about 900 million years.](fig/life-life-begin-p08-1.svg)
+
+*Figure 2. The cosmic window lasted about 6 million years, while on the Earth the first widely accepted evidence of life comes several hundred million years after the surface became habitable (less if the debated 3.7 Ga Greenland evidence holds). Nobody knows how long life needs to start.*
 
 
 ## Prompt 9

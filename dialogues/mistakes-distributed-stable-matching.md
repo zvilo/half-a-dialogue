@@ -32,6 +32,10 @@ It terminates after at most $n^2$ proposals. The result is *man-optimal*: every 
 
 **Applications.** The National Resident Matching Program for doctors in the US uses a variant, as do school choice systems in New York and Boston. Lloyd Shapley and Alvin Roth received the 2012 Nobel Memorial Prize in Economics for this theory and its applications.
 
+![Two columns of six nodes with their preference lists printed beside them and six lines showing the stable matching.](fig/mistakes-distributed-stable-matching-p01-1.svg)
+
+*Figure 1. A random instance with six men (blue) and six women (orange), each listing the other side from best to worst. Men propose in order of preference and women keep the best offer so far; the result has no blocking pair, a man and a woman who both prefer each other to their partners.*
+
 
 ## Prompt 2
 
@@ -203,3 +207,7 @@ So one round costs $O(1)$ communication rounds and $O(n^2)$ messages in total.
 4. **Comparison.** Gale–Shapley run distributedly takes $O(n^2)$ proposal steps in the worst case, though often far fewer. Floréen, Kaski, Polishchuk and Suomela (2010) showed that truncating Gale–Shapley after a constant number of rounds already gives an *almost stable* matching, with few blocking pairs. Any analysis of your algorithm should compare it with these.
 
 **A good next step** is a simulation: run the process on random preference profiles for $n=5,10,20,50$ and plot the number of rounds until stability, and the number of blocking pairs over time. If the rounds grow polynomially, that suggests a conjecture to try to prove; if they explode, the update rule needs changing, for example by also using the women's distributions, or by updating more cautiously, as in the multiplicative weights method.
+
+![Log-log plot: blue proposals near the n ln n line, orange rounds much lower, dashed n squared line above.](fig/mistakes-distributed-stable-matching-p06-1.svg)
+
+*Figure 2. Cost of the proposal algorithm on random preference lists (10 instances per size). The number of proposals grows like n ln n, and the number of synchronous rounds in a distributed version grows much more slowly; the n² worst case needs specially built preferences.*

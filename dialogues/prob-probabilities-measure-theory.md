@@ -247,6 +247,10 @@ plt.title("CDF of the Markov-digit distribution"); plt.show()
 
 Sample values: $F(0.25)=0.375$, $F(0.5)=0.5$, $F(0.6)=0.5789$, $F(0.75)=0.625$, $F(0.9)=0.7632$.
 
+![Left: a wiggly increasing curve next to the diagonal. Right: a zoom showing similar wiggles.](fig/prob-probabilities-measure-theory-p10-1.svg)
+
+*Figure 1. CDF of the number whose binary digits are produced by the sticky Markov chain (stay with probability 3/4), computed exactly to 14 digits. It is continuous and strictly increasing, yet its measure lives on a set of dimension H(1/4) ≈ 0.811: a self-similar "devil's staircase" unlike the straight line of fair coins.*
+
 
 ## Prompt 11
 

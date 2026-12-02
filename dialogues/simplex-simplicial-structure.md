@@ -57,6 +57,10 @@ So the existence of degenerate 2-simplices, guaranteed by the structure, encodes
 
 **For learning,** degeneracies represent "trivial" knowledge: knowing that doing nothing leaves things unchanged. It may seem empty, but it's structurally important: without identities, you can't express that a transformation is invertible ($g\circ f=\mathrm{id}$), and invertibility is how we express that two objects are "the same".
 
+![Left: a vertex x with a looping orange identity arrow. Right: a degenerate triangle x, y, y with edges f, id, f.](fig/simplex-simplicial-structure-p02-1.svg)
+
+*Figure 1. Identities are degeneracies. Applying s₀ to an object gives its identity morphism, and applying a degeneracy to a morphism f gives a 2-simplex witnessing id ∘ f = f. Knowing f alone does not give the whole structure: one also needs these coherence pieces.*
+
 
 ## Prompt 3
 

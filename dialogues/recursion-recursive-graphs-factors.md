@@ -58,6 +58,10 @@ together with the edges between adjacent copies, along their common boundaries. 
 
 **Relation to the fractal.** Scaling $V_n$ by $3^{-n}$, the cells approximate the Sierpiński carpet, which has Hausdorff dimension $\log8/\log3\approx1.893$.
 
+![Three grid graphs of increasing level, each with holes at the centre of every 3 by 3 block.](fig/recursion-recursive-graphs-factors-p02-1.svg)
+
+*Figure 1. Recursive (fractal) graphs from the Sierpiński carpet: at each level every cell is replaced by the 8 outer cells of a 3 × 3 block and neighbouring cells are joined, so G$_n$ has 8ⁿ vertices. The growth exponent log 8 / log 3 ≈ 1.89 is the carpet's fractal dimension.*
+
 
 ## Prompt 3
 

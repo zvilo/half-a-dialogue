@@ -32,6 +32,10 @@ $$
 
 **Generalisations:** generalised permutohedra (Postnikov), obtained by moving facets while keeping edge directions. Permutohedra of other Coxeter groups: convex hulls of orbits of reflection groups. These will matter for your next questions.
 
+![Left: a hexagon with vertices labelled by permutations of 123. Right: a 3D truncated octahedron wireframe.](fig/geometry-permutohedron-p01-1.svg)
+
+*Figure 1. Permutohedra: the convex hull of all permutations of (1, …, n). For n = 3 it is a hexagon in the plane x + y + z = 6; for n = 4 a truncated octahedron with 24 vertices. Edges join permutations that differ by swapping two adjacent values, so the graph is the Cayley graph of Sₙ with those transpositions.*
+
 
 ## Prompt 2
 

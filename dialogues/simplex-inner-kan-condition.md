@@ -31,6 +31,10 @@ The remaining face $h=d_1\sigma:A\to C$ is the new edge, and $\sigma$ is a witne
 
 **Higher inner horns.** Filling $\Lambda^3_1$ and $\Lambda^3_2$ provides associativity, up to higher simplices: given composites for $(f,g)$, $(g,k)$ and $(f,\,k\circ g)$, there's a composite for $(g\circ f,\,k)$ that agrees. So the whole tower of inner horn conditions encodes "composition is defined and coherent".
 
+![Three triangles: an open horn with edges f and g and a dashed question-mark edge, and two filled triangles with different third edges h and h-prime.](fig/simplex-inner-kan-condition-p01-1.svg)
+
+*Figure 1. Filling an inner horn. Given f: A → B and g: B → C, the inner Kan condition guarantees a 2-simplex whose third edge is a composite of g and f. Different fillers h and h′ are allowed, and they are equivalent rather than equal; prompt 4 reads them as competing theories that compose the same observations.*
+
 
 ## Prompt 2
 

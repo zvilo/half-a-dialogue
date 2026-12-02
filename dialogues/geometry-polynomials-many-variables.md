@@ -132,6 +132,10 @@ with path-loss exponent $\alpha$ (typically 2 to 4) and background noise $N$. St
 
 So SINR diagrams are a natural example where Euclidean convexity holds in the uniform case and fails in the non-uniform case, with hyperbolic convexity as the replacement. That leads directly to your next question.
 
+![Map with four triangle markers, each inside a coloured convex region; white space where no station is received.](fig/geometry-polynomials-many-variables-p05-1.svg)
+
+*Figure 1. An SINR diagram: each coloured region is the set of points where one station's signal exceeds the interference plus noise (SINR ≥ β = 1, path loss α = 2). The boundaries are zero sets of two-variable polynomials, and for uniform power the reception zones are convex, as Avin, Emek, Kantor, Lotker, Peleg and Roditty proved.*
+
 
 ## Prompt 6
 

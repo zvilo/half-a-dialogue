@@ -49,6 +49,10 @@ A simple example: two spins with an interaction $J\,\vec\sigma_A\cdot\vec\sigma_
 
 **The general expectation** was that short-range entanglement would decay but persist at any finite temperature in many-body systems. That expectation was recently overturned.
 
+![Curve of concurrence falling from 1 at low temperature to zero at about 3.6 and staying zero.](fig/cosmos-gravitation-quantum-entanglement-p02-1.svg)
+
+*Figure 1. Entanglement (concurrence) of two spins coupled by an antiferromagnetic Heisenberg interaction J in a thermal Gibbs state. At low temperature they are nearly a singlet (fully entangled); above T = 4J/ln 3 the state is separable. The general result discussed in the dialogue extends this to many-body systems above a threshold temperature.*
+
 
 ## Prompt 3
 
@@ -170,6 +174,10 @@ $$
 - **Holography:** the maximal entropy of a region scales with its boundary area, not its volume. That suggests the fundamental degrees of freedom of gravity live on surfaces, as in AdS/CFT, where Ryu–Takayanagi turns this into a precise entanglement–geometry dictionary.
 
 **The status.** Black-hole thermodynamics is established theory, and Hawking radiation is very widely accepted (though not directly observed). The interpretation of gravity as emergent from entanglement is a leading research programme with impressive results in holographic models. It is not yet established for our universe, which is not anti-de Sitter, and it isn't experimentally tested.
+
+![Rising log-log line of entropy versus mass with the solar-mass point marked and the supermassive range shaded.](fig/cosmos-gravitation-quantum-entanglement-p07-1.svg)
+
+*Figure 2. Bekenstein–Hawking entropy S = kA/(4ℓ$_P$²) ∝ M², computed from S/k = 4πGM²/(ħc). A single solar-mass black hole carries about 10⁷⁷ k, far more than the star that formed it. Entropy proportional to area is the root of the link between gravity, thermodynamics and entanglement.*
 
 
 ## Prompt 8

@@ -32,6 +32,10 @@ Equivalently, it is the centred Gaussian process with covariance $\mathbb E[B_sB
 - **Universality (Donsker):** rescaled random walks with finite variance converge to Brownian motion. This is the central limit theorem at the level of whole paths, and it is why Brownian motion appears everywhere.
 - **Recurrence:** in dimensions 1 and 2 it returns arbitrarily close to its starting point forever; in dimensions $\ge3$ it escapes to infinity.
 
+![Six jagged random paths starting at zero, mostly within a dashed parabola-shaped envelope.](fig/prob-brownian-motion-p01-1.svg)
+
+*Figure 1. Simulated Brownian paths (sums of independent Gaussian steps). The variance grows linearly, so typical excursions stay within about ±√t (dashed); zooming in shows the same roughness at every scale.*
+
 
 ## Prompt 2
 
@@ -244,6 +248,10 @@ This is a "Fourier series with random coefficients" (Wiener's original construct
 
 **4. The multifractal spectrum.** Almost surely Brownian motion has pointwise Hölder exponent $\frac12$ at almost every time; it is a monofractal (a few exceptional "fast" and "slow" points aside). Its singularity spectrum is essentially a single point, $h=\tfrac12$, unlike Lévy processes with jumps, which are genuinely multifractal.
 
+![Noisy falling log-log spectrum with an orange fitted line of slope about minus two.](fig/prob-brownian-motion-p09-1.svg)
+
+*Figure 2. Averaged periodogram of simulated Brownian paths (detrended). The power spectrum falls off as 1/f², the spectrum of integrated white noise; the fitted slope is close to −2.*
+
 
 ## Prompt 10
 
@@ -272,6 +280,10 @@ So **Brownian motion is precisely the continuous part of every Lévy process**. 
 - **Subordination (Bochner).** Brownian motion run with an independent increasing Lévy clock $T_t$ gives a new Lévy process $B(T_t)$. Examples: variance-gamma (Gamma clock), normal inverse Gaussian, and symmetric $\alpha$-stable processes (with a $\frac\alpha2$-stable clock).
 - **Hitting times.** The first time Brownian motion reaches level $a$ is a $\frac12$-stable subordinator in $a$ (the Lévy distribution). Planar Brownian motion observed when it hits a line has a Cauchy distribution.
 - **Limit theorems.** Infinitely divisible laws are exactly the possible limits of sums of small independent terms (Khintchine). With finite variance the limit is Gaussian, which leads to Brownian motion (Donsker). With heavy tails the limits are stable laws and stable Lévy processes.
+
+![A smooth-looking blue random walk and an orange walk with occasional large jumps.](fig/prob-brownian-motion-p10-1.svg)
+
+*Figure 3. Brownian motion is the only continuous Lévy process; other infinitely divisible laws give Lévy processes with jumps. A Cauchy (α = 1 stable) walk is dominated by rare huge steps.*
 
 
 ## Prompt 11

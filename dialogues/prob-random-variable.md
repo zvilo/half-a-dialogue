@@ -26,6 +26,10 @@ For real-valued $X$ it suffices to check $\{X\le t\}\in\mathcal F$ for all $t\in
 
 **The point of measurability:** it guarantees that every question of the form "what's the probability that $X$ lies in $B$?" has an answer. Note that the definition depends on the $\sigma$-algebras, not just the sets: with $\mathcal F$ too small, even simple functions fail to be random variables.
 
+![Left oval for the sample space with an orange event inside; right a real line with an orange Borel interval; arrows for X and the preimage.](fig/prob-random-variable-p01-1.svg)
+
+*Figure 1. A random variable is a measurable map X: Ω → ℝ: the preimage of every Borel set is an event, so P(X ∈ B) = P(X⁻¹(B)) is defined. Non-measurable sets such as Vitali's, which need the axiom of choice, never arise as such preimages.*
+
 
 ## Prompt 2
 

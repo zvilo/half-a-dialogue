@@ -32,6 +32,10 @@ If the mass were concentrated where the light is, then outside the visible disk 
 
 The strength of the case is that these probes are independent, at very different scales and epochs, and they agree on roughly the same amount of dark matter.
 
+![Three curves of orbital speed versus radius: a flat total, a falling dashed visible-only curve, and a rising dotted halo curve.](fig/cosmos-dark-matter-p01-1.svg)
+
+*Figure 1. An illustrative galaxy model (not fitted to data). The visible disc alone would give speeds falling as 1/√r beyond its edge; observed curves stay flat, which a dark halo with mass growing as r provides.*
+
 
 ## Prompt 2
 
@@ -53,6 +57,10 @@ So ordinary matter is less than 5% of the total, and only about $1/6$ of all mat
 **Two caveats as of today:**
 - The **Hubble tension**: local measurements of the expansion rate ($H_0\approx73$ km/s/Mpc from Cepheids and supernovae) disagree with the CMB-inferred value ($\approx67$–$68$) at high significance. The fractions above assume the ΛCDM fit.
 - **Is dark energy constant?** Baryon acoustic oscillation results from DESI (2024–25), combined with CMB and supernova data, show a 2.8–4.2σ preference for dark energy that *evolves* with time, rather than being a pure cosmological constant. If confirmed, the percentages above would remain roughly right today, but the physics of the 68% would change.
+
+![One stacked bar: large violet dark-energy segment, blue dark-matter segment, thin orange ordinary-matter segment.](fig/cosmos-dark-matter-p02-1.svg)
+
+*Figure 2. The energy budget of the universe from the Planck 2018 ΛCDM fit: about 68.5% dark energy, 26.5% dark matter and 4.9% ordinary (baryonic) matter; radiation today is about 0.01%. These fractions assume the ΛCDM model (see the Hubble tension).*
 
 
 ## Prompt 3
@@ -108,6 +116,10 @@ $$
 **At galactic scales**, the dark matter is not uniform but concentrated in halos with $\rho\propto r^{-2}$. That gives $M_{\rm DM}(<r)\propto r$, and an inferred law $g\approx-\frac{GM}{r^2}-\frac{v_\infty^2}{r}$: an extra $1/r$ force. That is precisely the flat-rotation-curve law that MOND tries to explain by modifying gravity itself.
 
 **The lesson.** The law we infer depends on the *ratio* of the hidden components *on the scale we observe*: inverse-square in the solar system, an extra $1/r$ in galaxies, an extra repulsive $+r$ term cosmologically. Without knowing about dark components, we would conclude that "gravity is scale-dependent".
+
+![Three force curves: all strongly attractive at small r, then differing at large r: rising above zero, flat, or more negative.](fig/cosmos-dark-matter-p04-1.svg)
+
+*Figure 3. The force law a Newton who knew nothing of dark components would infer, F = −GMm/r² + kmr with k ∝ (2 − α), α the ratio of dark matter to dark energy densities on that scale. For α > 2 the extra term is attractive (dark-matter signature); for α < 2 it is repulsive, as on the largest scales today (α ≈ 0.39).*
 
 
 ## Prompt 5
@@ -193,6 +205,10 @@ Observationally, $\Omega_k=0.001\pm0.002$ (Planck plus BAO): **flat** to within 
   - $w$ rising above $-1/3$ in the future: expansion could stop accelerating, and in some models even reverse.
 
 The key point is that with a cosmological constant, **geometry and fate decouple**. In a matter-only universe, "closed" meant "recollapses". With Λ, even a closed universe can expand forever. So measuring the curvature no longer determines the fate; the nature of dark energy does.
+
+![Diagram with a falling solid line, a rising dashed line and a star near (0.3, 0.7).](fig/cosmos-dark-matter-p07-1.svg)
+
+*Figure 4. The matter–dark-energy plane. The solid line separates open from closed geometry; above the dashed line (q₀ < 0) the expansion accelerates. The measured universe sits on the flat line, in the accelerating region.*
 
 
 ## Prompt 8

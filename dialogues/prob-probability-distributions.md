@@ -60,6 +60,10 @@ $$
 
 **Interpretation: rare events.** The number of rare events in a large population, or in a fixed time window when events occur independently at a constant rate, is approximately Poisson. That makes it the counting distribution of the **Poisson process**, where waiting times between events are exponential.
 
+![Grouped bars for three binomial distributions with black Poisson points converging onto the largest-n bars.](fig/prob-probability-distributions-p03-1.svg)
+
+*Figure 1. Binomial distributions with mean np = 4 approach the Poisson distribution with λ = 4 as n grows and p = 4/n shrinks: the law of rare events.*
+
 
 ## Prompt 4
 
@@ -144,6 +148,10 @@ the normalized solid angle of the **normal cone** $N_P(w)=\{v:\ w\text{ maximize
 *Example:* for the square $[-1,1]^2$, $z=|\cos\theta|+|\sin\theta|$ ranges over $[1,\sqrt2]$ with density $\frac{4}{\pi\sqrt{2-z^2}}$, and each vertex has probability $\frac14$.
 
 So "the LP distribution" is discrete if you record the optimizer and continuous if you record the optimal value.
+
+![Two histograms: blue on 1 to 1.73, orange on 0.58 to 1, with a dotted line at 1.](fig/prob-probability-distributions-p06-1.svg)
+
+*Figure 2. The dialogue's LP distribution: choose the objective direction v uniformly on the sphere and record the optimum of a linear program over a fixed polytope. For the cube the value ranges from 1 (v along an axis) to √3 (v along a diagonal); for the octahedron from 1/√3 to 1. The polytope's shape is imprinted on the distribution.*
 
 
 ## Prompt 7

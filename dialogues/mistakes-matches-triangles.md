@@ -22,6 +22,10 @@ The result is a **regular tetrahedron**, a triangular pyramid. It has
 
 In the plane it's impossible: four triangles drawn with six matches would need shared edges arranged in a way that the plane doesn't allow. With six unit segments in the plane, you can make at most two equal triangles that share no matches, or other configurations with fewer than four. The puzzle is famous precisely because people assume the matches must lie flat.
 
+![A 3D tetrahedron, a 3D triangular bipyramid, and a pentagon with all diagonals drawn.](fig/mistakes-matches-triangles-p01-1.svg)
+
+*Figure 1. Equal matches as edges between mutually equidistant points. In 3D at most four points are pairwise at distance 1 (a tetrahedron: C(4,2) = 6 matches, C(4,3) = 4 triangles); gluing two tetrahedra gives 7 triangles from 9 matches; five such points need four dimensions (10 matches, 10 triangles), so the pentagon is only a projection with unequal lengths.*
+
 
 ## Prompt 2
 
@@ -109,3 +113,7 @@ $$
 in $\mathbb{R}^5$ are pairwise at distance 1 and lie in a 4-dimensional hyperplane, which gives explicit coordinates for the 5-cell.
 
 **The lesson of the riddle.** Each step of the puzzle hides an assumption about the space. Six matches and four triangles: "the matches lie flat" is the hidden assumption, and dropping it gives the tetrahedron. Ten matches and ten triangles: "space has three dimensions" is the hidden assumption, and dropping it gives the 5-cell. Whether the answer counts depends on whether the rules are about physical matches or about the mathematical structure. That's a nice example for students of how a riddle's "impossibility" often lies in an unstated constraint.
+
+![Two rising curves of matches and triangles versus dimension, crossing at d = 4.](fig/mistakes-matches-triangles-p05-1.svg)
+
+*Figure 2. For a regular d-simplex built from unit matches: d + 1 vertices, C(d+1, 2) matches and C(d+1, 3) triangles. They are equal at d = 4 (ten and ten), which is why the neighbour's claim works only in four dimensions.*

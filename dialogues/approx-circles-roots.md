@@ -49,6 +49,10 @@ so for Fibonacci, all roots of $P_8$ lie in $\frac{55}{34}\le|z|\le\frac{34}{21}
 
 **A subtlety worth knowing.** Whether the disk of radius exactly $\varphi$ is empty depends on the **parity of $N$**. In my computations for $N=2,\dots,15$: for even $N$ all roots lie just *outside* $|z|=\varphi$, and for odd $N$ all roots lie just *inside* (for $N=9$, the smallest modulus is $\varphi-9\times10^{-5}$). The deviation shrinks like $\varphi^{-2N}$ (since $|\mu|/\lambda=1/\varphi^2$), and its sign alternates because $\mu=-1/\varphi$ is negative. So the statement "radius $\varphi$ is empty" is true for $N=8$ but not for every $N$; what's true for every $N$ is that $r_N\to\varphi$ extremely fast.
 
+![Left: blue roots on a ring of radius about 1.618 around an orange empty disc. Right: log-scale deviations from phi falling linearly with N, even and odd N in two colours.](fig/approx-circles-roots-p01-1.svg)
+
+*Figure 1. Roots of P$_N$(z) = Σ a$_{2N−i}$ zⁱ built from Fibonacci numbers. They lie very close to the circle |z| = φ, at the points φ·e$^{2πik/(N+1)}$, so the largest root-free disc centred at 0 (orange) has radius r$_N$ → φ. The deviation shrinks like φ$^{−2N}$ and alternates in sign with N, as the dialogue found: for even N the disc of radius φ is empty, for odd N it is not.*
+
 
 ## Prompt 2
 

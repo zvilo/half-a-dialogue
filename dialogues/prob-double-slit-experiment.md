@@ -29,6 +29,10 @@ The last term is the interference term. Probability amplitudes add, not probabil
 
 **Complementarity, quantified.** Fringe visibility $V$ and which-path distinguishability $D$ obey $V^2+D^2\le1$ (Englert 1996). This is Bohr's complementarity made precise: partial path information gives partial fringes. Delayed-choice and quantum-eraser experiments (Wheeler; Kim et al. 2000; Jacques et al. 2007) show that what matters is whether the information is *available*, not when you decide to look.
 
+![Three intensity curves: full-contrast fringes, half-contrast fringes, and a smooth envelope without fringes.](fig/prob-double-slit-experiment-p01-1.svg)
+
+*Figure 1. Two-slit intensity in the far field: fringes cos²(πdy/λL) under the single-slit envelope. Any record of which slit the photon used, by a detector or by entanglement with the environment, mixes in the fringe-free sum of the two single-slit patterns and lowers the visibility.*
+
 
 ## Prompt 2
 

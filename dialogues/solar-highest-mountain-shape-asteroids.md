@@ -33,6 +33,10 @@ It depends on how you measure, but by the usual measures there are two champions
 - **Mauna Kea:** 4,207 m above sea level, but about 10.2 km from its base on the ocean floor.
 - **Chimborazo** (Ecuador): its summit is the point farthest from the Earth's centre, because of the equatorial bulge.
 
+![Horizontal bars of mountain height, Vesta and Mars at the top near 22 km, Everest at the bottom near 9 km.](fig/solar-highest-mountain-shape-asteroids-p01-1.svg)
+
+*Figure 1. The highest mountains in the Solar System, as quoted in the dialogue (black whiskers show quoted ranges; heights are measured from different bases). The Earth's peaks (orange) are far lower, because strong gravity limits how tall rock can stand.*
+
 
 ## Prompt 2
 
@@ -80,6 +84,10 @@ Measuring from a trench thousands of kilometres away is also not a fair base, be
 
 There is a nice physical check on these numbers. The maximum height of a mountain scales roughly as $1/g$. The ratio of surface gravities is $g_\oplus/g_{\text{Mars}}=2.64$, and the ratio Olympus Mons/Everest is $21.9/8.85=2.47$. The two tallest mountains are almost exactly in the ratio predicted by the gravity of their planets.
 
+![Two small bar charts comparing Everest and Olympus Mons, in kilometres and as a percentage of planet radius.](fig/solar-highest-mountain-shape-asteroids-p03-1.svg)
+
+*Figure 2. Everest and Olympus Mons compared two ways, with the numbers quoted in the dialogue. In absolute height above the reference level Olympus Mons is 2.5 times taller (about the ratio of Earth's to Mars' gravity); relative to its planet it is almost five times taller. From the floor of the Japan Trench Everest would be about 17 km.*
+
 
 ## Prompt 4
 
@@ -125,6 +133,10 @@ Both forces fall off as $1/r^2$, so the ratio does not depend on the distance.
 | electron–electron | $4.17\times10^{42}$ |
 
 **Why does gravity rule the large-scale universe then?** Because matter is **electrically neutral** on large scales. Positive and negative charges cancel almost perfectly, while gravity is always attractive and adds up. In a small body, the electric forces between neighbouring atoms (chemical bonds) dominate. In a large body, the gravity of an enormous number of atoms (about $10^{46}$ in a 300-km asteroid) adds up and wins. The transition between the two regimes sets the size at which bodies become round. That is exactly what your next question is about.
+
+![Three log-scale bars from about 10^36 to 10^42.](fig/solar-highest-mountain-shape-asteroids-p05-1.svg)
+
+*Figure 3. Ratio of the electric to the gravitational attraction between two particles. Both forces fall off as 1/r², so the ratio is a pure number: about 10³⁶ for two protons and larger still for lighter electrons.*
 
 
 ## Prompt 6
@@ -179,6 +191,10 @@ R = 300 km: inferred F_e/F_g (eta=1) = 1.51e+33
 **6. Check with real bodies.** Your 200–300 km thresholds match the observations well. Lineweaver and Norman (2010) call this the "potato radius": about **200 km for icy bodies** and about **300 km for rocky ones**.
 - **Rocky:** Ceres ($R\approx470$ km) is round. Vesta (263 km) and Pallas (256 km) are not. Hygiea (about 217 km) is surprisingly round, probably because it reassembled after a giant impact (Vernazza et al. 2020).
 - **Icy:** Saturn's moon Mimas, only 198 km in radius, is round because ice is weaker than rock.
+
+![Left: two rising lines on a log scale with the true value as a dashed line crossing the lower-strength line. Right: five bodies by radius marked round or not.](fig/solar-highest-mountain-shape-asteroids-p06-1.svg)
+
+*Figure 4. Left: the force ratio inferred from the size at which bodies become round, (2π/3)(A²/η)(R/a)², with silicate atoms (A = 20, spacing 2.23 Å). With ideal strength a 400 km rounding radius gives 2.7 × 10³³, 460 times too small; real rock is about a thousand times weaker than ideal, which closes the gap. Right: the rounding boundary is fuzzy, and ice rounds at smaller sizes than rock.*
 
 
 ## Prompt 7

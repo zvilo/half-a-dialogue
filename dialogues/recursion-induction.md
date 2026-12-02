@@ -48,3 +48,7 @@ Here `omega` handles the division by 2, since $2\cdot S/2=S$.
 **Mathlib already has it.** The library contains `Finset.sum_range_id_mul_two : (∑ i ∈ range n, i) * 2 = n * (n - 1)`, the same fact with the sum starting at 0 and ending at $n-1$.
 
 **A caveat.** I can't run Lean here, so I haven't compiled this. The structure is standard, but lemma names in Mathlib sometimes change between versions; for example, if `sum_Icc_succ_top` isn't found, `Finset.sum_Icc_succ_top` or a version with `range` (`sum_range_succ`) will do the same job. Test it at live.lean-lang.org, and if Lean reports an error, the message will say which step to fix.
+
+![Three boxes: base case, inductive step, conclusion, with a Lean 4 skeleton above.](fig/recursion-induction-p01-1.svg)
+
+*Figure 1. The structure of the proof asked for: a base case and an inductive step, n(n+1)/2 + (n+1) = (n+1)(n+2)/2. In Lean 4 the division is the delicate point (natural-number division truncates), so the usual formal statement is 2·Σ i = n(n+1), which the reader is invited to try with their own LLM.*

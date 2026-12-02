@@ -32,6 +32,10 @@ These are two of the three classical theorems of combinatorial convexity. The th
 - **Colourful and fractional versions:** Bárány's colourful Carathéodory, the fractional Helly theorem, Tverberg's theorem. These lead to $\varepsilon$-nets and to learning theory, through VC dimension.
 - **Topological Helly** (Helly 1930): the theorem holds for any family whose intersections are empty or contractible (homology cells). It doesn't need convexity at all, only topology. This will be important for your next question.
 
+![Left: four overlapping translucent discs with their common region in black. Right: a blue convex hull of eight points with an orange triangle containing a star.](fig/geometry-helly-caratheodory-theorems-p01-1.svg)
+
+*Figure 1. Helly's theorem (left): in the plane, if every three of a finite family of convex sets intersect, they all intersect. Carathéodory's theorem (right): any point in the convex hull of points in ℝᵈ is a convex combination of at most d + 1 of them. Both rest on straight segments being unique, which is what the dialogue tests in other geometries.*
+
 
 ## Prompt 2
 

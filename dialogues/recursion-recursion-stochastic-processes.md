@@ -116,6 +116,10 @@ $$
 
 **Expected values.** Taking expectations, since $\mathbb{E}M_n=0$: $\mathbb{E}S_n^2=n$, $\mathbb{E}S_n^3=3\sum_{j<n}\mathbb{E}S_j=0$, and $\mathbb{E}S_n^4=6\sum_{j<n}j+n=3n^2-2n$, which agrees with the known fourth moment of the simple random walk.
 
+![Six random paths fluctuating around a horizontal zero line, spreading out over time.](fig/recursion-recursion-stochastic-processes-p04-1.svg)
+
+*Figure 1. Doob–Meyer decomposition for k = 2: S$_n$² = n + (S$_n$² − n), a predictable increasing part n plus a martingale. Individual paths of M$_n$ = S$_n$² − n wander widely, but their expected value stays 0; for higher k the predictable part involves sums of lower powers of S$_j$.*
+
 
 ## Prompt 5
 

@@ -116,6 +116,10 @@ Markov transition matrices preserve something weaker than a norm, and the detail
 
 So Markov matrices conserve total probability, preserve the probability simplex, and contract everything else.
 
+![Left: blue points filling the inside of the unit circle with a cluster near the centre and a point at 1. Right: orange points spread around the unit circle.](fig/algebra-spectrum-matrices-p05-1.svg)
+
+*Figure 1. Eigenvalues of random stochastic matrices (left) all lie in the unit disc, with λ = 1 always present (the stationary distribution) and the rest pulled towards 0; eigenvalues of random unitary matrices (right) lie exactly on the unit circle. Stochastic matrices preserve the L₁ norm of probability vectors, unitary ones the L₂ norm.*
+
 
 ## Prompt 6
 

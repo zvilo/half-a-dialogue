@@ -37,6 +37,10 @@ the solution of the Basel problem (1734). This is the Vieta formula $e_1=-a_1/a_
 
 The extra factor $e^{g(x)}$ is the genuinely new feature: roots no longer determine the function up to a constant, only up to a non-vanishing entire factor. Growth conditions (Hadamard) pin $g$ down to a polynomial of degree at most the order.
 
+![Black sinc curve with three coloured partial products approaching it, all vanishing at the integers.](fig/algebra-infinite-polynomials-infinite-roots-p01-1.svg)
+
+*Figure 1. Euler's infinite product sin(πx)/(πx) = ∏(1 − x²/n²) (Weierstrass factorisation): truncated products are ordinary polynomials with roots ±1, …, ±N and converge to the entire function. Comparing coefficients gives Σ 1/n² = π²/6, an infinite Vieta formula.*
+
 
 ## Prompt 2
 

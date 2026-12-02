@@ -315,6 +315,10 @@ $$
 
 So "infinite order at 0" is the mathematical signature of an **energy gap**: anything that needs a finite energy quantum is exponentially suppressed, and invisible to every finite order of a Taylor expansion in $T$.
 
+![Three S-shaped curves starting perfectly flat at zero, compared with the cubic x cubed.](fig/approx-lhopitals-rule-p11-1.svg)
+
+*Figure 1. Functions like e$^{−1/x}$ tend to 0 faster than any power of x, so every derivative vanishes at 0 and L'Hôpital's rule never terminates against them: their "order" at 0 is infinite. They are the natural building blocks for the dialogue's series in e$^{−i/x}$ and its infinite-order derivative.*
+
 
 ## Prompt 12
 

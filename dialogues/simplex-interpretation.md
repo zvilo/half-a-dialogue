@@ -40,6 +40,10 @@ There are a few natural choices for the codomain, each emphasizing something dif
 
 **My suggestion.** Option 2, with $\widehat{\mathcal{U}}_L$ as codomain, fits the learning model best: it keeps interpretation inside the learner, where it actually happens, and it connects to the universe indirectly, through the learner's reconstruction. One can then define a *correct* interpretation as one that composes with the correspondence between $\widehat{\mathcal{U}}_L$ and $\mathcal{U}$ to give option 1. That is, the interpretation is correct when the learner's understanding of the narrative matches what the narrative is really about.
 
+![Two boxes, narrative and universe, joined by an arrow labelled interpretation and a return arrow labelled verification.](fig/simplex-interpretation-p02-1.svg)
+
+*Figure 1. Interpretation as a map from the discourse's narrative to the universe, in analogy with a model of a logical theory. In logic one can check whether a structure M satisfies a theory T; for narratives in general no such check exists, which is the difficulty raised in prompts 4 and 5.*
+
 
 ## Prompt 3
 

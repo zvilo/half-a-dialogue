@@ -79,6 +79,10 @@ $$
 
 Summer and winter dominate because the thresholds (15 and 25) are close to the mean (20) compared with the amplitude (20). The temperature passes quickly through the transitional band, where the cosine is steepest.
 
+![Cosine temperature curve over the year with orange summer, blue winter and grey transitional bands.](fig/life-global-warming-seasons-p03-1.svg)
+
+*Figure 1. The model year T(x) = 20 + 20 cos(2π(x − 0.25)) with the dialogue's thresholds. Summer and winter each last arccos(1/4)/π of the year, 153.2 days; the two transitional seasons share the remaining 58.8 days.*
+
 
 ## Prompt 4
 
@@ -159,6 +163,10 @@ $$
 $$
 A one-degree shift therefore moves each boundary by about 3 days. Summer has two boundaries (its start and its end), so it gains about 6 days. The same argument holds for winter.
 
+![Rising summer curve, falling winter curve and a flat transitional curve versus warming.](fig/life-global-warming-seasons-p05-1.svg)
+
+*Figure 2. Season lengths from the dialogue's formulas, Summer = (365.25/π) arccos((5 − t)/20) and Winter = (365.25/π) arccos((5 + t)/20). One degree adds about 6 days of summer and removes about 6 of winter; the transitional seasons barely change.*
+
 
 ## Prompt 6
 
@@ -219,6 +227,10 @@ $$
 - In much of the **Northern Hemisphere's high latitudes**, winters are warming faster than summers, partly because of the loss of snow and ice. That reduces the amplitude.
 - In the **Mediterranean**, summer temperatures have risen faster than winter temperatures, which increases the amplitude.
 - A global analysis of observations from 1952–2011 found that **summer lengthened** from about 78 to 95 days in the Northern Hemisphere mid-latitudes. Winter shortened, and spring and autumn shrank. Under high-emission scenarios, summer could last almost half the year by 2100 (Wang et al. 2021). That is qualitatively what this toy model predicts.
+
+![Three curves versus amplitude: transitional falling, summer and winter rising.](fig/life-global-warming-seasons-p07-1.svg)
+
+*Figure 3. Season lengths with 1 °C of warming as the amplitude of the annual cycle changes. A larger amplitude makes the temperature cross the thresholds faster, so spring and autumn shrink while both summer and winter lengthen.*
 
 
 ## Prompt 8

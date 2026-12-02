@@ -27,6 +27,10 @@ That's a clean division, and it corresponds to two classic activities: testing a
 
 **Bloom's own description** of analysis (breaking material into parts and determining how the parts relate to one another and to an overall structure) fits both, but your division adds something Bloom doesn't emphasize: the difference between checking against *reality* and checking against *another account*. That's an epistemologically important difference: the first can falsify, the second can only expose inconsistency or alternatives.
 
+![A six-level pyramid with the level "analyze" highlighted in orange and a note beside it.](fig/bloom-analyze-p01-1.svg)
+
+*Figure 1. Bloom's revised taxonomy (remember, understand, apply, analyze, evaluate, create), with the level discussed in this dialogue highlighted and the reading of it proposed in the user's prompts.*
+
 
 ## Prompt 2
 

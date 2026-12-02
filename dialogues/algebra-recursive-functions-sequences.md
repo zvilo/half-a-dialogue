@@ -39,6 +39,10 @@ $$
 
 **Can it be shorter?** For *all* solutions of both recursions, no: order 4 is minimal. For two *specific* sequences, the answer can be shorter, if their initial conditions make some components vanish. For example, if the initial values of $a_n$ are chosen so that $\alpha=0$, then $a_n$ satisfies the Fibonacci recursion alone.
 
+![Points on the real line: filled blue roots at 1, phi and 1 minus phi; open orange circles at -1, phi and 1 minus phi.](fig/algebra-recursive-functions-sequences-p01-1.svg)
+
+*Figure 1. The two recurrences of prompt 1 have characteristic polynomials (x − 1)(x² − x − 1) and (x + 1)(x² − x − 1). Every sequence of either kind therefore satisfies the recurrence of their least common multiple, (x − 1)(x + 1)(x² − x − 1) = x⁴ − x³ − 2x² + x + 1, checked numerically here on 30 terms. Least common multiples of polynomials are where the dialogue's ideals and filters come from.*
+
 
 ## Prompt 2
 

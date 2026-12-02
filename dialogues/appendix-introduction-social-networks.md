@@ -155,6 +155,10 @@ They often agree on the very top nodes. They disagree on nodes with many unimpor
 
 **Relevance to real social networks, with a caveat.** Many online networks (followers, citations, the web) are heavy-tailed. But a careful statistical study of nearly a thousand networks found that strictly power-law degree distributions are rare. Many are better fitted by log-normal or truncated distributions (Broido and Clauset 2019). Friendship networks also have natural limits on degree (time, cognition). So "heavy-tailed with hubs" is the robust finding, and "exactly scale-free" is often an overstatement.
 
+![Log-log scatter: a straight falling orange series and a narrow blue hump.](fig/appendix-introduction-social-networks-p02-1.svg)
+
+*Figure 1. Degree distributions of two simulated networks of 20,000 people with the same mean degree. Random edges give a narrow Poisson distribution; "rich get richer" growth gives a power law with hubs, like many real social networks.*
+
 
 ## Prompt 3
 

@@ -73,6 +73,10 @@ So $n$ must be a common multiple of all the $\ell_j$, and the smallest one is th
 
 **A curiosity.** The maximal order of a permutation in $S_m$ is **Landau's function** $g(m)$, which grows like $e^{(1+o(1))\sqrt{m\ln m}}$. For example, $g(10)=30$, from cycle lengths $5+3+2$.
 
+![Step-like rising curve of maximal permutation order on a log scale, close to a dotted asymptotic curve.](fig/geometry-permutation-matrix-p03-1.svg)
+
+*Figure 1. Every permutation matrix satisfies Pᵏ = I, where k is the least common multiple of its cycle lengths. The largest possible k for n × n matrices is Landau's function g(n) (computed here by dynamic programming over prime powers), which grows like exp(√(n ln n)).*
+
 
 ## Prompt 4
 

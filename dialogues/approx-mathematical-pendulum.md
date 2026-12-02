@@ -73,6 +73,10 @@ $$
 
 **The relation:** for small angles, $\sin\theta\approx\theta$, and the pendulum becomes a harmonic oscillator with $\omega=\sqrt{g/l}$. Galileo's claim that the period doesn't depend on the amplitude is true only in this limit; Huygens found that the cycloidal pendulum is exactly isochronous.
 
+![Closed oval contours around 0 and 2 pi, wavy open contours above and below, separated by an orange eye-shaped separatrix.](fig/approx-mathematical-pendulum-p03-1.svg)
+
+*Figure 1. Phase portrait of the pendulum. Closed curves are oscillations (near the bottom they are the ellipses of the harmonic oscillator); open curves are full rotations; the orange separatrix through the unstable top position separates them. The energy is a Morse function with minima at θ = 0 and saddles at θ = ±π.*
+
 
 ## Prompt 4
 
@@ -111,6 +115,10 @@ where $K(k)=F(\pi/2,k)$ is the complete elliptic integral. For small $\theta_0$,
 **Other regimes**
 - **Separatrix** ($\theta_0=\pi$, $k=1$): $\theta(t)=4\arctan(e^{\omega_0t})-\pi$, taking infinite time to approach the top.
 - **Rotation** (energy above the top): $\theta(t)=2\operatorname{am}\big(\omega_0t/\kappa,\kappa\big)$ with $\kappa<1$ determined by the energy, $\kappa^2=\dfrac{2\omega_0^2}{\frac12\dot\theta^2_{\text{bottom}}}$.
+
+![Curve rising slowly from 1 and then steeply near 180 degrees, with a dashed quadratic approximation.](fig/approx-mathematical-pendulum-p04-1.svg)
+
+*Figure 2. Period of the mathematical pendulum relative to 2π√(l/g), from the complete elliptic integral K (computed with the arithmetic–geometric mean, T/T₀ = 1/AGM(1, cos(θ₀/2))). It is 18% longer at 90° and diverges as the amplitude approaches 180°.*
 
 
 ## Prompt 5
@@ -362,6 +370,10 @@ For Mercury this is about $43''$ per century, the anomaly that Newtonian theory 
 - plunging orbits that fall in.
 
 So the Kepler problem's hidden symmetry (the conserved Runge–Lenz vector, which keeps ellipses closed) is broken by relativity, and the exact solutions involve elliptic functions, as the next answer shows.
+
+![A blue ellipse around a star and an orange rosette of rotated ellipses.](fig/approx-mathematical-pendulum-p12-1.svg)
+
+*Figure 3. Orbits from the Binet equation u″ + u = GM/h² (blue, a fixed ellipse) and with the general-relativistic term 3GMu²/c² (orange, strongly exaggerated). The extra term makes the perihelion advance each turn, giving a rosette; solving it exactly brings in Weierstrass elliptic functions.*
 
 
 ## Prompt 13

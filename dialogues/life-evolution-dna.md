@@ -53,6 +53,10 @@ The conclusion follows: over generations, favourable inherited variations become
 
 Once it is common enough (more than about $1/(Ns)$ in frequency), selection takes over and its rise becomes almost deterministic, following a logistic (S-shaped) curve.
 
+![Rising curve of fixation probability versus selection coefficient on log axes, approaching the 2s line.](fig/life-evolution-dna-p02-1.svg)
+
+*Figure 1. Chance that a single new beneficial mutation takes over a population of 1,000 (Kimura's formula). Even a 1% advantage succeeds only about 2% of the time: early on, a rare allele is lost by chance far more often than it is saved by selection.*
+
 
 ## Prompt 3
 
@@ -94,6 +98,10 @@ The agreement is excellent. For larger $s$ the diffusion formula slightly overes
 **Real examples.**
 - **Lactase persistence** (digesting milk as an adult) has an estimated selection coefficient of about **0.09–0.19** in Northern Europeans (Bersaglieri et al. 2004). It rose to high frequency within about 5,000–10,000 years, a few hundred generations.
 - In bacteria and viruses, with huge populations and short generations, beneficial mutations sweep within weeks or months. That is what we saw with SARS-CoV-2 (Q7).
+
+![Forty trajectories; most grey ones drop to zero quickly, one or two blue ones rise in an S curve to 1.](fig/life-evolution-dna-p03-1.svg)
+
+*Figure 2. Simulated spread of a new mutation with a 2% advantage, as in the dialogue's program. Most runs die out within a few generations (grey); the few that escape early loss sweep to fixation along an S-shaped curve, in about (2/s)(ln 2Ns + 0.58) generations.*
 
 
 ## Prompt 4
@@ -140,6 +148,10 @@ So the riddle's "DNA of one organism changing the DNA of another" happens in all
 
 So, in a real sense, a virus's DNA "changed the DNA of entire populations". It did so for our species, and the change became part of what makes us mammals.
 
+![One stacked horizontal bar: thin blue protein-coding sliver, orange ERV segment, light orange mobile elements, grey remainder.](fig/life-evolution-dna-p05-1.svg)
+
+*Figure 3. Approximate composition of the human genome as quoted in the dialogue: about 8% endogenous retroviruses, 40–45% mobile elements in all, and only 1–2% protein-coding sequence. Segment widths are approximate.*
+
 
 ## Prompt 6
 
@@ -171,6 +183,10 @@ Inheritance rates of over 95% have been achieved in mosquitoes (Gantz et al. 201
 To my knowledge, gene-drive mosquitoes have so far been tested only in laboratories and large indoor cages, while field trials are being prepared under international guidance.
 
 **For the riddle:** this is the most literal answer. A gene-drive mosquito is an **animal** whose engineered DNA can change the DNA of an **entire population**.
+
+![Orange S-shaped curve rising from 0.01 to nearly 1 over about 12 generations; flat blue line at 0.01.](fig/life-evolution-dna-p06-1.svg)
+
+*Figure 4. Spread of a CRISPR homing drive released at 1%, assuming random mating, no fitness cost and 95% transmission from heterozygotes (simple recursion p' = p + 0.95 p(1 − p)). An ordinary neutral gene stays at 1%; the drive reaches most of the population within about 10–15 generations.*
 
 
 ## Prompt 7

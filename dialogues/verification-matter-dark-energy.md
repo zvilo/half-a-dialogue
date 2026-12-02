@@ -55,6 +55,10 @@ which is larger near masses (where $\Phi<0$). So the lattice of masses acts like
 
 One caveat about dimension: if this is a two-dimensional universe, gravity behaves differently from 3D (in 2D general relativity there's no gravitational attraction between masses at all, and a "Newtonian" 2D gravity has a logarithmic potential). If it's a plane slice of a 3D universe with masses in the plane, the potential is the usual $1/r$. The qualitative picture is the same; the formulas differ.
 
+![Filled contour map with dark wells at the orange lattice points and lighter cell centres.](fig/verification-matter-dark-energy-p02-1.svg)
+
+*Figure 1. Gravitational potential in the plane of a 21 × 21 lattice of equal point masses (1/r potential, central region shown). Clocks run slowest at the masses and fastest at the centres of the cells; for light the lattice acts as a periodic gradient-index medium with n ≈ 1 − 2Φ/c².*
+
 
 ## Prompt 3
 
@@ -330,6 +334,10 @@ A path that looks straight usually means the bending is too small to see, and th
 **A quick diagnostic.** Plot the ray directions: compute the angle of the path at its start and at its end. For a straight line they're equal; for a bent path they differ by the total deflection. Also plot `nI` as a density plot with the path on top, to see whether the path passes through regions where $n$ changes.
 
 Real astrophysical numbers would make the path *very* straight: for a galaxy-sized mass, the deflection of light is a few arcseconds. So a straight-looking path isn't necessarily wrong physics, only invisible physics at that scale.
+
+![Contour background with orange masses; five blue curved rays from a square marker near the top right, with dotted straight reference lines.](fig/verification-matter-dark-energy-p11-1.svg)
+
+*Figure 2. Light rays leaving p = (2.5, 2.1) towards the origin through the mass lattice, integrated with the ray (Fermat) equation and a deliberately exaggerated index contrast so the bending is visible; dotted lines are the straight directions. With realistic weak fields the true geodesics differ from straight lines by tiny angles, which is why a correct simulation can look straight.*
 
 
 ## Prompt 12

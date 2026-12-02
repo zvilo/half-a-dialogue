@@ -88,6 +88,10 @@ So *each coordinate* $v_{i,n}$ satisfies the same scalar linear recurrence of or
 
 So Cayley–Hamilton decouples a vector recurrence into scalar recurrences of the same order, all sharing the characteristic polynomial of $A$.
 
+![A spiral of points winding inwards from an orange starting square.](fig/algebra-cayley-hamilton-theorem-p03-1.svg)
+
+*Figure 1. Iterating a 2 × 2 linear recurrence. Because A satisfies its characteristic polynomial A² = tr(A)A − det(A)I (Cayley–Hamilton; the residual printed is rounding error), every coordinate of Vₙ obeys the scalar recurrence xₙ = tr(A)xₙ₋₁ − det(A)xₙ₋₂; complex eigenvalues of modulus below 1 give this inward spiral.*
+
 
 ## Prompt 4
 

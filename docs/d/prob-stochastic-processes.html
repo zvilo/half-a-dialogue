@@ -93,7 +93,9 @@ $$</p>
 $$
 \frac18\ \le\ \overline d(Z,X)\ \le\ \frac14 ,
 $$
-and longer words are needed to pin it down.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Donald S. Ornstein. “An Application of Ergodic Theory to Probability Theory”. Annals of Probability. 1973.</li><li>Paul C. Shields. “The Ergodic Theory of Discrete Sample Paths”. American Mathematical Society. 1996.</li><li>Torgny Lindvall. “Lectures on the Coupling Method”. Wiley. 1992.</li></ol></details></div></section><section class="turn" id="prob-stochastic-processes-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>What happens when we look at words of length 3 instead of 2?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>With words of length 3, every word has probability $1/8=4/32$ under $Z$, while under $X$:
+and longer words are needed to pin it down.</p>
+<p><img alt="Three rows of 80 coloured squares: random, long runs, and frequent alternation." src="fig/prob-stochastic-processes-p04-1.svg" /></p>
+<p><em>Figure 1. Samples of the three processes compared in the dialogue (blue = 1). All have the same one-letter frequencies, so their one-letter d̄-distance is 0, but the sticky chain X makes long runs and the anti-sticky chain Y alternates; the differences appear in two-letter words and longer.</em></p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Donald S. Ornstein. “An Application of Ergodic Theory to Probability Theory”. Annals of Probability. 1973.</li><li>Paul C. Shields. “The Ergodic Theory of Discrete Sample Paths”. American Mathematical Society. 1996.</li><li>Torgny Lindvall. “Lectures on the Coupling Method”. Wiley. 1992.</li></ol></details></div></section><section class="turn" id="prob-stochastic-processes-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>What happens when we look at words of length 3 instead of 2?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>With words of length 3, every word has probability $1/8=4/32$ under $Z$, while under $X$:
 | words | $P_X$ |
 |---|---|
 | 000, 111 | 9/32 each |
@@ -137,7 +139,9 @@ $$
 Both sequences behave like $\text{const}\pm C/k$. Extrapolating either gives the same estimate:
 $$
 \overline d(Z,X)\approx 0.134 .
-$$</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Paul C. Shields. “The Ergodic Theory of Discrete Sample Paths”. American Mathematical Society. 1996.</li><li>Cédric Villani. “Optimal Transport: Old and New”. Springer. 2009.</li></ol></details></div></section><section class="turn" id="prob-stochastic-processes-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>I think
+$$</p>
+<p><img alt="Slowly rising points from 0.125 at k = 2 to about 0.13 at k = 12, with a slight dip at k = 13." src="fig/prob-stochastic-processes-p06-1.svg" /></p>
+<p><em>Figure 2. Exact values of the k-letter d̄-distance between fair coins Z and the sticky chain X, from the min-cost-flow computation in the dialogue. The sequence is superadditive in the limit, so d̄(Z, X) = sup$_k$ d̄$_k$ ≥ 0.1299; odd k come out slightly lower because of boundary effects.</em></p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Paul C. Shields. “The Ergodic Theory of Discrete Sample Paths”. American Mathematical Society. 1996.</li><li>Cédric Villani. “Optimal Transport: Old and New”. Springer. 2009.</li></ol></details></div></section><section class="turn" id="prob-stochastic-processes-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>I think
 \begin{equation}
          \lim_{k\rightarrow \infty}\overline{d}(Z_{1}^{k},X_{1}^k)&gt;\frac{1}{8}.
      \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>You are right.</strong> The limit is strictly greater than $1/8$, and here is why.</p>

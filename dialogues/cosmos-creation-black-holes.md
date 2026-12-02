@@ -71,6 +71,10 @@ There are two related numbers, and the honest answer has some uncertainty.
 
 So: **remnant above about $2.3\,M_\odot$ means black hole**, and **progenitor above about $20\,M_\odot$ usually**, with important exceptions.
 
+![Horizontal strip of three coloured bands on a log mass axis with a hatched exception region.](fig/cosmos-creation-black-holes-p03-1.svg)
+
+*Figure 1. Rough remnant types by initial stellar mass, as described in the dialogue: below about 8 M☉ a white dwarf, about 8–20 M☉ usually a neutron star, above about 20–25 M☉ usually a black hole. Simulations show exceptions (hatched): some 20–40 M☉ stars explode and leave neutron stars, and some lower-mass stars may collapse directly.*
+
 
 ## Prompt 4
 
@@ -157,6 +161,10 @@ $$
 Including emission of other particles (neutrinos, gravitons and, at high temperatures, quarks and gluons) raises the "evaporating today" mass to about $5\times10^{11}$ kg ($5\times10^{14}$ g). That is why primordial black holes below this mass are constrained by searches for their final bursts.
 
 **The temperature** is $T=\hbar c^3/(8\pi GMk_B)\approx6\times10^{-8}\,\text{K}\times(M_\odot/M)$. Small black holes are hot. In its last second, a black hole radiates at energies far above the LHC's.
+
+![Straight rising log-log line of evaporation time versus mass with five labelled points.](fig/cosmos-creation-black-holes-p07-1.svg)
+
+*Figure 2. Evaporation time t ≈ 8.4 × 10⁻¹⁷ s × (M/1 kg)³ (photon emission only, as in the dialogue). A black hole of about 2 × 10¹¹ kg, the mass of a mountain, formed in the Big Bang would be finishing now; stellar black holes outlive everything.*
 
 
 ## Prompt 8

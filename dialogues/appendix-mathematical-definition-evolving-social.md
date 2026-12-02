@@ -127,6 +127,10 @@ The network then emerges from many interacting agents. Examples are homophily-dr
 
 Statistical alternatives such as **stochastic actor-oriented models** (Snijders) combine the agent-based idea with estimation from panel data.
 
+![Left: noisy density around a dashed level. Right: dots following a decaying exponential curve.](fig/appendix-mathematical-definition-evolving-social-p02-1.svg)
+
+*Figure 1. The dialogue's dynamic Erdős–Rényi model: every possible edge appears with probability a and disappears with probability b each step. The density fluctuates around a/(a+b) (left) while each edge forgets its past at rate (1 − a − b)$^τ$ (right).*
+
 
 ## Prompt 3
 
@@ -248,3 +252,7 @@ This is the formalism of **time-varying graphs** (Casteigts et al. 2012). Equiva
 5. **Intuition and communication.** A sequence of pictures (snapshots) is easier to visualise and explain, for example to historians or social scientists, than a function into the space of graphs.
 
 **In practice** the two views complement each other. The functional definition is the **mathematical model**: the true, possibly continuous history. The sequence of graphs is the **observation and computation**: samples of that history. Being explicit about how the samples relate to the function (the sampling times, windows and interpolation) is what prevents artefacts in analysis.
+
+![Three circular graphs of 20 vertices with slightly different edge sets; new edges in orange.](fig/appendix-mathematical-definition-evolving-social-p05-1.svg)
+
+*Figure 2. An evolving social network represented as a function from time to graphs on the same vertex set. Between snapshots some ties dissolve and new ones (orange) form.*

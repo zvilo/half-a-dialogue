@@ -72,6 +72,10 @@ $$
 
 So yes, the increasing sequence can go on forever: Tarski and Gödel both guarantee it, and it can be continued transfinitely.
 
+![Four nested ellipses labelled Pi0 in the centre to Pi3 outside.](fig/simplex-language-2-p02-1.svg)
+
+*Figure 1. A tower of languages, as in the dialogue: each Πᵢ₊₁ extends Πᵢ with new symbols and rules, as a child's language grows or as mathematics adds definitions. Prompt 4 asks whether there is a smallest language Π₀ from which the tower can start.*
+
 
 ## Prompt 3
 

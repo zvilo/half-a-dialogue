@@ -29,6 +29,10 @@ Yes. This is the phenomenon of underdetermination, and it's both common and impo
 
 **Why it matters for learning.** A student whose reconstruction matches all the exercises may still hold a wrong structure. The best test questions are designed to separate plausible wrong reconstructions from the correct one, which is what teachers do intuitively when they choose "tricky" problems.
 
+![Diagram: the universe leads to two different reconstructions, both mapping to the same box of observations.](fig/simplex-learners-reconstruction-p01-1.svg)
+
+*Figure 1. Two non-isomorphic reconstructions of the universe can make identical predictions for every available observation (underdetermination). Distinguishing them needs new experiments, simplicity or the discourse, which is why understanding structure differs from memorising outputs.*
+
 
 ## Prompt 2
 

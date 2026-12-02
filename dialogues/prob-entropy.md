@@ -39,6 +39,10 @@ the information per time step. In dynamics, the Kolmogorov–Sinai entropy measu
 
 **The common core:** Gibbs' formula and Shannon's formula are the same expression; Boltzmann's constant is just a choice of units ($k_B\ln2$ per bit). Landauer's principle makes the link physical: erasing one bit costs at least $k_BT\ln2$ of dissipated heat.
 
+![Arch-shaped curve from 0 to 1 bit and back, with a point at p = 0.25.](fig/prob-entropy-p01-1.svg)
+
+*Figure 1. Entropy of a biased coin, H(p) = −p log₂ p − (1 − p) log₂(1 − p): maximal (1 bit) for a fair coin, zero for a certain outcome. H(1/4) ≈ 0.811 is the entropy rate of the two-state Markov chain that stays put with probability 3/4.*
+
 
 ## Prompt 2
 
@@ -265,6 +269,10 @@ When an isolated system reaches its maximal entropy $B$ (for its energy, volume 
 - **Fluctuations continue.** Entropy fluctuates slightly *below* $B$. The probability of a fluctuation that lowers entropy by $\Delta S$ is roughly $e^{-\Delta S/k_B}$ (Einstein's fluctuation formula). For a macroscopic system, a visible fluctuation (say $\Delta S\sim10^{-6}$ J/K, i.e. $\Delta S/k_B\sim10^{17}$) has probability around $e^{-10^{17}}$, effectively zero. For a few molecules, it happens all the time.
 
 The second law says $dS\ge0$, with equality in equilibrium. Reaching $B$ is the end point the law predicts, not a violation of it.
+
+![Entropy curve rising steeply from zero to near 96 bits, then fluctuating just below a dashed maximum line.](fig/prob-entropy-p09-1.svg)
+
+*Figure 2. A hundred balls start in one urn; each step one random ball changes urn. The Boltzmann entropy log₂ C(100, k) climbs to near its maximum and then fluctuates below it: in a finite system entropy decreases do happen, but large ones are exponentially rare (and recurrence to the initial state takes about 2¹⁰⁰ steps).*
 
 
 ## Prompt 10

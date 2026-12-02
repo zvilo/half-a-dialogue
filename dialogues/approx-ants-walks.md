@@ -58,6 +58,10 @@ $$
 
 **Why "stationary," not "least."** For reflection in a concave mirror, the actual path can be a maximum of the time among nearby paths. Fermat's principle is the optical ancestor of the **principle of least action** in mechanics, and in quantum mechanics it emerges from Feynman's sum over paths: near the stationary path the phases add constructively.
 
+![Two coloured half-planes; a dotted straight line and an orange broken path from nest to food, bending at the boundary.](fig/approx-ants-walks-p02-1.svg)
+
+*Figure 1. The least-time route between two points on ground of different speeds crosses the boundary where sin θ₁/sin θ₂ = v₁/v₂ (Snell's law), so it spends less of its length on the slow ground. The dialogue relates this to experiments in which fire ants followed such refracted paths.*
+
 
 ## Prompt 3
 
@@ -289,3 +293,7 @@ print(cost, path[::8])
 - Complexity: $O(n^2\log n)$ for an $n\times n$ grid. Refining the grid and increasing `radius` reduces the metrication error.
 - For a smooth final path, run the trail-shortening step from the previous answer on the Dijkstra path, with weight $\lambda+s$ in place of the terrain metric.
 - If the sun moves during the day, $s$ depends on time, and the problem becomes a time-dependent shortest path; the same Dijkstra works on a space–time grid.
+
+![Square map with four green shade discs; an orange path from bottom-left to top-right bends through three of them; a dotted straight line for comparison.](fig/approx-ants-walks-p07-1.svg)
+
+*Figure 2. A model of prompt 7: ants walk three times faster in the shade of trees (green discs) than in the hot sun. The least-time path, computed by Dijkstra's algorithm on a grid, detours from the straight line to pass from shade to shade.*

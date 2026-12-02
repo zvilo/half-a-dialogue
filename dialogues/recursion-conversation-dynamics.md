@@ -30,6 +30,10 @@ The first term is the integral $\int_0^m\sqrt x\,dx$; the second is the trapezoi
 
 **Why the constant is $\zeta(-\frac12)$.** For $\operatorname{Re}s>1$, $\sum_{i\le m}i^{-s}\to\zeta(s)$. For other $s$, the partial sums diverge, but after subtracting the growing terms predicted by Euler–Maclaurin, what remains tends to $\zeta(s)$ analytically continued. That's one of the most concrete meanings of the values of the zeta function at negative arguments.
 
+![Left: the sum and its leading term nearly coincide. Right: log-log error falling along a dotted line of slope minus one half.](fig/recursion-conversation-dynamics-p01-1.svg)
+
+*Figure 1. The sum of square roots and its asymptotic formula Σ$_{i≤m}$ √i ≈ (2/3)m$^{3/2}$ + (1/2)m$^{1/2}$ + ζ(−1/2) + m$^{−1/2}$/24 + …, where ζ(−1/2) ≈ −0.2079 is the constant supplied by the Hurwitz zeta function. The error after three terms falls exactly like the next term.*
+
 
 ## Prompt 2
 

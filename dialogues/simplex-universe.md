@@ -22,6 +22,10 @@ Because a structure *generates* its true statements, explains why they're true, 
 
 In terms of the simplex model, the universe $\mathcal{U}$ isn't a database of facts but a structure the learner tries to reconstruct, and the reconstruction is successful when it reproduces the facts *and* their relations.
 
+![A shaded triangle with vertices A, B, C, arrows f and g along two sides and an orange arrow g∘f along the base.](fig/simplex-universe-p01-1.svg)
+
+*Figure 1. A piece of the universe as the book models it: objects (0-simplices), transformations between them (1-simplices) and a 2-simplex that records that g ∘ f is a composite. Knowing "1 + 1 = 2" is one simplex; understanding the structure means knowing how such simplices fit together.*
+
 
 ## Prompt 2
 

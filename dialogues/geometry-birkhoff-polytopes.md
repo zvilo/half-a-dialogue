@@ -35,6 +35,10 @@ $$
 - **Discrete optimal transport** with uniform marginals is optimisation over $B_n$.
 - Majorisation (Hardy–Littlewood–Pólya) and the Schur–Horn theorem ($x\prec y\iff x=Dy$ for some $D\in B_n$) connect it to the permutohedron.
 
+![A 3x3 matrix of fractions followed by three permutation matrices with weights 0.5, 0.3 and 0.2.](fig/geometry-birkhoff-polytopes-p01-1.svg)
+
+*Figure 1. A doubly stochastic matrix (rows and columns sum to 1) written as a convex combination of permutation matrices, found greedily. This is the Birkhoff–von Neumann theorem: the permutation matrices are exactly the vertices of the Birkhoff polytope.*
+
 
 ## Prompt 2
 

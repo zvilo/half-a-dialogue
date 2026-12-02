@@ -226,6 +226,10 @@ Here $\phi$ and $\Phi$ are the standard normal density and distribution function
 
 **Qualitative behaviour.** Near $t=0$ the drift is weak, and the process looks like Brownian motion. As $t\to1$, the process is pulled into $[-1,1]$, but not toward a single point. Deep inside the interval, $\hat u\approx x/t$, so the drift is about $x/t$ and stays bounded; it does not blow up like the $\frac{e-x}{1-t}$ of a single bridge. Only paths near or beyond $\pm1$ are pushed back hard.
 
+![Two panels of six random paths: on the left all paths return to zero at t = 1; on the right they end at scattered points between -1 and 1.](fig/prob-stochastic-integration-p07-1.svg)
+
+*Figure 1. Left: Brownian bridges B$_t$ − tB$_1$, which return to 0 at t = 1. Right: the dialogue's Brownian uniform bridge, (B$_t$ − tB$_1$) + tU with U uniform on [−1, 1], which starts at 0 and ends at a uniformly random point.*
+
 
 ## Prompt 8
 
@@ -251,6 +255,10 @@ $$
 \operatorname{Var}[BU(t)]=\underbrace{t(1-t)}_{\text{bridge}}+\underbrace{t^2\operatorname{Var}U}_{\text{endpoint}}=t(1-t)+\frac{t^2}{3}=t-\frac23t^2 .
 $$
 At $t=0$ it is $0$, and at $t=1$ it is $\frac13=\operatorname{Var}U$. The derivative $1-\frac43t$ vanishes at $t=\frac34$, so the variance peaks there at $\frac38$ and then shrinks slightly to $\frac13$. Unlike the ordinary bridge, it does not collapse at the end, because the uniform endpoint keeps spread $1/3$.
+
+![Three curves on [0,1]: a straight dashed line, a symmetric arch, and an orange arch peaking at t = 0.75.](fig/prob-stochastic-integration-p09-1.svg)
+
+*Figure 2. Variances computed in the dialogue: the uniform bridge's variance t(1 − t) + t²/3 peaks at 3/8 when t = 3/4 and ends at 1/3, the variance of the uniform endpoint, instead of collapsing to 0 like the ordinary bridge.*
 
 
 ## Prompt 10

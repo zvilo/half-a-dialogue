@@ -98,6 +98,10 @@ So under this definition, **only paths have a cardinality**. A triangle $K_3$, a
 
 So the proposal is a beautiful number system but a very restrictive notion of cardinality. That's informative: structure-preserving maps measure *shape*, not *size*. Cardinality works for sets precisely because sets have no structure to preserve.
 
+![Path graphs with one to five blue vertices, labelled 1 to 5.](fig/recursion-infinitely-many-natural-numbers-p04-1.svg)
+
+*Figure 1. The dialogue's alternative to Peano's numerals: the number n is the path graph Pₙ with n vertices, and the successor attaches one more vertex. Disconnected graphs with n vertices are left out of this scheme, the gap pointed out in prompt 5.*
+
 
 ## Prompt 5
 

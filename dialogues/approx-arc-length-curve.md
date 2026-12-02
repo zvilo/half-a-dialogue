@@ -174,3 +174,7 @@ summing over all choices $I$ of $d$ rows (Cauchy–Binet). Special cases:
 In geometric measure theory this is the **area formula**: the $d$-dimensional Hausdorff measure of the image equals $\int_D J_r$, with Jacobian $J_r=\sqrt{\det(J^TJ)}$.
 
 For other norms, as in your $L_1$ and $L_\infty$ lengths, surface "area" is much subtler: in a normed space there are several inequivalent definitions of area (Busemann's, Holmes–Thompson's), all agreeing in the Euclidean case.
+
+![Left: the diamond, circle and square unit balls. Right: a circle and two Lissajous curves with their lengths in three norms.](fig/approx-arc-length-curve-p03-1.svg)
+
+*Figure 1. Arc length depends on the norm used to measure the velocity. For the curves r(t) = (cos mt, sin nt) the L₁ length is exactly 4(m + n); the L₂ and L∞ lengths (computed numerically here) satisfy L∞ ≤ L₂ ≤ L₁, as the unit balls on the left suggest.*

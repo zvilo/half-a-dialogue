@@ -25,6 +25,10 @@ Relevant literature on these questions:
 
 For a real dialogue, I'd treat any list like this as a starting point and verify each item before citing it.
 
+![A single horizontal bar divided into eight coloured segments with group names alternately above and below.](fig/architecture-universal-collection-p01-1.svg)
+
+*Figure 1. The chapter's universal prompts, in order, grouped by purpose (grouping drawn for this library): finding and verifying literature, formalising and proving, designing algorithms, simulating and testing, changing representation, challenging the argument, generalising (time, dimension, geometry, quantum, fractional), and reflecting on the dialogue itself.*
+
 
 ## Prompt 2
 

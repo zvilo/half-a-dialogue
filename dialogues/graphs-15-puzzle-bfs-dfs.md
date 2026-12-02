@@ -40,6 +40,10 @@ The mathematics was settled almost immediately: in 1879, **W. W. Johnson and W. 
 
 **Why (the invariant).** Number the cells and view an arrangement as a permutation, with the blank as a 16th tile. Each move is a transposition (blank with a tile), so it flips the permutation's parity, and it also moves the blank one step, which flips the color of its cell on a checkerboard coloring. So "parity of the permutation + color of the blank's cell" never changes. Swapping 14 and 15 with the blank in place changes the parity but not the blank's position, so it violates the invariant. Exactly half of the $16!$ arrangements are reachable from the solved one, and all of those are reachable.
 
+![Two 4x4 sliding-tile boards; on the right tiles 14 and 15 are swapped and coloured orange.](fig/graphs-15-puzzle-bfs-dfs-p02-1.svg)
+
+*Figure 1. The 15-puzzle's solved position and Sam Loyd's famous challenge with 14 and 15 swapped. Each move is a transposition with the blank, and the parity of the permutation together with the blank's row is invariant, so exactly half of the 16! arrangements are reachable and the 14–15 position is not.*
+
 
 ## Prompt 3
 

@@ -111,6 +111,10 @@ Two consequences matter for learning:
 
 An LLM stands in an odd position here: it has no sensory translation at all. It starts from the common language and never reaches the physical signal, which is one reason its knowledge can float free of reality.
 
+![A row of five boxes connected by arrows labelled translate.](fig/shift-language-literature-p05-1.svg)
+
+*Figure 1. Learning as a chain of translations (prompts 4 and 5): physical signals are translated by the senses into an inner narrative, the narrative into a language, and the text into each reader's interpretation. Literature exploits the freedom at the last step; mathematics, science and engineering try to constrain it.*
+
 
 ## Prompt 6
 

@@ -87,6 +87,10 @@ $$
 
 That separation is what allows the same narrative to be told in different media, and the same media to tell different narratives.
 
+![Three boxes: interaction matrix, Turing machines, learner senses, joined by arrows.](fig/simplex-narrative-2-p03-1.svg)
+
+*Figure 1. The definition explained in prompt 3: a narrative assigns to each moment of Sjuzhet time a matrix of natural numbers (interactions between n characters), and a vector of Turing machines translates each matrix into the learner's k sensory channels. The natural numbers play the role of the language and the machines the role of the medium (prompt 5).*
+
 
 ## Prompt 4
 

@@ -224,6 +224,10 @@ a chain that interpolates between the arithmetic mean ($E_1$) and the geometric 
 
 **Interpretation.** Newton's inequalities say that the sequence $E_k$ is **log-concave**. For non-negative $a_i$ this implies unimodality of the sequence $e_k$ itself, which has many combinatorial applications: whenever a counting sequence is the coefficient sequence of a polynomial with only real roots, it's log-concave and unimodal.
 
+![Left: a slowly varying sequence on a log axis. Right: bars of ratios all above a line at 1.](fig/algebra-symmetric-polynomials-p09-1.svg)
+
+*Figure 1. Newton's inequalities for eight random positive numbers: the normalised elementary symmetric means Eₖ satisfy Eₖ² ≥ Eₖ₋₁Eₖ₊₁, so the sequence is log-concave (right panel, every ratio at least 1). Equality would require all the numbers to be equal.*
+
 
 ## Prompt 10
 

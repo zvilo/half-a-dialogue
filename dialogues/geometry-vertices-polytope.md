@@ -48,6 +48,10 @@ The modern elementary proof uses **shellability** (Bruggesser–Mani 1971): the 
 
 **Further relations.** For $d\ge4$, Euler–Poincaré is the **only** linear relation satisfied by the $f$-vectors of all $d$-polytopes (Grünbaum). For **simplicial** polytopes there are more: the Dehn–Sommerville relations, $\lfloor(d+1)/2\rfloor$ independent ones. The complete characterisation of their $f$-vectors is the **$g$-theorem** (McMullen's conjecture; proved by Stanley 1980 and Billera–Lee 1981).
 
+![Left: grouped bars of vertices, edges and faces for five solids with V−E+F = 2 written above. Right: hump-shaped face-count curves for 3-, 5- and 8-dimensional cubes.](fig/geometry-vertices-polytope-p02-1.svg)
+
+*Figure 1. Left: the Platonic solids satisfy Euler's formula. Right: the face numbers of the d-cube; the alternating sum (including the cube itself as its single d-face) is always 1, the Euler–Poincaré relation, which follows from the binomial theorem applied to (2 − 1)ᵈ.*
+
 
 ## Prompt 3
 

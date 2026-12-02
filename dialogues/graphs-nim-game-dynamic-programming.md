@@ -21,6 +21,10 @@
 
 **Why it matters: Sprague–Grundy theory.** Every impartial game (both players have the same moves, last move wins) is equivalent to a single Nim heap of some size, its **Grundy value** $g(P)=\operatorname{mex}\{g(P'):P\to P'\}$ (mex = smallest non-negative integer not in the set). A sum of games has Grundy value equal to the XOR of the parts. So Nim is the universal model of impartial games, and computing Grundy values by dynamic programming over positions solves any such game.
 
+![Two 16x16 heat maps of nim-sums with orange squares marking zeros: a diagonal on the left, a scattered symmetric pattern on the right.](fig/graphs-nim-game-dynamic-programming-p01-1.svg)
+
+*Figure 1. Bouton's theorem: a Nim position is a loss for the player to move exactly when the XOR (nim-sum) of the heap sizes is 0. With a third heap of size 0 the losing positions are the diagonal a = b; with a third heap of 5 they are the pairs with a ⊕ b = 5.*
+
 
 ## Prompt 2
 

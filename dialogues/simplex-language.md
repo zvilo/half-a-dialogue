@@ -64,6 +64,10 @@ Large modern models are trained on roughly $10^{13}$ tokens (Meta reported about
 
 So your feeling can be made precise: the child's *input* is far smaller than an LLM's, but if the child's brain internally generates or replays sentences in parallel at a rate of $P\sim 10^{4}$ per second, the internal "training data" would be comparable. Whether that's plausible is a question about the brain, which we can examine next.
 
+![Two log-scale bars: about two million sentences for a child and about a trillion or more for an LLM.](fig/simplex-language-p02-1.svg)
+
+*Figure 1. The dialogue's estimate: a child hears roughly 2 × 10⁶ sentences while learning language (about 300 sentences an hour for ten waking hours a day), whereas a large language model is trained on something like 10¹²–5 × 10¹² sentences (an assumption, since the figures are not published). The gap of five to six orders of magnitude is what a parallel unconscious process rate P would have to bridge.*
+
 
 ## Prompt 3
 

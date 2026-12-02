@@ -81,6 +81,10 @@ A key lemma: $\det N^{(i)}_S=\pm1$ if the edges $S$ form a spanning tree, and $0
 
 **Weighted version.** With weights $w_e$ in $L$ ($L=N\,\mathrm{diag}(w)N^T$), $\det L^{(i)}=\sum_T\prod_{e\in T}w_e$, the generating polynomial of spanning trees. That's what makes the theorem so flexible.
 
+![Sixteen small copies of K4, each with a different spanning tree of three edges highlighted in orange.](fig/graphs-counting-spanning-trees-p03-1.svg)
+
+*Figure 1. Kirchhoff's matrix-tree theorem on the complete graph K₄. Deleting one row and column of the Laplacian and taking the determinant gives 16, matching the 16 spanning trees drawn here and Cayley's formula nⁿ⁻².*
+
 
 ## Prompt 4
 

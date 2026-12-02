@@ -61,6 +61,10 @@ $$
 
 **Check:** $5+8+11+14$: $n=4$, $a_1=5$, $a_4=14$, so $S_4=\frac{4\cdot19}{2}=38$. Directly, $5+8+11+14=38$. ✓
 
+![A staircase of blue squares and its complementary orange staircase filling a 6 by 7 rectangle.](fig/verification-sums-arithmetic-series-p02-1.svg)
+
+*Figure 1. Gauss's pairing as a picture: two copies of the staircase 1 + 2 + … + n (blue and orange) fill an n × (n + 1) rectangle, so the sum is n(n + 1)/2. The same idea gives the sum of any arithmetic sequence: (first + last) × number of terms / 2.*
+
 
 ## Prompt 3
 
@@ -139,6 +143,10 @@ $$
 which is a consequence of Pascal's rule $\binom{N+1}{m+1}=\binom{N}{m}+\binom{N}{m+1}$ applied repeatedly. Summing $s^{(k)}_i=\binom{i+k-1}{k}$ over $i$ is exactly a hockey-stick sum, giving $\binom{n+k}{k+1}=s^{(k+1)}_n$.
 
 Geometrically, $s^{(k)}_n$ counts the lattice points in a $k$-dimensional simplex: segments, triangles, tetrahedra and their higher-dimensional analogues.
+
+![Four rising point series on a log axis, each steeper than the last.](fig/verification-sums-arithmetic-series-p04-1.svg)
+
+*Figure 2. Iterating the sum: s$^{(1)}_n$ = n, s$^{(2)}_n$ = n(n+1)/2 (triangular numbers), s$^{(3)}_n$ = n(n+1)(n+2)/6 (tetrahedral numbers), and in general s$^{(k)}_n$ = C(n + k − 1, k), a polynomial of degree k in n, which is the statement the Lean 4 proof establishes by induction.*
 
 
 ## Prompt 5

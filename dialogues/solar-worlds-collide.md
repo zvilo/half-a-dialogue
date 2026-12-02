@@ -35,6 +35,10 @@ At 1.3 $R_J$ the comet was deep inside both limits.
 
 **Strength matters.** The Roche limit applies to bodies with no tensile strength. A solid rock of 1 m can sit on Jupiter's cloud tops without breaking, because chemical bonds hold it together. Comets are very weak, "rubble piles" of ice and dust with strengths of perhaps pascals to kilopascals. So they behave nearly like fluids, and the simulations of Asphaug and Benz reproduce the string of fragments only if the nucleus was a weak aggregate.
 
+![Two decreasing curves of Roche limit versus density, both above the dashed line at 1.3 Jupiter radii.](fig/solar-worlds-collide-p01-1.svg)
+
+*Figure 1. Roche limit around Jupiter as a function of the comet's density, for a rigid and for a fluid body. At its 1992 approach SL9 was at 1.3 Jupiter radii, inside both limits for any plausible density; a weak rubble pile behaves nearly like the fluid case.*
+
 
 ## Prompt 2
 
@@ -64,6 +68,10 @@ That is just about the observed spread: the impacts took place over almost six d
 - **Across the orbit**, differences in position or velocity produce only **oscillations** around the mean orbit. They stay bounded, of the order of the original size of the nucleus plus the small separation velocities.
 
 So the cloud of debris is stretched into a long, thin "string of pearls" aligned with the orbit. This is the same Keplerian shear that spreads meteoroid streams along a comet's orbit. By the time of impact the train was millions of kilometres long.
+
+![Rising straight line from zero to about 6.5 days at 1 km, over a shaded band up to 6 days.](fig/solar-worlds-collide-p02-1.svg)
+
+*Figure 2. Why the fragments strung out along the orbit. A piece released closer to Jupiter has a slightly shorter period; on SL9's elongated two-year orbit the amplification 3a/r$_p^2$ turns a 1 km difference into a 6–7 day difference in arrival time.*
 
 
 ## Prompt 3
@@ -115,6 +123,10 @@ $$
 
 **Spacing.** Equally spaced fragments do *not* give equally spaced craters. Near the sub-radiant point (where the fragments hit head-on) the spacing on the ground equals the spacing of the $\mathbf b_i$. Towards the limb it is stretched by the factor $R/\sqrt{R^2-b^2}$, because the impacts become grazing. The orthographic projection, run backwards, describes exactly this distortion.
 
+![Five parallel horizontal arrows at different offsets b hitting a circle; the hit points are marked on its left edge.](fig/solar-worlds-collide-p04-1.svg)
+
+*Figure 3. Cross-section of the plane that contains the line of fragments and the common velocity. Each fragment travels straight until it meets the sphere, so all impact points lie in this plane and therefore on one circle of the Earth. S marks the sub-radiant point, where a head-on fragment lands.*
+
 
 ## Prompt 5
 
@@ -158,6 +170,10 @@ which is $R\cos\varphi\,\Omega\,\Delta t$ in distance on the ground.
 
 **The general case.** Each point of the arc from Q4 slides along its own circle of latitude by an amount proportional to its arrival delay. For a train tilted with respect to $\hat{\mathbf v}$, the delay grows linearly along the train. So the arc is "sheared" in longitude: it becomes a curve that combines the circle with a longitudinal drift. If the arrivals span more than one rotation, the chain wraps around the globe.
 
+![Three rising straight lines on log-log axes: chain length versus arrival spread for latitudes 0, 45 and 70 degrees.](fig/solar-worlds-collide-p06-1.svg)
+
+*Figure 4. Fragments on the same path land on one circle of latitude; while they arrive, the ground moves east at 465 m/s × cos(latitude), so later fragments land further west. A spread of seconds gives kilometres; a train arriving over hours gives a chain tens of degrees long, as the 21 SL9 sites near 44° S on Jupiter showed.*
+
 
 ## Prompt 7
 
@@ -191,6 +207,10 @@ This is 1.15 $R$ at 20 km/s and 1.37 $R$ at 12 km/s. Grazing fragments land **be
 - Numerically the deviation is small. For a train crossing the whole disk at offset $0.6R$, the impact points stay within about **20 km** (at 20 km/s) to **40 km** (at 12 km/s) of the best-fitting plane, over arcs thousands of kilometres long (see the program in Q10).
 
 So the qualitative picture is unchanged: an approximate circle, compressed toward the sub-radiant point, extended beyond the limb, and with more hits. Rotation then shears it as before. One more change: gravity accelerates the fragments, so the arrival delays shrink slightly.
+
+![Curves of impact angle versus impact parameter: dashed no-gravity curve ending at 90 degrees at b=R; gravity curves extend to b about 1.15 to 1.4 R and up to about 107 degrees.](fig/solar-worlds-collide-p07-1.svg)
+
+*Figure 5. Angular distance of the impact point from the sub-radiant point S, computed with the dialogue's exact hyperbolic-orbit formula. Gravity bends paths inward (27.7° instead of 30° at b = 0.5R and 20 km/s) and captures fragments beyond b = R, which land more than 90° from S.*
 
 
 ## Prompt 8
@@ -369,6 +389,10 @@ map saved to fragments_map.png
 - The Moon, the Sun, the atmosphere and the Earth's oblateness are ignored.
 - The arrival delays use the straight-line approximation $t=-\text{along}/v_\infty$. Gravity shortens the delays slightly but does not change the order of arrivals.
 - Each fragment is a point, so the program ignores overlapping craters.
+
+![Latitude-longitude map with six short chains of dots in different colours.](fig/solar-worlds-collide-p10-1.svg)
+
+*Figure 6. Output of the dialogue's program: six random arrival directions, each a train of 12 fragments 20,000 km long, with the Earth's gravity and rotation included. Each chain is short and nearly straight because the train is almost aligned with its velocity; misses are dropped.*
 
 
 ## Prompt 11

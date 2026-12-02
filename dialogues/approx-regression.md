@@ -140,6 +140,10 @@ and similarly for the others.
 
 **Remark.** "Corrected OLS," which takes the ordinary regression line and shifts it down until it touches the lowest point, gives a feasible line with the OLS slope, but it's generally **not** optimal: the constrained optimum can have a different slope.
 
+![Scatter of blue points with an orange fitted line and grey vertical residual segments.](fig/approx-regression-p06-1.svg)
+
+*Figure 1. Least-squares regression for 30 points: the line minimises the sum of the squared vertical distances (grey). The normal equations give the slope and intercept in O(n) time.*
+
 
 ## Prompt 7
 
@@ -267,6 +271,10 @@ where $\Phi$ is the standard normal CDF.
 **How to solve it.** It's a nonlinear least-squares problem in two variables: Gauss–Newton or Levenberg–Marquardt, started from $(\bar x,s)$, converges in a few iterations.
 
 **A useful variant: fit in quantile space.** Instead of comparing probabilities, compare quantiles: $\Phi^{-1}(y_i)$ should be close to $(x_i-\mu)/\sigma$, i.e. $x_i\approx\mu+\sigma\,\Phi^{-1}(y_i)$. That's an **ordinary linear regression** of $x_i$ on $q_i=\Phi^{-1}(y_i)$, the line in a normal probability (Q–Q) plot: intercept $\hat\mu$, slope $\hat\sigma$.
+
+![Grey staircase empirical CDF with an orange fitted CDF and a dashed blue classical CDF nearly on top of it.](fig/approx-regression-p11-1.svg)
+
+*Figure 2. The dialogue's idea: fit a normal CDF to the sorted samples by least squares, as in regression, instead of using the sample mean and standard deviation. Both recover the true parameters approximately; the CDF fit is a convex-in-the-data alternative that adapts naturally to mixtures (prompt 17).*
 
 
 ## Prompt 12

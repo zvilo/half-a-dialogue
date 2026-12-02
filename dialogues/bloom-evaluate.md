@@ -27,6 +27,10 @@ This fits the revised Bloom's taxonomy, where evaluating means making judgments 
 
 It also suggests why evaluation is the hardest stage for an LLM-assisted learner: the LLM can supply analysis of two things you give it, but evaluation requires knowing what the right background is, and an LLM's background is the average of its training data, not necessarily the background that matters for your problem.
 
+![A six-level pyramid with the level "evaluate" highlighted in orange and a note beside it.](fig/bloom-evaluate-p01-1.svg)
+
+*Figure 1. Bloom's revised taxonomy (remember, understand, apply, analyze, evaluate, create), with the level discussed in this dialogue highlighted and the reading of it proposed in the user's prompts.*
+
 
 ## Prompt 2
 

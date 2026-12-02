@@ -87,6 +87,10 @@ So the honest answer is: yes, the first list shows the bias of the dominant Engl
 
 Graham and Hell's article "On the History of the Minimum Spanning Tree Problem" (1985) is a good source for the early, non-Western history of MSTs.
 
+![Vertical timeline of 19 entries from 1736 to 2022, three of them highlighted in orange.](fig/engagement-constructing-list-main-contributors-p03-1.svg)
+
+*Figure 1. The contributors named in the dialogue, in order. The first list omitted Borůvka, Jarník and Egerváry, whose early work on spanning trees and matchings was added (orange) only after the user asked why scientists from the East were missing: a small case study in checking an LLM's lists.*
+
 
 ## Prompt 4
 

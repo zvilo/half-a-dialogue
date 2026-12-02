@@ -62,6 +62,10 @@ I checked the approximations by computer up to $n=5$: always connected ($b_0=1$)
 
 **A remark for later.** Although $F$ is connected, it carries **no current**. Two squares sharing only a corner have zero contact length, so the left–right electrical conductance of every $F_n$ (as a network of cells) is exactly $0$. Topology and conductance can disagree completely.
 
+![Two rows of three fractal images: an X-shaped tree pattern and the Sierpinski carpet.](fig/geometry-fractals-fractional-derivatives-homological-p02-1.svg)
+
+*Figure 1. The two generating matrices of prompts 2 and 3, iterated. The X pattern gives a Vicsek-type fractal, a tree-like set with no holes (H₁ = 0); the Sierpiński carpet acquires 8ⁿ⁻¹ new holes at level n, so its first homology becomes infinitely generated in the limit.*
+
 
 ## Prompt 3
 
@@ -125,6 +129,10 @@ which is free abelian of countably infinite rank, one generator per removed squa
 | singular $H_1$ | uncountable, "wild" | $0$ |
 
 For the X-fractal all theories agree, because a dendrite is contractible. For the carpet they differ. For fractal *limits*, **Čech cohomology** (equivalently, counting complementary components) is the theory to use, because it commutes with the limit.
+
+![Log-scale plot of hole counts rising linearly with level, parallel to a dotted 8^n line.](fig/geometry-fractals-fractional-derivatives-homological-p04-1.svg)
+
+*Figure 2. Number of holes (the first Betti number) of the n-th carpet approximation, (8ⁿ − 1)/7, growing at the same rate as the 8ⁿ squares. A normalisation such as b₁/8ⁿ → 1/7, or growth exponent log 8/log 3 ≈ 1.89, is the kind of "normalised Betti number" the dialogue proposes.*
 
 
 ## Prompt 5

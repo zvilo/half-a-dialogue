@@ -37,6 +37,10 @@ A biographical map would show three lines that converge in the 1930s: an *arithm
 
 This list is necessarily partial; it's a good starting point to check against sources and extend.
 
+![Vertical timeline of 14 entries from the 4th century BCE to 1960.](fig/engagement-history-through-people-p01-1.svg)
+
+*Figure 1. The contributors to recursion listed in the dialogue, in chronological order (dates for ancient figures are approximate), from ancient grammar and algorithms through the nineteenth-century foundations and the 1930s theory of computability to programming languages.*
+
 
 ## Prompt 2
 

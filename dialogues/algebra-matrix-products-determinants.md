@@ -248,6 +248,10 @@ $$
 L(A)=\operatorname{diag}(a_{11},a_{12},a_{21},a_{22}).
 $$
 
+![Three heat-map matrices: A, the 4x4 Kronecker product A tensor I, and I tensor A transpose, with entries printed.](fig/algebra-matrix-products-determinants-p11-1.svg)
+
+*Figure 1. Matrix multiplication as a linear map on vectorised matrices: left multiplication by A acts on the n²-dimensional space of matrices X as the Kronecker product A ⊗ I (row-major vectorisation), so A is invertible for this product exactly when det(A ⊗ I) = det(A)ⁿ ≠ 0. A general bilinear product replaces A ⊗ I by a contraction of a third-order tensor.*
+
 
 ## Prompt 12
 

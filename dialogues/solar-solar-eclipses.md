@@ -40,6 +40,10 @@ Of these 13 eclipses, only one fell on the 1st.
 
 A caveat: the Hebrew day begins at sunset. For an eclipse seen in the afternoon or morning, the civil date and the Hebrew date match as in the table. Near the date line the local date can differ from UT, as in 2012, when the eclipse was seen at dawn on 14 November in Australia.
 
+![Dot plot: orange dots grouped at days 28, 29 and 1; blue dots grouped at days 14 to 16.](fig/solar-solar-eclipses-p01-1.svg)
+
+*Figure 1. Hebrew dates of 15 solar eclipses (1999–2028) and 9 total lunar eclipses (2018–2026), computed with the dialogue's calendar program. Solar eclipses fall on the 28th–29th or the 1st (the calendar follows the mean, not the true, new moon); lunar eclipses fall on the 14th–16th.*
+
 
 ## Prompt 2
 
@@ -96,6 +100,10 @@ After one Saros the Sun, the Moon and the node return to nearly the same geometr
 
 **Total solar eclipses are rare at any given place.** Somewhere on the Earth there is one about every 18 months. The path of totality is narrow, usually under 250 km, so any particular location sees one on average once in roughly 375 years.
 
+![Dots oscillating between plus and minus 5 degrees; groups of dots inside a narrow shaded band near zero roughly every six months.](fig/solar-solar-eclipses-p03-1.svg)
+
+*Figure 2. How far the new Moon passes above or below the Sun, month by month. Because the Moon's orbit is tilted 5.1° and the node cycle (27.21 d) is shorter than the month (29.53 d), the latitude at new moon drifts slowly; it is small enough for an eclipse only in two "seasons" about six months apart.*
+
 
 ## Prompt 4
 
@@ -135,6 +143,10 @@ The commonly quoted figure is **about 600 million years**. The uncertainty comes
 
 So the period in which human beings can watch total eclipses is a passing phase in the history of the Earth.
 
+![Two horizontal range bars: Sun 31.5 to 32.5 arcminutes inside the wider Moon range 29.4 to 33.5.](fig/solar-solar-eclipses-p04-1.svg)
+
+*Figure 3. Apparent diameters of the Sun and the Moon over their orbits. A total eclipse needs the Moon's disc to exceed the Sun's. As the Moon recedes (3.8 cm/yr) its range slides left; when even its largest size falls below 31.48′, in very roughly 600 million years, only annular eclipses remain.*
+
 
 ## Prompt 5
 
@@ -170,6 +182,10 @@ That the Moon and the Sun are in the **same direction** in the sky. So it is **n
 - At new moon you **cannot see** the Moon rise: it is lost in the Sun's glare, and its lit side faces away from us. The first visible crescent appears one or two days later, low in the west after sunset. That was the traditional sign of the new month.
 - "Same time" is approximate. Depending on the latitude and the Moon's position north or south of the ecliptic, the rising times at new moon can differ by an hour or more, and much more at high latitudes.
 - Rising together does **not** mean a solar eclipse. That requires the new moon to fall near a node (see Q3), and the observer to be inside the narrow eclipse path.
+
+![Straight line rising from 0 to 24 hours over the month with four phase points labelled.](fig/solar-solar-eclipses-p06-1.svg)
+
+*Figure 4. Mean delay of moonrise after sunrise through the month. Sun and Moon rise together at new moon (29th–1st); the Moon sets as the Sun rises, and rises as the Sun sets, near full moon (14th–15th). Real times scatter around this line with latitude and season.*
 
 
 ## Prompt 7
@@ -242,6 +258,10 @@ So the far side looks like one continuous, ancient, cratered highland, while the
 
 China's Chang'e 4 landed on the far side in 2019, and Chang'e 6 returned the first far-side samples in 2024. These make it possible to study the asymmetry directly.
 
+![Bar chart: near side 31 percent maria, far side 1 to 2 percent.](fig/solar-solar-eclipses-p09-1.svg)
+
+*Figure 5. The near side is about 31% maria, young basalt plains (3.1–3.9 billion years) that buried older craters; the far side is only 1–2% maria, so its 4.4-billion-year-old highlands look saturated with craters.*
+
 
 ## Prompt 10
 
@@ -266,6 +286,10 @@ This is exactly the same picture as the morning and evening terminator for the S
 
 These shift the circle but do not remove it. Much of it runs over the oceans, of course, so "somewhere" may mean a ship.
 
+![Circle split into a blue half facing the Moon and a grey half; rotation arrow; the dividing line is labelled moonrise at one end and moonset at the other.](fig/solar-solar-eclipses-p10-1.svg)
+
+*Figure 6. Seen from above the North Pole, the half of the Earth facing the Moon has it above the horizon. The boundary (black line, really a circle on the globe) always exists: places carried into the lit half by the rotation see moonrise, places carried out see moonset, at every moment.*
+
 
 ## Prompt 11
 
@@ -288,6 +312,10 @@ So a place on the Moon has about **two weeks of daylight followed by two weeks o
 - **Another "lunar day".** On the Earth, the time between successive moonrises (or between two passages of the Moon across the meridian) is about **24 h 50 min**. Tide tables also call this the "lunar day".
 
 From the Moon's near side, the Earth hangs nearly fixed in the sky, going through phases opposite to the Moon's: "full Earth" at new moon.
+
+![Sun at lower left; the Earth at two positions along its orbit with the Moon beside it pointing the same direction both times, while the direction to the Sun has turned.](fig/solar-solar-eclipses-p11-1.svg)
+
+*Figure 7. Sidereal versus synodic month (not to scale). The Moon must turn a little more than once to face the Sun the same way again, so a lunar "day" (sunrise to sunrise on the Moon) lasts 29.53 Earth days, just as the Earth's solar day exceeds its 23 h 56 min sidereal day.*
 
 
 ## Prompt 12

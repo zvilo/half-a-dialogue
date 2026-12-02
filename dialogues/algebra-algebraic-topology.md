@@ -25,6 +25,10 @@ The Brouwer fixed-point theorem says: **every continuous map from a closed ball 
 - The theorem is non-constructive in its classical proof, but there are combinatorial proofs via Sperner's lemma that also give algorithms for approximate fixed points (and the problem of finding one is PPAD-complete).
 - It's used to prove the existence of Nash equilibria in game theory and of equilibria in economics.
 
+![Left: a wavy curve crossing the dotted diagonal at marked fixed points. Right: a temperature curve and the antipodal difference curve crossing zero at marked points.](fig/algebra-algebraic-topology-p01-1.svg)
+
+*Figure 1. Left: a continuous map of [0, 1] to itself must cross the diagonal, so it has a fixed point (Brouwer, n = 1). Right: for any continuous temperature on a circle, g(θ) = T(θ) − T(θ + π) changes sign (g(θ + π) = −g(θ)), so some pair of antipodal points has equal temperature (Borsuk–Ulam, n = 1).*
+
 
 ## Prompt 2
 

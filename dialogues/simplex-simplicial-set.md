@@ -29,6 +29,10 @@ A few refinements:
 
 So algorithms fit very well into $X_1$, and the choice between "algorithms" and "functions" is exactly the choice of whether to keep or collapse higher structure.
 
+![Three boxes X0, X1, X2 connected by pairs of grey arrows pointing left (faces) and orange arrows pointing right (degeneracies).](fig/simplex-simplicial-set-p01-1.svg)
+
+*Figure 1. A simplicial set: sets Xₙ of n-dimensional pieces with face maps dᵢ (taking the boundary pieces of a simplex) and degeneracy maps sᵢ (inserting identities). The simplicial structure Σ is these maps and their identities; it is the "grammar" in which the universe's facts are assembled.*
+
 
 ## Prompt 2
 

@@ -60,6 +60,10 @@ so at each moment of telling, $N(t)$ is a $c\times c$ matrix whose entry $N(t)_{
 
 Overall it's a strong definition, especially for computational analysis of dialogue and drama, where most events are interactions between characters.
 
+![Five small heat-map matrices labelled gamma of t1 to t5.](fig/simplex-narrative-p02-1.svg)
+
+*Figure 1. The definition proposed in prompt 2, drawn: at each moment of narrative (Sjuzhet) time the story is described by a matrix whose entries record the interactions between characters. The sequence of matrices is the narrative; the author, the language and the reader's interpretation enter in the later prompts. (Matrices here are random, for illustration.)*
+
 
 ## Prompt 3
 

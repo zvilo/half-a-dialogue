@@ -40,6 +40,10 @@ What should a course, an exercise and an exam look like under this theory?
 
 If you send me the current chapter, I can map your existing sections onto this outline and show what moves where.
 
+![Three coloured columns for Parts I, II and III, each listing its chapter titles.](fig/preface-chapter-organization-p01-1.svg)
+
+*Figure 1. How the book is organised (chapter titles taken from the book project): Part I builds the learning model and Bloom's taxonomy, Part II turns to meta-learning (engagement, mistakes, verification, evaluation), and Part III applies it in subject discourses with the LLM dialogues collected in this library.*
+
 
 ## Prompt 2
 

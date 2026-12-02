@@ -508,6 +508,10 @@ This is maximized when the classes are as equal as possible, $a=b=c=5$, giving $
 
 So with 80 edges, every graph on 15 vertices contains a $K_4$ and has chromatic number at least 4.
 
+![Fifteen vertices on a circle in three colours, joined by many grey edges, none between vertices of the same colour.](fig/graphs-np-knowledge-boundary-p16-1.svg)
+
+*Figure 1. A 3-colourable graph like the one asked for in prompt 17: 15 vertices split into three colour classes of five, with 66 edges, all between different classes (at most 75 are possible). Finding such a colouring when it is hidden is NP-complete; checking a given colouring is easy.*
+
 
 ## Prompt 17
 

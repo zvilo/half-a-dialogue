@@ -157,6 +157,10 @@ Yes. A few ideas, from most general to most specific.
 
 **No draws exist.** Even with random play, the game can't end in a draw: every way of filling the board with 14 X's and 13 O's contains a monochromatic line. Three is too short a line for a three-dimensional board of side 3.
 
+![Left: stacked bars of game counts by length, coloured by outcome. Right: bars of 49, 76, 109 and 148 winning lines.](fig/graphs-tic-tac-toe-p08-1.svg)
+
+*Figure 1. Left: every possible game of ordinary tic-tac-toe, enumerated by depth-first search and grouped by length and outcome (a game ends at the first three-in-a-row). Right: the number of winning lines on three-dimensional n × n × n boards, 49 for 3³ and 76 for 4³ (Qubic, a first-player win).*
+
 
 ## Prompt 9
 

@@ -90,6 +90,10 @@ $$
 G_L(z)=\mathbb E[z^L]=\frac{1-\rho}{1-\rho z}.
 $$
 
+![Grouped bars decaying geometrically for three utilisations.](fig/prob-queueing-theory-p03-1.svg)
+
+*Figure 1. Stationary distribution of the number in an M/M/1 system: geometric, P(L = n) = (1 − ρ)ρⁿ, with generating function (1 − ρ)/(1 − ρz). Its exponential tail is the "too well concentrated" behaviour criticised in prompt 7.*
+
 
 ## Prompt 4
 
@@ -280,6 +284,10 @@ This tail is so heavy that the mean is infinite. Memorylessness is lost: the sys
 **6. Arrivals become bursty.** Arrivals are no longer Poisson in real time. The number of arrivals by time $t$ grows like $t^{\beta}$, not $t$, with long silences between bursts.
 
 So the Caputo derivative is one way to answer the criticism from before. It keeps the M/M/1 skeleton (the same geometric distribution of $L$) but gives the *time* variables the power-law tails seen in practice.
+
+![Log-scale plot: a straight blue exponential decay and an orange curve that decays fast at first and then much more slowly.](fig/prob-queueing-theory-p09-1.svg)
+
+*Figure 2. Solution of the relaxation equation D$^α$x = −x with α = 1 (exponential) and with a Caputo derivative of order 1/2 (a Mittag-Leffler function, here e$^t$ erfc √t). The fractional version decays like t$^{−1/2}$/√π: long memory and a heavy tail, the effect prompt 9 asks about.*
 
 
 ## Prompt 10

@@ -90,6 +90,10 @@ $$
 
 For sparse graphs, a combinatorial method is better: order vertices by degree, and for each edge $(u,v)$ with $u$ before $v$, intersect the "forward" neighbor lists. That counts each triangle exactly once.
 
+![Circular graph of 12 vertices with lightly shaded triangles and the triangle count in the title.](fig/graphs-counting-subgraphs-p04-1.svg)
+
+*Figure 1. Counting triangles algebraically: the diagonal entry (A³)$_{ii}$ counts closed walks of length 3 from vertex i, and each triangle is counted 6 times (3 starting vertices × 2 directions), so trace(A³)/6 is the number of triangles. With fast matrix multiplication this takes O(n$^ω$) time.*
+
 
 ## Prompt 5
 

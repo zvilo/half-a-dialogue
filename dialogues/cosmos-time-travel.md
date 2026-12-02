@@ -123,6 +123,10 @@ $$
 
 **A deep link** (next question): the non-existence of fixed points is exactly what drives diagonal arguments in logic.
 
+![Two small plots of a map on the bits 0 and 1: on the left neither point lies on the diagonal; on the right both are circled fixed points.](fig/cosmos-time-travel-p06-1.svg)
+
+*Figure 1. Modelling a time loop as a map F from what is sent back to what then happens. A consistent history is a fixed point F(b) = b. The grandfather paradox is a map with no fixed point (F = not), the same structure as the liar sentence; Novikov's principle says that only fixed points are physical.*
+
 
 ## Prompt 7
 
@@ -218,6 +222,10 @@ if __name__ == "__main__":
 - **Chaotic rules** (30, 110) produce many paradoxes and many ambiguous cases. Sensitive dependence makes the loop condition behave like a random constraint.
 
 It's easy to extend: vary the portal (several cells, a delay $T$), or replace consistency by Deutsch's probabilistic rule (find stationary distributions of the induced Markov chain), and check that a consistent mixture always exists.
+
+![Left: stacked bars for four automaton rules showing counts of paradoxical, unique and double histories. Right: a black-and-white space-time grid with an orange arrow from the bottom back to the top.](fig/cosmos-time-travel-p08-1.svg)
+
+*Figure 2. Output of the dialogue's program: a ring of 8 cells evolves for 5 steps, and the value of cell 3 at the end is sent back to cell 0 at the start. For each choice of the other 7 initial cells, the time loop may admit no consistent history (a grandfather paradox), exactly one (Novikov consistency), or two (the past is underdetermined). Right: one consistent history; the orange arrow is the loop.*
 
 
 ## Prompt 9

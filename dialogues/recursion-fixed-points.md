@@ -109,6 +109,10 @@ The condition $4a+b^2>0$ is exactly what makes the discriminant positive, so the
 
 **Example: $a=b=1$.** $f_0(x)=\frac{1}{x+1}$, with fixed points $\frac{-1\pm\sqrt5}{2}$. The positive one, $\frac{\sqrt5-1}{2}=1/\varphi\approx0.618$, is attracting: iterating from $x=1$ gives $\frac12,\frac23,\frac35,\frac58,\dots$, ratios of consecutive Fibonacci numbers, converging to $1/\varphi$. That's the continued fraction $\cfrac{1}{1+\cfrac{1}{1+\cdots}}$.
 
+![Two cobweb diagrams: an orange staircase spiralling into the intersection of the blue curve with the dotted diagonal.](fig/recursion-fixed-points-p04-1.svg)
+
+*Figure 1. Cobweb diagrams of fixed-point iteration. Left: cos x, converging to 0.7391. Right: the Möbius map 1/(1 + x), whose iterates are the convergents of a continued fraction and converge to the attracting fixed point 1/φ; the other fixed point, −φ, is repelling.*
+
 
 ## Prompt 5
 

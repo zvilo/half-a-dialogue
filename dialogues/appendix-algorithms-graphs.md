@@ -94,6 +94,10 @@ The power of the abstraction is that a single algorithm (shortest path, matching
   - **Spanning trees:** minimum spanning trees are defined for undirected graphs. The directed analogue (minimum arborescence) needs the Chu–Liu/Edmonds algorithm.
   - **Spectral methods:** a symmetric matrix has real eigenvalues and orthogonal eigenvectors. Directed graphs lose this, which complicates spectral analysis and centrality.
 
+![A six-vertex graph, its 6x6 adjacency matrix of zeros and ones, and the corresponding adjacency lists.](fig/appendix-algorithms-graphs-p02-1.svg)
+
+*Figure 1. One graph, two representations. The adjacency matrix answers "is there an edge?" in constant time but always takes n² space; adjacency lists take space proportional to the number of edges and are the natural choice for sparse graphs.*
+
 
 ## Prompt 3
 
@@ -140,6 +144,10 @@ Prefer it when:
 
 For large **sparse** graphs, all-pairs is better done with Dijkstra from each vertex, or **Johnson's algorithm** (reweighting plus Dijkstra) when there are negative edges.
 
+![Weighted six-vertex graph with distance labels and the shortest-path tree highlighted in orange.](fig/appendix-algorithms-graphs-p03-1.svg)
+
+*Figure 2. Dijkstra's algorithm on a small weighted graph. Each vertex shows its final distance from vertex 0; orange edges form the shortest-path tree. Vertices are settled in increasing order of distance, which is why negative weights break the method.*
+
 
 ## Prompt 4
 
@@ -175,6 +183,10 @@ For large **sparse** graphs, all-pairs is better done with Dijkstra from each ve
 - **Shortest routes** in unweighted networks: the minimum number of moves in a puzzle, the fewest hops in a network, degrees of separation.
 - **Finding a nearby target** in a huge or infinite graph. BFS finds the closest one first, whereas DFS may wander off forever down an infinite branch.
 - **Level-by-level processing:** spreading processes, "friends of friends", broadcasting in networks, garbage collection (Cheney's copying algorithm).
+
+![Two copies of a tree with visit-order numbers: level by level on the left, branch by branch on the right.](fig/appendix-algorithms-graphs-p04-1.svg)
+
+*Figure 3. The same tree visited by BFS and by DFS; numbers give the order in which vertices are visited. BFS finds shortest paths in unweighted graphs; DFS is the basis of cycle detection, topological sorting and connectivity algorithms.*
 
 
 ## Prompt 5
@@ -311,6 +323,10 @@ The **value** of the flow is the net flow out of $s$. The **maximum flow problem
 4. **Stable matching** (Gale–Shapley, 1962) is a different goal: no pair prefers each other to their assigned partners. It is used in medical residency matching and school choice.
 
 Related theorems: **König's theorem** (in bipartite graphs, the maximum matching equals the minimum vertex cover) and **Hall's marriage theorem** (a matching saturating $L$ exists if and only if every subset $S\subseteq L$ has at least $|S|$ neighbours).
+
+![Directed network from s to t with flow/capacity labels on each edge; saturated edges in red.](fig/appendix-algorithms-graphs-p07-1.svg)
+
+*Figure 4. A small flow network solved by augmenting paths (Edmonds–Karp). Labels give flow / capacity; the saturated (red) edges form a minimum cut, whose capacity equals the maximum flow, as the max-flow min-cut theorem says.*
 
 
 ## Prompt 8

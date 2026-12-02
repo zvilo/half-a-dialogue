@@ -63,6 +63,10 @@ The validation set sits between the legislative and judicial roles, like a commi
 
 The common principle is that **whoever produces the model must not be the only one who judges it**. Concentrating these powers produces tyranny in politics, overfitting in machine learning, self-deception in students and pseudoscience in research.
 
+![A bar split into blue training, orange validation and aqua test segments, with the matching steps of the scientific method written below.](fig/shift-necessary-learning-p02-1.svg)
+
+*Figure 1. The parallel drawn in prompt 2: machine learning splits data into a training part (fit the model), a validation part (choose among models) and a test part used once (judge the result), much as science forms hypotheses from observations, refines them by experiment and finally tests them on predictions of new facts.*
+
 
 ## Prompt 3
 

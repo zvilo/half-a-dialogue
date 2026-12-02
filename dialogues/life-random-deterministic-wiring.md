@@ -92,6 +92,10 @@ Brenner, Horvitz and Sulston shared the 2002 Nobel Prize; Fire and Mello in 2006
 
 The exceptions are mutants (for example cell-death mutants with extra surviving cells) and occasional developmental errors, which are rare.
 
+![Three horizontal bars: 959, 302 and 131.](fig/life-random-deterministic-wiring-p04-1.svg)
+
+*Figure 1. Cell counts of the adult C. elegans hermaphrodite: 959 somatic cells, 302 of them neurons. The invariant lineage makes 1,090 somatic cells, and the same 131 always die by programmed cell death.*
+
 
 ## Prompt 5
 
@@ -233,6 +237,10 @@ Adding synapse counts and the types of connection might multiply this by a few: 
 
 **The genome is about a million times too small to specify the human connectome explicitly.** This is the **"genomic bottleneck"** (Zador 2019). It forces large brains to be built from compressed rules (developmental programs, statistical wiring) and then refined by **learning** from the environment. The worm can afford a blueprint; we must rely on recipes plus experience.
 
+![Log-scale bars: worm connectome 1e5, worm genome 2e8, human genome 6e9, human synapses 1e16 bits.](fig/life-random-deterministic-wiring-p10-1.svg)
+
+*Figure 2. Information budgets from the dialogue. The worm's genome (about 2 × 10⁸ bits) could in principle spell out its whole connectome (about 10⁵ bits); the human genome (6 × 10⁹ bits) is a million times too small to list 10¹⁴–10¹⁵ synapses, so human wiring must follow rules, activity and chance.*
+
 
 ## Prompt 11
 
@@ -332,6 +340,10 @@ These scales keep the signal from exploding or vanishing as it passes through ma
 
 So both brains and machines start from connections that are **partly given and partly random**, then learn. The worm is the extreme case of "given", and modern AI is moving from "random" toward "given" through pre-training and architectural priors.
 
+![Two bell curves of initial weights, the He curve slightly wider than the Xavier curve.](fig/life-random-deterministic-wiring-p14-1.svg)
+
+*Figure 3. Artificial networks start from random weights whose spread is tuned to the number of inputs, so signals neither explode nor vanish through many layers. Like random wiring in large brains, the structure comes later, from learning.*
+
 
 ## Prompt 15
 
@@ -368,6 +380,10 @@ So both brains and machines start from connections that are **partly given and p
 - for the mammalian cortex, "**Peters' rule**", which says connections are proportional to the physical overlap of axons and dendrites. It works statistically in some regions but fails in specific circuits.
 
 **The deeper point.** For *C. elegans*, the connectome is **one specific graph**, nearly the same in every worm, so a random-graph model can only describe its statistics, not explain it. For large brains, random-graph models are more natural, because the wiring really is statistically specified. Even there, specific rules (cell types, layers, distance) are essential. So the best description is **structured randomness**: random graphs with the constraints of biology built in.
+
+![Two curves versus rewiring probability on a log axis: path length drops early, clustering drops late; the gap is shaded.](fig/life-random-deterministic-wiring-p15-1.svg)
+
+*Figure 4. Rewiring a regular ring lattice (280 nodes, 14 neighbours each, like the worm's main network) at random. A few random shortcuts collapse the path length while clustering stays high: the "small-world" regime where the C. elegans connectome sits, unlike an Erdős–Rényi graph with its low clustering.*
 
 
 ## Prompt 16

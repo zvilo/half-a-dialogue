@@ -262,6 +262,10 @@ $$
 $$
 and the eigenvalues of the matrix are $\varphi$ and $\psi$, which is another route to Binet's formula. The matrix form also gives an $O(\log n)$ algorithm by repeated squaring, which uses exact integer arithmetic and avoids the precision problems of computing with $\sqrt5$.
 
+![Left: a binary tree of calls F5, F4, F3 and so on. Right: exponential growth of naive calls versus a straight line for the memoised version.](fig/recursion-recursion-programming-languages-algorithms-p05-1.svg)
+
+*Figure 1. Left: the call tree of the naive recursive Fibonacci function repeats the same subproblems (orange leaves are base cases). Right: its number of calls grows like φⁿ, while memoisation, iteration or the closed formula (Binet) need only about n steps.*
+
 
 ## Prompt 6
 

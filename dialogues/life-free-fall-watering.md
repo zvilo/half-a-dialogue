@@ -86,6 +86,10 @@ $$
 
 **The stream as a whole.** In a steady state, the stream is the set of positions of all the drops at one instant. Every drop follows the same parabola, launched at a different time. So the *shape* of the stream is the trajectory of one drop. That's why a water jet makes a parabola visible: it is a frozen picture of projectile motion.
 
+![Four parabolas for 30, 45, 60 and 75 degrees with their highest points marked.](fig/life-free-fall-watering-p03-1.svg)
+
+*Figure 1. Trajectories of a water drop leaving the hose at 10 m/s, with no air resistance: parabolas with range v₀² sin 2θ / g (largest at 45°, 10.2 m) and height v₀² sin²θ / 2g. Dots mark the tops.*
+
 
 ## Prompt 4
 
@@ -113,6 +117,10 @@ $$
 v_{\min}=v_0\cos\theta.
 $$
 At 45° that is 7.07 m/s; at 60°, 5.0 m/s. On the way down the speed increases again, and at the launch height it is back to 10 m/s, by symmetry.
+
+![Left: U-shaped speed curves. Right: hump-shaped area curves peaking at the middle of the flight.](fig/life-free-fall-watering-p04-1.svg)
+
+*Figure 2. Along the stream the speed falls to v₀ cos θ at the top and recovers by symmetry; by continuity (A v = constant) the cross-section grows to A₀ / cos θ at the top. Steep jets therefore swell much more (39 cm² at 75° for a 10 cm² nozzle).*
 
 
 ## Prompt 5
@@ -145,6 +153,10 @@ $$
 
 In the idealized model, the answer to the riddle is: **at the highest point, with area $10/\cos\theta$ cm².**
 
+![Two bands shaped like parabolas, thicker near the top, for launch angles 45 and 75 degrees.](fig/life-free-fall-watering-p05-1.svg)
+
+*Figure 3. Two jets drawn with their true cross-section, width exaggerated ten times: the radius grows by 1/√cos θ towards the top, where the water is slowest, and shrinks again as it falls.*
+
 
 ## Prompt 6
 
@@ -162,6 +174,10 @@ $$
 **Example.** A slow tap with $v_0=0.5$ m/s and $r_0=4$ mm. After 10 cm of fall the speed is 1.5 m/s and the radius has dropped to 2.3 mm. After 30 cm it is 1.8 mm.
 
 You can turn this into a measurement: from the narrowing of the stream you can determine the flow rate without a bucket.
+
+![Left: three decreasing radius curves. Right: a hump-shaped growth-rate curve peaking near kR 0.7.](fig/life-free-fall-watering-p06-1.svg)
+
+*Figure 4. Left: below a tap the water accelerates, so by continuity the radius shrinks as (1 + 2gh/v₀²)^(−1/4). Right: surface tension makes a thin jet unstable to ripples longer than its circumference; the fastest-growing ripple has a wavelength of about 9 radii, which sets the size of the drops (relevant to prompt 7).*
 
 
 ## Prompt 7

@@ -31,6 +31,10 @@ Gladly. The Moon is the best crater laboratory in the Solar System, because almo
 
 Where would you like to go: the near side versus the far side, crater shapes, ages, or what the craters tell us about the history of the inner Solar System?
 
+![Three side-by-side crater cross-sections: a bowl, a flat floor with a central peak, and a shallow floor with an inner ring.](fig/solar-craters-crusts-volcanoes-p01-1.svg)
+
+*Figure 1. Three crater forms. Small craters are bowls about one-fifth as deep as they are wide; larger ones collapse into a flat floor with a central peak and terraces; the largest replace the peak by a ring of mountains. Profiles are schematic, each scaled to its own diameter.*
+
 
 ## Prompt 2
 
@@ -134,6 +138,10 @@ df["energy_J"] = E
 ```
 For ages, the best one can do in bulk is to join this with the Mazrouei et al. list (young craters larger than 10 km) and with published crater-count ages. I'd be glad to help with that once the files are available.
 
+![Rising log-log line from 1 to 2500 km crater diameter with six named craters marked.](fig/solar-craters-crusts-volcanoes-p03-1.svg)
+
+*Figure 2. Impactor diameter implied by crater diameter on the Moon, from the scaling laws of Collins, Melosh and Marcus (2005) as used in the dialogue (18 km/s, 45°, rock densities). Labels give the impactor size and the energy in megatons of TNT; ages are known for only a few craters.*
+
 
 ## Prompt 4
 
@@ -212,6 +220,10 @@ So a 100-m crater on the maria becomes a shallow dimple in about a hundred milli
 
 So a more complete model is: diffusion for small craters, plus random "reset" events and viscous relaxation for large ones.
 
+![Left: four crater profiles getting shallower. Right: decreasing curve of depth ratio versus dimensionless time with a top axis in billions of years.](fig/solar-craters-crusts-volcanoes-p04-1.svg)
+
+*Figure 3. The dialogue's diffusion model of crater degradation. Left: a fresh bowl with raised rim smooths out as material creeps downslope. Right: depth-to-diameter ratio against dimensionless time; with the measured lunar diffusivity a 100 m crater loses half its depth in about a billion years, while kilometre craters survive for the age of the Moon.*
+
 
 ## Prompt 5
 
@@ -269,6 +281,10 @@ The Earth's asymmetry is not a fixed hemisphere. It is a moving mosaic. But at p
 
 There is no single mechanism.
 
+![Range bars and points of crustal thickness for six regions, with diamonds marking the thickest regions.](fig/solar-craters-crusts-volcanoes-p06-1.svg)
+
+*Figure 4. Crustal thickness of the rocky bodies, as quoted in the dialogue: Mars' north–south dichotomy (32 vs 58 km), the Earth's thin oceanic and thick continental crust, Mercury's 35 ± 18 km average, and the Moon's 34–43 km average with a thicker far side.*
+
 
 ## Prompt 7
 
@@ -301,6 +317,10 @@ For comparison, the faint young Sun gave at most about 950 W/m² at the sub-sola
 | near-side heat-producing elements (KREEP) | not predicted by this mechanism; needs another explanation |
 
 **Verdict.** The hypothesis is consistent with the main observations, and the energy is sufficient. But it is not uniquely confirmed. A collision with a companion moon (Jutzi and Asphaug 2011) also produces a thick far-side crust, and the KREEP concentration needs a separate explanation. A sharper test would come from far-side samples. China's Chang'e 6 brought the first ones back in 2024, from the South Pole–Aitken basin, and comparing their crystallisation history with near-side samples may discriminate between the models.
+
+![Two falling curves of temperature versus distance, crossing a dashed line for the young Sun near 20 Earth radii.](fig/solar-craters-crusts-volcanoes-p07-1.svg)
+
+*Figure 5. Equilibrium temperature of the lunar near side if heated only by radiation from a molten young Earth, against distance. Within about 20 Earth radii the Earth outshone the faint young Sun on the near side; the far side never received this heat, consistent with its thicker crust.*
 
 
 ## Prompt 8
@@ -375,6 +395,10 @@ for L in range(0, 360, 45):
 **Verdict.** The thermal pattern is real and strong (a factor of 2.5). But the crust was formed mainly by internal processes (magma ocean, volcanism) in the first few hundred million years, when internal heat flow dominated. Today's insolation pattern affects the near-surface temperature, not how much crust was made. So the simple prediction "thinner crust under the hot poles" is not supported by current data, while the weaker prediction "weaker lithosphere under the hot poles" is still open. BepiColombo, now in orbit, should test it with gravity data from both hemispheres.
 
 Note the contrast with the Moon. There, the heating came from the Earth *at the time the crust formed*. On Mercury, solar heating is steady but acts too late to change the bulk crust.
+
+![Wavy curve of insolation versus longitude with peaks near 0 and 180 degrees and troughs near 90 and 270.](fig/solar-craters-crusts-volcanoes-p09-1.svg)
+
+*Figure 6. Mean sunlight on Mercury's equator over a full solar day, computed as in the dialogue. Because Mercury turns three times per two orbits, the same two longitudes face the Sun at every perihelion and receive 2.5 times more sunlight than the longitudes 90° away.*
 
 
 ## Prompt 10
@@ -536,6 +560,10 @@ Two caveats. My hotspot list is approximate, and hotspot catalogues differ. Neig
 
 So the antipodal symmetry is real, but it comes from the **structure of mantle convection**, not from forces being transmitted to the antipode.
 
+![World map of red hotspot dots and open antipode circles; beside it a line of hotspot power by degree against a grey band for random points.](fig/solar-craters-crusts-volcanoes-p15-1.svg)
+
+*Figure 7. Left: hotspot positions (filled) and their antipodes (open). Antipodal coincidences such as Yellowstone–Kerguelen happen about as often as chance predicts. Right: the hotspots' spherical-harmonic power compared with random point sets; excess power at low degree reflects the two large mantle upwellings under Africa and the Pacific rather than antipodal symmetry.*
+
 
 ## Prompt 16
 
@@ -649,6 +677,10 @@ GR: (Phi_surface - Phi_centre)/c^2 ~ 3.5e-10 (uniform sphere)
 
 **Conclusion.** The computation does not support a lunar oscillator as the cause of the Siberian Traps. Tides can nudge the *timing* of eruptions in systems already near failure. The *energy* and the *magma* come from mantle plumes and plate tectonics. In my view, this is a case where testing the idea was more instructive than the idea itself. It led us to the real antipodal (degree-2) symmetry of the mantle, and to Io as the example where resonance-driven volcanism actually works.
 
+![Resonance curve on log axes with a sharp peak at ratio 1 and the lunar tide point near ratio 0.07 on the flat part.](fig/solar-craters-crusts-volcanoes-p18-1.svg)
+
+*Figure 8. Response of the Earth's gravest free oscillation (period 53.9 min, Q ≈ 500) to periodic forcing. The 12.42-hour lunar tide is 14 times slower than the resonance, so it is amplified by only 0.5%: the mantle follows the tide quasi-statically and stores no growing energy.*
+
 
 ## Prompt 19
 
@@ -692,3 +724,7 @@ So I think we can now set the Himalaya–Yellowstone hypothesis aside with some 
 **Note on the Siberian Traps:** they erupted in the interior of Pangaea, not along a future rift. Pangaea broke apart about 50 million years later, starting with the CAMP eruptions. So the largest extinction-linked eruption was *not* a break-up eruption.
 
 If you'd like, the next step could be a quantitative test: compare the ages of the LIPs with the ages of rifting along the same margins, and see how strong the correlation is and which comes first.
+
+![Log-scale horizontal bars from about a thousand to a hundred million cubic kilometres.](fig/solar-craters-crusts-volcanoes-p19-1.svg)
+
+*Figure 9. Volumes quoted in the dialogue: Yellowstone's largest eruptions and its imaged magma reservoirs (orange) against the Himalayan range, the Tibetan Plateau and the crust consumed by the collision (blue). The reservoir is 1/40 to 1/2,000 of the mountain volumes, so no linear relation is visible.*

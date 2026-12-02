@@ -125,6 +125,10 @@ It resembles avoidance in anxiety disorders: avoiding the feared situation bring
 
 Bjork's term "desirable difficulties" captures the positive side: the right amount of difficulty is not an obstacle to learning but its mechanism. The design question for learning with an LLM is not how to remove friction but how to *choose* it: keep the friction that builds understanding (retrieval, definitions, proofs) and remove the friction that doesn't (formatting, searching for a reference, boilerplate code).
 
+![Two schematic curves: an orange curve rising fast to a lower plateau and a blue curve rising slowly to a higher one.](fig/shift-psychology-p05-1.svg)
+
+*Figure 1. A schematic of the user's concern: frictionless study with an LLM brings a fast high-level grasp but skips the slow, fine-grained conversations (definitions, details) that build deep understanding, trading a small fear now for a larger one later. The curves illustrate the argument; they are not measured data.*
+
 
 ## Prompt 6
 

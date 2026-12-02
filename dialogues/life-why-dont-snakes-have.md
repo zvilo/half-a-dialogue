@@ -50,6 +50,10 @@ where $S$ is the set of $k$ robot cells and $d$ is the shortest-path distance in
 
 This is equivalent to the "super-vertex" trick in the next question. Alternatively, search **backwards** from the exit (a single source) until the first robot cell is reached. Distances in an undirected graph are symmetric.
 
+![Grid heat map of BFS distances with obstacles in black, the robot's 3x3 block at top left, and an orange path to a star at bottom right.](fig/life-why-dont-snakes-have-p02-1.svg)
+
+*Figure 1. Output of the dialogue's program on a 12 × 12 grid. Black cells are obstacles; each free cell shows its breadth-first distance from the nearest of the robot's nine cells (squares); the orange line is one shortest path to the exit (star).*
+
 
 ## Prompt 3
 
@@ -75,6 +79,10 @@ The same trick appears everywhere:
 - the nearest hospital from any home (multi-source);
 - distance transforms in image processing;
 - flow networks with many sources and sinks (super-source and super-sink).
+
+![A new orange vertex with arrows to three blue robot cells, and dashed paths from them to the exit.](fig/life-why-dont-snakes-have-p03-1.svg)
+
+*Figure 2. The super-source trick. Joining a new vertex to all k starting cells turns "the shortest path from any of them" into a single-source shortest path, so one breadth-first search replaces k separate ones.*
 
 
 ## Prompt 4
@@ -134,6 +142,10 @@ So the broken line has two causes:
 BFS returns one particular shortest path, which depends on the order in which neighbours are explored. Many others with the same length usually exist. A path with the fewest turns can be found by including the direction in the state (Q5).
 
 That's the riddle's joke: the optimal path **looks like a snake**. But this is a resemblance of shape. A snake's body is not a shortest path, and as we'll see, snakes don't move along straight segments.
+
+![Three different staircase paths from bottom-left to top-right corner of an 8x8 grid and a dashed diagonal.](fig/life-why-dont-snakes-have-p06-1.svg)
+
+*Figure 3. With only horizontal and vertical moves, every monotone staircase between two corners has the same length (the Manhattan distance, 16 here), so a shortest path is a broken line and is far from unique; allowing diagonal moves or other costs changes which broken lines win.*
 
 
 ## Prompt 7

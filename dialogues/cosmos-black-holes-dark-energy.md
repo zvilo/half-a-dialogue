@@ -50,6 +50,10 @@ r_{\rm bh}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big),\qquad r_c\approx\sqrt{
 $$
 For our universe, $\sqrt{3/\Lambda}\approx1.7\times10^{26}$ m, about 17.5 billion light-years.
 
+![Several curves of f(r) with dots where they cross zero; the critical curve touches zero at r = 1.5.](fig/cosmos-black-holes-dark-energy-p02-1.svg)
+
+*Figure 1. The Schwarzschild–de Sitter metric function from the dialogue's program. For 0 < 27a²b < 4 it has two positive roots, the black-hole horizon (slightly outside r$_s$) and the cosmological horizon; at b = 4/27 they merge at r = 1.5 r$_s$ (Nariai limit), and beyond it there is no static region.*
+
 
 ## Prompt 3
 
@@ -93,6 +97,10 @@ $$
 At the limit, the black hole fills the whole cosmological horizon. Physically, it is the largest black hole a de Sitter universe can hold.
 
 **Thermodynamics.** In general, the two horizons have different temperatures (the black hole is hotter), so SdS is not in equilibrium: the black hole radiates into the cosmological horizon and slowly evaporates. In the Nariai limit the temperatures become equal. Bousso and Hawking studied the Nariai solution's instability and its role in black-hole pair creation in de Sitter space.
+
+![Blue rising curve and orange falling curve on a log axis meeting at 27a²b = 4.](fig/cosmos-black-holes-dark-energy-p04-1.svg)
+
+*Figure 2. Horizon radii as the mass grows relative to 1/√Λ. The black-hole horizon grows from r$_s$ and the cosmological horizon shrinks until they meet at 9ΛM² = 1; with the measured Λ this maximal (Nariai) mass is about 4 × 10⁵² kg, comparable to the mass within the Hubble radius.*
 
 
 ## Prompt 5
@@ -143,6 +151,10 @@ $$
 - **The time-like orbits** of massive particles: the innermost stable circular orbit shifts slightly, and there is an *outermost* stable orbit, beyond which dark-energy repulsion wins.
 
 So dark energy leaves the photon sphere untouched, but alters what observers measure around it.
+
+![Three identical-shaped curves shifted vertically, all peaking at r = 1.5.](fig/cosmos-black-holes-dark-energy-p06-1.svg)
+
+*Figure 3. Effective potential for light, V = f(r)/r² = 1/r² − a/r³ − b. The cosmological term only subtracts a constant, so the maximum, the unstable circular photon orbit, stays at r = 3GM/c² for any Λ.*
 
 
 ## Prompt 7

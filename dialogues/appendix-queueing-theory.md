@@ -46,6 +46,10 @@ Bortkiewicz's famous 1898 example was the number of Prussian cavalry soldiers ki
 
 **Interpretation:** $\lambda$ is the expected number of events per interval, which equals the rate times the interval length. Doubling the interval doubles $\lambda$.
 
+![Grouped bars of Poisson probabilities for lambda 1, 4 and 9.](fig/appendix-queueing-theory-p01-1.svg)
+
+*Figure 1. Poisson probabilities for three arrival rates. The count of independent rare events in a fixed interval follows this law; its mean and variance are both λ.*
+
 
 ## Prompt 2
 
@@ -84,6 +88,10 @@ Proof sketch: $P(\text{next event after }t)=P(\text{no events in }[0,t])=e^{-\la
 - **service times** in simple queueing models such as M/M/1. This is often an idealisation: real service times usually have less variability.
 
 **A caution:** human-generated inter-event times (emails, web browsing) are often **bursty**, with heavy tails, not exponential. Ageing components have increasing hazard rates, better modelled by Weibull or gamma distributions.
+
+![Three decreasing exponential curves.](fig/appendix-queueing-theory-p02-1.svg)
+
+*Figure 2. Exponential densities: the waiting time between Poisson arrivals. Memorylessness, P(T > s + t | T > s) = P(T > t), is what makes Markov queueing models tractable.*
 
 
 ## Prompt 3
@@ -129,6 +137,10 @@ A steady state exists if and only if the sum converges. Intuitively, deaths must
 - **Hospitals:** beds occupied (M/M/$c$/$c$, with patients turned away when full).
 - **Web servers:** threads or connections in use.
 - **Population biology,** where the model got its name: births and deaths in a population.
+
+![A row of states 0,1,2,3 joined by orange arrows to the right labelled lambda and blue arrows to the left labelled mu.](fig/appendix-queueing-theory-p03-1.svg)
+
+*Figure 3. A birth–death chain: from state n (customers present) arrivals move it to n + 1 at rate λₙ and departures to n − 1 at rate μₙ. Balancing the flow across each cut gives the stationary distribution πₙ = π₀ ∏ λ$_{k−1}$/μ$_k$.*
 
 
 ## Prompt 4
@@ -184,6 +196,10 @@ $$
 L_q=\frac{\rho^2+\lambda^2\sigma_S^2}{2(1-\rho)},
 $$
 which shows that **variability** of service also increases waiting. Deterministic service halves the queue compared with exponential service at the same load. Arrival rates also vary during the day, so the steady-state formulas apply only within periods of roughly constant load.
+
+![Two curves rising slowly then steeply towards rho = 1.](fig/appendix-queueing-theory-p04-1.svg)
+
+*Figure 4. Mean queue sizes of the M/M/1 queue. At 50% utilisation one customer is present on average; at 90%, nine; at 95%, nineteen. By Little's law the mean time in the system is L/λ.*
 
 
 ## Prompt 5
@@ -289,3 +305,7 @@ including repeated visits.
 - **Feedback is costly.** Return loops increase the effective arrival rates, so they should be counted when sizing staff.
 
 This is the typical use of Jackson networks in practice: quick, transparent estimates that show where the bottleneck is and what an intervention would change. Detailed simulation can then refine them, for example with non-exponential service times or time-varying arrivals.
+
+![Three boxes, reception, doctor and pharmacy, with routing arrows and percentages, each box listing its arrival rate, utilisation and queue length.](fig/appendix-queueing-theory-p06-1.svg)
+
+*Figure 5. The dialogue's clinic as an open Jackson network. Solving the traffic equations λ = γ + Pᵀλ gives each node's arrival rate; each node then behaves as an independent M/M/1 queue, and Little's law gives the mean time a patient spends in the clinic.*

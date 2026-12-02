@@ -142,6 +142,10 @@ $$
 $$
 and longer words are needed to pin it down.
 
+![Three rows of 80 coloured squares: random, long runs, and frequent alternation.](fig/prob-stochastic-processes-p04-1.svg)
+
+*Figure 1. Samples of the three processes compared in the dialogue (blue = 1). All have the same one-letter frequencies, so their one-letter d̄-distance is 0, but the sticky chain X makes long runs and the anti-sticky chain Y alternates; the differences appear in two-letter words and longer.*
+
 
 ## Prompt 5
 
@@ -208,6 +212,10 @@ Both sequences behave like $\text{const}\pm C/k$. Extrapolating either gives the
 $$
 \overline d(Z,X)\approx 0.134 .
 $$
+
+![Slowly rising points from 0.125 at k = 2 to about 0.13 at k = 12, with a slight dip at k = 13.](fig/prob-stochastic-processes-p06-1.svg)
+
+*Figure 2. Exact values of the k-letter d̄-distance between fair coins Z and the sticky chain X, from the min-cost-flow computation in the dialogue. The sequence is superadditive in the limit, so d̄(Z, X) = sup$_k$ d̄$_k$ ≥ 0.1299; odd k come out slightly lower because of boundary effects.*
 
 
 ## Prompt 7

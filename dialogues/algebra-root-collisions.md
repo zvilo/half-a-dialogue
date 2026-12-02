@@ -60,6 +60,10 @@ equal and opposite, as for two equal masses approaching each other symmetrically
 
 **Why it's conserved.** The conservation law here comes from the structure of the family: the coefficient of $z$ is held fixed while only the constant term changes. Any family $z^n+c_1z^{n-1}+\cdots$ with $c_1$ constant conserves the sum of the roots, and that's the analogue of momentum conservation. If $c_1$ changed with $t$, the center of mass would move, which corresponds to an external force. So Vieta's formulas play the role of the conservation laws, and which coefficients are fixed decides which quantities are conserved.
 
+![Left: two roots approaching zero along the real axis and leaving along the imaginary axis. Right: three roots on rays at 120 degrees approaching zero and leaving on rays rotated by 60 degrees.](fig/algebra-root-collisions-p02-1.svg)
+
+*Figure 1. Root collisions as t decreases through 0 (solid: before, dashed: after). For x² − t the two real roots ±√t move together, collide at 0 and leave along the imaginary axis: an "orthogonal" collision. For x³ − t the three cube roots collide and re-emerge on rays rotated by 60°. In general, k colliding roots leave at angle π/k to their incoming directions.*
+
 
 ## Prompt 3
 

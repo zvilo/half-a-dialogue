@@ -178,6 +178,10 @@ $$
 
 **Connection with the averaging algorithm.** Starting from the $2\times1$ rectangle, $\mathit{myroot}$ produced $\frac32,\ \frac{17}{12},\ \frac{577}{408}$: these are the convergents number 1, 3, 7, i.e. $2^k-1$. Each averaging step doubles the index of the convergent. Cutting off squares gains one convergent per step (linear convergence); averaging doubles (quadratic convergence). Both are rectangle algorithms; they just use different moves.
 
+![Left: errors on a log axis falling ever faster. Right: points alternating above and below the dotted line at the square root of 2.](fig/approx-roots-quadratic-polynomials-p06-1.svg)
+
+*Figure 1. Two ways to compute √2. Left: Heron's rule x → (x + 2/x)/2 converges quadratically (the error squares at each step until machine precision). Right: the convergents 1, 3/2, 7/5, 17/12, 41/29, … of the periodic continued fraction alternate around √2, each the best approximation for its denominator.*
+
 
 ## Prompt 7
 
@@ -270,6 +274,10 @@ the tetrahedral angle, the angle between bonds in methane.
 **Consequences**
 - Since $\cos2\varphi=-1/3$ isn't one of $0,\pm\frac12,\pm1$, the angle isn't a rational multiple of $\pi$ (by Niven's theorem). So the orbit never repeats, and it's **dense** on the real line: it comes arbitrarily close to every real number, without converging to any.
 - In the upper half-plane, $M$ is a hyperbolic rotation about the point $i\sqrt2$. The real line is the boundary circle, and the orbit travels around it. The "limit" $i\sqrt2$ is the **center of the rotation**, invisible on the real line but determined by it.
+
+![Points alternating between two values on either side of zero.](fig/approx-roots-quadratic-polynomials-p10-1.svg)
+
+*Figure 2. A fixed point of x → −2/x would satisfy x² = −2, so it would be ±i√2. With real numbers the iteration can never converge: it repeats with period 2 (here 0.7, −2.86, 0.7, …), which is the real shadow of a rotation in the complex plane.*
 
 
 ## Prompt 11

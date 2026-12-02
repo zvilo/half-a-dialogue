@@ -83,6 +83,10 @@ And the kinematic time dilation of **radioactive decay** has been seen directly.
 
 So the effect is real, but in rocks it is buried far below the measurement noise.
 
+![Log-scale bars: three uncertainties near one in a thousand and one tiny orange bar near one in a billion.](fig/solar-radioactive-clocks-earth-moon-p03-1.svg)
+
+*Figure 1. Why no radiometric date can show relativistic time dilation between the Earth and the Moon: the best relative age uncertainties (blue) are about 10⁻³–10⁻⁴, while the predicted rate difference (orange) is 6.5 × 10⁻¹⁰.*
+
 
 ## Prompt 4
 
@@ -107,6 +111,10 @@ Their numbers stay constant forever (barring nuclear reactions), unlike radioact
 - **Mass-independent differences.** Different regions of the early solar nebula inherited different proportions of ¹⁶O, through photochemistry and the mixing of presolar material. This deviation from the mass-dependent line, called **Δ¹⁷O**, is a planetary "birthmark": it cannot be changed by ordinary geological processes. That is why the Earth–Moon match in Δ¹⁷O is so significant.
 
 **How stable is "stable"?** For oxygen, the decay of ¹⁶O is energetically forbidden. Strictly speaking, if the proton itself decays, nothing is absolutely stable. But experiments show that the proton lifetime is longer than about $10^{34}$ years, $10^{24}$ times the age of the universe.
+
+![Three parallel sloping lines; blue dots for Earth and Moon on the lowest line; an arrow marks the vertical offset.](fig/solar-radioactive-clocks-earth-moon-p04-1.svg)
+
+*Figure 2. The oxygen three-isotope plot (schematic). Ordinary processes shift ¹⁷O about half as much as ¹⁸O, so samples from one body fall on one line; bodies that formed from different material sit on parallel lines, offset by Δ¹⁷O. Earth and Moon share the same line, which is what makes their similarity so striking.*
 
 
 ## Prompt 5
@@ -137,6 +145,10 @@ For the age of the Earth and the Moon you need **long-lived** clocks, with half-
 | ¹⁴⁷Sm → ¹⁴³Nd | 106 Gyr |
 
 There are also short-lived "extinct" clocks, such as ¹⁸²Hf → ¹⁸²W (half-life 8.9 Myr). These record events in the first tens of millions of years, including the formation of the Moon.
+
+![Three S-shaped decay curves on a log time axis, from carbon-14 at left to potassium-40 at right.](fig/solar-radioactive-clocks-earth-moon-p05-1.svg)
+
+*Figure 3. Fraction of the parent isotope remaining against time. Carbon-14 is gone after about 50,000 years, so it says nothing about the Moon; hafnium-182 records the first tens of millions of years (such as the Moon's formation); potassium-40 and similar long-lived clocks span the whole age of the Solar System.*
 
 
 ## Prompt 6
@@ -317,3 +329,7 @@ The single dominant term is the depth of the Earth's gravity well at its surface
 **Why this matters today.** Navigation on and around the Moon (the Artemis programme, lunar GPS-like systems) needs exactly this correction. 56 µs per day corresponds to a ranging error of about **17 km per day** if ignored. This is why NASA and other agencies are defining a "Coordinated Lunar Time".
 
 **For the original question**, the radioactive clocks of the Moon have indeed run slightly faster than those of the Earth, by 2.9 years out of 4.5 billion. Your intuition that time runs differently on the two bodies was right. Only the direction was reversed in Q11, and the size is far below what rocks can record.
+
+![Horizontal bars: three near zero, one long blue bar for own gravity, and an orange total bar nearly as long.](fig/solar-radioactive-clocks-earth-moon-p12-1.svg)
+
+*Figure 4. Term-by-term difference in clock rate between the Earth's geoid and the Moon's surface, from the dialogue's barycentric calculation. The Sun's effects are larger in absolute size but nearly cancel; the depth of the Earth's well makes Earth clocks run slower by 6.48 × 10⁻¹⁰, 56 µs per day or about 2.9 years over 4.5 billion years.*

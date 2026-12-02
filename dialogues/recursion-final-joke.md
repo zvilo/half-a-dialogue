@@ -29,3 +29,7 @@ The joke makes a real point, though. Addition models combining quantities that a
 - and goats plus lions is a predator–prey model, closer to the Lotka–Volterra equations than to arithmetic.
 
 So "$2+2=4$" is a theorem about natural numbers, and "2 goats + 2 lions = 2 lions" is a statement about whether the natural numbers are the right model. Choosing the model is the part no calculator can do for you, which is a fitting place to end a chapter on recursion and induction.
+
+![Three boxes: 2 goats plus 2 hungry lions equals 2 lions.](fig/recursion-final-joke-p02-1.svg)
+
+*Figure 1. The closing joke: 2 + 2 = 4 is true of numbers, but adding two goats to two hungry lions leaves two lions. Every mathematical model carries assumptions (here, that the objects added do not interact); learning includes knowing when they hold.*

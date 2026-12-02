@@ -29,6 +29,10 @@ $$
 
 **The result.** The analysis was hampered by the **"black drop effect"**: at contact Venus seems to stay attached to the Sun's edge by a dark ligament, which blurred the timings by tens of seconds. Even so, the combined data gave a solar parallax of about **8.5″–8.9″**, which corresponds to an AU of **about 148–155 million km**. Encke's analysis (1824) gave 8.58″ (153 million km). The modern value is 8.794″, or **149.6 million km**. That is an accuracy of a few percent, and the first real knowledge of the scale of the Solar System.
 
+![Earth at left with two observers whose sight lines cross at Venus and land on two parallel chords across the Sun.](fig/solar-speed-sound-venus-p01-1.svg)
+
+*Figure 1. Halley's method (not to scale). Two observers separated by a baseline b see Venus projected on chords of the solar disc about 2.6 b/AU apart in angle. Timing the transits precisely from widely separated stations in 1761 and 1769 gave the Earth–Sun distance.*
+
 
 ## Prompt 2
 
@@ -93,6 +97,10 @@ $$
 
 (The same 667 cm⁻¹ bending mode is the one that absorbs the Earth's infrared radiation near 15 µm. It is the heart of CO₂'s greenhouse effect, which will come up again at the end.)
 
+![Points on a falling curve of gamma versus degrees of freedom, with an extra point for real CO2.](fig/solar-speed-sound-venus-p03-1.svg)
+
+*Figure 2. The adiabatic index from equipartition, γ = 1 + 2/f. Monatomic gases have only translation; diatomic gases add two rotations; vibrations switch on gradually with temperature, which is why real CO₂ sits between the textbook values.*
+
 
 ## Prompt 4
 
@@ -128,6 +136,10 @@ If you used a "textbook" $\gamma$ instead:
 | **1.20 (CO₂ at 733 K)** | **407 m/s** |
 
 The detailed calculation by Petculescu and Lueptow (2007), including real-gas effects, gives about 410 m/s at the surface. So **about 410 m/s** is the answer.
+
+![Four horizontal bars: 270, 343, 407 and 412 metres per second.](fig/solar-speed-sound-venus-p04-1.svg)
+
+*Figure 3. Speeds of sound from c = √(γRT/M), as computed in the dialogue. The heavy CO₂ molecules slow sound down, but the 737 K temperature more than makes up for it; the 92-bar pressure does not enter for an ideal gas.*
 
 
 ## Prompt 5
@@ -213,6 +225,10 @@ for T in (300, 400, 500, 600, 733, 800, 1000):
 
 The pressure, as expected, plays almost no role.
 
+![Left: falling curve of gamma versus temperature. Right: rising curve of sound speed with a dashed curve slightly above it.](fig/solar-speed-sound-venus-p07-1.svg)
+
+*Figure 4. Output of the dialogue's sound.py with NIST heat capacities. Left: γ of CO₂ drops from 1.29 at room temperature to 1.20 at Venus' surface temperature. Right: the speed of sound with the real γ (orange) versus a γ frozen at its room-temperature value (dashed): about 4% lower at 733 K.*
+
 
 ## Prompt 8
 
@@ -260,6 +276,10 @@ For Venus, $S=2{,}600$ W/m² and $A=0.76$, which gives $T_e\approx\mathbf{230\ K
 
 So Venus shows that **the atmosphere, not the distance from the Sun, controls the surface temperature**, once the atmosphere is thick enough.
 
+![Grouped bars for Venus and Earth, Te and Ts, and a range bar for Mercury.](fig/solar-speed-sound-venus-p09-1.svg)
+
+*Figure 5. Equilibrium versus surface temperatures. Venus reflects 76% of sunlight, so without a greenhouse it would be colder than the Earth (230 K vs 255 K); its 92-bar CO₂ atmosphere adds about 500 K. Airless Mercury swings between 100 K and 700 K.*
+
 
 ## Prompt 10
 
@@ -280,6 +300,10 @@ Venus teaches three lessons about the Earth's climate, and offers one reassuranc
 - **But a "Venus" is not needed for serious consequences.** Global mean temperatures have already risen substantially. The WMO reports that 2025 was about 1.44 °C above the 1850–1900 average, and that 2015–2025 were the eleven warmest years on record. Warming of a few degrees, far short of a runaway, has large effects on sea level, heat extremes, agriculture and ecosystems.
 
 So Venus is best seen not as a forecast but as a **laboratory**. It shows that greenhouse physics is real and powerful, that climate feedbacks can be strong, and that planetary climates have more than one possible state.
+
+![Three rising logarithmic curves of warming versus CO2, with a shaded band around the best estimate.](fig/solar-speed-sound-venus-p10-1.svg)
+
+*Figure 6. Equilibrium warming against CO₂ concentration, using the logarithmic dependence and the sensitivities quoted in the dialogue: about 1.2 °C per doubling from CO₂ alone, and about 3 °C (likely 2.5–4 °C) once water-vapour, ice and cloud feedbacks are included. The same radiative physics explains Venus.*
 
 
 ## Prompt 11

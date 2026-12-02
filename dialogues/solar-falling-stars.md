@@ -20,6 +20,10 @@ These four words name the same kind of object at different stages, or at differe
 
 So a meteoroid becomes a meteor and, if it is large and strong enough, leaves a meteorite. A comet, by contrast, is an icy body that becomes active near the Sun, and its dust supplies most meteoroids.
 
+![Log-scale bar from micrometres to a thousand kilometres, divided into dust, meteoroids and asteroids, with example objects.](fig/solar-falling-stars-p01-1.svg)
+
+*Figure 1. The IAU size scale. Below 30 µm a particle is interplanetary dust; from 30 µm to 1 m a meteoroid; above 1 m an asteroid or comet nucleus. "Meteor" is the light of its entry, and "meteorite" what reaches the ground.*
+
 
 ## Prompt 2
 
@@ -47,6 +51,10 @@ So a meteoroid becomes a meteor and, if it is large and strong enough, leaves a 
 
 So falling stars end up as a very thin dust that coats the whole planet.
 
+![Altitude diagram from 55 to 135 km showing a meteor track ending near 80 km, the sodium layer and settling smoke.](fig/solar-falling-stars-p02-1.svg)
+
+*Figure 2. A typical shower meteoroid heats and ablates between about 120 and 80 km. Its metal atoms form layers such as the sodium layer near 90 km, then recondense into nanometre "smoke" that drifts down to the surface.*
+
 
 ## Prompt 3
 
@@ -65,6 +73,10 @@ So falling stars end up as a very thin dust that coats the whole planet.
 **Meteorites are a tiny fraction.** Recoverable meteorites of 10 g or more add up to only of order **tonnes per year** worldwide (Bland et al. 1996). The occasional large body changes the long-run average, but rarely: a Tunguska-sized object (tens of metres, about 10⁵ t) arrives roughly once every few centuries to a millennium.
 
 A useful perspective: 40,000 t/yr over 4.5 billion years would add about $2\times10^{14}$ t, a layer only about 15 cm thick if spread over the whole Earth (at the current rate). The early Solar System, however, delivered far more.
+
+![Log-scale horizontal bars: about 40,000 t/yr of dust, 5,200 t/yr of micrometeorites at the ground, a few tonnes of meteorites.](fig/solar-falling-stars-p03-1.svg)
+
+*Figure 3. Estimates of the extraterrestrial mass reaching the Earth each year (bars show the quoted ranges, roughly for the meteorite figure). The total is dominated by 0.1–0.3 mm dust; recoverable meteorites are a tiny fraction.*
 
 
 ## Prompt 4
@@ -138,6 +150,10 @@ The Schulte et al. (2010) review, signed by 41 authors, concluded that the impac
 **Smaller events.** The late Eocene impacts (Popigai, 100 km, and Chesapeake Bay, 40 km, about 35.7 Ma) did *not* cause a mass extinction. The Eocene–Oligocene extinction came about 2 million years later and is attributed to cooling. This is a useful counterexample: large impacts do not automatically produce extinctions. The **Younger Dryas impact hypothesis** (12,900 years ago) is controversial, and most specialists reject it.
 
 So the honest summary is: **one proven case, several suggested ones, and evidence against most of the others.**
+
+![Timeline of five extinctions with dots at heights showing impact evidence: strong only at 66 Ma.](fig/solar-falling-stars-p06-1.svg)
+
+*Figure 4. The five great mass extinctions, placed by age and by the strength of the evidence for an impact cause, with the main suspected cause of each written underneath. Only the end-Cretaceous extinction has strong impact evidence (iridium, shocked quartz, the Chicxulub crater).*
 
 
 ## Prompt 7
@@ -218,6 +234,10 @@ Recent work even suggests that remnants of Theia's mantle survive as the two "la
 
 So the giant-impact hypothesis is the consensus, but its details remain an active research area.
 
+![Bar chart: Earth core 32 percent of mass, Moon about 2 percent.](fig/solar-falling-stars-p09-1.svg)
+
+*Figure 5. The Earth's iron core is about 32% of its mass; the Moon's only 1–3%. A giant impact explains this: the cores merged and the Moon formed mostly from mantle rock thrown into orbit.*
+
 
 ## Prompt 10
 
@@ -269,6 +289,10 @@ Poisson     mean   63.9  variance    71.0  dispersion index  1.11
 Cox/shower  mean   63.1  variance  4133.3  dispersion index 65.47
 ```
 The **index of dispersion** (variance/mean) is the simplest test. It is about 1 for a Poisson process and much larger for showers. Applied to dated craters, studies find mild clustering, though record biases make firm conclusions hard.
+
+![Left: rising curves of probability versus time window on a log axis. Right: two histograms, narrow Poisson and wide shower model.](fig/solar-falling-stars-p10-1.svg)
+
+*Figure 6. Left: probability of at least one crater of 1 km or more within a time window, for the plausible range of rates. Right: crater counts in 100,000-year windows for a plain Poisson process and for one with occasional "showers" at the same long-run rate; showers create the overdispersion seen in real records.*
 
 
 ## Prompt 11

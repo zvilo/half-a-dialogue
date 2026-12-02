@@ -33,6 +33,10 @@ A **$d$-dimensional hypercube** is the $d$-dimensional analogue of a square ($d=
 
 These facts are why hypercubes are the natural home for binary codes, hashing (SimHash, locality-sensitive hashing), Boolean functions and parallel-computer networks.
 
+![Projections of the square, the cube and the four-dimensional tesseract as graphs.](fig/geometry-high-dimensional-hypercubes-p01-1.svg)
+
+*Figure 1. Hypercube graphs Qd: vertices are 0/1 strings of length d, joined when they differ in one coordinate. Qd has 2ᵈ vertices and d·2ᵈ⁻¹ edges, diameter d, and is bipartite (even versus odd numbers of ones).*
+
 
 ## Prompt 2
 

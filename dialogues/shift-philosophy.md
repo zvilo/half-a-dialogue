@@ -45,3 +45,7 @@ Yes. The LLM is a language machine, and mathematics and science are, among other
 This is the most practical branch for your book, because science and mathematics have centuries of methods for this: proof, refutation, replication, measurement. A student who internalizes these methods has a defense against fake realities, whatever produced them. On your prediction of laws regulating fake content: some jurisdictions have already started, for example with disclosure requirements for AI-generated media, so this is under way. The student's question: *How would I find out if this is false?*
 
 One addition I'd consider is **aesthetics**: mathematicians and physicists often use beauty and simplicity as guides to truth, and an LLM's output can be correct but ugly, or elegant but wrong. Judging elegance is part of learning to judge.
+
+![A central box surrounded by four boxes: epistemology, ontology, ethics and philosophy of mind, each with a short question.](fig/shift-philosophy-p01-1.svg)
+
+*Figure 1. The four branches of philosophy that the prompt connects with learning through an LLM, with the concern it names for each: knowledge and truth, what exists, what we should do, and whether the machine thinks.*

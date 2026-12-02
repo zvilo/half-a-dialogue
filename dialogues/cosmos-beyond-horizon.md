@@ -28,6 +28,10 @@ The factor $\frac{1}{a(t)}$ is large at early times, when $a$ was small, so earl
 
 **This doesn't violate relativity.** Nothing moves *through* space faster than light. Distant regions recede faster than $c$ because space itself expands, and special relativity's speed limit applies to local relative motion.
 
+![Two rising curves versus redshift on a log axis: comoving distance levelling at about 46 Gly and light-travel distance at about 13.7 Gly, with the Hubble radius as a dotted line.](fig/cosmos-beyond-horizon-p01-1.svg)
+
+*Figure 1. Distance to a source as a function of its redshift in the standard ΛCDM model. The light-travel distance (orange) can never exceed 13.8 billion light-years, but the source has receded while the light travelled: its distance today (blue) approaches about 46 billion light-years. Most of the growth happens at redshifts below the CMB.*
+
 
 ## Prompt 2
 
@@ -67,6 +71,10 @@ The CMB photons we detect last scattered at that moment, on the **surface of las
 
 The surface of last scattering is at a comoving distance of about 45.5 Gly, just inside the 46.5-Gly particle horizon. Almost all of the observable universe's radius was already "covered" by light in the first 380,000 years.
 
+![A single smooth black-body hump peaking near 160 GHz.](fig/cosmos-beyond-horizon-p03-1.svg)
+
+*Figure 2. Planck spectrum of the cosmic microwave background at 2.7255 K. It is light released about 380,000 years after the Big Bang, when the universe became transparent, stretched by a factor of about 1,100 into microwaves.*
+
 
 ## Prompt 4
 
@@ -88,6 +96,10 @@ The surface of last scattering is at a comoving distance of about 45.5 Gly, just
 - A stochastic background from phase transitions or cosmic strings could be detected by pulsar timing arrays (which in 2023 reported evidence for a nanohertz background, most likely from supermassive black-hole binaries) or by future detectors (LISA, Einstein Telescope).
 
 **A subtle point: "further back in time" is not the same as "further in space".** Even if we could see back to $t\approx0$ with gravitational waves, the visible region would grow only from about 45.5 to about 46.5 Gly in comoving radius, a few percent. The new information is about **earlier epochs** (inflation, phase transitions), not about vastly more distant regions. Light, neutrinos and gravitational waves all travel at (or near) $c$ and share the same causal horizon.
+
+![Three horizontal bars on a log time axis starting at about 1e-32 s, 1 s and 1e13 s and ending today.](fig/cosmos-beyond-horizon-p04-1.svg)
+
+*Figure 3. Each messenger is released when the universe becomes transparent to it: light at about 380,000 years, neutrinos at about one second, and gravitational waves, in principle, from the earliest moments. Bars run from that epoch to today on a logarithmic time axis (schematic).*
 
 
 ## Prompt 5

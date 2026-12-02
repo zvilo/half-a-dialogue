@@ -36,6 +36,10 @@ where $\mathcal{L}^*$ contains $\gamma$ verbatim.
 
 **Its value.** It provides material for later interpretation: a memorized poem can be understood years later, and memorized definitions are available for reasoning. Contrast it with reconstruction, where $F_i$ changes the learner's model of the universe and varies from step to step as the learner tests and revises.
 
+![A grey triangle with coloured circles L, U and D at its corners, their components written beside them, and the transformation rule in the middle.](fig/simplex-learning-process-p01-1.svg)
+
+*Figure 1. The learning simplex of the book: a learner L = (Sen$_L$, Nar$_L$, Π$_L$), a universe U = (X, Σ, 𝒦) and a discourse D = (Π$_L$, γ$_C$, I). A learning process is a sequence of non-trivial transformations Δᵢ₊₁ = Fᵢ(Δᵢ), each changing at least one of the three components.*
+
 
 ## Prompt 2
 
@@ -60,6 +64,10 @@ $$
 \Delta_{i+1}=G_i\circ F_i(\Delta_i).
 $$
 The art of learning is arranging them so that what's forgotten is noise and detail, and what remains is structure.
+
+![Grid of steps (columns) by components L, U, D (rows), with filled circles where the component changes.](fig/simplex-learning-process-p02-2.svg)
+
+*Figure 2. An illustrative learning process as a sequence of transformations Fᵢ. Learning by heart and forgetting change only the learner; an experiment also changes the universe; during an exam the learner's knowledge stays the same, but the universe and the discourse change, as the chapter notes.*
 
 
 ## Prompt 3

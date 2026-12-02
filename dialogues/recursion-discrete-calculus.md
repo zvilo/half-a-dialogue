@@ -208,6 +208,10 @@ This method is attractive because it needs no Bernoulli numbers and no theory of
 
 Two practical warnings: in floating point, Vandermonde systems are badly conditioned, so for $n$ beyond 10 or so use exact rational arithmetic; and the computed values $a_0,\dots,a_{n+1}$ must include the constant term $\alpha_0$ correctly.
 
+![Four curves on a log axis decreasing towards dotted levels 1/2, 1/3, 1/4 and 1/5.](fig/recursion-discrete-calculus-p07-1.svg)
+
+*Figure 1. The observation of prompt 7: Σ$_{i≤m}$ iᵏ is a polynomial in m of degree k + 1, so it can be found by solving a linear system for its k + 2 coefficients (interpolation). Its leading coefficient 1/(k + 1) shows up as the limit of the ratios plotted here.*
+
 
 ## Prompt 8
 

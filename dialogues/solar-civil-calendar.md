@@ -24,6 +24,10 @@ Two smaller points are worth knowing:
 - **"The" tropical year is an average.** The interval from one March equinox to the next (about 365.24237 d today) differs by a minute or so from the interval between June solstices or September equinoxes. The reason is that the Earth's elliptical orbit and the precession of the perihelion make the Sun move at different speeds in different seasons. The number 365.24219 d is the mean over all points of the cycle.
 - **It changes slowly.** The mean tropical year shortens by roughly half a second per century, and the day itself lengthens by tidal friction. Any calendar rule is therefore an approximation to a moving target over tens of thousands of years.
 
+![Orbit diagram with the Sun, the Earth at the March equinox, and the equinox point shifted backwards along the orbit.](fig/solar-civil-calendar-p01-1.svg)
+
+*Figure 1. Why the tropical and sidereal years differ. Precession of the Earth's axis moves the equinox point slowly westward along the orbit, so the Earth returns to the equinox about 20 minutes before completing a full circuit relative to the stars. The drift is greatly exaggerated in the drawing.*
+
 
 ## Prompt 2
 
@@ -47,6 +51,10 @@ $$
 (1582-325)\times0.00781\approx9.8\ \text{days}.
 $$
 By the 16th century the equinox was falling around March 11. This mattered to the Church because the date of Easter is tied to the spring equinox.
+
+![Line falling from about 23 March in 45 BCE to 11 March in 1582.](fig/solar-civil-calendar-p02-1.svg)
+
+*Figure 2. The date of the March equinox in the Julian calendar (mean drift, ignoring the four-year wobble). From about 21 March at the Council of Nicaea it slid to about 11 March by 1582, which is why ten days were removed.*
 
 
 ## Prompt 3
@@ -101,6 +109,10 @@ The two agree to about 2 hours. And $19\times12+7=235$, so 7 leap months in 19 y
 
 The fixed arithmetic calendar used today is traditionally attributed to Hillel II (about 359 CE). It also contains postponement rules (*dehiyyot*), for example that Rosh Hashanah never falls on a Sunday, Wednesday or Friday. These shift individual years by a day or two but do not change the long-run mean.
 
+![Bar chart over 38 years: bars drift negative by about 11 days per year and jump up by about 19 days in each leap year.](fig/solar-civil-calendar-p04-1.svg)
+
+*Figure 3. How the Hebrew calendar stays with the seasons. Twelve lunar months fall 10.9 days short of the solar year, so the calendar drifts behind; each of the seven leap years (orange: years 3, 6, 8, 11, 14, 17 and 19 of the cycle) adds a 13th month and jumps it forward. After 19 years the offset returns almost exactly to its start.*
+
 
 ## Prompt 5
 
@@ -131,6 +143,10 @@ Relative to the March-equinox year (365.24237 d) the figure is about one day per
 |---|---|---|
 | Gregorian | 1 day / ~3,200 yr | not tracked |
 | Hebrew | 1 day / ~216 yr | 1 day / ~16,000 yr |
+
+![Three straight lines rising from zero; Julian steepest, Hebrew middle, Gregorian almost flat.](fig/solar-civil-calendar-p05-1.svg)
+
+*Figure 4. Accumulated drift against the mean tropical year for the Julian, Hebrew and Gregorian rules. After 2,000 years the Julian calendar is off by 15.6 days, the Hebrew by 9.3 and the Gregorian by 0.6.*
 
 
 ## Prompt 6
@@ -196,6 +212,10 @@ for q in a:
     err = h1/k1 - 0.242189            # days per year
     print(f"{h1}/{k1}: error {err*86400:+.1f} s/yr, one day per {abs(1/err):,.0f} yr")
 ```
+
+![Log-log scatter of rule error versus cycle length, error falling from 675 to 0.1 seconds per year.](fig/solar-civil-calendar-p07-1.svg)
+
+*Figure 5. Error of leap-year rules against the length of their cycle. The blue points are convergents of the continued fraction of 0.242189 (the best approximations for their size); the Gregorian 97/400 (orange) is a convenient compromise between 8/33 and 31/128.*
 
 
 ## Prompt 8
@@ -269,6 +289,10 @@ earliest: 2096 Dec 20.86   latest: 2303 Dec 23.10
 
 The whole pattern spans about 2.2 days. That is the price of a rule-based calendar. For a few years in the early 2300s the solstice even falls on December 23 (Dec 23.10 in 2303). With the omitted periodic terms it could shift by up to half an hour, which may move the borderline cases across midnight.
 
+![Dot plot of solstice date between December 20.9 and 23.1, with a sawtooth pattern resetting at the century years.](fig/solar-civil-calendar-p08-1.svg)
+
+*Figure 6. Output of the solstice program. Four-year teeth from the leap-year rule sit on a century-scale sawtooth: the date creeps earlier during each century and jumps later in 2100, 2200 and 2300, which are not leap years.*
+
 
 ## Prompt 9
 
@@ -299,6 +323,10 @@ Given the uncertainty of the fourth decimal of the year length, anything finer t
 **Epoch.** Mars scientists already count Mars Years from MY 1, which began at $L_s=0$ on 11 April 1955. That convention is worth adopting.
 
 My choice would be: 24 months of 28 sols, with the last month of each quarter shortened to 27 or 28 sols to fit the year, the Darian leap rule, MY numbering, and $L_s$ printed on every calendar page.
+
+![Left: grouped bars of season lengths for Mars and Earth. Right: log-log points of leap rules and their accuracy.](fig/solar-civil-calendar-p09-1.svg)
+
+*Figure 7. Designing a Mars calendar. Left: Mars' eccentric orbit makes its seasons far more unequal than the Earth's (numbers on the bars are lengths in sols or days). Right: leap-sol rules for the fractional year 0.592; the Darian rule (odd years and multiples of 10, except multiples of 100 unless divisible by 500) drifts one sol in about 10,000 Mars years.*
 
 
 ## Prompt 10
