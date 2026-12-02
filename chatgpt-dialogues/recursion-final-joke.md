@@ -1,13 +1,23 @@
 # A Final Joke
 
-*Recursion and Induction · Dialogue 42 of 113*
+*Recursion and Induction — A Final Joke*
 
-**Learner:** What is two plus two?
+Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. Questions from the manuscript, with replies by ChatGPT.
 
-**ChatGPT:** Four.
+## Prompt 1
 
-**Learner:** What if I add two goats to two hungry lions?
+**Zvi:** What is 2 plus 2?
 
-**ChatGPT:** You start with four animals. If the lions eat the goats, the final count is two. Arithmetic counted the initial group, and your story supplied a transition that changed it.
+**ChatGPT:**
 
-[All ChatGPT dialogues](README.md)
+Two plus two is four.
+
+## Prompt 2
+
+**Zvi:** If you add two goats to two hungry lions, you will get two lions.
+
+**ChatGPT:**
+
+There are four animals when you put them together, and two living animals after the lions eat the goats. The punchline hides a change of state inside the word “add.”
+
+[Dialogue index](README.md)
