@@ -1,13 +1,31 @@
 # Apply
 
-*Bloom's Taxonomy · Dialogue 22 of 113*
+*Bloom's Taxonomy — Apply*
 
-**Learner:** How do applying and understanding differ in Bloom's taxonomy?
+Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. Questions from the manuscript, with replies by ChatGPT.
 
-**ChatGPT:** Applying uses a procedure on a case. Understanding is shown by explaining when the procedure applies and what its output means.
+## Prompt 1
 
-**Learner:** How can analogy test both?
+**Zvi:** What is the difference between applying and understanding in Bloom's taxonomy?
 
-**ChatGPT:** Transfer the procedure to a new case, identify the correspondence, and give one condition under which it fails. That third step shows the structural limits of the analogy.
+**ChatGPT:**
 
-[All ChatGPT dialogues](README.md)
+Applying means carrying a procedure through on an instance. Understanding includes explaining what the procedure preserves and when it applies. A student can run binary search correctly on sorted input yet fail to explain why unsorted input breaks it.
+
+## Prompt 2
+
+**Zvi:** Are induction and deduction the methods to demonstrate applying?
+
+**ChatGPT:**
+
+Both can be applied. A student might use induction to prove a new recurrence identity or use deduction to derive a consequence from a specification. Application describes what the learner does with the method; induction and deduction describe forms of reasoning.
+
+## Prompt 3
+
+**Zvi:** In general, the highest level of application is analogy. Analogies capture deduction, induction, and the transfer of knowledge from one area to another.
+
+**ChatGPT:**
+
+Analogy is a demanding transfer task when the learner must identify the relevant structure. Test it by asking which relation is preserved, applying the correspondence to a new case, and finding an example where the correspondence fails. An analogy can suggest an inductive or deductive argument without itself proving the conclusion.
+
+[Dialogue index](README.md)

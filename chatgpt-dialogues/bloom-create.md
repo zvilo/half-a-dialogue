@@ -1,13 +1,43 @@
 # Create
 
-*Bloom's Taxonomy · Dialogue 25 of 113*
+*Bloom's Taxonomy — Create*
 
-**Learner:** Must creation change all three simplex components?
+Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. Questions from the manuscript, with replies by ChatGPT.
 
-**ChatGPT:** Treat the changed components as a description of the creative act. A new construction can change discourse and the learner's repertoire while the domain stays fixed.
+## Prompt 1
 
-**Learner:** How can I assess whether the result is creative?
+**Zvi:** In the simplex model of learning, is it possible for the learner to create without changing all three vertices $\mathcal{L}$, $\mathcal{U}$, and $\mathcal{D}$?
 
-**ChatGPT:** Ask what is new relative to prior work, what makes it surprising, and what problem it solves. Apply these tests separately from counting the components that changed.
+**ChatGPT:**
 
-[All ChatGPT dialogues](README.md)
+Yes. A learner can invent a new proof of a fixed theorem and express it in discourse while the modeled mathematical domain stays fixed. Whether an artifact changes the universe depends on whether physical or informational artifacts are included in that vertex.
+
+## Prompt 2
+
+**Zvi:** According to your suggestion, creativity needs to change only two out of three components in the simplex model of learning.
+
+**ChatGPT:**
+
+Two components often change when an idea is formed and publicly expressed. That is an example, rather than a necessary count. A private discovery can first change only the learner state, with publication changing the discourse at a later step.
+
+## Prompt 3
+
+**Zvi:** What about Marcus du Sautoy's claim that creativity has to have all the following elements: 
+ 
+ 
+ novelty; 
+ 
+ 
+ value; 
+ 
+ 
+ surprise? 
+ 
+ 
+ I think that whether something is creative depends on perspective. A person who claims that something is creative feels that all three elements of the simplex model of learning have changed for them.
+
+**ChatGPT:**
+
+Make the perspective explicit by indexing novelty, value and surprise to a person, community and prior knowledge. A student's independent rediscovery can be novel for that student and valuable pedagogically, even if an expert predicts every step. State whose creativity the evaluation concerns.
+
+[Dialogue index](README.md)
