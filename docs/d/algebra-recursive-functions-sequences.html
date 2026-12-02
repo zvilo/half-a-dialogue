@@ -1,0 +1,170 @@
+<header class="dh"><p class="crumb">Algebra</p><h2>Recursive Functions and Their Sequences</h2><p class="meta">10 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="algebra-recursive-functions-sequences-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>We start with an example.
+I am given two recursive formulas
+\begin{equation}
+    a_n=2a_{n-1}-a_{n-3}
+\end{equation}
+and
+\begin{equation}
+    b_n=2b_{n-2}+b_{n-3}
+\end{equation}
+I'd like to know whether there is a recursive formula satisfied by both sequences.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. The key is to look at the characteristic polynomials.</p>
+<p><strong>Characteristic polynomials.</strong>
+- $a_n=2a_{n-1}-a_{n-3}$ gives $x^3-2x^2+1=(x-1)(x^2-x-1)$.
+- $b_n=2b_{n-2}+b_{n-3}$ gives $x^3-2x-1=(x+1)(x^2-x-1)$.</p>
+<p>They share the factor $x^2-x-1$, the Fibonacci polynomial.</p>
+<p><strong>A recursion satisfied by both.</strong> Any polynomial divisible by both characteristic polynomials gives a recursion satisfied by every solution of either recursion. The smallest is the least common multiple:
+$$
+\operatorname{lcm}=(x-1)(x+1)(x^2-x-1)=(x^2-1)(x^2-x-1)=x^4-x^3-2x^2+x+1,
+$$
+so both sequences satisfy
+$$
+c_n=c_{n-1}+2c_{n-2}-c_{n-3}-c_{n-4}.
+$$</p>
+<p><strong>Why it works.</strong> Let $E$ be the shift operator, $(Ec)_n=c_{n+1}$. A sequence satisfies the recursion with polynomial $p$ iff $p(E)c=0$. If $p(E)a=0$ and $q\,|\,r$... more precisely, if $p$ divides $r$, then $r(E)a=s(E)p(E)a=0$. So any common multiple of the two characteristic polynomials annihilates both sequences.</p>
+<p><strong>Check with the general solution.</strong> Every solution of the first recursion is $\alpha\cdot1^n+\beta\varphi^n+\gamma\psi^n$; every solution of the second is $\alpha'(-1)^n+\beta'\varphi^n+\gamma'\psi^n$. Both are combinations of $1^n$, $(-1)^n$, $\varphi^n$, $\psi^n$, which are exactly the solutions of the order-4 recursion.</p>
+<p><strong>Can it be shorter?</strong> For <em>all</em> solutions of both recursions, no: order 4 is minimal. For two <em>specific</em> sequences, the answer can be shorter, if their initial conditions make some components vanish. For example, if the initial values of $a_n$ are chosen so that $\alpha=0$, then $a_n$ satisfies the Fibonacci recursion alone.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Ronald L. Graham, Donald E. Knuth, Oren Patashnik. “Concrete Mathematics: A Foundation for Computer Science”. Addison-Wesley. 1994.</li><li>Graham Everest, Alf van der Poorten, Igor Shparlinski, Thomas Ward. “Recurrence Sequences”. American Mathematical Society. 2003.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Can you generalize this example to the general case?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. Here's the general statement.</p>
+<p><strong>Setting.</strong> Let $p(x)$ and $q(x)$ be the characteristic polynomials of two linear recursions with constant coefficients. Let $V_p$ be the space of sequences satisfying the first ($p(E)a=0$), and $V_q$ for the second.</p>
+<p><strong>Theorem.</strong>
+1. The sequences satisfying both recursions are $V_p\cap V_q=V_{\gcd(p,q)}$.
+2. The smallest recursion satisfied by every sequence in $V_p$ and every sequence in $V_q$ (and so by all their sums) has characteristic polynomial $\operatorname{lcm}(p,q)$: $V_p+V_q=V_{\operatorname{lcm}(p,q)}$.</p>
+<p><strong>For specific sequences.</strong> Each sequence $a$ has a <strong>minimal polynomial</strong> $m_a$, the monic polynomial of smallest degree with $m_a(E)a=0$. Every recursion satisfied by $a$ has a characteristic polynomial divisible by $m_a$. For two sequences $a$ and $b$, the recursions satisfied by both are exactly those whose polynomials are divisible by $\operatorname{lcm}(m_a,m_b)$, and the shortest common recursion has polynomial $\operatorname{lcm}(m_a,m_b)$.</p>
+<p><strong>For more than two,</strong> take the lcm of all the minimal polynomials. And the sum $a+b$ satisfies the recursion with polynomial $\operatorname{lcm}(m_a,m_b)$ as well, which is why sums of linearly recurrent sequences are linearly recurrent.</p>
+<p><strong>Products</strong> are also linearly recurrent: if $a$ has roots $\lambda_i$ and $b$ has roots $\mu_j$, then $a_nb_n$ satisfies a recursion whose roots are the products $\lambda_i\mu_j$. Its characteristic polynomial is computed with a resultant.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Graham Everest, Alf van der Poorten, Igor Shparlinski, Thomas Ward. “Recurrence Sequences”. American Mathematical Society. 2003.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Assume that I have an infinite sequence $a_1,a_2,...,a_n,...$ which satisfies the homogeneous recursive formula
+\begin{equation}
+        a_n=\sum_{i=1}^{k} \alpha_{i} a_{n-i}.
+    \end{equation}
+What is the mathematical structure of all the homogeneous recursive identities of the sequence $a_n$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The set of all homogeneous recursive identities of a fixed sequence is an <strong>ideal</strong> in the polynomial ring $\mathbb{F}[x]$, and since $\mathbb{F}[x]$ is a principal ideal domain, it's generated by a single polynomial, the minimal polynomial of the sequence.</p>
+<p><strong>Formally.</strong> Identify the recursion $a_n=\sum_{i=1}^k\alpha_ia_{n-i}$ with the polynomial $p(x)=x^k-\sum_i\alpha_ix^{k-i}$, and let $E$ be the shift. Define
+$$
+\operatorname{Ann}(a)=\{p\in\mathbb{F}[x]:\ p(E)a=0\}.
+$$
+<strong>It's an ideal:</strong>
+- if $p,q\in\operatorname{Ann}(a)$, then $(p+q)(E)a=p(E)a+q(E)a=0$;
+- if $p\in\operatorname{Ann}(a)$ and $r$ is any polynomial, then $(rp)(E)a=r(E)\big(p(E)a\big)=0$.</p>
+<p>So $\operatorname{Ann}(a)=(m_a)$, where $m_a$ is the minimal polynomial. Every recursion the sequence satisfies is a multiple of the minimal one.</p>
+<p><strong>Module viewpoint.</strong> The space of all sequences is a module over $\mathbb{F}[x]$, with $x$ acting as the shift. $\operatorname{Ann}(a)$ is the annihilator of the element $a$, and the submodule generated by $a$ (all shifts and their combinations) is isomorphic to $\mathbb{F}[x]/(m_a)$, a vector space of dimension $\deg m_a$.</p>
+<p><strong>Computing it.</strong> Given enough terms of the sequence (at least $2\deg m_a$), the Berlekamp–Massey algorithm finds $m_a$ efficiently, in $O(N^2)$ operations for $N$ terms.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Elwyn R. Berlekamp. “Algebraic Coding Theory”. McGraw-Hill. 1968.</li><li>James L. Massey. “Shift-Register Synthesis and BCH Decoding”. IEEE Transactions on Information Theory. 1969.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Can you define what an ideal is in algebra?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>An <strong>ideal</strong> of a ring $R$ is a subset $I\subseteq R$ that is:
+1. an additive subgroup: closed under addition and negation, and containing 0;
+2. closed under multiplication by arbitrary ring elements: if $a\in I$ and $r\in R$, then $ra\in I$ (and $ar\in I$, for a two-sided ideal in a non-commutative ring).</p>
+<p><strong>Examples</strong>
+- In $\mathbb{Z}$: the multiples of $n$, $n\mathbb{Z}$. Every ideal of $\mathbb{Z}$ has this form.
+- In $\mathbb{F}[x]$: the multiples of a fixed polynomial $p$, written $(p)$. Every ideal has this form, since $\mathbb{F}[x]$ is a principal ideal domain.
+- In $\mathbb{C}[x,y]$: the polynomials vanishing at a point, $(x-a,\,y-b)$. Ideals here can need several generators.
+- The kernel of any ring homomorphism is an ideal.</p>
+<p><strong>Why ideals matter.</strong>
+- They're exactly the kernels of homomorphisms, so they're what you can "quotient by": $R/I$ is a ring.
+- They generalize divisibility: in $\mathbb{Z}$, $a\,|\,b$ iff $(b)\subseteq(a)$.
+- In algebraic geometry, ideals of polynomials correspond to geometric objects: the set of polynomials vanishing on a variety is an ideal, and Hilbert's Nullstellensatz makes the correspondence precise.</p>
+<p>Kummer and Dedekind introduced ideals ("ideal numbers") in the nineteenth century to restore unique factorization in rings of algebraic integers, where it fails for numbers but holds for ideals.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>David S. Dummit, Richard M. Foote. “Abstract Algebra”. Wiley. 2004.</li><li>Michael Artin. “Algebra”. Prentice Hall. 1991.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Is there a dual concept in algebra? If so, can you define it and explain the connection to recursive sequences?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. There are two kinds of duality relevant here.</p>
+<p><strong>1. Order duality: ideals and filters.</strong> In a lattice (or a partially ordered set), an <em>ideal</em> is a downward-closed set closed under joins, and a <em>filter</em> is its order dual: an upward-closed set closed under meets. Your next question is about this one.</p>
+<p><strong>2. Linear duality: polynomials and sequences.</strong> This is the duality that explains linear recurrences. A sequence $a=(a_0,a_1,\dots)$ defines a linear functional on polynomials:
+$$
+\langle a,\ p\rangle=\sum_kp_ka_k\qquad\text{for } p=\sum_kp_kx^k .
+$$
+So the space of sequences is the <strong>dual space</strong> $\mathbb{F}[x]^*$ of the polynomial ring. The shift operator on sequences is the transpose of multiplication by $x$ on polynomials: $\langle Ea,p\rangle=\langle a,xp\rangle$.</p>
+<p>Under this duality:
+- An ideal $I\subseteq\mathbb{F}[x]$ corresponds to its <strong>annihilator</strong> $I^\perp=\{a:\ \langle a,p\rangle=0\text{ for all }p\in I\}$, which is a shift-invariant subspace of sequences.
+- For $I=(m)$, $I^\perp$ is exactly the space of sequences satisfying the recursion with characteristic polynomial $m$ (with the appropriate convention for reversing coefficients), of dimension $\deg m$.
+- Conversely, a shift-invariant finite-dimensional space of sequences corresponds to an ideal: the polynomials annihilating all of it.</p>
+<p>This is a Galois connection between ideals of $\mathbb{F}[x]$ and shift-invariant subspaces of sequences, and it reverses inclusions: bigger ideals give smaller spaces of solutions. In several variables, the same duality is Macaulay's theory of <strong>inverse systems</strong>, used to study ideals through the sequences (or polynomials) they annihilate.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>F. S. Macaulay. “The Algebraic Theory of Modular Systems”. Cambridge University Press. 1916.</li><li>David A. Cox, John Little, Donal O&#x27;Shea. “Ideals, Varieties, and Algorithms”. Springer. 2015.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>What about filters?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>A <strong>filter</strong> is the order-theoretic dual of an ideal.</p>
+<p><strong>Definition.</strong> In a lattice $(L,\le)$ with meet $\wedge$ and join $\vee$, a non-empty subset $F\subseteq L$ is a filter if:
+1. it's <strong>upward closed</strong>: if $a\in F$ and $a\le b$, then $b\in F$;
+2. it's <strong>closed under meets</strong>: if $a,b\in F$, then $a\wedge b\in F$.</p>
+<p>(An order ideal is the dual: downward closed and closed under joins.)</p>
+<p><strong>Examples</strong>
+- In the lattice of subsets of a set $X$: all subsets containing a fixed point $x_0$ (a principal filter); or all subsets whose complement is finite (the Fréchet filter), which is not principal.
+- In topology: the neighborhoods of a point form a filter, the basis of the theory of convergence (Cartan's filters).
+- In logic: the set of statements provable from a theory forms a filter in the Lindenbaum algebra.</p>
+<p><strong>Connection with divisibility and recursions.</strong> Order the monic polynomials by divisibility, $p\preceq q$ iff $p\,|\,q$. This is a lattice with meet $\gcd$ and join $\operatorname{lcm}$. In this lattice:
+- The set of recursions satisfied by a sequence $a$, $\operatorname{Ann}(a)$, is <strong>upward closed</strong> (every multiple of an annihilating polynomial annihilates) and <strong>closed under gcd</strong> (if $p$ and $q$ annihilate $a$, so does $\gcd(p,q)=up+vq$).
+- So $\operatorname{Ann}(a)$ is a <strong>filter</strong> in the divisibility lattice, the principal filter generated by $m_a$: $\operatorname{Ann}(a)=\uparrow m_a=\{\text{multiples of }m_a\}$.</p>
+<p>So the same set is a ring ideal in $\mathbb{F}[x]$ and a lattice filter in the divisibility order. That's not a coincidence: in a principal ideal domain, ring ideals are exactly the principal filters of the divisibility lattice, with the order reversed relative to inclusion of ideals (a bigger generator in the divisibility order gives a smaller ideal).</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>B. A. Davey, H. A. Priestley. “Introduction to Lattices and Order”. Cambridge University Press. 2002.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>The homogeneous recursive formula
+\begin{equation}
+
+    f_{n+3}=2f_{n+1}+f_n
+\end{equation}
+together with the starting condition
+\begin{equation}
+       f_{0}=1,f_{1}=1,f_{2}=2
+\end{equation}
+gives us the Fibonacci numbers, while the same recursive formula eqrefeq:recursive-2 together with the starting condition
+\begin{equation}
+    f_{0}=1,f_{1}=-1,f_{2}=1
+\end{equation}
+gives us the sequence
+\begin{equation}
+    f_{n}=(-1)^{n}
+\end{equation}
+Can you find an algorithm that takes two homogeneous recursive formulas together with their starting conditions, i.e., two sequences, as input and finds a single recursive formula that is satisfied by both sequences?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. The algorithm has two steps: find the minimal recursion of each sequence, and take the least common multiple.</p>
+<p><strong>First, a correction to the example.</strong> The recursion $f_{n+3}=2f_{n+1}+f_n$ has characteristic polynomial $x^3-2x-1=(x+1)(x^2-x-1)$.
+- With $f_0=1,f_1=1,f_2=2$: $f_3=2\cdot1+1=3$, $f_4=2\cdot2+1=5$, $f_5=2\cdot3+2=8$, …, the Fibonacci numbers. Their minimal polynomial is $x^2-x-1$.
+- With $f_0=1,f_1=-1,f_2=1$: $f_3=2(-1)+1=-1$, $f_4=2(1)+(-1)=1$, …, the sequence $(-1)^n$. Its minimal polynomial is $x+1$.</p>
+<p>So both are solutions of the same order-3 recursion, but each satisfies a shorter one.</p>
+<p><strong>Algorithm</strong>
+<em>Input:</em> two sequences $a$ and $b$, each given by a recursion and initial conditions.
+1. <strong>Minimal polynomial of each sequence.</strong> Either
+   - compute enough terms (at least twice the order) and apply the <strong>Berlekamp–Massey algorithm</strong>, which returns the minimal polynomial $m_a$; or
+   - factor the given characteristic polynomial $p_a$, and for each factor $g$ test whether $(p_a/g)(E)a=0$ on enough initial terms; remove factors that aren't needed.
+2. <strong>Least common multiple.</strong> $m=\operatorname{lcm}(m_a,m_b)=\dfrac{m_a\,m_b}{\gcd(m_a,m_b)}$, with the gcd computed by the Euclidean algorithm.
+3. <strong>Output</strong> the recursion with characteristic polynomial $m$.</p>
+<p><em>In the example:</em> $\operatorname{lcm}(x^2-x-1,\ x+1)=(x^2-x-1)(x+1)=x^3-2x-1$, which is the given recursion $f_{n+3}=2f_{n+1}+f_n$. Indeed, both sequences satisfy it, and no shorter recursion is satisfied by both, since $\gcd=1$.</p>
+<p><strong>Complexity.</strong> Berlekamp–Massey on $N$ terms takes $O(N^2)$ operations, and gcd and lcm of polynomials of degree $k$ take $O(k^2)$ with the classical Euclidean algorithm.</p>
+<pre><code class="language-python">from fractions import Fraction
+
+def berlekamp_massey(s):
+    &quot;&quot;&quot;Minimal connection polynomial C (list, C[0]=1) with sum_i C[i]*s[n-i] = 0.&quot;&quot;&quot;
+    s = [Fraction(x) for x in s]
+    C, B, L, m, b = [Fraction(1)], [Fraction(1)], 0, 1, Fraction(1)
+    for n in range(len(s)):
+        d = s[n] + sum(C[i] * s[n - i] for i in range(1, L + 1))
+        if d == 0:
+            m += 1
+            continue
+        T = C[:]
+        coef = d / b
+        C = C + [Fraction(0)] * (len(B) + m - len(C))
+        for i, Bi in enumerate(B):
+            C[i + m] -= coef * Bi
+        if 2 * L &lt;= n:
+            L, B, b, m = n + 1 - L, T, d, 1
+        else:
+            m += 1
+    return C[:L + 1]          # recursion: s[n] = -sum_{i&gt;=1} C[i] s[n-i]
+
+fib = [1, 1, 2, 3, 5, 8, 13, 21]
+alt = [1, -1, 1, -1, 1, -1, 1, -1]
+print(berlekamp_massey(fib))   # expected [1, -1, -1]  (s_n = s_{n-1} + s_{n-2})
+print(berlekamp_massey(alt))   # expected [1, 1]       (s_n = -s_{n-1})
+</code></pre>
+<p>The lcm of the corresponding polynomials $x^2-x-1$ and $x+1$ then gives the common recursion. Please run the code; I haven't executed it here.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>James L. Massey. “Shift-Register Synthesis and BCH Decoding”. IEEE Transactions on Information Theory. 1969.</li><li>Elwyn R. Berlekamp. “Algebraic Coding Theory”. McGraw-Hill. 1968.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>What is the mathematical structure behind your algorithm?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The structure is the ideal–divisibility correspondence in the polynomial ring $\mathbb{F}[x]$, acting on sequences through the shift operator:</p>
+<ol>
+<li><strong>Sequences form an $\mathbb{F}[x]$-module</strong>, with $x$ acting as the shift $E$.</li>
+<li><strong>The recursions satisfied by a sequence form an ideal</strong>, $\operatorname{Ann}(a)=(m_a)$, generated by the minimal polynomial.</li>
+<li><strong>The recursions satisfied by two sequences</strong> form the intersection of their ideals:
+$$
+\operatorname{Ann}(a)\cap\operatorname{Ann}(b)=(m_a)\cap(m_b)=\big(\operatorname{lcm}(m_a,m_b)\big).
+$$
+In a principal ideal domain, intersecting principal ideals corresponds to taking the lcm of generators.</li>
+<li><strong>The sequences satisfying a recursion</strong> form a submodule $\ker m(E)$, and $\ker\operatorname{lcm}(p,q)(E)=\ker p(E)+\ker q(E)$, while $\ker\gcd(p,q)(E)=\ker p(E)\cap\ker q(E)$.</li>
+</ol>
+<p>So the algorithm computes an intersection of ideals, and the correspondence between ideals of $\mathbb{F}[x]$ and spaces of sequences (the annihilator duality) turns that intersection into a sum of solution spaces. Berlekamp–Massey is the algorithmic step that finds the generator of each annihilator ideal from data.</p>
+<p>The same structure, in the language of modules over a PID, is the structure theorem for finitely generated modules: the $\mathbb{F}[x]$-module generated by a sequence is cyclic, $\cong\mathbb{F}[x]/(m_a)$, and this is the same mathematics as the rational canonical form of a matrix.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>David S. Dummit, Richard M. Foote. “Abstract Algebra”. Wiley. 2004.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>I think the fact that you used LCM suggests that you also used filters.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, I think that's a good observation. The lcm is the <em>join</em> in the divisibility lattice, and the intersection of principal filters is generated by the join of their generators:
+$$
+\uparrow m_a\ \cap\ \uparrow m_b\ =\ \uparrow\operatorname{lcm}(m_a,m_b).
+$$
+So the set of common recursions is the intersection of two filters, and the lcm is the generator of that intersection. Using lcm <em>is</em> using filters in the divisibility lattice.</p>
+<p>The two descriptions are equivalent but point in opposite directions:
+- <strong>Ring ideals:</strong> $(m_a)\cap(m_b)=(\operatorname{lcm})$. Ideals are ordered by inclusion, and bigger generators in the divisibility order give smaller ideals.
+- <strong>Lattice filters:</strong> $\uparrow m_a\cap\uparrow m_b=\uparrow\operatorname{lcm}$. Filters are upward closed in the divisibility order.</p>
+<p>These are the same subsets, because in $\mathbb{F}[x]$ "the ideal generated by $m$" and "the set of multiples of $m$" coincide. The filter language is arguably more natural for your question, because it emphasizes that recursions are closed under taking gcds (meets) as well as multiples, which is the property that guarantees a unique minimal recursion. In rings that aren't principal ideal domains (such as $\mathbb{F}[x,y]$ for multidimensional recursions), ideals and divisibility filters separate, and the ring-ideal viewpoint is the one that generalizes.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>B. A. Davey, H. A. Priestley. “Introduction to Lattices and Order”. Cambridge University Press. 2002.</li><li>David A. Cox, John Little, Donal O&#x27;Shea. “Ideals, Varieties, and Algorithms”. Springer. 2015.</li></ol></details></div></section><section class="turn" id="algebra-recursive-functions-sequences-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>Does an ordinary homogeneous differential equation have the same structure?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, exactly the same structure, with differentiation in place of the shift.</p>
+<p><strong>The dictionary.</strong> Replace the shift $E$ by the derivative $D=\frac{d}{dt}$, and sequences by functions. A linear ODE with constant coefficients,
+$$
+f^{(k)}=\sum_{i=1}^{k}\alpha_if^{(k-i)},
+$$
+corresponds to the polynomial $p(x)=x^k-\sum\alpha_ix^{k-i}$, via $p(D)f=0$.</p>
+<p><strong>The same theorems.</strong>
+1. For a function $f$, the set $\operatorname{Ann}(f)=\{p:\ p(D)f=0\}$ is an ideal of $\mathbb{F}[x]$, generated by a minimal polynomial (if $f$ satisfies any such ODE at all).
+2. $\operatorname{Ann}(f)\cap\operatorname{Ann}(g)=(\operatorname{lcm}(m_f,m_g))$: the smallest ODE satisfied by both functions has the lcm as characteristic polynomial.
+3. Solution spaces: $\ker\operatorname{lcm}(p,q)(D)=\ker p(D)+\ker q(D)$.</p>
+<p><strong>Example.</strong> $f=e^t$ (minimal polynomial $x-1$) and $g=\cos t$ (minimal polynomial $x^2+1$) both satisfy the ODE with polynomial $(x-1)(x^2+1)=x^3-x^2+x-1$, that is, $y'''-y''+y'-y=0$, and no lower-order constant-coefficient ODE.</p>
+<p><strong>The functions involved</strong> are the exponential polynomials $\sum_iq_i(t)e^{\lambda_it}$, which are the continuous analogue of linearly recurrent sequences $\sum_iq_i(n)\lambda_i^n$. In both cases the algebraic engine is the same: the polynomial ring $\mathbb{F}[x]$ acting on a function space through a single operator (shift or derivative), and its ideal–filter structure.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>Earl A. Coddington, Norman Levinson. “Theory of Ordinary Differential Equations”. McGraw-Hill. 1955.</li></ol></details></div></section>

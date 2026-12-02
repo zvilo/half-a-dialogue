@@ -1,0 +1,367 @@
+<header class="dh"><p class="crumb">Approximation</p><h2>Roots of Quadratic Polynomials</h2><p class="meta">17 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="approx-roots-quadratic-polynomials-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to understand what $\sqrt{2}$ is.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$\sqrt2$ is the positive number whose square is 2. That sounds simple, but it hides three different questions: what it is geometrically, why it isn't a fraction, and how to compute it.</p>
+<p><strong>Geometrically,</strong> it's the length of the diagonal of a unit square (Pythagoras: $1^2+1^2=d^2$). Equivalently, it's the side of a square of area 2, which is twice the unit square.</p>
+<p><strong>It's irrational.</strong> Suppose $\sqrt2=p/q$ in lowest terms. Then $p^2=2q^2$, so $p$ is even, $p=2r$, so $4r^2=2q^2$, $q^2=2r^2$, and $q$ is even too, contradicting lowest terms. The Pythagoreans' discovery that the diagonal and side of a square have no common measure was a crisis for Greek mathematics, which had assumed that all magnitudes were ratios of whole numbers.</p>
+<p><strong>So what <em>is</em> it?</strong> Since it isn't a fraction, it has to be defined by a process or a cut:
+- <em>Dedekind:</em> $\sqrt2$ is the cut that splits the rationals into $\{q:q&lt;0\text{ or }q^2&lt;2\}$ and $\{q&gt;0: q^2&gt;2\}$.
+- <em>Cauchy:</em> $\sqrt2$ is the limit of a sequence of rationals whose squares approach 2.</p>
+<p><strong>Computing it: the Babylonian (Heron's) method.</strong> Start with any guess $x_0&gt;0$ and repeat
+$$
+x_{n+1}=\frac12\Big(x_n+\frac{2}{x_n}\Big).
+$$
+From $x_0=1$: $1.5,\ 1.41\overline{6},\ 1.414215686\ldots,\ 1.41421356237469\ldots$ The number of correct digits roughly doubles at each step. The idea: if $x$ is too big, $2/x$ is too small, and their average is closer. A Babylonian tablet (YBC 7289, about 1800 BCE) shows $\sqrt2\approx1.41421296$, correct to about six decimal places.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>David Fowler. “The Mathematics of Plato&#x27;s Academy: A New Reconstruction”. Oxford University Press. 1999.</li><li>G. H. Hardy, E. M. Wright. “An Introduction to the Theory of Numbers”. Oxford University Press. 2008.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>I am interested in the computational issue of $\sqrt{2}$. I'd like to interpret the formula that you presented as a two-step algorithm. The idea is to approximate the square whose area of the square is 2 and the perimeter is $4 \sqrt{2}$ by a sequence of rectangles which have the area of 2 and in each step the length of the rectangles becomes closer to $\sqrt{2}$. Can you develop this idea?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, this is a lovely way to see the Babylonian formula as a geometric algorithm.</p>
+<p><strong>The rectangles.</strong> Every rectangle of area 2 has sides $a$ and $2/a$. Its perimeter is $2(a+2/a)$, and by the AM–GM inequality,
+$$
+\frac{a+2/a}{2}\ge\sqrt{a\cdot\frac2a}=\sqrt2,
+$$
+with equality iff $a=\sqrt2$. So among all rectangles of area 2, the square has the smallest perimeter, $4\sqrt2$. "Finding $\sqrt2$" means finding the rectangle of area 2 with minimal perimeter.</p>
+<p><strong>The two-step algorithm.</strong> Given a rectangle with sides $a$ and $b=2/a$:
+1. <strong>Average the sides:</strong> $a'=\dfrac{a+b}{2}$ (the arithmetic mean).
+2. <strong>Restore the area:</strong> $b'=\dfrac{2}{a'}$ (which equals the harmonic mean $\dfrac{2ab}{a+b}$, since $ab=2$).</p>
+<p>The new rectangle has area 2 and is closer to a square. The sides always bracket the answer, $b'\le\sqrt2\le a'$, so each step gives an interval containing $\sqrt2$.</p>
+<p><strong>Example, starting from the $2\times1$ rectangle</strong></p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>long side $a$</th>
+<th>short side $b$</th>
+<th>half-perimeter $a+b$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.5</td>
+<td>1.3333…</td>
+<td>2.8333…</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.416666…</td>
+<td>1.411764…</td>
+<td>2.828431…</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.414215686</td>
+<td>1.414211438</td>
+<td>2.828427124</td>
+</tr>
+</tbody>
+</table>
+<p>$4\sqrt2/2=2\sqrt2=2.828427124\ldots$, reached to nine digits in three steps.</p>
+<p><strong>Why it's so fast.</strong> With $a=\sqrt2+e$, the new long side is $a'=\sqrt2+\dfrac{e^2}{2a}$. The error is squared at each step (quadratic convergence). This is Newton's method for $f(x)=x^2-2$, but the rectangle picture explains it without calculus: the arithmetic mean overshoots by exactly the amount the harmonic mean undershoots, to first order.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Donald E. Knuth. “The Art of Computer Programming, Volume 1: Fundamental Algorithms”. Addison-Wesley. 1997.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>So the product of two numbers (for example, $a\times b$) is the area of a rectangle with sides $a$ and $b$. And finding the square root of a number translates, in geometric language, into finding a square whose area is $x$ and whose perimeter is $4\sqrt{x}$. We will try to translate the search for the square root of a number into an algorithm that looks for such a square. The idea is to start with a rectangle with sides $x$ and $y=1$. Notice that the area of the rectangle is $x$ and its perimeter is $2 (x + 1)$. We now try to make the rectangle a bit more square by changing the lengths of its sides as follows:
+\begin{equation}
+
+    x\leftarrow \frac{1+x}{2},\qquad
+    y\leftarrow \frac{2x}{1+x}.
+\end{equation}
+Let us call these two transformations $\mathit{myroot}(x,y)$.
+Note that the product of the new sides is
+\begin{equation}
+    x \times y= \frac{1+x}{2} \times \frac{2x}{1+x}=x
+\end{equation}
+So the area of the rectangle after applying eqrefeq:rescale remains $x$, and the sides become more nearly equal, so the process converges to $\sqrt{x}$.
+Now we may compose $\mathit{myroot}$ with itself, i.e.,
+\begin{equation}
+    \mathit{myroot}^{2}(x,y)=\mathit{myroot}(\mathit{myroot}(x,y)).
+\end{equation}
+In general, we can define the $n$th power of $\mathit{myroot}$ by induction:
+\begin{equation}
+\mathit{myroot}^{n+1}(x,y)=\mathit{myroot}(\mathit{myroot}^{n}(x,y)).
+\end{equation}
+We can then define
+\begin{equation}
+    \sqrt{x}=\lim_{n\rightarrow \infty} \mathit{myroot}^{n}(x,1).
+\end{equation}
+Using this definition, can you solve the quadratic equation
+\begin{equation}
+    x^2 + b x +c =0
+\end{equation}
+You may assume that both roots are real.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Your construction works, with one small correction needed so that it can be iterated. As written, the update $y\leftarrow\frac{2x}{1+x}$ uses $y=1$; after the first step $y\ne1$, so the general step must use the current $y$:
+$$
+\mathit{myroot}(x,y)=\Big(\frac{x+y}{2},\ \frac{2xy}{x+y}\Big).
+$$
+The product is preserved, $\frac{x+y}2\cdot\frac{2xy}{x+y}=xy$, so starting from $(X,1)$ every rectangle has area $X$, and both sides converge to $\sqrt X$.</p>
+<p><strong>Solving $x^2+bx+c=0$ with it.</strong> Completing the square,
+$$
+x^2+bx+c=\Big(x+\frac b2\Big)^2-\Big(\frac{b^2}{4}-c\Big),
+$$
+so the roots are $x=-\dfrac b2\pm\sqrt D$ with $D=\dfrac{b^2}{4}-c\ge0$ (real roots). Using your definition of the square root,
+$$
+x_{1,2}=-\frac b2\pm\lim_{n\to\infty}\pi_1\big(\mathit{myroot}^n(D,1)\big),
+$$
+where $\pi_1$ takes the first coordinate (either coordinate works, since both converge to $\sqrt D$).</p>
+<p><strong>Example.</strong> $x^2-2x-1=0$: $b=-2$, $c=-1$, $D=1+1=2$, so $x=1\pm\sqrt2$, with $\sqrt2$ computed by the rectangles from the previous answer. After three steps, $x\approx2.414214$ and $-0.414214$.</p>
+<p><strong>A practical bonus.</strong> The algorithm gives an interval at every step: $\pi_2\le\sqrt D\le\pi_1$, so you always know how accurate the computed roots are.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Donald E. Knuth. “The Art of Computer Programming, Volume 1: Fundamental Algorithms”. Addison-Wesley. 1997.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>No! I don't want you to use the famous quadratic formula. I want you to develop this formula using the idea above. The idea is to shift the parabola so that it is symmetric about the vertical axis, i.e., to cancel the linear term of
+\begin{equation}
+    x^2 + b x +c
+\end{equation}
+and transform the equation to
+\begin{equation}
+    z^2=\frac{b^2}{4}-c
+\end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Understood: derive it from the geometry instead of quoting it. Here's the derivation using only the shift and the rectangle algorithm.</p>
+<p><strong>Step 1: shift the parabola.</strong> The parabola $y=x^2+bx+c$ is symmetric about its vertex. Substitute $x=z+h$ and choose $h$ to kill the linear term:
+$$
+(z+h)^2+b(z+h)+c=z^2+(2h+b)z+(h^2+bh+c).
+$$
+The linear term vanishes when $2h+b=0$, i.e. $h=-\dfrac b2$. Then the constant is $\dfrac{b^2}{4}-\dfrac{b^2}{2}+c=c-\dfrac{b^2}4$, and the equation becomes
+$$
+z^2=\frac{b^2}{4}-c .
+$$
+In the new coordinate, the parabola is symmetric about the vertical axis $z=0$.</p>
+<p><strong>Step 2: a square of known area.</strong> The equation $z^2=D$ with $D=\dfrac{b^2}{4}-c$ asks for the side of a square of area $D$. Now apply the rectangle algorithm: start with the $D\times1$ rectangle and run $\mathit{myroot}$. The limit is the side $s$, and the two solutions are $z=\pm s$, symmetric because the shifted parabola is.</p>
+<p><strong>Step 3: shift back.</strong> $x=z+h=-\dfrac b2\pm s$.</p>
+<p>So the whole solution is a translation (to make the problem symmetric), a geometric square-root computation (to find the side of a square), and a translation back. The formula is the record of these three steps, not something to memorize.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Donald E. Knuth. “The Art of Computer Programming, Volume 1: Fundamental Algorithms”. Addison-Wesley. 1997.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Can you now replace the notation
+\begin{equation}
+    \lim_{n\rightarrow \infty } \mathit{myroot}^{n}(x,1)
+\end{equation}
+to get the famous quadratic formula?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. Define the symbol
+$$
+\sqrt D:=\lim_{n\to\infty}\mathit{myroot}^n(D,1)\qquad(D\ge0),
+$$
+meaning the common limit of the two sides. Then the solution from the previous answer, $x=-\dfrac b2\pm\sqrt{\dfrac{b^2}{4}-c}$, can be rewritten by pulling $\frac14$ out of the root, $\sqrt{\frac{b^2-4c}{4}}=\frac12\sqrt{b^2-4c}$:
+$$
+x_{1,2}=\frac{-b\pm\sqrt{b^2-4c}}{2}.
+$$
+For a general quadratic $ax^2+bx+c=0$, divide by $a$ first, and you get the familiar
+$$
+x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+$$</p>
+<p><strong>What the notation hides.</strong> The symbol $\sqrt{\ }$ looks like a single operation, but in your setting it's an infinite algorithm: an unbounded sequence of rectangles. The quadratic formula is therefore "solve exactly, except for one limit," and all the infinity is packed into the root sign. That's why the formula is exact but every numerical use of it is an approximation.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Donald E. Knuth. “The Art of Computer Programming, Volume 1: Fundamental Algorithms”. Addison-Wesley. 1997.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Can you develop the continued fraction of $\sqrt{2}$ in our context?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, and the rectangle picture gives continued fractions naturally, through a different operation: instead of averaging the sides, <strong>cut off squares</strong>.</p>
+<p><strong>The algorithm (anthyphairesis).</strong> Take a rectangle with sides $\sqrt2$ and $1$.
+1. Cut off as many unit squares as fit: one, leaving a $1\times(\sqrt2-1)$ rectangle.
+2. In the remaining rectangle, cut off squares of side $\sqrt2-1$: two fit, since $1/(\sqrt2-1)=\sqrt2+1\approx2.414$, leaving a rectangle with the same proportions as the one in step 2.</p>
+<p>Because the rectangle reproduces itself, "two squares" repeats forever:
+$$
+\sqrt2=1+\cfrac{1}{2+\cfrac{1}{2+\cfrac{1}{2+\dots}}}=[1;2,2,2,\dots].
+$$</p>
+<p><strong>Algebraic derivation.</strong> From $x^2=2$: $(x-1)(x+1)=1$, so $x=1+\dfrac{1}{1+x}$. Substituting the equation into itself gives the continued fraction.</p>
+<p><strong>Convergents:</strong> $1,\ \dfrac32,\ \dfrac75,\ \dfrac{17}{12},\ \dfrac{41}{29},\ \dfrac{99}{70},\ \dfrac{239}{169},\ \dfrac{577}{408},\dots$ They satisfy the Pell equation $p^2-2q^2=\pm1$.</p>
+<p><strong>Connection with the averaging algorithm.</strong> Starting from the $2\times1$ rectangle, $\mathit{myroot}$ produced $\frac32,\ \frac{17}{12},\ \frac{577}{408}$: these are the convergents number 1, 3, 7, i.e. $2^k-1$. Each averaging step doubles the index of the convergent. Cutting off squares gains one convergent per step (linear convergence); averaging doubles (quadratic convergence). Both are rectangle algorithms; they just use different moves.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>David Fowler. “The Mathematics of Plato&#x27;s Academy: A New Reconstruction”. Oxford University Press. 1999.</li><li>A. Ya. Khinchin. “Continued Fractions”. University of Chicago Press. 1964.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Can you generalize the continued fraction to general quadratic roots?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. The general result is <strong>Lagrange's theorem (1770)</strong>: the continued fraction of a real number is eventually periodic if and only if the number is a quadratic irrational, a root of an irreducible quadratic with integer coefficients. (Euler had proved the "if" direction.)</p>
+<p><strong>The square-cutting algorithm for $\sqrt D$</strong> ($D$ not a perfect square). Keep the current remainder in the form $\dfrac{m+\sqrt D}{d}$ with integers $m,d$:
+$$
+a_0=\lfloor\sqrt D\rfloor,\quad m_0=0,\ d_0=1;\qquad m_{k+1}=d_ka_k-m_k,\quad d_{k+1}=\frac{D-m_{k+1}^2}{d_k},\quad a_{k+1}=\Big\lfloor\frac{a_0+m_{k+1}}{d_{k+1}}\Big\rfloor .
+$$
+Everything stays in integers, so the algorithm is exact. Since there are only finitely many possible pairs $(m,d)$, the sequence must repeat, which proves periodicity.</p>
+<p><strong>Examples</strong>
+- $\sqrt3=[1;\overline{1,2}]$, $\sqrt7=[2;\overline{1,1,1,4}]$, $\sqrt{13}=[3;\overline{1,1,1,1,6}]$.
+- The golden ratio, root of $x^2=x+1$: $[1;1,1,1,\dots]$, the slowest-converging continued fraction.
+- For $\sqrt D$, the period is a palindrome followed by $2a_0$.</p>
+<p><strong>For a general quadratic $x^2+bx+c=0$:</strong> shift as before, $x=-\dfrac b2+\sqrt{D}$ with $D=\dfrac{b^2}4-c$. If $b$ is even, this is an integer shift of $\sqrt D$ and the continued fraction changes only in the first term. If $b$ is odd, write $x=\dfrac{-b+\sqrt{b^2-4c}}{2}$, which already has the form $\dfrac{m+\sqrt{D'}}{d}$, and the same algorithm applies.</p>
+<p><strong>Why the period exists, geometrically:</strong> at some step the leftover rectangle has the same shape as an earlier one. For quadratic irrationals there are only finitely many possible shapes in the algorithm, so repetition is forced.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>A. Ya. Khinchin. “Continued Fractions”. University of Chicago Press. 1964.</li><li>G. H. Hardy, E. M. Wright. “An Introduction to the Theory of Numbers”. Oxford University Press. 2008.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to understand how continued fractions of complex roots behave.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The short answer is that a continued fraction with real (integer) terms can only converge to a real number, so complex roots need either complex terms or a different notion of convergence.</p>
+<p><strong>Option 1: complex continued fractions.</strong> Hurwitz (1887) defined continued fractions with Gaussian integers $a+bi$ as terms: at each step, subtract the nearest Gaussian integer and invert. These converge to complex numbers, and an analogue of Lagrange's theorem holds: numbers that are quadratic over $\mathbb{Q}(i)$ have eventually periodic Hurwitz continued fractions.</p>
+<p><strong>Option 2: stay real, and watch the iteration.</strong> Take the self-substitution that produced the continued fraction of $\sqrt2$, a Möbius map $x\mapsto\dfrac{\alpha x+\beta}{\gamma x+\delta}$ with fixed points at the roots. Its behavior depends on the roots:
+- two real roots: the iteration converges to one of them (the map is <strong>hyperbolic</strong>);
+- a double root: it converges slowly, like $1/n$ (<strong>parabolic</strong>);
+- complex roots: no real fixed point, and the iteration <strong>rotates</strong> forever without converging (<strong>elliptic</strong>).</p>
+<p>So complex roots show up in a real continued fraction as perpetual rotation. That's what happens if you try the next question's equation.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Adolf Hurwitz. “Über die Entwicklung complexer Grössen in Kettenbrüche”. Acta Mathematica. 1887.</li><li>Alan F. Beardon. “The Geometry of Discrete Groups”. Springer. 1983.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>Can you develop the continuous fraction of $i \sqrt{2}$, without using $i$? Try to solve the equation
+\begin{equation}
+    x^2=-2
+\end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let's imitate the $\sqrt2$ derivation for $x^2=-2$.</p>
+<p><strong>Find a self-substitution.</strong> For $\sqrt2$ we wrote $x=1+y$ and solved for $y$. Here, $x=1+y$ gives
+$$
+(1+y)^2=-2\ \Longrightarrow\ y^2+2y+3=0\ \Longrightarrow\ y(2+y)=-3\ \Longrightarrow\ y=\frac{-3}{2+y}.
+$$
+Substituting repeatedly:
+$$
+x=1-\cfrac{3}{2-\cfrac{3}{2-\cfrac{3}{2-\dots}}}
+$$
+Everything is real; no $i$ appears.</p>
+<p><strong>Check:</strong> if $x=1-\dfrac{3}{1+x}$, then $x(1+x)=(1+x)-3$, so $x+x^2=x-2$, i.e. $x^2=-2$. ✓</p>
+<p><strong>As an iteration.</strong> The continued fraction is the orbit of the real Möbius map
+$$
+M(x)=1-\frac{3}{1+x}=\frac{x-2}{x+1}.
+$$
+From $x_0=1$: $x_1=-0.5$, $x_2=-5$, $x_3=1.75$, $x_4\approx-0.0909$, $x_5=-2.3$, $x_6\approx3.31$, … The values jump around the whole real line.</p>
+<p>(A simpler self-substitution, $x=-2/x$, also has $x^2=-2$ as its fixed-point equation, but its orbit just alternates between two values: $x_0,\ -2/x_0,\ x_0,\dots$)</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>Alan F. Beardon. “The Geometry of Discrete Groups”. Springer. 1983.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>Great, but now I think the continuous fraction does not converge?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Right, it doesn't converge, and we can say exactly what it does instead.</p>
+<p><strong>The matrix of the map.</strong> $M(x)=\dfrac{x-2}{x+1}$ corresponds to the matrix $\begin{pmatrix}1&amp;-2\\1&amp;1\end{pmatrix}$, with trace 2 and determinant 3. A real Möbius map is elliptic when $\operatorname{tr}^2&lt;4\det$; here $4&lt;12$, so it's elliptic: a rotation, with no real fixed point.</p>
+<p><strong>The rotation angle.</strong> The eigenvalues are $1\pm i\sqrt2$, with argument $\varphi=\arctan\sqrt2\approx54.74^\circ$. On the real projective line (which is a circle), $M$ is conjugate to rotation by $2\varphi$, and
+$$
+\cos2\varphi=\frac{1-2}{1+2}=-\frac13,\qquad2\varphi=\arccos\Big(-\frac13\Big)\approx109.47^\circ,
+$$
+the tetrahedral angle, the angle between bonds in methane.</p>
+<p><strong>Consequences</strong>
+- Since $\cos2\varphi=-1/3$ isn't one of $0,\pm\frac12,\pm1$, the angle isn't a rational multiple of $\pi$ (by Niven's theorem). So the orbit never repeats, and it's <strong>dense</strong> on the real line: it comes arbitrarily close to every real number, without converging to any.
+- In the upper half-plane, $M$ is a hyperbolic rotation about the point $i\sqrt2$. The real line is the boundary circle, and the orbit travels around it. The "limit" $i\sqrt2$ is the <strong>center of the rotation</strong>, invisible on the real line but determined by it.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>Alan F. Beardon. “The Geometry of Discrete Groups”. Springer. 1983.</li><li>Ivan Niven. “Irrational Numbers”. Mathematical Association of America. 1956.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p11"><div class="you"><span class="no">11</span><div class="who">Zvi</div><div class="ptext"><p>So, if we restrict ourselves to real numbers and try to express imaginary numbers through them, the continued fraction does not converge but instead spirals around. So when we see a spiraling continued fraction, does it indicate an imaginary number?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For this kind of continued fraction (a fixed recursion, i.e. iterating one real Möbius map), yes, and it's a precise equivalence:</p>
+<table>
+<thead>
+<tr>
+<th>fixed points of the map</th>
+<th>behavior of the real iteration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>two distinct real numbers</td>
+<td>converges (to the attracting one)</td>
+</tr>
+<tr>
+<td>one double real number</td>
+<td>converges slowly, error $\sim1/n$</td>
+</tr>
+<tr>
+<td>a complex-conjugate pair $p\pm iq$</td>
+<td>never converges; rotates around the circle $\mathbb{R}\cup\{\infty\}$</td>
+</tr>
+</tbody>
+</table>
+<p>So rotating without converging <strong>is</strong> the real shadow of a complex number. The complex number can even be read off from real data: it's the center of the rotation in the upper half-plane, and the rotation angle is twice its argument in the sense above.</p>
+<p><strong>Two caveats</strong>
+1. <strong>Rotation can be periodic.</strong> If the angle is a rational multiple of $\pi$, the orbit cycles finitely: $x\mapsto-2/x$ (angle $\pi$) has period 2. Spiraling is the irrational-angle case, which is the generic one.
+2. <strong>Non-convergence has other causes in other algorithms.</strong> For the standard continued fraction algorithm (which extracts digits, rather than iterating a fixed map), non-periodicity just means the number isn't a quadratic irrational. And chaotic non-convergence occurs in nonlinear iterations, like Newton's method on polynomials with complex roots started on the real line, which behaves chaotically rather than rotating.</p>
+<p>So the clean statement is: for a linear-fractional recursion, <strong>elliptic rotation $\Leftrightarrow$ complex fixed points</strong>. It's the same phenomenon as the oscillation of solutions of a linear recurrence whose characteristic roots are complex.</p></div><details class="refs"><summary>References for prompt 11</summary><ol><li>Alan F. Beardon. “The Geometry of Discrete Groups”. Springer. 1983.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p12"><div class="you"><span class="no">12</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to express the operation below using the same geometric idea, but with volume, area, and length instead of only area and length:
+\begin{equation}
+    \sqrt[3]{x}
+\end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. The 3D version replaces rectangles by boxes, and it uses exactly three kinds of mean: one for length, one for area, one for volume.</p>
+<p><strong>The goal.</strong> Among boxes $a\times b\times c$ with volume $abc=x$, the cube has the smallest total edge length and the smallest surface area. Its edge is $\sqrt[3]x$.</p>
+<p><strong>Three means of a box.</strong> For sides $a,b,c$:
+$$
+E_1=\frac{a+b+c}{3}\ \ (\text{mean edge}),\qquad E_2=\frac{ab+bc+ca}{3}\ \ (\text{mean face area}),\qquad E_3=abc\ \ (\text{volume}).
+$$</p>
+<p><strong>The update.</strong> Replace the box by
+$$
+(a,b,c)\ \longmapsto\ \Big(E_1,\ \frac{E_2}{E_1},\ \frac{E_3}{E_2}\Big):\quad\text{length},\ \frac{\text{area}}{\text{length}},\ \frac{\text{volume}}{\text{area}} .
+$$
+The product is $E_1\cdot\frac{E_2}{E_1}\cdot\frac{E_3}{E_2}=E_3$, so the volume is preserved. By Newton's inequalities ($E_1^2\ge E_2$, $E_2^2\ge E_1E_3$), the new sides are ordered: $E_1\ge E_2/E_1\ge E_3/E_2$. This is the exact analogue of the 2D step, which is $(a,b)\mapsto\big(E_1,\ E_2/E_1\big)$ with $E_2=ab$ there.</p>
+<p><strong>It works.</strong> For $x=2$, starting from the box $2\times1\times1$, the longest and shortest sides after each step are:</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>longest</th>
+<th>shortest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.3333</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.261111</td>
+<td>1.258741</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.2599214</td>
+<td>1.2599207</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1.25992104989491</td>
+<td>1.25992104989484</td>
+</tr>
+</tbody>
+</table>
+<p>The gap is about $10^{-27}$ after step 5 and $10^{-55}$ after step 6, converging to $\sqrt[3]2=1.2599210498948731647\ldots$ The convergence is quadratic, and the sides always bracket the cube root.</p>
+<p><strong>A simpler variant</strong> (Newton's method for $z^3=x$): replace the box $a\times a\times\frac{x}{a^2}$ by the one whose square face has side equal to the mean edge, $a'=\frac13\big(2a+\frac{x}{a^2}\big)$, and adjust the height to keep the volume. It also converges quadratically.</p></div><details class="refs"><summary>References for prompt 12</summary><ol><li>G. H. Hardy, J. E. Littlewood, G. Pólya. “Inequalities”. Cambridge University Press. 1952.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p13"><div class="you"><span class="no">13</span><div class="who">Zvi</div><div class="ptext"><p>It is well known that quadratic irrationals have periodic continued fractions. I'd like to extend the concept of a continued fraction to a two-dimensional continued fraction in such a way that cube roots have periodic two-dimensional continued fractions. Can you do that?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>This is a famous problem: <strong>Hermite's problem</strong> (1848). Hermite asked Jacobi for an algorithm, generalizing continued fractions, that would be periodic exactly for cubic irrationals, as Lagrange's theorem says for quadratics. It's still open in general. But there's a classical candidate, and it does what you want for $\sqrt[3]2$.</p>
+<p><strong>The idea.</strong> A cubic irrational $\theta$ lives in a 3-dimensional space over $\mathbb{Q}$, spanned by $1,\theta,\theta^2$. So instead of one number, expand a <strong>pair</strong> $(x_1,x_2)$, such as the fractional parts of $\theta$ and $\theta^2$, and at each step extract a pair of integer "digits."</p>
+<p><strong>The Jacobi–Perron algorithm (Jacobi 1868, Perron 1907).</strong> For $(x_1,x_2)$ with $0&lt;x_1&lt;1$, $0\le x_2&lt;1$:
+$$
+b_1=\Big\lfloor\frac{x_2}{x_1}\Big\rfloor,\quad b_2=\Big\lfloor\frac{1}{x_1}\Big\rfloor;\qquad(x_1,x_2)\ \longmapsto\ \Big(\frac{x_2}{x_1}-b_1,\ \frac1{x_1}-b_2\Big).
+$$
+In one dimension, the analogous step $x\mapsto\frac1x-\lfloor\frac1x\rfloor$ is the ordinary continued fraction. Geometrically, it's the box version of cutting squares from a rectangle: cut a box with edges in the ratio $1:x_1:x_2$ by the largest pieces of the smallest edge's size.</p>
+<p><strong>What's known</strong>
+- Perron proved: if the expansion is periodic, then $x_1,x_2$ lie in a field of degree at most 3. So periodicity implies cubic.
+- The converse, every cubic pair has a periodic expansion, is <strong>not known</strong>, and Hermite's problem in its full form remains open. Bernstein found infinite families of cubic irrationals with periodic expansions, and more recent work (for example Karpenkov's) gives algorithms that are periodic for some classes of cubic fields.</p>
+<p>So I can't give you an algorithm proven to make <em>every</em> cube root periodic; nobody can, yet. But Jacobi–Perron gives a periodic expansion for $\sqrt[3]2$, as the next answer shows.</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>Charles Hermite. “Extraits de lettres de M. Ch. Hermite a M. Jacobi sur différents objets de la théorie des nombres”. Journal für die reine und angewandte Mathematik. 1850.</li><li>C. G. J. Jacobi. “Allgemeine Theorie der kettenbruchähnlichen Algorithmen, in welchen jede Zahl aus drei vorhergehenden gebildet wird”. Journal für die reine und angewandte Mathematik. 1868.</li><li>Oskar Perron. “Grundlagen für eine Theorie des Jacobischen Kettenbruchalgorithmus”. Mathematische Annalen. 1907.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p14"><div class="you"><span class="no">14</span><div class="who">Zvi</div><div class="ptext"><p>Can you develop a two-dimensional continued fraction of the number $\sqrt[3]{2}$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let $\theta=\sqrt[3]2\approx1.259921$, so $\theta^2=\sqrt[3]4\approx1.587401$. Start Jacobi–Perron with the fractional parts
+$$
+x_1=\theta-1\approx0.259921,\qquad x_2=\theta^2-1\approx0.587401 .
+$$</p>
+<p><strong>The key identity.</strong> Since $\theta^3=2$, we have $(\theta-1)(\theta^2+\theta+1)=\theta^3-1=1$, so
+$$
+\frac{1}{\theta-1}=\theta^2+\theta+1\approx3.847322 .
+$$</p>
+<p><strong>Step 1.</strong>
+- $x_2/x_1=\dfrac{\theta^2-1}{\theta-1}=\theta+1\approx2.2599$, so $b_1=2$, remainder $\theta-1$.
+- $1/x_1=\theta^2+\theta+1\approx3.8473$, so $b_2=3$, remainder $\theta^2+\theta-2\approx0.847322$.</p>
+<p>New pair: $(\theta-1,\ \theta^2+\theta-2)$.</p>
+<p><strong>Step 2.</strong>
+- $x_2/x_1=\dfrac{\theta^2+\theta-2}{\theta-1}=\dfrac{(\theta+2)(\theta-1)}{\theta-1}=\theta+2\approx3.2599$, so $b_1=3$, remainder $\theta-1$.
+- $1/x_1=\theta^2+\theta+1$, so $b_2=3$, remainder $\theta^2+\theta-2$.</p>
+<p>New pair: $(\theta-1,\ \theta^2+\theta-2)$, <strong>the same as before</strong>. So from here on, every step gives $(3,3)$:
+$$
+(\sqrt[3]2-1,\ \sqrt[3]4-1)\ \longrightarrow\ (2,3);\ \overline{(3,3)} .
+$$</p>
+<p>I confirmed this with exact arithmetic in $\mathbb{Q}(\sqrt[3]2)$, representing numbers as $a+b\theta+c\theta^2$ with rational coefficients and comparing states exactly: pre-period of length 1, then period $(3,3)$ of length 1.</p></div><details class="refs"><summary>References for prompt 14</summary><ol><li>Leon Bernstein. “The Jacobi–Perron Algorithm: Its Theory and Application”. Springer. 1971.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p15"><div class="you"><span class="no">15</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain exactly what the period of the two-dimensional continued fraction of the number $\sqrt[3]{2}$ is?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The period is the single pair of digits $(3,3)$, and it has an exact algebraic meaning: it encodes the <strong>unit</strong> $\sqrt[3]2-1$ of the ring $\mathbb{Z}[\sqrt[3]2]$.</p>
+<p><strong>The step as a matrix.</strong> In homogeneous coordinates $v=(v_0,v_1,v_2)$ with $x_1=v_1/v_0$, $x_2=v_2/v_0$, a Jacobi–Perron step with digits $(b_1,b_2)$ is linear:
+$$
+v'=\begin{pmatrix}0&amp;1&amp;0\\0&amp;-b_1&amp;1\\1&amp;-b_2&amp;0\end{pmatrix}v .
+$$
+For the period $(3,3)$:
+$$
+A=\begin{pmatrix}0&amp;1&amp;0\\0&amp;-3&amp;1\\1&amp;-3&amp;0\end{pmatrix},\qquad\det A=1 .
+$$</p>
+<p><strong>The periodic point is an eigenvector.</strong> With $\theta=\sqrt[3]2$ and $v=(1,\ \theta-1,\ \theta^2+\theta-2)$,
+$$
+Av=(\theta-1)\,v .
+$$
+(Check the last coordinate: $1-3(\theta-1)=4-3\theta$, and $(\theta-1)(\theta^2+\theta-2)=\theta^3-3\theta+2=4-3\theta$.) The characteristic polynomial of $A$ is
+$$
+\lambda^3+3\lambda^2+3\lambda-1=(\lambda+1)^3-2,
+$$
+whose real root is $\lambda=\sqrt[3]2-1\approx0.2599$.</p>
+<p><strong>Interpretation.</strong> The eigenvalue $\sqrt[3]2-1$ is a unit (its inverse $\theta^2+\theta+1$ is also in $\mathbb{Z}[\theta]$), in fact a fundamental unit of $\mathbb{Z}[\sqrt[3]2]$. Periodicity happens because multiplying by this unit maps the state back to itself. This is the cubic analogue of the quadratic case, where the period of the continued fraction of $\sqrt D$ corresponds to a solution of Pell's equation, i.e. a unit of $\mathbb{Z}[\sqrt D]$. Dirichlet's unit theorem guarantees units exist in every cubic field, and Hermite's problem is precisely whether some algorithm always "finds" them through periodicity.</p>
+<p><strong>A caution about generality.</strong> The same algorithm isn't periodic for every cube root, at least not quickly. In my exact computations, $\sqrt[3]n$ with the start $(\{\sqrt[3]n\},\{\sqrt[3]{n^2}\})$ became periodic for $n=2,3,5,7,9,10,12,17,28$ (for $n=17$, pre-period 31 and period 61), but no period appeared within 150 steps for $n=4,6,11,13,19,20$. Even $n=4$, in the same field as $n=2$, showed no period with that starting pair: the starting vector matters.</p></div><details class="refs"><summary>References for prompt 15</summary><ol><li>Leon Bernstein. “The Jacobi–Perron Algorithm: Its Theory and Application”. Springer. 1971.</li><li>Oleg Karpenkov. “Geometry of Continued Fractions”. Springer. 2013.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p16"><div class="you"><span class="no">16</span><div class="who">Zvi</div><div class="ptext"><p>Can you write a program in Wolfram Mathematica that takes numbers $n,m$ and computes the period of the two-dimensional continued fraction of the root of $x^3=n$, using an $m$-step approximation?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's a version that uses <strong>exact arithmetic</strong> in $\mathbb{Q}(\sqrt[3]n)$, which matters: with floating-point numbers the digits become garbage after a few dozen steps, and an exact period can't be detected.</p>
+<p>Numbers $a+b\,t+c\,t^2$ with $t=\sqrt[3]n$ are stored as lists <code>{a, b, c}</code> of rationals. Floors are computed numerically, with precision increased until the floor is certain.</p>
+<pre><code class="language-mathematica">(* arithmetic in Q(t), t^3 = n; elements {a,b,c} = a + b t + c t^2 *)
+mulK[n_][{a_, b_, c_}, {d_, e_, f_}] :=
+  {a d + n (b f + c e), a e + b d + n c f, a f + b e + c d};
+
+invK[n_][{a_, b_, c_}] :=
+  LinearSolve[{{a, n c, n b}, {b, a, n c}, {c, b, a}}, {1, 0, 0}];
+
+floorK[n_][x : {a_, b_, c_}] := Module[{p = 60, v},
+  If[b == 0 &amp;&amp; c == 0, Return[Floor[a]]];
+  v = N[a + b n^(1/3) + c n^(2/3), p];
+  While[Floor[v - 10^(-p/3)] =!= Floor[v + 10^(-p/3)],
+    p = 2 p; v = N[a + b n^(1/3) + c n^(2/3), p]];
+  Floor[v]];
+
+(* one Jacobi-Perron step: returns {{b1, b2}, {x1', x2'}} *)
+jpStep[n_][{x1_, x2_}] := Module[{ix1, q, b1, b2},
+  ix1 = invK[n][x1];
+  q = mulK[n][x2, ix1];
+  b1 = floorK[n][q]; b2 = floorK[n][ix1];
+  {{b1, b2}, {q - {b1, 0, 0}, ix1 - {b2, 0, 0}}}];
+
+TwoDContinuedFractionPeriod[n_Integer?Positive, m_Integer?Positive] :=
+ Module[{x1, x2, seen = &lt;||&gt;, digits = {}, i = 0, res, pre = None, period = {}},
+  If[IntegerQ[n^(1/3)], Return[&quot;n is a perfect cube&quot;]];
+  x1 = {0, 1, 0}; x1 -= {floorK[n][x1], 0, 0};   (* frac(n^(1/3)) *)
+  x2 = {0, 0, 1}; x2 -= {floorK[n][x2], 0, 0};   (* frac(n^(2/3)) *)
+  While[i &lt; m &amp;&amp; ! KeyExistsQ[seen, {x1, x2}] &amp;&amp; x1 =!= {0, 0, 0},
+    seen[{x1, x2}] = i;
+    res = jpStep[n][{x1, x2}];
+    AppendTo[digits, res[[1]]];
+    {x1, x2} = res[[2]]; i++];
+  If[KeyExistsQ[seen, {x1, x2}],
+    pre = seen[{x1, x2}]; period = Drop[digits, pre]];
+  &lt;|&quot;Digits&quot; -&gt; digits, &quot;PreperiodLength&quot; -&gt; pre, &quot;Period&quot; -&gt; period|&gt;]
+</code></pre>
+<p>Expected output for $n=2$ (from my exact computation in Python with the same algorithm):</p>
+<pre><code>TwoDContinuedFractionPeriod[2, 100]
+&lt;|&quot;Digits&quot; -&gt; {{2, 3}, {3, 3}}, &quot;PreperiodLength&quot; -&gt; 1, &quot;Period&quot; -&gt; {{3, 3}}|&gt;
+</code></pre>
+<p>Notes:
+- <code>m</code> is the maximum number of steps; the loop stops early as soon as a state repeats exactly.
+- Every digit is a pair <code>{b1, b2}</code>; there's no branch that returns a single number.
+- I haven't run this Mathematica code; I ran the same algorithm in Python. Please test it, especially <code>floorK</code> (the <code>Return</code> inside <code>Module</code> should exit the function, which it does in a definition like this, but it's worth checking).
+- Coefficients can grow quickly when there's no short period, so for large <code>m</code> the run may slow down.</p></div><details class="refs"><summary>References for prompt 16</summary><ol><li>Stephen Wolfram. “The Mathematica Book”. Wolfram Media. 2003.</li><li>Leon Bernstein. “The Jacobi–Perron Algorithm: Its Theory and Application”. Springer. 1971.</li></ol></details></div></section><section class="turn" id="approx-roots-quadratic-polynomials-p17"><div class="you"><span class="no">17</span><div class="who">Zvi</div><div class="ptext"><p>At some point I get a single number instead of two numbers; see the following output:
+beginlstlisting
+In[195]:= TwoDContinuedFractionPeriod[2, 100] Out[195]= &lt;|"Digits" -&gt; 1, 1, 3, 2, 1, 0, 5, 1, 1, 1, 1, 0, 4, 1, 1, 1, 1, 0, 8, 0, 1, 0, 14, 2, 1, 0, 10, 5, 2, 2, 1, 0, 4, 2, 12, 0, 2, 1, 3, 3, 2, 0, 1, 0, 3, 2, 4, 1, 1, 1, 1, 0, 2, 0, 14, 1, 3, 2, 12, 4, 1, 0, 15, 5, 3, 3, 1, 0, 4, 2, 534, 458, 1, 0, 1, 0, 5, 1, 1, 1, 1, 0, 121, 18, 1, 1, 2, 0, 2, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, "PreperiodLength" -&gt; 100, "Period" -&gt; |
+endlstlisting"</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>That output shows two separate problems, and both point to inexact arithmetic.</p>
+<p><strong>1. The digits stop being trustworthy.</strong> The pairs start small, but entries like <code>{534, 458}</code> and <code>{121, 18}</code> appear after about 35–40 steps. Huge partial quotients are the classic symptom of precision running out: when $x_1$ is computed with an error comparable to its size, $1/x_1$ becomes essentially random and large. With a finite-precision approximation of $\sqrt[3]2$ (an "$m$-step approximation"), every step consumes digits of accuracy, and after a few dozen steps nothing correct is left.</p>
+<p><strong>2. The output switches from pairs to single numbers.</strong> The tail <code>4, 4, 4, …</code> comes from a code path that emits one number per step. That happens when the algorithm degenerates: once the input has become (in effect) rational, one coordinate eventually becomes 0 or the pair becomes linearly dependent over $\mathbb{Q}$, and the code falls back to a one-dimensional expansion. The repeating 4's are an artifact of that fallback, not a property of $\sqrt[3]2$. A one-dimensional continued fraction $[4;4,4,\dots]$ is $2+\sqrt5$, which has nothing to do with $\sqrt[3]2$.</p>
+<p><strong>3. Why no period was found.</strong> Period detection compares states, and with rounded numbers states never repeat exactly, so the program reports pre-period 100 and an empty period.</p>
+<p><strong>The fix</strong> is exact arithmetic, as in the version above: represent numbers as $a+b\theta+c\theta^2$ with rational $a,b,c$, compute floors with enough precision to be certain, always emit pairs, and compare states exactly. With that, $\sqrt[3]2$ gives pre-period 1 and period $\{3,3\}$ immediately.</p>
+<p>Also, the first digits in your output, <code>{1, 1}, {3, 2}, …</code>, differ from mine, <code>{2, 3}, {3, 3}</code>. That suggests the program uses a different starting pair or a different normalization of the Jacobi–Perron step. The period depends on both (for example, $\sqrt[3]4$ with my start shows no short period, even though it's in the same field), so it's worth checking which convention the code uses.</p></div><details class="refs"><summary>References for prompt 17</summary><ol><li>Stephen Wolfram. “The Mathematica Book”. Wolfram Media. 2003.</li><li>Leon Bernstein. “The Jacobi–Perron Algorithm: Its Theory and Application”. Springer. 1971.</li></ol></details></div></section>

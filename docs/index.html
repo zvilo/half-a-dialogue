@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Half a Dialogue · Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a scholar's companion volume: calm, exact, generous margins.
+   IDEA: the missing half of a printed dialogue: the author's prompt set like the book's page, Claude's reply facing it.
+   PICTURE: the catalogue itself; each dialogue is a column of numbered turns, prompt in pen-blue serif, reply in graphite sans.
+   COLOUR and TYPE: white paper, graphite ink, one cobalt fountain-pen accent; Newsreader for the book's voice, Inter for Claude's.
+   LAYOUT: sticky contents rail on the left above 900px; one reading column of about 68 characters; stacks on phones. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121417);--panel:light-dark(#f4f5f7,#1a1d22);--ink:light-dark(#1d2026,#e7e6e2);
+  --muted:light-dark(#5d636d,#a3a7ae);--rule:light-dark(#dfe2e7,#2c3038);--pen:light-dark(#2546c6,#93a6ff);
+  --penbg:light-dark(#eef1fd,#1b2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pen)}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--rule);background:var(--panel);position:sticky;top:0;height:100vh;overflow:auto;padding:22px 18px 40px}
+nav .brand{font:600 22px/1.1 Newsreader,Georgia,serif;margin:0 0 4px;color:var(--ink);text-decoration:none;display:block}
+nav .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+nav input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+nav input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.part{font-size:13px;font-weight:600;color:var(--muted);margin:22px 0 4px}
+.chap{font:600 15px/1.3 Newsreader,Georgia,serif;margin:12px 0 4px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+nav li a:hover{background:var(--bg)}
+nav li a[aria-current]{background:var(--penbg);color:var(--pen);font-weight:500}
+nav li a small{color:var(--muted);font-size:13px}
+main{padding:clamp(24px,4vw,56px) max(4vw,16px) 80px}
+.col{max-width:760px;margin:0 auto}
+h1{font:600 clamp(34px,5vw,50px)/1.05 Newsreader,Georgia,serif;margin:0 0 14px;text-wrap:balance}
+.lede{font:400 19px/1.55 Newsreader,Georgia,serif;color:var(--ink);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0 8px;padding:16px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts b{display:block;font:600 30px/1 Newsreader,Georgia,serif}
+.facts span{color:var(--muted);font-size:14px}
+.cat h3{font:600 20px/1.2 Newsreader,Georgia,serif;margin:30px 0 6px}
+.cat .pt{font-size:13px;font-weight:600;color:var(--muted);margin-top:36px}
+.cat ul{margin:0;padding-left:0;list-style:none;columns:2 300px;column-gap:28px}
+.cat li{break-inside:avoid;padding:3px 0}
+.dh .crumb{color:var(--muted);font-size:14px;margin:0}
+.dh h2{font:600 clamp(30px,4.4vw,44px)/1.08 Newsreader,Georgia,serif;margin:4px 0 6px;text-wrap:balance}
+.dh .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.note{font-size:14px;color:var(--muted);background:var(--panel);border-radius:10px;padding:12px 16px;margin:12px 0 28px}
+.turn{margin:0 0 34px}
+.you{position:relative;font:400 18px/1.55 Newsreader,Georgia,serif;border-left:3px solid var(--pen);padding:4px 0 4px 18px;margin-bottom:14px}
+.you .no{position:absolute;left:-44px;top:4px;width:30px;text-align:right;font:600 15px Inter,sans-serif;color:var(--pen)}
+.who{font:600 13px Inter,sans-serif;color:var(--muted);margin-bottom:2px}
+.you .who{color:var(--pen)}
+.ptext p,.rtext p{margin:.4em 0 .8em}
+.claude{padding-left:21px}
+.rtext{font-size:16px}
+.rtext h3,.rtext h4{font:600 17px/1.3 Inter,sans-serif;margin:1.1em 0 .3em}
+.rtext pre{background:var(--panel);padding:12px 14px;border-radius:8px;font-size:13.5px;line-height:1.5;overflow-x:auto}
+.rtext code{font-size:.92em}
+.rtext table{border-collapse:collapse;margin:.6em 0;display:block;overflow-x:auto}
+.rtext td,.rtext th{border-bottom:1px solid var(--rule);padding:4px 10px;text-align:left}
+.rtext blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--rule);color:var(--muted)}
+.pending{color:var(--muted);font-style:italic}
+details.refs{margin-top:8px;font-size:14px}
+details.refs summary{cursor:pointer;color:var(--muted);min-height:32px;display:flex;align-items:center}
+details.refs ol{padding-left:22px;margin:4px 0}
+details.refs li{margin:3px 0;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--rule);padding-top:18px}
+.pager a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--bg);cursor:pointer}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.menu{display:none}
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
+  nav.closed .list{display:none}
+  .menu{display:inline-flex;margin-top:10px}
+  .you .no{position:static;display:inline;margin-right:6px}
+}
+@media(max-width:600px){.you{font-size:17px}.claude{padding-left:0}.cat ul{columns:1}}
+@media(prefers-reduced-motion:no-preference){.turn{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav" class="closed" aria-label="Contents">
+  <a class="brand" href="#">Half a Dialogue</a>
+  <p class="sub">The Art of Learning with AI · dialogue library</p>
+  <input id="q" type="search" placeholder="Filter dialogues" aria-label="Filter dialogues" autocomplete="off">
+  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="list">Show contents</button>
+  <div class="list" id="list"></div>
+</nav>
+<main><div class="col" id="view"><p>Loading the library…</p></div></main>
+</div>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true,processEnvironments:true,tags:'none'},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js';document.head.appendChild(s)"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view=document.getElementById('view'),list=document.getElementById('list'),q=document.getElementById('q'),nav=document.getElementById('nav'),menu=document.getElementById('menu');
+let toc=[],bySlug={},cache={};
+const groups=()=>{const out=[];for(const t of toc){let p=out[out.length-1];if(!p||p.part!==t.part){p={part:t.part,chaps:[]};out.push(p)}let c=p.chaps[p.chaps.length-1];if(!c||c.name!==t.chapter){c={name:t.chapter,items:[]};p.chaps.push(c)}c.items.push(t)}return out};
+function drawNav(filter){
+  const f=(filter||'').toLowerCase();
+  list.innerHTML=groups().map(p=>{
+    const chs=p.chaps.map(c=>{const it=c.items.filter(t=>!f||(t.name+' '+c.name).toLowerCase().includes(f));
+      return it.length?`<div class="chap">${esc(c.name)}</div><ul>${it.map(t=>`<li><a href="#${t.slug}" data-s="${t.slug}">${esc(t.name)} <small>${t.n}</small></a></li>`).join('')}</ul>`:''}).join('');
+    return chs?`<div class="part">${esc(p.part)}</div>${chs}`:''}).join('')||'<p class="sub">No dialogue matches.</p>';
+  mark();
+}
+function mark(){const s=current().slug;for(const a of list.querySelectorAll('a'))a.toggleAttribute('aria-current',a.dataset.s===s)}
+function current(){const h=decodeURIComponent(location.hash.slice(1));if(bySlug[h])return{slug:h};const m=h.match(/^(.*)-p(\d+)$/);if(m&&bySlug[m[1]])return{slug:m[1],turn:h};return{slug:''}}
+function home(){
+  const n=toc.reduce((a,t)=>a+t.n,0),chs=new Set(toc.map(t=>t.chapter)).size;
+  view.innerHTML=`<h1>The other half of the dialogue</h1>
+  <p class="lede">The book <em>Half a Dialogue: The Art of Learning with AI</em> prints only the learner's side: the prompts. This library holds the whole conversation. Every prompt from the book is here with a full reply from Claude, and the references listed for it in the book.</p>
+  <div class="facts"><div><b>${toc.length}</b><span>dialogues</span></div><div><b>${n.toLocaleString('en')}</b><span>prompts and replies</span></div><div><b>${chs}</b><span>chapters</span></div></div>
+  <p class="note">The replies were generated with Claude Opus 5.5 in December 2026, from the prompts exactly as the book prints them. They are a companion to the book, not a record of the author's original conversations, which the book's discussions describe. Like any LLM output, they can contain mistakes: checking them is part of the method the book teaches.</p>
+  <div class="cat">${groups().map(p=>`<div class="pt">${esc(p.part)}</div>${p.chaps.map(c=>`<h3>${esc(c.name)}</h3><ul>${c.items.map(t=>`<li><a href="#${t.slug}">${esc(t.name)}</a></li>`).join('')}</ul>`).join('')}`).join('')}</div>`;
+  document.title='Half a Dialogue · Library';
+}
+async function show(){
+  const c=current();mark();
+  if(!c.slug){home();window.scrollTo(0,0);return}
+  const i=toc.findIndex(t=>t.slug===c.slug),t=toc[i];
+  view.innerHTML='<p>Loading the dialogue…</p>';
+  try{
+    if(!cache[t.slug]){const r=await fetch('d/'+t.slug+'.html');if(!r.ok)throw new Error(r.status);cache[t.slug]=await r.text()}
+  }catch(e){view.innerHTML='<p>This dialogue could not be loaded. If you opened the file directly from disk, serve the folder from a web server (for example GitHub Pages).</p>';return}
+  const prev=toc[i-1],next=toc[i+1];
+  view.innerHTML=`<div class="tools"><button class="btn" id="copy">Copy link to this dialogue</button></div>`+cache[t.slug]+
+   `<p class="note">Replies by Claude Opus 5.5, December 2026. Prompts © Zvi Lotker, from <em>Half a Dialogue: The Art of Learning with AI</em>.</p>
+   <div class="pager">${prev?`<a href="#${prev.slug}">← ${esc(prev.name)}</a>`:'<span></span>'}${next?`<a href="#${next.slug}">${esc(next.name)} →</a>`:'<span></span>'}</div>`;
+  document.title=t.name+' · Half a Dialogue';
+  document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]+'#'+t.slug);e.target.textContent='Link copied'}catch(_){e.target.textContent='Copy the address bar'}});
+  if(c.turn){const el=document.getElementById(c.turn);el&&el.scrollIntoView()}else window.scrollTo(0,0);
+  typeset();
+  if(innerWidth<=900){nav.classList.add('closed');menu.setAttribute('aria-expanded','false');menu.textContent='Show contents'}
+}
+function typeset(){const go=()=>window.MathJax.typesetPromise([view]).catch(()=>{});if(window.MathJax&&window.MathJax.typesetPromise)go();else setTimeout(typeset,300)}
+q.addEventListener('input',()=>drawNav(q.value));
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('closed');menu.setAttribute('aria-expanded',String(!o));menu.textContent=o?'Show contents':'Hide contents'});
+window.addEventListener('hashchange',show);
+fetch('toc.json').then(r=>r.json()).then(d=>{toc=d;for(const t of toc)bySlug[t.slug]=t;drawNav('');show()}).catch(()=>{view.innerHTML='<p>The contents could not be loaded. Serve this folder from a web server (for example GitHub Pages) rather than opening the file from disk.</p>'});
+}
+</script>
+</body>
+</html>

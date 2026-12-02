@@ -1,0 +1,315 @@
+<header class="dh"><p class="crumb">Approximation</p><h2>Regression</h2><p class="meta">19 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="approx-regression-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Who was the first to use regression?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>It depends on whether you mean the <strong>name</strong> or the <strong>method</strong>.</p>
+<p><strong>The name</strong> comes from Francis Galton. In 1886 he studied the heights of parents and their adult children and found that children of unusually tall or short parents were, on average, closer to the mean. He called this "regression towards mediocrity," and the word stuck to the whole method of fitting a line that predicts one variable from another.</p>
+<p><strong>The method of least squares,</strong> which is how regression lines are computed, was published by <strong>Adrien-Marie Legendre</strong> in 1805, in an appendix to a work on comet orbits. <strong>Carl Friedrich Gauss</strong> published it in 1809 and claimed he had used it since 1795 (he used it to predict where the asteroid Ceres would reappear in 1801). Gauss also gave the probabilistic justification: least squares is optimal when errors are normally distributed. The priority dispute between them is a famous episode in the history of mathematics.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Adrien-Marie Legendre. “Nouvelles méthodes pour la détermination des orbites des comètes”. Firmin Didot. 1805.</li><li>Carl Friedrich Gauss. “Theoria motus corporum coelestium in sectionibus conicis solem ambientium”. Perthes und Besser. 1809.</li><li>Francis Galton. “Regression towards Mediocrity in Hereditary Stature”. Journal of the Anthropological Institute of Great Britain and Ireland. 1886.</li></ol></details></div></section><section class="turn" id="approx-regression-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>I am not talking about the name; I am talking about finding the best geometric curve, such as a line, that fits the data points of the experiment in the best way.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Then the history goes back further, to the 18th century, when astronomers and geodesists needed to combine many imperfect observations into one best curve.</p>
+<ul>
+<li><strong>Roger Cotes</strong> (published 1722) suggested combining observations by weighted averages, an early step toward a principled "best" estimate.</li>
+<li><strong>Tobias Mayer</strong> (1750) studied the Moon's libration with 27 observations and 3 unknowns. He split the equations into three groups and summed each group, the <strong>method of averages</strong>: a systematic way to fit more equations than unknowns.</li>
+<li><strong>Roger Boscovich</strong> (1757) is often credited with the first explicit <strong>best-fitting line</strong>. To determine the Earth's ellipticity from five measurements of meridian arcs, he fitted a line $y=a+bx$ by minimizing the <strong>sum of absolute deviations</strong>, subject to the residuals summing to zero, and gave a geometric algorithm to find it. This is the ancestor of $L_1$ regression.</li>
+<li><strong>Laplace</strong> developed Boscovich's method further in the 1780s–1790s.</li>
+<li><strong>Legendre</strong> (1805) proposed minimizing the <strong>sum of squared</strong> deviations, which leads to linear equations (the normal equations) that are easy to solve. That's what made least squares win.</li>
+</ul>
+<p>So the idea of fitting the best line to data emerged in astronomy and geodesy between about 1750 and 1805, with Boscovich's line-fitting and Legendre's least squares as the two milestones. Stigler's <em>History of Statistics</em> tells the story in detail.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Stephen M. Stigler. “The History of Statistics: The Measurement of Uncertainty before 1900”. Harvard University Press. 1986.</li></ol></details></div></section><section class="turn" id="approx-regression-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Was Isaac Newton somehow related to this idea?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>In two ways, one well known and one more recently argued.</p>
+<p><strong>1. Interpolation (well known).</strong> Newton developed methods to pass a polynomial <strong>exactly</strong> through data points: given equally spaced points $x_0,x_1=x_0+h,\dots$ and values $f(x_i)$, his forward-difference formula is
+$$
+P(x)=f(x_0)+\frac{\Delta f(x_0)}{h}(x-x_0)+\frac{\Delta^2f(x_0)}{2!\,h^2}(x-x_0)(x-x_1)+\frac{\Delta^3f(x_0)}{3!\,h^3}(x-x_0)(x-x_1)(x-x_2)+\cdots,
+$$
+where $\Delta f(x_i)=f(x_{i+1})-f(x_i)$ and $\Delta^k$ is iterated. It appears in the <em>Principia</em> (Book III, Lemma V) and in <em>Methodus differentialis</em> (1711). This is interpolation, not regression: the curve goes through every point rather than balancing errors. But it's part of the same project of turning observations into curves.</p>
+<p><strong>2. Averaging observations (argued by historians).</strong> Belenkiy and Vila Echagüe have argued that around 1700, in work on calendar reform, Newton estimated the length of the tropical year from Hipparchus' equinox observations by averaging the observations in a way that amounts to an early form of linear regression: fitting a straight line (time of equinox versus year) to noisy data. If their reading is right, Newton was doing a form of linear fitting decades before Mayer and Boscovich. It's an interpretation of manuscript evidence, so I'd treat it as an interesting claim rather than settled history.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Newton, Isaac. “The Principia: mathematical principles of natural philosophy”. Univ of California Press. 1999.</li><li>Ari Belenkiy, Eduardo Vila Echagüe. “History of One Defeat: Reform of the Julian Calendar as Envisaged by Isaac Newton”. Notes and Records of the Royal Society. 2005.</li><li>Ari Belenkiy, Eduardo Vila Echagüe. “Groping Toward Linear Regression Analysis: Newton&#x27;s Analysis of Hipparchus&#x27; Equinox Observations”. arXiv:0810.4948. 2008.</li></ol></details></div></section><section class="turn" id="approx-regression-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>The formula you wrote for $P(x)$ is known as the Taylor series. Do you claim that it appears in Newton's work?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>No, and thanks for pushing on it, because the two are easy to confuse. The formula I wrote is <strong>Newton's forward-difference interpolation formula</strong>, not the Taylor series. They look alike, but:
+- <strong>Newton's formula</strong> uses finite differences $\Delta^kf(x_0)$ and products $(x-x_0)(x-x_1)\cdots$; it's exact at the data points.
+- <strong>Taylor's series</strong> uses derivatives $f^{(k)}(x_0)$ and powers $(x-x_0)^k$: $f(x)=\sum_k\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$.</p>
+<p><strong>The connection.</strong> As the spacing $h\to0$, $\Delta^kf(x_0)/h^k\to f^{(k)}(x_0)$ and each product $(x-x_0)\cdots(x-x_{k-1})\to(x-x_0)^k$. So Newton's formula tends to Taylor's series. That's exactly how <strong>Brook Taylor</strong> derived it in <em>Methodus Incrementorum</em> (1715).</p>
+<p><strong>Did Newton have the Taylor series?</strong> Not in his published work. Two qualifications:
+- <strong>James Gregory</strong> had Taylor expansions of several functions in 1671 (in a letter to John Collins), and the interpolation formula is often called the Gregory–Newton formula.
+- Historians, notably D. T. Whiteside in his edition of Newton's mathematical papers, have reported that Newton wrote down the general series in an unpublished draft of <em>De quadratura</em> in the early 1690s. I'm reporting this secondhand; if it matters for the book, check Whiteside's edition directly.</p>
+<p>So the fair statement: the formula I wrote is Newton's; the Taylor series is its limit, published by Taylor, with Gregory and possibly Newton anticipating it privately.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Brook Taylor. “Methodus incrementorum directa et inversa”. Pearson. 1715.</li><li>D. T. Whiteside. “The Mathematical Papers of Isaac Newton”. Cambridge University Press. 1967--1981.</li></ol></details></div></section><section class="turn" id="approx-regression-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Did Galton derive the famous formula for regression?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>No. Galton discovered the <strong>phenomenon</strong> and gave it its name, but the formula came from others.</p>
+<p><strong>What Galton did</strong> (1886, "Regression towards mediocrity in hereditary stature"):
+- Collected heights of parents and children, grouped them in a table, and noticed that the contours of equal frequency were ellipses.
+- Estimated the slope of the line through the conditional means <strong>graphically</strong>, finding about $2/3$: children deviate from the mean by about two thirds of their parents' deviation.
+- In 1888 ("Co-relations and their measurement") he introduced <strong>correlation</strong> as a measure of the strength of the relationship.</p>
+<p><strong>Who gave the formulas</strong>
+- The least-squares slope $b=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$ goes back to <strong>Legendre and Gauss</strong>, as the solution of the normal equations.
+- The bivariate normal density with a correlation parameter appeared in <strong>Bravais</strong> (1846).
+- <strong>Karl Pearson</strong> (1896) gave the product-moment formula for the correlation coefficient, $r=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2\sum(y_i-\bar y)^2}}$, and the relation $b=r\,s_y/s_x$.
+- <strong>Udny Yule</strong> (1897) connected Galton's regression with Gauss's least squares, showing they're the same calculation.</p>
+<p>So "regression" combines Galton's statistical idea with the older least-squares mathematics, made precise by Pearson and Yule.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Francis Galton. “Regression towards Mediocrity in Hereditary Stature”. Journal of the Anthropological Institute of Great Britain and Ireland. 1886.</li><li>Francis Galton. “Co-relations and Their Measurement, Chiefly from Anthropometric Data”. Proceedings of the Royal Society of London. 1888.</li><li>Karl Pearson. “Mathematical Contributions to the Theory of Evolution. III. Regression, Heredity, and Panmixia”. Philosophical Transactions of the Royal Society of London, Series A. 1896.</li><li>G. Udny Yule. “On the Significance of Bravais&#x27; Formulae for Regression, &amp;c., in the Case of Skew Correlation”. Proceedings of the Royal Society of London. 1897.</li></ol></details></div></section><section class="turn" id="approx-regression-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Suppose that I have a set of $n$ points in the plane
+\begin{equation}
+    P=\{(x_1,y_1),\dots,(x_n,y_n)\}\subset \mathbb{R}^2.
+\end{equation}
+I wish to find the linear function
+\begin{equation}
+         y=a x+b
+     \end{equation}
+that minimizes the $L_2$ norm subject to all the points lying above the line $ax +b$, i.e., for all $i=1,\dots,n,$
+\begin{equation}
+         y_i\geq a x_i +b
+     \end{equation} Can you find a formula or an algorithm that solves that problem?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. This is a <strong>convex quadratic program</strong>, and it has a clean structure that leads to a fast exact algorithm. (It's also a known problem: Aigner and Chu proposed exactly this formulation in 1968 for estimating "frontier" production functions, where every firm must lie on one side of the fitted function.)</p>
+<p><strong>The problem.</strong>
+$$
+\min_{a,b}\ \sum_{i=1}^n(y_i-ax_i-b)^2\quad\text{subject to}\quad y_i\ge ax_i+b,\ i=1,\dots,n .
+$$
+The objective is a convex quadratic in $(a,b)$ and the constraints are linear, so any local minimum is global.</p>
+<p><strong>Observation 1: the optimal line touches the data.</strong> If no constraint is tight, all residuals $r_i=y_i-ax_i-b$ are positive, and raising $b$ slightly decreases every $r_i^2$. So at the optimum, the line passes through at least one point: it's a <strong>supporting line of the lower convex hull</strong> of the points.</p>
+<p><strong>Observation 2: reduce to one variable, the slope.</strong> For a slope $s$, the highest feasible line is $y=sx+\beta(s)$ with
+$$
+\beta(s)=\min_i(y_i-sx_i).
+$$
+(For fixed $s$, the unconstrained best intercept would be the mean of $y_i-sx_i$, which is larger than the minimum, so the constraint is active.) Define
+$$
+\varphi(s)=\sum_i\big(y_i-sx_i-\beta(s)\big)^2 .
+$$
+$\varphi$ is convex (partial minimization of a convex problem), and on each interval of slopes where the touching vertex $k$ of the lower hull is fixed, $\beta(s)=y_k-sx_k$, so
+$$
+\varphi(s)=\sum_i\big((y_i-y_k)-s(x_i-x_k)\big)^2,
+$$
+a quadratic in $s$ minimized at $s_k^*=\dfrac{\sum_i(x_i-x_k)(y_i-y_k)}{\sum_i(x_i-x_k)^2}$.</p>
+<p><strong>Algorithm</strong>
+1. Compute the lower convex hull, vertices $v_1,\dots,v_h$ sorted by $x$.
+2. For vertex $v_k$, the slopes of lines supporting the hull at $v_k$ form an interval $[\sigma_{k-1},\sigma_k]$, between the slopes of the two adjacent hull edges ($\pm\infty$ at the ends).
+3. For each $k$, clamp $s_k^*$ to $[\sigma_{k-1},\sigma_k]$ and evaluate $\varphi$. Using precomputed sums $\sum x_i,\sum y_i,\sum x_i^2,\sum x_iy_i,\sum y_i^2$, each $s_k^*$ and $\varphi$ value costs $O(1)$:
+$$
+\sum_i(x_i-x_k)(y_i-y_k)=\sum x_iy_i-x_k\sum y_i-y_k\sum x_i+nx_ky_k,
+$$
+and similarly for the others.
+4. Return the best. (Since $\varphi$ is convex, you can also stop at the first vertex where the clamped optimum is interior.)</p>
+<p><strong>Remark.</strong> "Corrected OLS," which takes the ordinary regression line and shifts it down until it touches the lowest point, gives a feasible line with the OLS slope, but it's generally <strong>not</strong> optimal: the constrained optimum can have a different slope.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>D. J. Aigner, S. F. Chu. “On Estimating the Industry Production Function”. American Economic Review. 1968.</li><li>Stephen Boyd, Lieven Vandenberghe. “Convex Optimization”. Cambridge University Press. 2004.</li></ol></details></div></section><section class="turn" id="approx-regression-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>What is the time complexity of the algorithm?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>$O(n\log n)$</strong> for the algorithm above, and $O(n)$ expected with a more sophisticated method.</p>
+<p><strong>Breakdown of the hull-based algorithm</strong>
+- Lower convex hull: $O(n\log n)$ (sorting by $x$ plus a linear scan, e.g. Andrew's monotone chain). If the points are already sorted by $x$, it's $O(n)$.
+- Precomputing the five sums: $O(n)$.
+- Evaluating the candidate at each of the $h\le n$ hull vertices: $O(1)$ each, $O(h)$ total.</p>
+<p>Total: $O(n\log n)$, or $O(n)$ for pre-sorted input.</p>
+<p><strong>Linear time without sorting.</strong> The objective depends on the data only through the five sums, so it's a <em>fixed</em> quadratic $Q(a,b)$, and the problem is "minimize a convex quadratic over the intersection of $n$ half-planes" in two dimensions. That's an LP-type problem of combinatorial dimension 2, so randomized incremental algorithms (Seidel's for LP, generalized by Sharir and Welzl) solve it in $O(n)$ expected time. Megiddo's prune-and-search gives deterministic linear time for 2D linear programming, and the same technique extends to such fixed-dimension convex problems.</p>
+<p><strong>Lower bound.</strong> You must read every point (any point could be the one the line touches), so $\Omega(n)$ is necessary, and the $O(n)$ algorithms are optimal.</p>
+<p>In practice, the $O(n\log n)$ hull method is simple, exact and fast enough for millions of points.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Nimrod Megiddo. “Linear-Time Algorithms for Linear Programming in $R^3$ and Related Problems”. SIAM Journal on Computing. 1983.</li><li>Raimund Seidel. “Small-Dimensional Linear Programming and Convex Hulls Made Easy”. Discrete &amp; Computational Geometry. 1991.</li><li>Micha Sharir, Emo Welzl. “A Combinatorial Bound for Linear Programming and Related Problems”. Proceedings of the 9th Symposium on Theoretical Aspects of Computer Science (STACS). 1992.</li></ol></details></div></section><section class="turn" id="approx-regression-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Do you know what a continuous piecewise linear function is?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. A function $f:[\alpha,\beta]\to\mathbb{R}$ is <strong>continuous piecewise linear</strong> with $k$ pieces if there are breakpoints $\alpha=t_0&lt;t_1&lt;\dots&lt;t_k=\beta$ such that $f$ is linear (affine) on each $[t_{j-1},t_j]$ and continuous at the breakpoints.</p>
+<p><strong>Two useful representations</strong>
+1. <strong>Hinge form.</strong> Every such $f$ can be written as
+$$
+f(x)=a+bx+\sum_{j=1}^{k-1}c_j(x-t_j)_+,\qquad u_+=\max(u,0),
+$$
+where $c_j$ is the change of slope at $t_j$. Continuity is automatic. (In machine learning, $(x-t)_+$ is the ReLU, so a one-hidden-layer ReLU network in one variable is exactly a continuous piecewise linear function.)
+2. <strong>Max–min form.</strong> Every continuous piecewise linear function is a max of mins of affine functions. It's <strong>convex</strong> iff all $c_j\ge0$, in which case it's simply $f=\max_j(a_j+b_jx)$.</p>
+<p><strong>Parameters.</strong> With the breakpoints fixed, $f$ depends linearly on $k+1$ parameters ($a,b,c_1,\dots,c_{k-1}$), which is why fitting with known breakpoints is ordinary linear least squares. With unknown breakpoints, the problem becomes non-convex in the $t_j$.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Stephen Boyd, Lieven Vandenberghe. “Convex Optimization”. Cambridge University Press. 2004.</li></ol></details></div></section><section class="turn" id="approx-regression-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>I wish to find the continuous 2-piecewise linear function $f(x)$
+that minimizes the $L_2$ norm subject to all the points lying above the graph of $f$, i.e., for all $i=1,\dots,n,$
+\begin{equation}
+         y_i\geq f(x_i).
+     \end{equation} Can you find a formula or an algorithm that solves that problem?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. For fixed breakpoint it's a convex QP, and the unknown breakpoint can be handled exactly by splitting into finitely many convex cases.</p>
+<p><strong>Setup.</strong> Sort the points by $x$: $x_1\le\dots\le x_n$. A continuous 2-piece function is a pair of lines $L(x)=a_1+b_1x$ and $R(x)=a_2+b_2x$ joined at a breakpoint $t$: $f=L$ on $x\le t$, $f=R$ on $x\ge t$, with $L(t)=R(t)$.</p>
+<p><strong>Fix which points are on each side.</strong> Suppose $t\in[x_j,x_{j+1}]$, so points $1..j$ use $L$ and points $j+1..n$ use $R$. Then:
+- the objective $\sum_{i\le j}(y_i-L(x_i))^2+\sum_{i&gt;j}(y_i-R(x_i))^2$ is convex quadratic in $(a_1,b_1,a_2,b_2)$;
+- the constraints $y_i\ge L(x_i)$ ($i\le j$), $y_i\ge R(x_i)$ ($i&gt;j$) are linear;
+- continuity with $t\in[x_j,x_{j+1}]$ means $L-R$ changes sign (or vanishes) on that interval:
+$$
+\big(L(x_j)-R(x_j)\big)\cdot\big(L(x_{j+1})-R(x_{j+1})\big)\le0 .
+$$
+That's not convex, but it's the union of two convex cases:
+  - (A) $L(x_j)\ge R(x_j)$ and $L(x_{j+1})\le R(x_{j+1})$;
+  - (B) $L(x_j)\le R(x_j)$ and $L(x_{j+1})\ge R(x_{j+1})$.</p>
+<p>Each case is a convex QP in 4 variables with $n+2$ linear constraints.</p>
+<p><strong>Algorithm</strong>
+1. Sort by $x$.
+2. For $j=1,\dots,n-1$ and each case (A), (B), solve the convex QP.
+3. Also solve the one-line problem (breakpoint outside the data, which is the previous question).
+4. Return the best solution; the breakpoint is $t=\dfrac{a_2-a_1}{b_1-b_2}$ (or any point if $L=R$).</p>
+<p>This finds the global optimum, since every feasible continuous 2-piece function falls into one of the cases.</p>
+<p><strong>Complexity.</strong> $2(n-1)+1$ QPs, each in fixed dimension with $O(n)$ constraints, solvable in $O(n)$ (LP-type algorithms) or $O(n\log n)$ with simpler methods. Total $O(n^2)$, which can be reduced by updating sums incrementally as $j$ moves.</p>
+<p>This is the constrained version of <strong>two-phase (segmented) regression</strong>; Hudson (1966) used the same idea of enumerating the interval containing the join point for the unconstrained problem.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>Derek J. Hudson. “Fitting Segmented Curves Whose Join Points Have to Be Estimated”. Journal of the American Statistical Association. 1966.</li><li>D. J. Aigner, S. F. Chu. “On Estimating the Industry Production Function”. American Economic Review. 1968.</li></ol></details></div></section><section class="turn" id="approx-regression-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>Suppose I have a list $l=\{x_1,\dots,x_n\}$ of $n$ i.i.d.\ samples from a normal distribution $N(\mu,\sigma)$. I'd like to find the best $\mu,\sigma$. How can I do it?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The standard answer is <strong>maximum likelihood</strong>, which here has a closed form.</p>
+<p><strong>Likelihood.</strong> For $x_1,\dots,x_n$ i.i.d. $N(\mu,\sigma^2)$:
+$$
+\log L(\mu,\sigma)=-\frac n2\log(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_i(x_i-\mu)^2 .
+$$
+<strong>Maximizing:</strong>
+$$
+\hat\mu=\bar x=\frac1n\sum_ix_i,\qquad\hat\sigma^2=\frac1n\sum_i(x_i-\bar x)^2 .
+$$</p>
+<p><strong>Remarks</strong>
+- $\hat\sigma^2$ is biased; the unbiased estimator is $s^2=\frac1{n-1}\sum(x_i-\bar x)^2$. For large $n$ the difference is negligible.
+- These are also the method-of-moments estimators (match the first two moments).
+- $(\bar x,s^2)$ are sufficient statistics: they contain all the information in the sample about $(\mu,\sigma)$.
+- They're efficient: their variances achieve (or, for $s^2$, asymptotically achieve) the Cramér–Rao bound, $\operatorname{Var}(\hat\mu)=\sigma^2/n$ and $\operatorname{Var}(\hat\sigma)\approx\sigma^2/(2n)$.</p>
+<p><strong>Uncertainty.</strong> Confidence intervals: $\bar x\pm t_{n-1,0.975}\,s/\sqrt n$ for $\mu$; for $\sigma^2$, use $(n-1)s^2/\sigma^2\sim\chi^2_{n-1}$.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>George Casella, Roger L. Berger. “Statistical Inference”. Duxbury. 2002.</li></ol></details></div></section><section class="turn" id="approx-regression-p11"><div class="you"><span class="no">11</span><div class="who">Zvi</div><div class="ptext"><p>Suppose I'd like to use the same idea as regression and find the best curve among all the cumulative distribution functions of normal distributions, $f(\mu,\sigma,x)=\mathrm{CDF}_{N(\mu,\sigma)}(x)$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>That's a nice idea: treat the empirical distribution as data points and fit the CDF curve by least squares, like regression.</p>
+<p><strong>The data.</strong> From the sample, form points $(x_i,y_i)$ where $y_i$ is the value of the empirical CDF at $x_i$, the fraction of the sample at or below $x_i$.</p>
+<p><strong>The fit.</strong> Choose $(\mu,\sigma)$ to minimize
+$$
+S(\mu,\sigma)=\sum_{i=1}^n\Big(y_i-\Phi\Big(\frac{x_i-\mu}{\sigma}\Big)\Big)^2,
+$$
+where $\Phi$ is the standard normal CDF.</p>
+<p><strong>What this is.</strong> A <strong>minimum-distance estimator</strong>: it picks the normal distribution whose CDF is closest to the empirical CDF, in a discrete $L_2$ sense. It's closely related to the Cramér–von Mises distance $\int(F_n-F)^2\,dF$, used in goodness-of-fit testing. Wolfowitz studied minimum-distance estimation in the 1950s.</p>
+<p><strong>How to solve it.</strong> It's a nonlinear least-squares problem in two variables: Gauss–Newton or Levenberg–Marquardt, started from $(\bar x,s)$, converges in a few iterations.</p>
+<p><strong>A useful variant: fit in quantile space.</strong> Instead of comparing probabilities, compare quantiles: $\Phi^{-1}(y_i)$ should be close to $(x_i-\mu)/\sigma$, i.e. $x_i\approx\mu+\sigma\,\Phi^{-1}(y_i)$. That's an <strong>ordinary linear regression</strong> of $x_i$ on $q_i=\Phi^{-1}(y_i)$, the line in a normal probability (Q–Q) plot: intercept $\hat\mu$, slope $\hat\sigma$.</p></div><details class="refs"><summary>References for prompt 11</summary><ol><li>J. Wolfowitz. “The Minimum Distance Method”. Annals of Mathematical Statistics. 1957.</li></ol></details></div></section><section class="turn" id="approx-regression-p12"><div class="you"><span class="no">12</span><div class="who">Zvi</div><div class="ptext"><p>Can you formalize this problem as a convex program and solve it using convex programming tools?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Partly. The direct CDF fit isn't convex, but there are two convex formulations close to it.</p>
+<p><strong>Why the direct fit isn't convex.</strong> In $S(\mu,\sigma)=\sum(y_i-\Phi((x_i-\mu)/\sigma))^2$, $\Phi$ is nonlinear (S-shaped), and least squares through a nonlinear function isn't convex in general. Reparametrizing with $\alpha=1/\sigma$, $\beta=-\mu/\sigma$ gives $\sum(y_i-\Phi(\alpha x_i+\beta))^2$: the argument becomes linear, but $\Phi$ remains nonlinear.</p>
+<p><strong>Convex formulation 1: regression in quantile space.</strong> With $q_i=\Phi^{-1}(y_i)$:
+$$
+\min_{\mu,\ \sigma\ge0}\ \sum_i(x_i-\mu-\sigma q_i)^2 .
+$$
+This is a convex QP (in fact, without the constraint, ordinary least squares with a closed form). In CVXPY:</p>
+<pre><code class="language-python">import numpy as np, cvxpy as cp
+from scipy.stats import norm
+
+x = np.sort(sample); n = len(x)
+q = norm.ppf((np.arange(1, n + 1) - 0.5) / n)   # plotting positions, see below
+mu, sigma = cp.Variable(), cp.Variable(nonneg=True)
+cp.Problem(cp.Minimize(cp.sum_squares(x - mu - sigma * q))).solve()
+print(mu.value, sigma.value)
+</code></pre>
+<p><strong>Convex formulation 2: maximum likelihood.</strong> In the natural parameters $\alpha=1/\sigma$, $\beta=-\mu/\sigma$, the negative log-likelihood is
+$$
+-n\log\alpha+\frac12\sum_i(\alpha x_i+\beta)^2+\text{const},
+$$
+which is convex in $(\alpha,\beta)$ for $\alpha&gt;0$. So the classical estimator is itself the solution of a convex program.</p>
+<p>The direct CDF fit can then be solved by a local method started from either of these, since it's smooth and well behaved near the optimum.</p></div><details class="refs"><summary>References for prompt 12</summary><ol><li>Stephen Boyd, Lieven Vandenberghe. “Convex Optimization”. Cambridge University Press. 2004.</li></ol></details></div></section><section class="turn" id="approx-regression-p13"><div class="you"><span class="no">13</span><div class="who">Zvi</div><div class="ptext"><p>Is it a quasi-convex problem?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Not in general, but it's close.</p>
+<p><strong>Each term is quasi-convex.</strong> With $\alpha=1/\sigma$, $\beta=-\mu/\sigma$, the $i$-th term $h_i(u)=(y_i-\Phi(u))^2$ depends on $(\alpha,\beta)$ only through the linear form $u=\alpha x_i+\beta$, and $h_i$ is unimodal in $u$ (decreasing, then increasing, with minimum at $u=\Phi^{-1}(y_i)$). A unimodal function of a linear form is quasi-convex. So each term has convex sublevel sets.</p>
+<p><strong>The sum need not be.</strong> Sums of quasi-convex functions aren't quasi-convex in general, so there's no general guarantee that the CDF least-squares objective has convex sublevel sets or a unique local minimum. I don't know of a proof for this particular objective either way.</p>
+<p><strong>In practice.</strong> Near the optimum, the objective is smooth with a positive-definite Hessian (it's locally convex), and for normal-looking data, local methods started from $(\bar x,s)$ reach the same answer. In the simulations I describe below, the solver never failed from that start. For badly misspecified data, multi-start is a sensible precaution.</p>
+<p>If you need guaranteed global optimality, use one of the convex formulations from before (quantile regression or likelihood), or use the CDF fit only as a refinement.</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>Stephen Boyd, Lieven Vandenberghe. “Convex Optimization”. Cambridge University Press. 2004.</li></ol></details></div></section><section class="turn" id="approx-regression-p14"><div class="you"><span class="no">14</span><div class="who">Zvi</div><div class="ptext"><p>I don't understand where $y_i$ comes from. You can assume that we sort the points in $l$. Denote the sorted list by $\{z_1,\dots,z_n\}$ and the empirical cumulative points by
+\begin{equation}
+     p_i=(z_i,i/n)
+     \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Sorry, I used $y_i$ without defining it carefully. With your notation:</p>
+<ol>
+<li>Sort the sample: $z_1\le z_2\le\dots\le z_n$.</li>
+<li>The empirical CDF jumps by $1/n$ at each sample point, so the empirical cumulative points are
+$$
+p_i=\Big(z_i,\ \frac in\Big),\qquad i=1,\dots,n .
+$$
+So "$y_i$" is the second coordinate, $i/n$.</li>
+</ol>
+<p><strong>The CDF fit</strong> becomes
+$$
+\min_{\mu,\sigma}\ \sum_{i=1}^n\Big(\frac in-\Phi\Big(\frac{z_i-\mu}{\sigma}\Big)\Big)^2 .
+$$</p>
+<p><strong>One technical adjustment for the quantile version.</strong> For $i=n$, $\Phi^{-1}(n/n)=\Phi^{-1}(1)=\infty$. So the quantile regression uses <strong>plotting positions</strong> slightly inside $(0,1)$, such as
+$$
+\frac{i-\frac12}{n}\qquad\text{or Blom's}\qquad\frac{i-\frac38}{n+\frac14}.
+$$
+The quantile regression is then $z_i\approx\mu+\sigma\,\Phi^{-1}\big(\tfrac{i-1/2}{n}\big)$. For the CDF fit itself, $i/n$ works, though $(i-\frac12)/n$ removes a small bias (the empirical CDF is $i/n$ just after $z_i$ and $(i-1)/n$ just before, and $(i-\frac12)/n$ is the midpoint).</p></div><details class="refs"><summary>References for prompt 14</summary><ol><li>E. H. Lloyd. “Least-Squares Estimation of Location and Scale Parameters Using Order Statistics”. Biometrika. 1952.</li></ol></details></div></section><section class="turn" id="approx-regression-p15"><div class="you"><span class="no">15</span><div class="who">Zvi</div><div class="ptext"><p>What is the time complexity of solving this optimization?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$O(n\log n)$, dominated by sorting.</p>
+<ul>
+<li><strong>Sorting</strong> the sample: $O(n\log n)$.</li>
+<li><strong>Quantile regression</strong> (convex QP in 2 variables): computing $q_i=\Phi^{-1}(\cdot)$ is $O(n)$, and the least-squares solution needs a few sums, $O(n)$.</li>
+<li><strong>CDF fit</strong> by Gauss–Newton: each iteration evaluates $n$ residuals and a $2\times2$ system, $O(n)$; it converges in a small, essentially constant, number of iterations from a good start. So $O(n)$ after sorting.</li>
+<li><strong>For comparison, the MLE</strong> needs no sorting: $\bar x$ and $s$ in $O(n)$.</li>
+</ul>
+<p>So the regression approach costs an extra $\log n$ factor for the sort, which is negligible in practice.</p></div><details class="refs"><summary>References for prompt 15</summary><ol><li>George Casella, Roger L. Berger. “Statistical Inference”. Duxbury. 2002.</li></ol></details></div></section><section class="turn" id="approx-regression-p16"><div class="you"><span class="no">16</span><div class="who">Zvi</div><div class="ptext"><p>Which method gives a better result: the standard one or this one with convex optimization?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>If the data really are normal, the standard method (MLE: $\bar x$ and $s$) is better, and the CDF least-squares fit is noticeably less efficient. I ran a simulation to quantify this: 2000 samples from $N(0,1)$ for each $n$, comparing the mean squared errors.</p>
+<table>
+<thead>
+<tr>
+<th>$n$</th>
+<th>method</th>
+<th>MSE of $\hat\mu$</th>
+<th>MSE of $\hat\sigma$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>MLE</td>
+<td>0.0519</td>
+<td>0.0264</td>
+</tr>
+<tr>
+<td>20</td>
+<td>CDF least squares</td>
+<td>0.0624</td>
+<td>0.0389</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Q–Q regression</td>
+<td>0.0519</td>
+<td>0.0264</td>
+</tr>
+<tr>
+<td>100</td>
+<td>MLE</td>
+<td>0.0104</td>
+<td>0.00473</td>
+</tr>
+<tr>
+<td>100</td>
+<td>CDF least squares</td>
+<td>0.0117</td>
+<td>0.00728</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Q–Q regression</td>
+<td>0.0104</td>
+<td>0.00475</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>MLE</td>
+<td>0.00101</td>
+<td>0.00050</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>CDF least squares</td>
+<td>0.00113</td>
+<td>0.00075</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>Q–Q regression</td>
+<td>0.00101</td>
+<td>0.00050</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings</strong>
+- The CDF fit has about 10–20% higher error for $\mu$ and about 50% higher for $\sigma$. It's consistent, but wastes information: it weights all quantiles equally in probability, while the tails carry information about $\sigma$.
+- The Q–Q regression is essentially as good as the MLE. That's known theory: least-squares fitting of order statistics against normal quantiles is close to the best linear unbiased estimator of location and scale (Lloyd, 1952).</p>
+<p><strong>When the CDF fit is useful.</strong> It's more <strong>robust</strong> (an outlier moves the empirical CDF by only $1/n$, while it can move $\bar x$ and $s$ arbitrarily), and it's directly a goodness-of-fit criterion. So: MLE for efficiency under the model, CDF fit for robustness and model checking.</p></div><details class="refs"><summary>References for prompt 16</summary><ol><li>E. H. Lloyd. “Least-Squares Estimation of Location and Scale Parameters Using Order Statistics”. Biometrika. 1952.</li><li>George Casella, Roger L. Berger. “Statistical Inference”. Duxbury. 2002.</li></ol></details></div></section><section class="turn" id="approx-regression-p17"><div class="you"><span class="no">17</span><div class="who">Zvi</div><div class="ptext"><p>Is it true that the regression method is better when you have a mixed distribution, for example, the distribution with a probability 0.5 $N(0,1)$ and with probability 0.5 $N(2,1)$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Not "better" in an absolute sense: if you fit a <strong>single</strong> normal to a mixture, both methods are fitting the wrong model, and they just answer different questions.</p>
+<p><strong>What each method converges to,</strong> for $\frac12N(0,1)+\frac12N(2,1)$ (mean 1, variance $1+1=2$):
+- <strong>MLE</strong> converges to the normal with the same mean and variance: $\mu=1$, $\sigma=\sqrt2\approx1.414$. That's the normal closest to the true distribution in Kullback–Leibler divergence.
+- <strong>CDF least squares</strong> converges to the normal whose CDF is closest in $L_2$. In my simulation (5000 points), it gave $\mu\approx1.01$, $\sigma\approx1.54$: a wider normal, because the mixture is flat-topped and its CDF is straighter in the middle than a normal's.
+- <strong>Q–Q regression</strong> gave $\sigma\approx1.41$, close to the MLE.</p>
+<p><strong>Which is better?</strong> It depends on the criterion. If you want the variance right, use MLE; if you want the closest CDF curve, use CDF least squares. Neither recovers the mixture, because a single normal can't represent it. (With means 2 apart and $\sigma=1$, the mixture is still unimodal but flat-topped; it becomes bimodal for larger separations.)</p>
+<p>So the mixture example shows that the methods differ under misspecification, but not that either is superior.</p></div><details class="refs"><summary>References for prompt 17</summary><ol><li>George Casella, Roger L. Berger. “Statistical Inference”. Duxbury. 2002.</li></ol></details></div></section><section class="turn" id="approx-regression-p18"><div class="you"><span class="no">18</span><div class="who">Zvi</div><div class="ptext"><p>I want to compute all the parameters. The first method will be able to compute the mean and the variance of the distribution, but will not be able to compute the distribution itself, while the second method will be able to compute the distribution.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>I'd put it differently: with a single-normal model, <strong>neither</strong> method can compute the mixture distribution. Both produce a normal distribution; the CDF fit produces a different normal (closest CDF), not the true distribution. The ability to represent the distribution comes from the <strong>model family</strong>, not from the fitting criterion.</p>
+<p>To recover the distribution itself:
+- <strong>Use a mixture model</strong> $p\,N(\mu_1,\sigma_1)+(1-p)\,N(\mu_2,\sigma_2)$. Then <em>both</em> criteria can estimate all five parameters: maximum likelihood (usually via the EM algorithm) or CDF least squares.
+- <strong>Go nonparametric</strong>: the empirical CDF itself estimates the distribution consistently, at rate $1/\sqrt n$ uniformly (Dvoretzky–Kiefer–Wolfowitz inequality), and kernel density estimates give a smooth version.</p>
+<p>What <em>is</em> true about your observation: the first method, as usually stated, estimates moments (mean and variance), and for a misspecified model those moments are right while the shape is wrong. The CDF fit targets the shape directly. That's a real advantage when you fit a flexible family, which leads to your next point.</p></div><details class="refs"><summary>References for prompt 18</summary><ol><li>George Casella, Roger L. Berger. “Statistical Inference”. Duxbury. 2002.</li></ol></details></div></section><section class="turn" id="approx-regression-p19"><div class="you"><span class="no">19</span><div class="who">Zvi</div><div class="ptext"><p>No, I can fix the second method so that it computes all the parameters using convex optimization with five variables; the mixture is $p_1 N(\mu_1,\sigma_1)+(1-p_1) N(\mu_2,\sigma_2)$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Fitting the five-parameter mixture by CDF least squares is a good method, and it works. But it <strong>can't be a convex program in these parameters</strong>, for a structural reason.</p>
+<p><strong>Why not convex: label switching.</strong> The parameters $(p,\mu_1,\sigma_1,\mu_2,\sigma_2)$ and $(1-p,\mu_2,\sigma_2,\mu_1,\sigma_1)$ describe the same distribution, so they give the same objective value. If the objective were convex, the midpoint between these two minimizers would also be a minimizer. But the midpoint is $(\tfrac12,\bar\mu,\bar\sigma,\bar\mu,\bar\sigma)$, a single normal, which fits a genuine mixture worse. So the objective has at least two separated global minima and isn't convex, and no reparametrization that keeps the two labeled components can fix this.</p>
+<p><strong>It still works in practice.</strong> I simulated it: data from $\tfrac12N(0,1)+\tfrac12N(2,1)$, nonlinear least squares on the CDF with three starting points, keeping the best, and ordering components so $\mu_1&lt;\mu_2$ (200 repetitions):</p>
+<table>
+<thead>
+<tr>
+<th>$n$</th>
+<th>$\hat p$</th>
+<th>$\hat\mu_1$</th>
+<th>$\hat\sigma_1$</th>
+<th>$\hat\mu_2$</th>
+<th>$\hat\sigma_2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>0.55 ± 0.27</td>
+<td>0.10 ± 0.56</td>
+<td>0.98 ± 0.34</td>
+<td>2.04 ± 0.54</td>
+<td>0.85 ± 0.36</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>0.50 ± 0.19</td>
+<td>−0.02 ± 0.39</td>
+<td>0.97 ± 0.19</td>
+<td>2.00 ± 0.37</td>
+<td>0.97 ± 0.19</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>0.49 ± 0.09</td>
+<td>−0.03 ± 0.18</td>
+<td>0.99 ± 0.08</td>
+<td>1.98 ± 0.18</td>
+<td>1.00 ± 0.08</td>
+</tr>
+</tbody>
+</table>
+<p>(mean ± standard deviation across repetitions). It recovers all five parameters, but slowly: this mixture is hard, since the components overlap heavily. The same difficulty affects maximum likelihood.</p>
+<p><strong>A genuinely convex alternative.</strong> Fix a grid of candidate components $N(m_j,s_j)$, $j=1,\dots,J$, and fit only the weights:
+$$
+\min_{w\ge0,\ \sum w_j=1}\ \sum_i\Big(\frac{i-\frac12}{n}-\sum_jw_j\,\Phi\Big(\frac{z_i-m_j}{s_j}\Big)\Big)^2 .
+$$
+This is a convex QP: the parameters enter linearly. It's the least-squares cousin of the nonparametric maximum-likelihood estimator of a mixing distribution (Kiefer and Wolfowitz, 1956). The fitted weights typically concentrate near the true components, and you can then refine the two-component fit locally from there. That's the way to bring convex optimization into mixture estimation.</p></div><details class="refs"><summary>References for prompt 19</summary><ol><li>J. Kiefer, J. Wolfowitz. “Consistency of the Maximum Likelihood Estimator in the Presence of Infinitely Many Incidental Parameters”. Annals of Mathematical Statistics. 1956.</li><li>A. P. Dempster, N. M. Laird, D. B. Rubin. “Maximum Likelihood from Incomplete Data via the EM Algorithm”. Journal of the Royal Statistical Society, Series B. 1977.</li></ol></details></div></section>

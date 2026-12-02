@@ -1,0 +1,118 @@
+<header class="dh"><p class="crumb">Preface</p><h2>Chapter Organization</h2><p class="meta">4 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="preface-chapter-organization-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Can you reorganize the chapter? I'd like to have a general theory of learning that is influenced by the philosophy of machine learning but applies to humans as well.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>I don't have the chapter text in this conversation, so I'll propose a structure based on what you describe, and you can tell me where it fits or fights with what you already wrote.</p>
+<p>The idea of building a general theory of learning that borrows from machine learning but applies to people is strong, because machine learning forced us to make explicit things that education usually leaves implicit: what counts as data, what counts as a model, how we know the model generalizes, and who decides when learning is finished.</p>
+<p>Here is a reorganization in that spirit:</p>
+<p><strong>1. What is learning?</strong>
+Start with a definition that covers both humans and machines: learning is the process by which a system changes its internal model of the world so that its future predictions or actions improve, as judged by some external criterion. This makes three things explicit: the <em>learner</em> (who holds the model), the <em>world</em> (what the model is about), and the <em>criterion</em> (who or what judges improvement).</p>
+<p><strong>2. Lessons from machine learning</strong>
+- Training, validation and test data, and why they must be kept apart.
+- Overfitting and underfitting: memorizing versus understanding.
+- Inductive bias: no learner starts from nothing; prior structure makes learning possible.
+- Generalization: the only real test of learning is performance on what you have not seen.</p>
+<p><strong>3. Lessons from the philosophy of science</strong>
+Science is the most successful collective learning process we know. Popper's falsification, Kuhn's paradigm shifts and Lakatos's research programmes each describe a different aspect of how a model of the world is built, tested and replaced.</p>
+<p><strong>4. The dimensions of learning</strong>
+Present the dimensions of your model here, each defined and illustrated with one human example and one machine example.</p>
+<p><strong>5. Learning with an LLM</strong>
+What changes when the learner has a partner who can generate explanations, examples and code instantly, but who can also be confidently wrong?</p>
+<p><strong>6. Consequences for teaching</strong>
+What should a course, an exercise and an exam look like under this theory?</p>
+<p>If you send me the current chapter, I can map your existing sections onto this outline and show what moves where.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Karl R. Popper. “The Logic of Scientific Discovery”. Hutchinson. 1959.</li><li>Kuhn, Thomas. “The structure of scientific revolutions”. Princeton University Press. 2021.</li><li>Imre Lakatos. “Falsification and the Methodology of Scientific Research Programmes”. Criticism and the Growth of Knowledge. 1970.</li><li>Leslie G. Valiant. “A Theory of the Learnable”. Communications of the ACM. 1984.</li><li>Trevor Hastie, Robert Tibshirani, Jerome Friedman. “The Elements of Statistical Learning: Data Mining, Inference, and Prediction”. Springer. 2009.</li></ol></details></div></section><section class="turn" id="preface-chapter-organization-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Yes, but I don't like the specific construction of the expert system, especially all the Gems in Gemini.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>That makes sense. A design built on a specific product's features, such as a set of configured "Gems" in Gemini, dates the chapter quickly and makes the theory look like a user manual. It also blurs the important distinction between the <em>theory</em> of learning and one particular <em>implementation</em> of an assistant.</p>
+<p>I'd remove the expert-system construction entirely and replace it with a tool-neutral description of roles. Instead of "a Gem that plays the tutor, a Gem that plays the critic", the chapter can say that in any dialogue the learner can ask the LLM to take different stances:</p>
+<ul>
+<li><strong>Explainer:</strong> gives the standard account of a topic (the canon).</li>
+<li><strong>Questioner:</strong> asks the learner to explain, define and justify.</li>
+<li><strong>Critic:</strong> looks for errors, missing assumptions and counterexamples.</li>
+<li><strong>Experimenter:</strong> writes code, runs simulations and checks claims numerically.</li>
+<li><strong>Librarian:</strong> points to sources that can be verified.</li>
+</ul>
+<p>These are stances in a conversation, not products, so they work with any model. They also fit the theory better: a scientist moves between the same stances when doing research. If you'd like, I can rewrite the relevant section with this framing and keep a single footnote mentioning that some products let you save such stances as presets.</p></div></div></section><section class="turn" id="preface-chapter-organization-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>I'd like it to be in LaTeX. I'd also like to have a more detailed explanation for the five dimensions of learning, and I'd like to have a section on partitioning these dimensions into two parts: a subjective dimension and an objective dimension. Perhaps it should be at the beginning, before explaining the five dimensions. In Section 2.1, I want you to add a discussion about the scientific revolution and learning. So in essence I want to derive the theory of learning from the philosophy of science.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is a LaTeX skeleton with the changes you asked for: the subjective/objective partition comes first, then a detailed treatment of each dimension, and Section 2.1 now opens with the scientific revolution, so the theory of learning is derived from the philosophy of science. I've used placeholder names for the five dimensions; replace them with your own.</p>
+<pre><code class="language-latex">\chapter{A Theory of Learning}
+\label{ch:theory-of-learning}
+
+\section{Introduction}
+Learning is the process by which a system revises its model of the world
+so that its future predictions and actions improve. This definition
+applies to a student, a scientist and a machine-learning model.
+
+\section{Learning and the Philosophy of Science}
+\label{sec:learning-philosophy-science}
+
+\subsection{The Scientific Revolution as a Learning Process}
+Before the seventeenth century, knowledge of nature was largely
+inherited from authority. The scientific revolution replaced authority
+with a procedure: propose a model, derive consequences, and test them
+against observation. Galileo's experiments, Kepler's laws and Newton's
+synthesis are not only discoveries; they are a new method of learning.
+
+\subsection{Falsification, Paradigms and Research Programmes}
+Popper: a model is scientific if it can be refuted.
+Kuhn: learning alternates between normal science and revolutions.
+Lakatos: a research programme survives if it predicts new facts.
+Each describes a stage of individual learning as well.
+
+\subsection{From Science to the Individual Learner}
+The student repeats, in miniature, the history of science:
+naive models, anomalies, crisis, and a new model.
+
+\section{Two Kinds of Dimensions: Subjective and Objective}
+\label{sec:subjective-objective}
+Some aspects of learning live inside the learner (motivation,
+emotion, narrative, prior knowledge); others are shared and can be
+checked by anyone (data, experiments, proofs, the canon).
+\begin{itemize}
+  \item \textbf{Subjective dimensions:} properties of the learner.
+  \item \textbf{Objective dimensions:} properties of the world and of
+        the shared discourse.
+\end{itemize}
+Learning happens at the interface: the subjective model meets the
+objective world and is corrected by it.
+
+\section{The Five Dimensions of Learning}
+\subsection{Dimension 1: \textit{Name}}  % subjective
+Definition. Human example. Machine example. Failure mode.
+\subsection{Dimension 2: \textit{Name}}  % subjective
+Definition. Human example. Machine example. Failure mode.
+\subsection{Dimension 3: \textit{Name}}  % objective
+Definition. Human example. Machine example. Failure mode.
+\subsection{Dimension 4: \textit{Name}}  % objective
+Definition. Human example. Machine example. Failure mode.
+\subsection{Dimension 5: \textit{Name}}  % objective
+Definition. Human example. Machine example. Failure mode.
+
+\section{Learning with a Large Language Model}
+Which dimensions the LLM strengthens, which it weakens,
+and which it leaves untouched.
+
+\section{Conclusion}
+</code></pre>
+<p>For each dimension I'd use the same four parts (definition, human example, machine example, failure mode). The repetition helps the reader compare dimensions, and the failure mode is often where the real insight is: for instance, overfitting is the machine version of memorizing for an exam.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Leslie Lamport. “\LaTeX: A Document Preparation System”. Addison-Wesley. 1994.</li><li>Kuhn, Thomas. “The structure of scientific revolutions”. Princeton University Press. 2021.</li><li>Galileo Galilei. “Dialogue Concerning the Two Chief World Systems”. University of California Press. 1953.</li></ol></details></div></section><section class="turn" id="preface-chapter-organization-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to have a dialogue in each section.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Good idea: a short dialogue in each section shows the theory at work instead of only stating it, and it fits the book's method. Lakatos's <em>Proofs and Refutations</em> and Galileo's <em>Dialogue</em> are classic models for this.</p>
+<p>A few suggestions to keep the dialogues effective:</p>
+<ol>
+<li><strong>Keep them short</strong>, half a page to a page, and put each one after the section's main idea so it tests that idea rather than introducing it.</li>
+<li><strong>Use the same two voices throughout</strong>, a Student and an LLM, so the reader learns their habits. The student should sometimes be right when the LLM is wrong.</li>
+<li><strong>End each dialogue with an open question</strong> that the next section picks up.</li>
+</ol>
+<p>Here is an example for the section on the scientific revolution:</p>
+<pre><code class="language-latex">\begin{quote}
+\textbf{Student:} Why should a theory of learning start with Galileo?\\
+\textbf{LLM:} Because the scientific revolution was the first time people
+wrote down a method for correcting their beliefs, instead of inheriting them.\\
+\textbf{Student:} But a student in a classroom does inherit beliefs, from the
+textbook.\\
+\textbf{LLM:} At first, yes. Learning starts when the textbook's model meets a
+case it cannot explain.\\
+\textbf{Student:} So the first step in learning is finding an anomaly?\\
+\textbf{LLM:} Or being shown one. A good teacher, or a good question to an LLM,
+produces the anomaly on purpose.
+\end{quote}
+</code></pre>
+<p>And for the section on subjective and objective dimensions:</p>
+<pre><code class="language-latex">\begin{quote}
+\textbf{Student:} If motivation is subjective, can it be measured at all?\\
+\textbf{LLM:} Not directly. But its effects can: how long you stay with a
+problem, how many questions you ask.\\
+\textbf{Student:} Then every subjective dimension leaves objective traces?\\
+\textbf{LLM:} That is a good conjecture. Can you find a counterexample?
+\end{quote}
+</code></pre>
+<p>If you paste the sections, I can write one dialogue for each, matched to its content.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Imre Lakatos. “Proofs and Refutations: The Logic of Mathematical Discovery”. Cambridge University Press. 1976.</li><li>Galileo Galilei. “Dialogue Concerning the Two Chief World Systems”. University of California Press. 1953.</li><li>Douglas R. Hofstadter. “Gödel, Escher, Bach: An Eternal Golden Braid”. Basic Books. 1979.</li></ol></details></div></section>

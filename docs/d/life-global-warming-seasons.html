@@ -1,0 +1,211 @@
+<header class="dh"><p class="crumb">Energy, Climate, and Life</p><h2>Global Warming and the Seasons</h2><p class="meta">9 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="life-global-warming-seasons-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>What is the difference between weather and climate?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Weather</strong> is the state of the atmosphere at a particular place and time: today's temperature, rain, wind and clouds. It changes from hour to hour and day to day, and it can be forecast reliably only about a week to ten days ahead, because the atmosphere is chaotic.</p>
+<p><strong>Climate</strong> is the <strong>statistics of weather</strong> over a long period: averages, variability, extremes and seasonal cycles. The World Meteorological Organization uses <strong>30-year periods</strong> ("climate normals") as the standard.</p>
+<p>A common way to say it: <em>climate is what you expect, weather is what you get.</em></p>
+<p><strong>Why the distinction matters for global warming.</strong>
+- A cold winter, or a cold week, does not contradict global warming. A single day is weather.
+- A <strong>shift in the statistics</strong> is climate change: warmer average temperatures, more frequent heat waves, earlier springs.
+- The global average surface temperature has risen by about 1.4 °C since the late 19th century. 2015–2025 were the eleven warmest years on record (WMO).</p>
+<p><strong>A mathematical way to see it.</strong> Think of the daily temperature as a random variable whose <em>distribution</em> is the climate and whose <em>sample</em> on a given day is the weather. Climate change shifts and reshapes the distribution. A small shift in the mean produces a large relative change in the frequency of extremes in the tail. That is why heat waves become much more frequent with "only" a degree or two of warming.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>World Meteorological Organization. “WMO Guidelines on the Calculation of Climate Normals”. WMO-No. 1203, Geneva. 2017.</li><li>World Meteorological Organization. “WMO Confirms 2025 Was One of Warmest Years on Record”. Press release, 14 January 2026, https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record. 2026.</li><li>IPCC. “Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change”. Cambridge University Press. 2021.</li></ol></details></div></section><section class="turn" id="life-global-warming-seasons-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>How are the seasons defined in astronomy, in meteorology, and in everyday life?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There are three common definitions, and they disagree by weeks.</p>
+<p><strong>1. Astronomical seasons</strong>, defined by the Earth's orbit and the tilt of its axis (23.4°):
+- <strong>spring</strong> begins at the March equinox (about 20 March);
+- <strong>summer</strong> at the June solstice (about 21 June);
+- <strong>autumn</strong> at the September equinox (about 22–23 September);
+- <strong>winter</strong> at the December solstice (about 21–22 December).</p>
+<p>These are reversed in the Southern Hemisphere. Because the Earth's orbit is slightly elliptical, the seasons have unequal lengths: in the Northern Hemisphere summer is about 93.6 days and winter about 89 days.</p>
+<p><strong>2. Meteorological seasons</strong>, whole calendar months, convenient for statistics:
+- winter = December, January, February ("DJF");
+- spring = MAM;
+- summer = JJA;
+- autumn = SON.</p>
+<p>They start about three weeks earlier than the astronomical ones. That fits the temperature better: the coldest and warmest months come about a month after the solstices, because the oceans and land take time to heat and cool (the <strong>seasonal lag</strong>).</p>
+<p><strong>3. Everyday (and ecological) seasons</strong>, defined by experience: temperature, rain, daylight, plants and animals (<em>phenology</em>: blossoming, leaves falling, bird migration). They vary by region.
+- In a Mediterranean climate like Israel's, people speak mainly of a <strong>rainy, mild winter</strong> and a <strong>long, dry, hot summer</strong>, with short <strong>transitional seasons</strong> (עונות מעבר) in between. These often bring hot, dry desert winds (sharav/hamsin).
+- In the tropics, the seasons are wet and dry, not warm and cold.</p>
+<p>The riddle uses a definition of the third kind: seasons determined by temperature thresholds. That makes them sensitive to warming, which is exactly the point.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Jean Meeus. “Astronomical Algorithms”. Willmann-Bell. 1998.</li></ol></details></div></section><section class="turn" id="life-global-warming-seasons-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Assume that the temperature is given by
+\[
+    T(x) = 20 + 20 \cos\left( 2\pi (x - 0.25) \right)
+    \]
+and that the seasons are defined by the Python function above. How long does each season last?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Setup.</strong> $T(x)=20+20\cos(2\pi(x-0.25))$, with $x$ in years. The temperature ranges from 0 °C to 40 °C, with its maximum at $x=0.25$ and its minimum at $x=0.75$. (A 40-degree swing is larger than the real annual range in Tel Aviv, about 15 degrees, but let's take the model as given.) The seasons are:
+- winter if $T&lt;15$;
+- transitional if $15\le T&lt;25$;
+- summer if $T\ge25$.</p>
+<p><strong>Summer:</strong> $T\ge25\iff\cos\phi\ge\frac14$, where $\phi=2\pi(x-0.25)$. Over one cycle, $\cos\phi\ge c$ holds for a fraction $\frac{\arccos c}{\pi}$ of the time. So
+$$
+\text{summer}=\frac{\arccos(1/4)}{\pi}\times365.25=\frac{1.3181}{\pi}\times365.25\approx\mathbf{153.2\ days}.
+$$
+<strong>Winter:</strong> $T&lt;15\iff\cos\phi&lt;-\frac14$. By symmetry, the fraction is again $\frac{\arccos(1/4)}{\pi}$, so <strong>winter ≈ 153.2 days</strong> too.</p>
+<p><strong>Transitional seasons:</strong> the remaining $365.25-2\times153.2=\mathbf{58.8\ days}$. They come in two equal periods of about <strong>29.4 days</strong>, one in "spring" (rising temperatures) and one in "autumn" (falling).</p>
+<p>Summer and winter dominate because the thresholds (15 and 25) are close to the mean (20) compared with the amplitude (20). The temperature passes quickly through the transitional band, where the cosine is steepest.</p></div></div></section><section class="turn" id="life-global-warming-seasons-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Write a Python program that computes the duration of each season numerically, and compare its output with the analytic solution.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is a program that does three things:
+- counts days with the riddle's own function <code>determine_season_israel</code>;
+- computes the fractions numerically on a fine grid;
+- compares them with the analytic formula.</p>
+<pre><code class="language-python">import numpy as np
+DAYS = 365.25
+
+def determine_season_israel(temp):
+    if temp &lt; 15:
+        return &quot;Winter&quot;
+    elif temp &lt; 25:
+        return &quot;Transitional Season&quot;
+    return &quot;Summer&quot;
+
+def numeric(t=0.0, a=20.0, n=1_000_000):
+    x = (np.arange(n) + 0.5) / n
+    T = 20 + t + a * np.cos(2*np.pi*(x - 0.25))
+    w = np.mean(T &lt; 15); s = np.mean(T &gt;= 25)
+    return w*DAYS, (1-w-s)*DAYS, s*DAYS
+
+def analytic(t=0.0, a=20.0):
+    # fraction of the cycle with cos(phi) &gt; c is arccos(c)/pi (for |c| &lt;= 1)
+    frac_above = lambda c: np.arccos(np.clip(c, -1, 1)) / np.pi
+    summer = frac_above((5 - t) / a)
+    winter = 1 - frac_above((-5 - t) / a)
+    return winter*DAYS, (1-winter-summer)*DAYS, summer*DAYS
+
+days = [determine_season_israel(20 + 20*np.cos(2*np.pi*((d+0.5)/365 - 0.25))) for d in range(365)]
+print(&quot;day count (365 days):&quot;, {s: days.count(s) for s in set(days)})
+print(&quot; t    winter   transit.   summer   (numeric | analytic)&quot;)
+for t in (0, 1, 2, 3, 5):
+    nw, nt, ns = numeric(t); aw, at, as_ = analytic(t)
+    print(f&quot;{t:2d}  {nw:7.2f}  {nt:8.2f}  {ns:7.2f}  |  {aw:7.2f}  {at:8.2f}  {as_:7.2f}&quot;)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>day count (365 days): {'Transitional Season': 59, 'Winter': 153, 'Summer': 153}
+ t    winter   transit.   summer   (numeric | analytic)
+ 0   153.25     58.75   153.25  |   153.25     58.75   153.25
+ 1   147.20     58.83   159.21  |   147.20     58.83   159.21
+ 2   141.05     59.08   165.12  |   141.05     59.08   165.12
+ 3   134.78     59.49   170.98  |   134.78     59.49   170.98
+ 5   121.75     60.87   182.62  |   121.75     60.88   182.62
+</code></pre>
+<p>The day count (153, 59, 153) and the fine-grid numerics agree with the analytic result to the precision shown. The small difference at $t=5$ (0.01 day) is the grid resolution. This is exactly the kind of verification worth doing whenever an AI gives you an analytic answer.</p></div></div></section><section class="turn" id="life-global-warming-seasons-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>How does a one-degree increase in temperature change the duration of each season? Please give the answer in days.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Adding one degree, $T(x)=21+20\cos(2\pi(x-0.25))$:</p>
+<table>
+<thead>
+<tr>
+<th>season</th>
+<th>before</th>
+<th>after</th>
+<th>change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>winter</td>
+<td>153.25 d</td>
+<td>147.20 d</td>
+<td><strong>−6.05 days</strong></td>
+</tr>
+<tr>
+<td>transitional (total)</td>
+<td>58.75 d</td>
+<td>58.83 d</td>
+<td><strong>+0.08 days</strong></td>
+</tr>
+<tr>
+<td>summer</td>
+<td>153.25 d</td>
+<td>159.21 d</td>
+<td><strong>+5.97 days</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>One degree of warming moves about six days from winter to summer.</strong> The transitional seasons hardly change: both of their boundaries shift in the same direction, so they simply move earlier in spring and later in autumn.</p>
+<p><strong>Why six days?</strong> The summer boundary is where $T$ crosses 25. Near that crossing, the temperature rises at the rate
+$$
+\left|\frac{dT}{dx}\right|=2\pi\times20\times\sin\phi=2\pi\sqrt{20^2-5^2}\approx121.7\ ^\circ\text{C per year}\approx0.333\ ^\circ\text{C per day}.
+$$
+A one-degree shift therefore moves each boundary by about 3 days. Summer has two boundaries (its start and its end), so it gains about 6 days. The same argument holds for winter.</p></div></div></section><section class="turn" id="life-global-warming-seasons-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Can you give a formula for the duration of each season as a function of the temperature increase $t$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. With a warming of $t$ degrees, $T(x)=20+t+20\cos(2\pi(x-0.25))$, and using $\pi-\arccos(-y)=\arccos(y)$:
+$$
+\boxed{
+\begin{aligned}
+\text{Summer}(t)&amp;=\frac{365.25}{\pi}\arccos\!\left(\frac{5-t}{20}\right),\\[2pt]
+\text{Winter}(t)&amp;=\frac{365.25}{\pi}\arccos\!\left(\frac{5+t}{20}\right),\\[2pt]
+\text{Transitional}(t)&amp;=365.25-\text{Summer}(t)-\text{Winter}(t).
+\end{aligned}}
+$$</p>
+<p><strong>Validity.</strong>
+- The formula for winter holds while $5+t\le20$, that is $t\le15$. At $t=15$ the minimum temperature reaches 15 and <strong>winter disappears</strong>.
+- Summer becomes the <strong>whole year</strong> at $t=25$, when the minimum reaches 25. For larger $t$, clip the arguments of arccos to $[-1,1]$.
+- For cooling ($t&lt;0$) the same formulas hold, with the roles reversed.</p>
+<p><strong>Linearisation</strong> for small $t$:
+$$
+\frac{d\,\text{Summer}}{dt}=\frac{365.25}{\pi\sqrt{20^2-(5-t)^2}}\ \xrightarrow{t=0}\ \frac{365.25}{\pi\sqrt{375}}\approx6.00\ \text{days per degree}.
+$$
+With general amplitude $a$ and thresholds at $\pm d$ around the mean (here $a=20$, $d=5$), the sensitivity is $\frac{365.25}{\pi\sqrt{a^2-d^2}}$. A <strong>smaller annual amplitude means a larger sensitivity</strong>. In a climate with mild seasons, a degree of warming shifts the season boundaries by more days.</p>
+<p><strong>Second order.</strong> The transitional seasons grow slowly, by $+0.08$ days for 1 °C and $+2.1$ days for 5 °C. The reason is that the boundaries move into the flatter parts of the cosine.</p></div></div></section><section class="turn" id="life-global-warming-seasons-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>What happens if global warming also changes the amplitude of the annual temperature cycle, and not only its average?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Then the answer changes in an important way, because the <strong>amplitude</strong> controls how fast the temperature crosses the thresholds.</p>
+<p><strong>General formulas.</strong> With $T=20+t+a\cos(\cdots)$:
+$$
+\text{Summer}=\frac{365.25}{\pi}\arccos\frac{5-t}{a},\qquad\text{Winter}=\frac{365.25}{\pi}\arccos\frac{5+t}{a}.
+$$</p>
+<p><strong>Examples, with $t=1$:</strong></p>
+<table>
+<thead>
+<tr>
+<th>amplitude $a$</th>
+<th>winter</th>
+<th>transitional</th>
+<th>summer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 (unchanged)</td>
+<td>147.2 d</td>
+<td>58.8 d</td>
+<td>159.2 d</td>
+</tr>
+<tr>
+<td>21</td>
+<td>148.9 d</td>
+<td>56.0 d</td>
+<td>160.3 d</td>
+</tr>
+<tr>
+<td>22</td>
+<td>150.5 d</td>
+<td>53.4 d</td>
+<td>161.4 d</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretation.</strong>
+- A <strong>larger amplitude</strong> (hotter summers, and winters that warm less) makes both extreme seasons longer and <strong>squeezes the transitional seasons</strong>. In the riddle's vocabulary, spring and autumn shrink.
+- A <strong>smaller amplitude</strong> (winters warming faster than summers) does the opposite: longer transitional seasons, and a shorter summer than the mean shift alone would give.</p>
+<p><strong>What is happening in reality?</strong> It depends on the region.
+- In much of the <strong>Northern Hemisphere's high latitudes</strong>, winters are warming faster than summers, partly because of the loss of snow and ice. That reduces the amplitude.
+- In the <strong>Mediterranean</strong>, summer temperatures have risen faster than winter temperatures, which increases the amplitude.
+- A global analysis of observations from 1952–2011 found that <strong>summer lengthened</strong> from about 78 to 95 days in the Northern Hemisphere mid-latitudes. Winter shortened, and spring and autumn shrank. Under high-emission scenarios, summer could last almost half the year by 2100 (Wang et al. 2021). That is qualitatively what this toy model predicts.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Jiamin Wang et al.. “Changing Lengths of the Four Seasons by Global Warming”. Geophysical Research Letters. 2021.</li></ol></details></div></section><section class="turn" id="life-global-warming-seasons-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Is it realistic to define the seasons by temperature alone? Which other factors should a better model include?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Not entirely. It's a useful first model, but a better one should include several more factors.</p>
+<p><strong>1. Precipitation.</strong> In a Mediterranean climate the most important seasonal contrast is <strong>rain</strong>: winter is the rainy season, and summer is almost completely dry from June to September. Farmers, water managers and ecosystems respond to rain at least as much as to temperature. A rainy-season definition, from the first effective rains to the last, would behave differently under warming. Projections for the eastern Mediterranean indicate <strong>less rain</strong>, concentrated in a shorter season.</p>
+<p><strong>2. Daylight and astronomy.</strong> The length of the day doesn't change with global warming. Many plants and animals time their seasonal behaviour by day length (photoperiod), not by temperature. A mismatch between the two clocks is a known effect of climate change, called <em>phenological mismatch</em>: for example, insects emerging earlier than the birds that feed on them.</p>
+<p><strong>3. Humidity and heat stress.</strong> Perceived "summer" depends on humidity as well as temperature. Heat-stress indices (such as the wet-bulb globe temperature) are better measures for health.</p>
+<p><strong>4. A better temperature model.</strong>
+- <strong>Asymmetry and lag.</strong> The real annual cycle is not a pure cosine: heating and cooling rates differ, and the peak lags the solstice by about a month.
+- <strong>Daily variability.</strong> Real temperatures fluctuate by several degrees around the smooth curve, so a fixed threshold is crossed many times in the transitional periods. Practical definitions use smoothed (running-mean) temperatures and percentile thresholds based on a reference climate, as Wang et al. (2021) did.
+- <strong>Day and night.</strong> Warming is often larger at night than during the day, which changes the season definitions based on daily minimum or maximum temperatures.</p>
+<p><strong>5. Wind regimes.</strong> In Israel, the transitional seasons are characterised by <strong>sharav (hamsin)</strong> events: hot, dry easterly winds from the desert. They are better defined by synoptic weather patterns than by mean temperature.</p>
+<p><strong>6. Local versus global warming.</strong> Land warms faster than the global average, and the Eastern Mediterranean is a recognised warming "hot spot". The relevant $t$ for a given city can be well above the global figure.</p>
+<p><strong>A better model</strong> would define seasons by <strong>several variables at once</strong>: temperature (smoothed, with percentile thresholds), precipitation and wind regime. It would treat temperature as a stochastic process around a seasonal mean whose parameters (mean, amplitude, phase and variance) all change with warming.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Jiamin Wang et al.. “Changing Lengths of the Four Seasons by Global Warming”. Geophysical Research Letters. 2021.</li><li>IPCC. “Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change”. Cambridge University Press. 2021.</li></ol></details></div></section><section class="turn" id="life-global-warming-seasons-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>Can you analyze the dialogue using the simplex model of learning $(\mathcal{L},\mathcal{U},\mathcal{D})$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Universe $\mathcal U$.</strong> The toy model:
+- a cosine annual cycle;
+- thresholds at 15 °C and 25 °C;
+- an exact solution with inverse cosines (153/59/153 days);
+- a sensitivity of 6 days per degree, set by the slope of the cosine at the thresholds.</p>
+<p>Beyond the model, the real climate system has precipitation, daylight, variability and regional warming patterns.</p>
+<p><strong>Discourse $\mathcal D$.</strong> "Global warming is shifting the seasons" is a common claim in the media. The dialogue made it precise:
+- in the model, warming moves days from winter to summer at about 6 days per degree;
+- the transitional seasons are barely affected by a mean shift but are squeezed by a growing amplitude;
+- the observational studies show the same qualitative pattern.</p>
+<p>The distinction between weather and climate (Q1) protects against the common misuse of a single cold day as "evidence" against warming.</p>
+<p><strong>Learner $\mathcal L$.</strong> The sequence was:
+1. concepts (Q1–Q2);
+2. an exact calculation (Q3);
+3. <strong>numerical verification</strong> (Q4);
+4. sensitivity (Q5);
+5. a general formula (Q6);
+6. a second parameter (Q7);
+7. criticism of the model itself (Q8).</p>
+<p>That is an exemplary progression. In particular, Q4 checks the AI's analytic answer by running code, and Q8 questions the assumptions instead of accepting the toy model as reality.</p>
+<p><strong>Dynamics.</strong> The key insight is the <strong>slope argument</strong> in Q5: the sensitivity equals 2 boundaries × (1 degree) / (rate of temperature change at the threshold). It explains <em>why</em> the answer is 6 days and generalises immediately: milder seasonal cycles are more sensitive. The amplitude question (Q7) then reveals a second, independent effect, the squeezing of the transitional seasons. A model with one parameter would miss it.</p>
+<p><strong>What's missing.</strong>
+- Real data: fitting the cosine model to temperature records from Tel Aviv or Jerusalem and testing the predicted shift against the observed trend since 1950.
+- Variability: adding random daily noise to see how threshold crossings become ambiguous.
+- Precipitation-based seasons, which may matter more than temperature in a Mediterranean climate.</p></div></div></section>

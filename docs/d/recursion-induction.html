@@ -1,0 +1,32 @@
+<header class="dh"><p class="crumb">Recursion and Induction</p><h2>Induction</h2><p class="meta">1 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="recursion-induction-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Ask your favorite LLM whether it can prove the equation
+\begin{equation}
+    \sum_{i=1}^n i= \frac{n(n+1)}{2}
+\end{equation}
+by induction in Lean 4.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, I can. Here's a proof in Lean 4 with Mathlib. To avoid division in the natural numbers, which is truncating, I prove the equivalent statement with the factor 2 moved to the left:
+$$
+2\sum_{i=1}^{n}i=n(n+1).
+$$</p>
+<pre><code class="language-lean">import Mathlib
+
+open Finset
+
+/-- Gauss's formula: 2 * (1 + 2 + ... + n) = n * (n + 1). -/
+theorem gauss_sum (n : ℕ) : 2 * (∑ i ∈ Icc 1 n, i) = n * (n + 1) := by
+  induction n with
+  | zero =&gt; simp
+  | succ k ih =&gt;
+    rw [sum_Icc_succ_top (by omega : 1 ≤ k + 1), mul_add, ih]
+    ring
+</code></pre>
+<p><strong>How it works</strong>
+- <code>induction n</code> sets up the two cases.
+- <strong>Base case</strong> $n=0$: the sum over the empty interval $[1,0]$ is $0$, and $0\cdot1=0$; <code>simp</code> closes it.
+- <strong>Inductive step:</strong> <code>sum_Icc_succ_top</code> splits off the last term, $\sum_{i=1}^{k+1}i=\sum_{i=1}^{k}i+(k+1)$. Distributing the 2 and using the induction hypothesis turns the goal into $k(k+1)+2(k+1)=(k+1)(k+2)$, which <code>ring</code> proves.</p>
+<p><strong>The version with division.</strong> If you want the formula exactly as $\frac{n(n+1)}{2}$:</p>
+<pre><code class="language-lean">theorem gauss_sum' (n : ℕ) : ∑ i ∈ Icc 1 n, i = n * (n + 1) / 2 := by
+  rw [← gauss_sum n]
+  omega
+</code></pre>
+<p>Here <code>omega</code> handles the division by 2, since $2\cdot S/2=S$.</p>
+<p><strong>Mathlib already has it.</strong> The library contains <code>Finset.sum_range_id_mul_two : (∑ i ∈ range n, i) * 2 = n * (n - 1)</code>, the same fact with the sum starting at 0 and ending at $n-1$.</p>
+<p><strong>A caveat.</strong> I can't run Lean here, so I haven't compiled this. The structure is standard, but lemma names in Mathlib sometimes change between versions; for example, if <code>sum_Icc_succ_top</code> isn't found, <code>Finset.sum_Icc_succ_top</code> or a version with <code>range</code> (<code>sum_range_succ</code>) will do the same job. Test it at live.lean-lang.org, and if Lean reports an error, the message will say which step to fix.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Leonardo de Moura, Sebastian Ullrich. “The Lean 4 Theorem Prover and Programming Language”. Automated Deduction – CADE 28. 2021.</li><li>The mathlib Community. “The Lean Mathematical Library”. Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP). 2020.</li><li>Ronald L. Graham, Donald E. Knuth, Oren Patashnik. “Concrete Mathematics: A Foundation for Computer Science”. Addison-Wesley. 1994.</li></ol></details></div></section>

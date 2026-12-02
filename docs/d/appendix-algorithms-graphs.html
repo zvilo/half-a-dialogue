@@ -1,0 +1,465 @@
+<header class="dh"><p class="crumb">Mathematical Background Using AI Prompts</p><h2>Algorithms and Graphs</h2><p class="meta">9 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="appendix-algorithms-graphs-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p><strong>Introduction to graphs and algorithms</strong>:</p>
+<ul>
+<li>
+<p>Explain the fundamental concepts of graphs. How are they used to model real-world problems in computer science?</p>
+</li>
+<li>
+<p>Discuss the various types of algorithms commonly used to traverse graphs. How does each algorithm work, and in what scenarios is each most beneficial?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Fundamental concepts.</strong> A <strong>graph</strong> $G=(V,E)$ consists of <strong>vertices</strong> (nodes) $V$ and <strong>edges</strong> $E$, which connect pairs of vertices.
+- <strong>Directed</strong> (arcs $u\to v$) or <strong>undirected</strong> ($\{u,v\}$).
+- <strong>Weighted</strong>, with a cost, length or capacity on each edge, or unweighted.
+- Basic notions:
+  - <strong>degree</strong> (the number of incident edges; in- and out-degree for directed graphs);
+  - <strong>path</strong> (a sequence of adjacent vertices) and <strong>cycle</strong> (a closed path);
+  - <strong>connected</strong> (a path between every pair);
+  - <strong>tree</strong> (connected and acyclic);
+  - <strong>bipartite</strong> (vertices split into two sides, with edges only between sides);
+  - <strong>planar</strong> (drawable without crossings).</p>
+<p><strong>Modelling real problems in computer science.</strong> Graphs model anything made of entities and relations:</p>
+<table>
+<thead>
+<tr>
+<th>problem</th>
+<th>vertices</th>
+<th>edges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>navigation, routing</td>
+<td>road intersections, routers</td>
+<td>roads, links (weighted by time or latency)</td>
+</tr>
+<tr>
+<td>the web, search ranking</td>
+<td>pages</td>
+<td>hyperlinks (directed)</td>
+</tr>
+<tr>
+<td>social networks</td>
+<td>people</td>
+<td>relationships</td>
+</tr>
+<tr>
+<td>scheduling, build systems, compilers</td>
+<td>tasks, modules</td>
+<td>dependencies (directed acyclic graph)</td>
+</tr>
+<tr>
+<td>assignment (jobs to machines, students to schools)</td>
+<td>two sides</td>
+<td>possible pairings (bipartite)</td>
+</tr>
+<tr>
+<td>circuit design, register allocation</td>
+<td>components, variables</td>
+<td>wires, conflicts (graph colouring)</td>
+</tr>
+<tr>
+<td>state-space search (puzzles, games, AI planning)</td>
+<td>states</td>
+<td>moves</td>
+</tr>
+</tbody>
+</table>
+<p>The power of the abstraction is that a single algorithm (shortest path, matching, max flow) solves all problems with the same structure.</p>
+<p><strong>Graph traversal algorithms.</strong>
+1. <strong>Breadth-first search (BFS)</strong> explores the graph in "layers" by distance from a start vertex, using a <strong>queue</strong>.
+   - In unweighted graphs it finds <strong>shortest paths</strong> (fewest edges). It also gives connected components and tests bipartiteness.
+   - It costs $O(V+E)$.
+   - Best for shortest paths in unweighted graphs, "degrees of separation", and level-by-level exploration.
+2. <strong>Depth-first search (DFS)</strong> goes as deep as possible along each branch before backtracking, using a <strong>stack</strong> or recursion.
+   - It produces discovery and finishing times, which give cycle detection, topological sorting, strongly connected components (Tarjan, Kosaraju), and bridges and articulation points.
+   - It costs $O(V+E)$.
+   - Best for structural analysis, maze solving and backtracking.
+3. <strong>Dijkstra's algorithm</strong>: shortest paths with <strong>non-negative weights</strong>, using a priority queue. Costs $O(E\log V)$.
+4. <strong>A*</strong>: Dijkstra guided by a <strong>heuristic</strong> estimate of the remaining distance. Best for pathfinding in maps and games, where a good heuristic exists (straight-line distance).
+5. <strong>Bellman–Ford</strong>: shortest paths with <strong>negative weights</strong>; also detects negative cycles. Costs $O(VE)$.
+6. <strong>Random walks</strong> (the basis of PageRank, sampling, and node embeddings): best for very large graphs, ranking and estimation.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Cormen, Thomas H, Leiserson, Charles E, Rivest, Ronald L, Stein, Clifford. “Introduction to algorithms”. MIT press. 2022.</li><li>Jon Kleinberg, Éva Tardos. “Algorithm Design”. Addison-Wesley. 2006.</li><li>E. W. Dijkstra. “A Note on Two Problems in Connexion with Graphs”. Numerische Mathematik. 1959.</li><li>Peter E. Hart, Nils J. Nilsson, Bertram Raphael. “A Formal Basis for the Heuristic Determination of Minimum Cost Paths”. IEEE Transactions on Systems Science and Cybernetics. 1968.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p><strong>Graph representation</strong>:</p>
+<ul>
+<li>
+<p>Describe the differences between an adjacency matrix and an adjacency list. What are the advantages and disadvantages of each representation in terms of space and time complexity?</p>
+</li>
+<li>
+<p>How do directed and undirected graphs differ in representation and algorithmic approaches?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Adjacency matrix versus adjacency list.</strong>
+- <strong>Adjacency matrix:</strong> a $|V|\times|V|$ array with $A[u][v]=1$ (or the weight) if there is an edge $u\to v$.
+- <strong>Adjacency list:</strong> for each vertex, a list (or hash set) of its neighbours.</p>
+<table>
+<thead>
+<tr>
+<th>operation</th>
+<th>matrix</th>
+<th>list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>space</td>
+<td>$O(V^2)$</td>
+<td>$O(V+E)$</td>
+</tr>
+<tr>
+<td>is there an edge $(u,v)$?</td>
+<td>$O(1)$</td>
+<td>$O(\deg u)$ ($O(1)$ expected with hash sets)</td>
+</tr>
+<tr>
+<td>list the neighbours of $u$</td>
+<td>$O(V)$</td>
+<td>$O(\deg u)$</td>
+</tr>
+<tr>
+<td>add an edge</td>
+<td>$O(1)$</td>
+<td>$O(1)$</td>
+</tr>
+<tr>
+<td>add a vertex</td>
+<td>$O(V^2)$ (resize)</td>
+<td>$O(1)$</td>
+</tr>
+<tr>
+<td>BFS or DFS over the whole graph</td>
+<td>$O(V^2)$</td>
+<td>$O(V+E)$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When to use which:</strong>
+- The <strong>matrix</strong> is good for <strong>dense</strong> graphs ($E\approx V^2$), for small graphs, for constant-time edge queries, and for <strong>algebraic</strong> methods: powers $A^k$ count walks, eigenvectors give centrality, and spectral clustering and Floyd–Warshall work on it naturally.
+- The <strong>list</strong> is good for <strong>sparse</strong> graphs ($E\ll V^2$), which includes almost all real networks: social networks, the web and roads have average degree far below $V$. A social network with $10^9$ users would need $10^{18}$ matrix entries but only about $10^{11}$ list entries.
+- <strong>In practice</strong>, large systems use compressed sparse formats (CSR) for storage and fast traversal.</p>
+<p><strong>Directed versus undirected graphs.</strong>
+- <strong>Representation.</strong>
+  - An undirected edge $\{u,v\}$ is stored <strong>twice</strong> in an adjacency list (in both lists) and gives a <strong>symmetric</strong> matrix.
+  - A directed edge appears once ($v$ in $u$'s out-list), and the matrix is in general not symmetric. For algorithms needing incoming edges, one often also stores <strong>reverse</strong> (in-) lists.
+- <strong>Algorithmic differences.</strong>
+  - <strong>Connectivity:</strong> undirected graphs have connected components. Directed graphs have <strong>strongly</strong> connected components (mutual reachability) and <strong>weakly</strong> connected ones (ignoring direction).
+  - <strong>Cycles:</strong> in undirected DFS, any non-tree edge to a visited vertex other than the parent is a cycle. In directed DFS, only a <strong>back edge</strong> to a vertex on the current recursion stack indicates a cycle.
+  - <strong>Topological sorting</strong> applies only to directed acyclic graphs (DAGs).
+  - <strong>Spanning trees:</strong> minimum spanning trees are defined for undirected graphs. The directed analogue (minimum arborescence) needs the Chu–Liu/Edmonds algorithm.
+  - <strong>Spectral methods:</strong> a symmetric matrix has real eigenvalues and orthogonal eigenvectors. Directed graphs lose this, which complicates spectral analysis and centrality.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Cormen, Thomas H, Leiserson, Charles E, Rivest, Ronald L, Stein, Clifford. “Introduction to algorithms”. MIT press. 2022.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p><strong>Shortest path problems</strong>:</p>
+<ul>
+<li>
+<p>Explain Dijkstra's algorithm for finding the shortest path in a graph. How does it differ from the Bellman–Ford algorithm?</p>
+</li>
+<li>
+<p>In what scenarios might the Floyd–Warshall algorithm be preferred over Dijkstra's for computing shortest paths?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Dijkstra's algorithm</strong> (1959) computes shortest paths from a source $s$ in a graph with <strong>non-negative</strong> edge weights.
+1. Set $d(s)=0$ and $d(v)=\infty$ for all other $v$. Put all vertices in a priority queue keyed by $d$.
+2. Repeatedly <strong>extract the vertex $u$ with the smallest $d(u)$</strong>. Its distance is now final.
+3. <strong>Relax</strong> each edge $(u,v)$: if $d(u)+w(u,v)&lt;d(v)$, set $d(v)=d(u)+w(u,v)$ and record $u$ as the parent of $v$.</p>
+<p><strong>Why it is correct.</strong> When $u$ is extracted, no shorter path to it can exist. Any other path must leave the set of finalised vertices through some vertex with $d\ge d(u)$, and non-negative weights can only add length.</p>
+<p><strong>Complexity:</strong> $O((V+E)\log V)$ with a binary heap, or $O(E+V\log V)$ with a Fibonacci heap.</p>
+<p><strong>Bellman–Ford, in contrast,</strong> relaxes <strong>all</strong> edges, $V-1$ times.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dijkstra</th>
+<th>Bellman–Ford</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>weights</td>
+<td>must be $\ge0$</td>
+<td>may be negative</td>
+</tr>
+<tr>
+<td>strategy</td>
+<td>greedy: finalise the closest vertex</td>
+<td>dynamic programming: after $k$ rounds, paths of up to $k$ edges are correct</td>
+</tr>
+<tr>
+<td>negative cycles</td>
+<td>fails silently</td>
+<td><strong>detects</strong> them (a $V$-th round still improves something)</td>
+</tr>
+<tr>
+<td>time</td>
+<td>$O(E\log V)$</td>
+<td>$O(VE)$</td>
+</tr>
+<tr>
+<td>typical use</td>
+<td>road networks, routing (OSPF)</td>
+<td>currency arbitrage (negative log exchange rates), distance-vector routing (RIP), subroutine in Johnson's algorithm</td>
+</tr>
+</tbody>
+</table>
+<p>With a negative edge, Dijkstra can finalise a vertex too early. A later, cheaper path through a negative edge would never be considered.</p>
+<p><strong>When Floyd–Warshall is preferred.</strong> Floyd–Warshall computes <strong>all-pairs</strong> shortest paths by dynamic programming over intermediate vertices:
+$$
+d_{ij}^{(k)}=\min\left(d_{ij}^{(k-1)},\ d_{ik}^{(k-1)}+d_{kj}^{(k-1)}\right),
+$$
+in $O(V^3)$ time and $O(V^2)$ memory.</p>
+<p>Prefer it when:
+1. <strong>You need all pairs</strong>, not a single source, and the graph is <strong>dense</strong> ($E\approx V^2$). Running Dijkstra from every vertex then costs $O(V^3\log V)$, worse than $O(V^3)$.
+2. <strong>There are negative edges</strong> (but no negative cycles). Repeated Dijkstra would fail. Floyd–Warshall handles them and detects negative cycles (a negative diagonal entry).
+3. <strong>The graph is small to medium</strong> (a few thousand vertices) and <strong>simplicity</strong> matters. It is three nested loops, easy to implement correctly, and cache-friendly.
+4. <strong>Related problems:</strong> transitive closure (Warshall's algorithm), or minimax and widest paths, by changing the semiring.</p>
+<p>For large <strong>sparse</strong> graphs, all-pairs is better done with Dijkstra from each vertex, or <strong>Johnson's algorithm</strong> (reweighting plus Dijkstra) when there are negative edges.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>E. W. Dijkstra. “A Note on Two Problems in Connexion with Graphs”. Numerische Mathematik. 1959.</li><li>Richard Bellman. “On a Routing Problem”. Quarterly of Applied Mathematics. 1958.</li><li>Robert W. Floyd. “Algorithm 97: Shortest Path”. Communications of the ACM. 1962.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p><strong>Graph traversal</strong>:</p>
+<ul>
+<li>
+<p>Contrast depth-first search (DFS) and breadth-first search (BFS) in terms of mechanism, applications, and efficiency.</p>
+</li>
+<li>
+<p>Describe applications where a DFS might be more appropriate than a BFS and vice versa.</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Mechanism.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>DFS</th>
+<th>BFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data structure</td>
+<td>stack (or recursion)</td>
+<td>queue</td>
+</tr>
+<tr>
+<td>order</td>
+<td>go deep along one branch, then backtrack</td>
+<td>visit all vertices at distance 1, then 2, ...</td>
+</tr>
+<tr>
+<td>tree produced</td>
+<td>DFS tree: long, thin; non-tree edges are back, forward and cross edges</td>
+<td>BFS tree: shortest-path tree in unweighted graphs</td>
+</tr>
+<tr>
+<td>time</td>
+<td>$O(V+E)$</td>
+<td>$O(V+E)$</td>
+</tr>
+<tr>
+<td>memory</td>
+<td>$O(\text{depth})$ for the stack, which can be $O(V)$ in the worst case</td>
+<td>$O(\text{width})$ of the frontier, which can be $O(V)$, often large</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Applications.</strong>
+- <strong>DFS:</strong> cycle detection; topological sort (reverse finishing order); strongly connected components; articulation points and bridges (Tarjan 1972); maze generation and solving; backtracking (puzzles, constraint satisfaction); planarity testing.
+- <strong>BFS:</strong> shortest paths in unweighted graphs; connected components; bipartiteness testing; finding all nodes within $k$ hops (social network "degrees"); web crawling by distance; the basis of the Edmonds–Karp max-flow algorithm.</p>
+<p><strong>When DFS is more appropriate:</strong>
+- <strong>Topological ordering</strong> (scheduling, build systems, course prerequisites). DFS finishing times give it directly.
+- <strong>Detecting cycles</strong> or deadlocks in dependency and wait-for graphs.
+- <strong>Exploring very deep but narrow</strong> search spaces with little memory, such as game trees and puzzles with backtracking. <strong>Iterative deepening DFS</strong> combines DFS's memory with BFS's optimality.
+- <strong>Structural decomposition:</strong> strongly connected components (for example, finding cyclic dependencies between software modules), biconnected components (network vulnerability).</p>
+<p><strong>When BFS is more appropriate:</strong>
+- <strong>Shortest routes</strong> in unweighted networks: the minimum number of moves in a puzzle, the fewest hops in a network, degrees of separation.
+- <strong>Finding a nearby target</strong> in a huge or infinite graph. BFS finds the closest one first, whereas DFS may wander off forever down an infinite branch.
+- <strong>Level-by-level processing:</strong> spreading processes, "friends of friends", broadcasting in networks, garbage collection (Cheney's copying algorithm).</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Robert Tarjan. “Depth-First Search and Linear Graph Algorithms”. SIAM Journal on Computing. 1972.</li><li>Cormen, Thomas H, Leiserson, Charles E, Rivest, Ronald L, Stein, Clifford. “Introduction to algorithms”. MIT press. 2022.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p><strong>Cycles and connectivity</strong>:</p>
+<ul>
+<li>
+<p>Discuss algorithms used to detect cycles in a graph. Why is cycle detection important in certain applications?</p>
+</li>
+<li>
+<p>Describe the concept of graph connectivity. How can algorithms determine if a graph is strongly connected, weakly connected, or disconnected?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Detecting cycles.</strong>
+- <strong>Undirected graphs.</strong>
+  - Run DFS (or BFS). If you reach an already-visited vertex that is not the parent of the current vertex, there is a cycle. Time $O(V+E)$.
+  - Alternatively, use <strong>union–find</strong>: add edges one by one, and a cycle exists if an edge connects two vertices already in the same set. This is the core of Kruskal's algorithm.
+  - A simple test: a connected graph is acyclic if and only if $E=V-1$.
+- <strong>Directed graphs.</strong>
+  - Run DFS with three colours (white = unvisited, grey = on the current recursion stack, black = finished). A <strong>back edge</strong> to a grey vertex means a cycle.
+  - Alternatively, <strong>Kahn's algorithm</strong> for topological sorting: repeatedly remove vertices with in-degree 0. If some vertices remain, they lie on cycles.
+- <strong>Negative cycles</strong> in weighted graphs: use Bellman–Ford or Floyd–Warshall.</p>
+<p><strong>Why cycle detection matters:</strong>
+- <strong>Deadlock detection</strong> in operating systems and databases: a cycle in the wait-for graph means processes are waiting for each other forever.
+- <strong>Dependency resolution</strong> in build systems, package managers and spreadsheets: a cycle means no valid order exists (circular dependency, circular reference).
+- <strong>Course prerequisites and task scheduling:</strong> the plan is feasible only if the graph is a DAG.
+- <strong>Garbage collection:</strong> reference counting fails on cycles, so cycle collectors are needed.
+- <strong>Finance:</strong> negative cycles in exchange-rate graphs are <strong>arbitrage opportunities</strong>.
+- <strong>Circuit design:</strong> combinational logic must be acyclic, while feedback loops create memory.</p>
+<p><strong>Graph connectivity.</strong> A graph is <strong>connected</strong> if every vertex can reach every other.
+- <strong>Undirected:</strong> connected or disconnected. The <strong>connected components</strong> are the maximal connected subgraphs. More refined notions are <strong>$k$-connectivity</strong> (remains connected after removing any $k-1$ vertices) and <strong>edge connectivity</strong>, which measure robustness.
+- <strong>Directed:</strong>
+  - <strong>strongly connected</strong>: there is a directed path from every vertex to every other;
+  - <strong>weakly connected</strong>: connected when edge directions are ignored;
+  - <strong>disconnected</strong>: not even weakly connected.</p>
+<p><strong>Algorithms:</strong>
+- <strong>Undirected connectivity / components:</strong> BFS or DFS from any vertex. If it visits all $V$ vertices, the graph is connected. Repeating from unvisited vertices labels all components. Time $O(V+E)$. Union–find also works, including incrementally as edges arrive.
+- <strong>Weak connectivity:</strong> run undirected BFS/DFS on the graph with directions ignored.
+- <strong>Strong connectivity:</strong>
+  - simple test: run DFS from a vertex $s$ on $G$ and on the <strong>reversed</strong> graph $G^R$. $G$ is strongly connected if and only if both searches visit all vertices;
+  - <strong>strongly connected components:</strong> Tarjan's algorithm (one DFS with low-link values) or Kosaraju's (DFS on $G$, then DFS on $G^R$ in decreasing finishing order). Both run in $O(V+E)$.</p>
+<p>The SCCs form a DAG (the "condensation"), which reveals the high-level structure. For example, the web has a giant SCC with "in" and "out" components: the bow-tie structure.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Robert Tarjan. “Depth-First Search and Linear Graph Algorithms”. SIAM Journal on Computing. 1972.</li><li>Joseph B. Kruskal. “On the Shortest Spanning Subtree of a Graph and the Traveling Salesman Problem”. Proceedings of the American Mathematical Society. 1956.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p><strong>Trees and graphs</strong>:</p>
+<ul>
+<li>
+<p>How is a tree different from a general graph? Discuss algorithms that determine if a given graph is a tree.</p>
+</li>
+<li>
+<p>Explain the significance of minimum spanning trees (MSTs). Describe algorithms, like Kruskal's and Prim's, used to find an MST in a weighted graph.</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>A tree</strong> is a connected, acyclic, undirected graph. Equivalent characterisations for a graph with $n$ vertices:
+- connected and acyclic;
+- connected with exactly $n-1$ edges;
+- acyclic with exactly $n-1$ edges;
+- there is <strong>exactly one</strong> simple path between every pair of vertices;
+- <strong>minimally connected</strong>: removing any edge disconnects it;
+- <strong>maximally acyclic</strong>: adding any edge creates a cycle.</p>
+<p><strong>How a tree differs from a general graph.</strong> It has no cycles, so it has unique paths, and it has the minimum number of edges for connectivity. Trees can be rooted, which gives parent–child relations, depth and recursive structure. That makes many hard graph problems easy on trees, by dynamic programming. A general graph may have cycles, several paths between vertices, and any number of edges.</p>
+<p><strong>Testing whether a graph is a tree:</strong>
+1. Check $|E|=|V|-1$.
+2. Run one BFS/DFS from any vertex and check that it reaches all vertices (connected).</p>
+<p>Together these suffice, in $O(V+E)$. Alternatively, run DFS checking for cycles (no non-parent visited neighbour) and confirm all vertices are visited, or use union–find: no edge may join two vertices already connected, and at the end there must be one set.</p>
+<p><strong>Minimum spanning trees.</strong> A <strong>spanning tree</strong> of a connected weighted graph connects all vertices with $V-1$ edges. A <strong>minimum spanning tree (MST)</strong> is one with the smallest total weight.</p>
+<p><strong>Significance:</strong>
+- <strong>Network design:</strong> connecting cities, buildings or computers with the cheapest cabling, pipes or roads. Borůvka's original motivation (1926) was the electrical network of Moravia.
+- <strong>Clustering:</strong> removing the $k-1$ heaviest MST edges gives $k$ clusters (single-linkage clustering).
+- <strong>Approximation algorithms:</strong> the MST gives a 2-approximation for the metric travelling-salesman problem, and is the basis of Christofides' 1.5-approximation.
+- <strong>Image segmentation</strong>, phylogenetics, and circuit design.</p>
+<p><strong>Algorithms.</strong> Both rely on the <strong>cut property</strong>: the lightest edge crossing any cut belongs to some MST.
+- <strong>Kruskal's algorithm</strong> (1956):
+  1. Sort the edges by weight.
+  2. Go through them in increasing order and add each edge unless it creates a cycle, checked with <strong>union–find</strong>.
+  3. Stop at $V-1$ edges.</p>
+<p>Time $O(E\log E)$, dominated by sorting. Natural for <strong>sparse</strong> graphs and when the edges are given as a list.
+- <strong>Prim's algorithm</strong> (Jarník 1930; Prim 1957):
+  1. Start from any vertex.
+  2. Repeatedly add the <strong>cheapest edge</strong> connecting the current tree to a vertex outside it, using a priority queue.</p>
+<p>Time $O(E\log V)$ with a binary heap, or $O(E+V\log V)$ with a Fibonacci heap. Good for <strong>dense</strong> graphs, especially with an adjacency matrix ($O(V^2)$ without a heap).
+- <strong>Borůvka's algorithm</strong> adds the cheapest edge out of every component in parallel rounds. It is the basis of fast parallel and randomised MST algorithms (Karger–Klein–Tarjan, expected linear time).</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Joseph B. Kruskal. “On the Shortest Spanning Subtree of a Graph and the Traveling Salesman Problem”. Proceedings of the American Mathematical Society. 1956.</li><li>R. C. Prim. “Shortest Connection Networks and Some Generalizations”. Bell System Technical Journal. 1957.</li><li>Otakar Bor\ruvka. “O jistém problému minimálním”. Práce Moravské p\vrírodov\vedecké společnosti. 1926.</li><li>David R. Karger, Philip N. Klein, Robert E. Tarjan. “A Randomized Linear-Time Algorithm to Find Minimum Spanning Trees”. Journal of the ACM. 1995.</li><li>Nicos Christofides. “Worst-Case Analysis of a New Heuristic for the Travelling Salesman Problem”. Graduate School of Industrial Administration, Carnegie Mellon University. 1976.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p><strong>Flow and matching</strong>:</p>
+<ul>
+<li>
+<p>Introduce the concept of network flow. How does the Ford–Fulkerson algorithm work to determine the maximum flow in a flow network?</p>
+</li>
+<li>
+<p>Discuss the concept of bipartite matching in graphs. What algorithms can solve the maximum bipartite matching problem?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Network flow.</strong> A <strong>flow network</strong> is a directed graph with a <strong>source</strong> $s$, a <strong>sink</strong> $t$, and a <strong>capacity</strong> $c(u,v)\ge0$ on each edge. A <strong>flow</strong> $f$ assigns a value to each edge with:
+- <strong>capacity constraints:</strong> $0\le f(u,v)\le c(u,v)$;
+- <strong>conservation:</strong> the flow into each vertex (other than $s$ and $t$) equals the flow out.</p>
+<p>The <strong>value</strong> of the flow is the net flow out of $s$. The <strong>maximum flow problem</strong> asks for the largest possible value. Think of water through pipes, traffic through roads, or data through a network.</p>
+<p><strong>The Ford–Fulkerson method</strong> (1956):
+1. Start with zero flow.
+2. Build the <strong>residual graph</strong>: for each edge, the remaining capacity $c-f$ forward, plus a <strong>backward</strong> edge with capacity $f$, which allows flow to be cancelled or rerouted.
+3. Find an <strong>augmenting path</strong> from $s$ to $t$ in the residual graph.
+4. Push as much flow as its bottleneck allows, update, and repeat until no augmenting path exists.</p>
+<p><strong>The max-flow min-cut theorem:</strong> when no augmenting path exists, the vertices reachable from $s$ in the residual graph define an $s$–$t$ <strong>cut</strong> whose capacity equals the flow. So the maximum flow equals the <strong>minimum cut capacity</strong>, a beautiful duality.</p>
+<p><strong>Complexity:</strong>
+- With integer capacities, Ford–Fulkerson terminates in $O(E\cdot f^*)$, where $f^*$ is the maximum flow value. This can be slow, and with irrational capacities it may not even terminate.
+- <strong>Edmonds–Karp</strong> chooses <strong>shortest</strong> augmenting paths (by BFS): $O(VE^2)$.
+- <strong>Dinic's</strong> algorithm (blocking flows): $O(V^2E)$.
+- <strong>Push–relabel</strong> algorithms are faster in practice.
+- A 2022 breakthrough gave an <strong>almost-linear-time</strong> algorithm, $m^{1+o(1)}$ (Chen et al. 2022).</p>
+<p><strong>Bipartite matching.</strong> In a <strong>bipartite graph</strong> with sides $L$ and $R$ (workers and jobs, students and schools, donors and patients), a <strong>matching</strong> is a set of edges with no shared vertices. The <strong>maximum matching</strong> problem asks for the largest one.</p>
+<p><strong>Algorithms:</strong>
+1. <strong>Reduction to max flow.</strong> Add a source connected to all of $L$, connect all of $R$ to a sink, give every edge capacity 1, and run Ford–Fulkerson. An integral maximum flow is a maximum matching. Each augmenting path is an <strong>alternating path</strong> that increases the matching by one. Time $O(VE)$.
+2. <strong>Hopcroft–Karp</strong> (1973) finds many shortest augmenting paths at once in phases: $O(E\sqrt V)$, the standard choice in practice.
+3. <strong>The Hungarian algorithm</strong> (Kuhn 1955; Munkres) solves the <strong>weighted</strong> version (the assignment problem: minimum-cost perfect matching) in $O(V^3)$.
+4. <strong>Stable matching</strong> (Gale–Shapley, 1962) is a different goal: no pair prefers each other to their assigned partners. It is used in medical residency matching and school choice.</p>
+<p>Related theorems: <strong>König's theorem</strong> (in bipartite graphs, the maximum matching equals the minimum vertex cover) and <strong>Hall's marriage theorem</strong> (a matching saturating $L$ exists if and only if every subset $S\subseteq L$ has at least $|S|$ neighbours).</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>L. R. Ford, D. R. Fulkerson. “Maximal Flow through a Network”. Canadian Journal of Mathematics. 1956.</li><li>Jack Edmonds, Richard M. Karp. “Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems”. Journal of the ACM. 1972.</li><li>Chen, Li et al.. “Maximum flow and minimum-cost flow in almost-linear time”. 2022 IEEE 63rd Annual Symposium on Foundations of Computer Science (FOCS). 2022.</li><li>John E. Hopcroft, Richard M. Karp. “An $n^5/2$ Algorithm for Maximum Matchings in Bipartite Graphs”. SIAM Journal on Computing. 1973.</li><li>H. W. Kuhn. “The Hungarian Method for the Assignment Problem”. Naval Research Logistics Quarterly. 1955.</li><li>Gale, David, Shapley, Lloyd S. “College admissions and the stability of marriage”. The American Mathematical Monthly. 1962.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p><strong>Applications of graph algorithms</strong>:</p>
+<ul>
+<li>
+<p>Discuss real-world applications where graph algorithms play a crucial role, such as in transportation, social networks, and computer networks.</p>
+</li>
+<li>
+<p>Describe the role of graph algorithms in modern machine learning and data analysis. How are graphs used to model data and find patterns?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Real-world applications.</strong>
+- <strong>Transportation.</strong>
+  - Route planning in navigation apps: Dijkstra and A*, plus preprocessing techniques such as contraction hierarchies, which answer continental-scale queries in milliseconds.
+  - Traffic assignment, airline crew scheduling (matching and flows), logistics (vehicle routing).
+  - Network design (MSTs, Steiner trees).
+- <strong>Social networks.</strong>
+  - Friend recommendation (link prediction from common neighbours).
+  - Influence and ranking (PageRank, centralities).
+  - Community detection (modularity, spectral clustering).
+  - Spreading of information and disease (BFS-like cascades).
+  - Detecting fake accounts (graph-based anomaly detection).
+- <strong>Computer networks.</strong>
+  - Internet routing: OSPF uses Dijkstra; RIP uses Bellman–Ford-style distance vectors; BGP routes over a graph of autonomous systems with policies.
+  - Spanning-tree protocols prevent loops in Ethernet.
+  - Max flow and min cut measure capacity and vulnerability.
+  - Content delivery networks place servers and route requests.
+- <strong>Others:</strong>
+  - compilers (control-flow graphs, register allocation by graph colouring, dependency DAGs);
+  - biology (protein interaction networks, metabolic pathways, genome assembly with de Bruijn graphs);
+  - electrical grids;
+  - recommendation systems (bipartite user–item graphs).</p>
+<p><strong>Graph algorithms in machine learning and data analysis.</strong>
+1. <strong>Graphs as data.</strong> Molecules (atoms and bonds), social networks, knowledge graphs, citation networks and road networks are naturally graphs. Machine learning on them must respect their structure.
+2. <strong>Graph neural networks (GNNs).</strong> These generalise convolution to graphs by <strong>message passing</strong>: each node updates its representation by aggregating its neighbours'. Graph convolutional networks (Kipf and Welling 2017), GraphSAGE and graph attention networks are standard. Uses include drug discovery and molecular property prediction, recommendation (Pinterest, Uber Eats), traffic forecasting (estimated arrival times in Google Maps), fraud detection, and materials science.
+3. <strong>Node embeddings.</strong> Random-walk methods (DeepWalk, node2vec) map nodes to vectors so that standard ML can be applied, for classification and link prediction.
+4. <strong>Graphs built from data.</strong> Even non-graph data are analysed through graphs:
+   - <strong>$k$-nearest-neighbour graphs</strong> for clustering and manifold learning;
+   - <strong>spectral clustering</strong> (eigenvectors of the graph Laplacian);
+   - Isomap, UMAP and t-SNE, which rely on neighbourhood graphs;
+   - <strong>label propagation</strong> for semi-supervised learning.
+5. <strong>Knowledge graphs and reasoning.</strong> Search engines and question-answering systems use graphs of entities and relations. Retrieval-augmented language models increasingly use graph structure ("GraphRAG").
+6. <strong>Pattern discovery:</strong> frequent subgraph mining, motif detection, community detection and anomaly detection reveal structure not visible in tabular data.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Page, Lawrence, Brin, Sergey, Motwani, Rajeev, Winograd, Terry. “The PageRank citation ranking: Bringing order to the web.”. Stanford InfoLab. 1999.</li><li>Thomas N. Kipf, Max Welling. “Semi-Supervised Classification with Graph Convolutional Networks”. International Conference on Learning Representations (ICLR). 2017.</li></ol></details></div></section><section class="turn" id="appendix-algorithms-graphs-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p><strong>Challenges and limitations</strong>:</p>
+<ul>
+<li>
+<p>Discuss challenges faced when working with large-scale graphs, such as those in social network analysis.</p>
+</li>
+<li>
+<p>What are the limitations of certain graph algorithms, and how can they be addressed or mitigated?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Challenges with large-scale graphs.</strong>
+1. <strong>Size.</strong> Social networks have billions of nodes and hundreds of billions of edges. The graph doesn't fit in one machine's memory, and $O(V^2)$ algorithms (or even $O(VE)$, like exact betweenness centrality) are impossible.
+2. <strong>Distribution.</strong> Splitting a graph across machines is hard. Good partitions minimise the edges cut, but the partitioning problem is itself NP-hard. Communication between machines dominates the cost. Frameworks such as Pregel ("think like a vertex", Malewicz et al. 2010), GraphX and others organise computation around message passing.
+3. <strong>Irregular memory access.</strong> Traversals jump unpredictably through memory, defeating caches. Graph workloads are memory-bound, not compute-bound.
+4. <strong>Skewed degrees.</strong> Hubs with millions of neighbours create load imbalance: one machine gets most of the work.
+5. <strong>Dynamics.</strong> Real graphs change constantly. Recomputing from scratch after every update is too slow, so incremental and streaming algorithms are needed.
+6. <strong>Data quality and privacy:</strong> missing edges, duplicates, sampling bias, and restrictions on access to personal data.</p>
+<p><strong>Limitations of graph algorithms, and how to mitigate them.</strong></p>
+<table>
+<thead>
+<tr>
+<th>limitation</th>
+<th>example</th>
+<th>mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NP-hardness</strong></td>
+<td>travelling salesman, graph colouring, maximum clique, optimal partitioning, influence maximisation</td>
+<td>approximation algorithms with guarantees (Christofides for metric TSP; greedy $(1-1/e)$ for influence maximisation); heuristics and metaheuristics; exact algorithms for small or special cases (trees, planar graphs, bounded treewidth); parameterised algorithms</td>
+</tr>
+<tr>
+<td><strong>high polynomial cost</strong></td>
+<td>all-pairs shortest paths $O(V^3)$; exact betweenness $O(VE)$</td>
+<td>sampling-based estimates (approximate betweenness from random sources); landmarks and sketches for distances; preprocessing (contraction hierarchies)</td>
+</tr>
+<tr>
+<td><strong>assumption violations</strong></td>
+<td>Dijkstra with negative weights; a static algorithm on a changing graph</td>
+<td>choose the right algorithm (Bellman–Ford, Johnson); dynamic and incremental algorithms</td>
+</tr>
+<tr>
+<td><strong>memory</strong></td>
+<td>the adjacency matrix of a huge graph</td>
+<td>sparse representations (CSR), compression (WebGraph), external-memory and streaming algorithms (semi-streaming: $O(V\,\text{polylog}\,V)$ memory)</td>
+</tr>
+<tr>
+<td><strong>sensitivity to noise</strong></td>
+<td>a few fake edges changing PageRank or communities</td>
+<td>robust measures, damping, validation on perturbed graphs</td>
+</tr>
+<tr>
+<td><strong>interpretation</strong></td>
+<td>communities depend on the algorithm and its resolution</td>
+<td>compare several methods; statistical models (stochastic block models) with significance tests</td>
+</tr>
+<tr>
+<td><strong>sequential bottlenecks</strong></td>
+<td>DFS is hard to parallelise</td>
+<td>parallel BFS, label propagation and union–find variants; GPU graph libraries</td>
+</tr>
+</tbody>
+</table>
+<p>The general strategy is to <strong>trade exactness for scalability</strong> in a controlled way: approximation with guarantees, sampling with error bounds, and exploiting the special structure of real networks (sparsity, small world, heavy tails). Exact worst-case algorithms are kept for the problem sizes where they remain feasible.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>Grzegorz Malewicz, Matthew H. Austern, Aart J. C. Bik, others. “Pregel: A System for Large-Scale Graph Processing”. Proceedings of the 2010 ACM SIGMOD International Conference on Management of Data. 2010.</li><li>Kempe, D., Kleinberg, J., Tardos, É.. “Maximizing the spread of influence through a social network”. Proceedings of the ninth ACM SIGKDD international conference on Knowledge discovery and data mining. 2003.</li><li>Nicos Christofides. “Worst-Case Analysis of a New Heuristic for the Travelling Salesman Problem”. Graduate School of Industrial Administration, Carnegie Mellon University. 1976.</li></ol></details></div></section>

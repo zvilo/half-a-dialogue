@@ -1,0 +1,132 @@
+<header class="dh"><p class="crumb">Dark Matter and Dark Energy</p><h2>Black Holes and Dark Energy</h2><p class="meta">8 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="cosmos-black-holes-dark-energy-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>What is the Schwarzschild–de Sitter metric? Write the metric function $f(r)$ in terms of the mass $M$ and the cosmological constant $\Lambda$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The <strong>Schwarzschild–de Sitter (SdS)</strong> metric, also called Kottler's metric (1918), describes a spherically symmetric black hole of mass $M$ in a universe with a positive cosmological constant $\Lambda$ (a model of dark energy):
+$$
+ds^2=-f(r)\,c^2dt^2+\frac{dr^2}{f(r)}+r^2\big(d\theta^2+\sin^2\theta\,d\phi^2\big),
+$$
+with
+$$
+\boxed{\;f(r)=1-\frac{2GM}{c^2r}-\frac{\Lambda r^2}{3}\;}
+$$
+- <strong>Small $r$:</strong> the black-hole term $-2GM/c^2r$ dominates, and the metric looks like Schwarzschild.
+- <strong>Large $r$:</strong> the $-\Lambda r^2/3$ term dominates, and the metric looks like de Sitter space (exponential expansion).
+- In the Newtonian limit, $g(r)=-\frac{GM}{r^2}+\frac{\Lambda c^2}{3}r$: attraction plus a repulsive "Hooke" term from dark energy.</p>
+<p>Below I write $f(r)=1-\frac ar-br^2$, with $a=r_s=2GM/c^2$ and $b=\Lambda/3$.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Friedrich Kottler. “Über die physikalischen Grundlagen der Einsteinschen Gravitationstheorie”. Annalen der Physik. 1918.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>What are the horizons of the Schwarzschild–de Sitter spacetime? How many positive roots can the equation $f(r)=0$ have?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Horizons are where $f(r)=0$, that is (multiplying by $-r$)
+$$
+b\,r^3-r+a=0 .
+$$
+<strong>Counting roots.</strong> By Descartes' rule of signs ($+,-,+$), there are 0 or 2 positive roots, and exactly 1 negative root (unphysical).
+- <strong>Two positive roots</strong> $r_{\rm bh}&lt;r_c$ when $0&lt;27a^2b&lt;4$, i.e. $9\Lambda(GM/c^2)^2&lt;1$:
+  - $r_{\rm bh}$: the <strong>black-hole event horizon</strong>;
+  - $r_c$: the <strong>cosmological horizon</strong>, beyond which objects recede faster than light can return.
+  Between them, $f&gt;0$: this is the static region where observers can hover.
+- <strong>One double root</strong> when $27a^2b=4$ (the extremal, or Nariai, case).
+- <strong>No positive root</strong> when $27a^2b&gt;4$: a naked singularity, with no static region at all.</p>
+<p><strong>Approximate values</strong> when $\Lambda$ is small ($a^2b\ll1$, as for every real black hole):
+$$
+r_{\rm bh}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big),\qquad r_c\approx\sqrt{3/\Lambda}-\frac{r_s}{2}.
+$$
+For our universe, $\sqrt{3/\Lambda}\approx1.7\times10^{26}$ m, about 17.5 billion light-years.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Friedrich Kottler. “Über die physikalischen Grundlagen der Einsteinschen Gravitationstheorie”. Annalen der Physik. 1918.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>In the Schwarzschild–de Sitter metric, is the event horizon of the black hole still exactly at $r=r_s$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Not exactly.</strong> At $r=r_s$:
+$$
+f(r_s)=1-1-\frac{\Lambda r_s^2}{3}=-\frac{\Lambda r_s^2}{3}&lt;0 .
+$$
+Since $f&lt;0$ there, $r_s$ already lies inside the black-hole horizon, not in the static region. The true black-hole horizon sits slightly <strong>outside</strong> $r_s$:
+$$
+r_{\rm bh}\approx r_s\Big(1+\frac{\Lambda r_s^2}{3}\Big).
+$$
+The repulsion of dark energy partially counteracts gravity near the hole, so the point where escape becomes impossible moves outward. Equivalently, the cubic's root is pushed up.</p>
+<p><strong>How big is the shift?</strong> With $\Lambda\approx1.1\times10^{-52}$ m⁻²:
+- for the Sun ($r_s\approx3$ km): $\Lambda r_s^2/3\approx3\times10^{-46}$;
+- for M87* ($r_s\approx2\times10^{13}$ m): about $10^{-26}$.</p>
+<p>Utterly negligible for any astrophysical black hole. It matters only for black holes approaching the maximal mass of the next question.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Friedrich Kottler. “Über die physikalischen Grundlagen der Einsteinschen Gravitationstheorie”. Annalen der Physik. 1918.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>What happens when the black hole horizon and the cosmological horizon merge? What is the maximal mass of a black hole in this case?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>When $27a^2b\to4$ (that is, $9\Lambda M^2=1$ in units $G=c=1$), the black-hole horizon and the cosmological horizon move toward each other and <strong>merge</strong> at
+$$
+r_{\rm bh}=r_c=3M=\frac{3GM}{c^2}=\frac{1}{\sqrt\Lambda}.
+$$
+This is the <strong>Nariai limit</strong>. The static region between the horizons shrinks to nothing, and the near-horizon geometry becomes $dS_2\times S^2$ (the Nariai solution).</p>
+<p><strong>The maximal mass.</strong> A black hole surrounded by a static region (an "ordinary" black hole in a de Sitter universe) exists only for
+$$
+\boxed{\;M&lt;M_{\max}=\frac{c^2}{3G\sqrt\Lambda}\;}
+$$
+At the limit, the black hole fills the whole cosmological horizon. Physically, it is the largest black hole a de Sitter universe can hold.</p>
+<p><strong>Thermodynamics.</strong> In general, the two horizons have different temperatures (the black hole is hotter), so SdS is not in equilibrium: the black hole radiates into the cosmological horizon and slowly evaporates. In the Nariai limit the temperatures become equal. Bousso and Hawking studied the Nariai solution's instability and its role in black-hole pair creation in de Sitter space.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Hidekazu Nariai. “On Some Static Solutions of Einstein&#x27;s Gravitational Field Equations in a Spherically Symmetric Case”. Science Reports of the Tohoku University, Series 1. 1950.</li><li>Raphael Bousso, Stephen W. Hawking. “Pair Creation of Black Holes during Inflation”. Physical Review D. 1996.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Estimate this maximal mass for the measured value of the cosmological constant, and compare it with the mass of the observable universe.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>With the measured cosmological constant ($\Lambda\approx1.09\times10^{-52}$ m⁻², from Planck's $\Omega_\Lambda\approx0.685$ and $H_0\approx67.4$ km/s/Mpc):
+$$
+M_{\max}=\frac{c^2}{3G\sqrt\Lambda}\approx4.3\times10^{52}\ \text{kg}\approx2\times10^{22}\,M_\odot,
+$$
+with merged horizons at $r=1/\sqrt\Lambda\approx9.6\times10^{25}$ m, about $10$ billion light-years.</p>
+<p><strong>Comparison with the observable universe</strong> (radius about 46.5 billion light-years):
+| quantity | mass |
+|---|---|
+| $M_{\max}$ (Nariai) | $\approx4\times10^{52}$ kg |
+| baryonic matter in the observable universe | $\approx1.5\times10^{53}$ kg |
+| all matter (baryonic + dark) | $\approx1\times10^{54}$ kg |
+| critical-density mass equivalent | $\approx3\times10^{54}$ kg |</p>
+<p>So the largest possible black hole in our de Sitter universe has about <strong>a quarter of the baryonic mass</strong> of the observable universe, or about <strong>4% of all its matter</strong>. The largest known black holes ($\sim10^{10}\,M_\odot$) are smaller by a factor of about $10^{12}$, so the limit is irrelevant for astrophysics today. It is a cosmological ceiling: in the far future, when everything gravitationally bound has merged, no black hole can exceed it.</p>
+<p>There is a natural coincidence of scales: $M_{\max}$ is of the same order as the mass-equivalent within the Hubble radius, because both are set by $c^2/(G\sqrt\Lambda)\sim c^3/(GH)$ when dark energy dominates.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Planck Collaboration. “Planck 2018 Results. VI. Cosmological Parameters”. Astronomy &amp; Astrophysics. 2020.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Where is the photon sphere of the Schwarzschild–de Sitter black hole? Does dark energy change it?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>For Schwarzschild</strong>, circular photon orbits are at $r=3GM/c^2=1.5\,r_s$ (the photon sphere).</p>
+<p><strong>For Schwarzschild–de Sitter:</strong> the radial equation for light is $\dot r^2+V_{\rm eff}(r)=E^2/L^2$, with
+$$
+V_{\rm eff}=\frac{f(r)}{r^2}=\frac{1}{r^2}-\frac{a}{r^3}-b .
+$$
+Circular photon orbits are where $V_{\rm eff}'(r)=0$:
+$$
+-\frac{2}{r^3}+\frac{3a}{r^4}=0\quad\Longrightarrow\quad r_{\rm ph}=\frac32a=\frac{3GM}{c^2}.
+$$
+<strong>The cosmological constant drops out.</strong> The term $-b$ is constant, so it disappears from the derivative. <strong>The photon sphere is exactly where it is without dark energy.</strong></p>
+<p><strong>What dark energy <em>does</em> change:</strong>
+- <strong>The critical impact parameter</strong> (the shadow size measured by a static observer, and the bending angle): $b_c^{-2}=V_{\rm eff}(r_{\rm ph})=\frac{1}{27M^2}-\frac\Lambda3$ (in units $G=c=1$), so the shadow's angular size depends on $\Lambda$ and on the observer's position. This has been discussed for lensing in SdS (Rindler &amp; Ishak 2007), with a subtle and debated observable effect.
+- <strong>The time-like orbits</strong> of massive particles: the innermost stable circular orbit shifts slightly, and there is an <em>outermost</em> stable orbit, beyond which dark-energy repulsion wins.</p>
+<p>So dark energy leaves the photon sphere untouched, but alters what observers measure around it.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Wolfgang Rindler, Mustapha Ishak. “Contribution of the Cosmological Constant to the Relativistic Bending of Light Revisited”. Physical Review D. 2007.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Write a Python program that plots $f(r)$ for several values of $a$ and $b$ and finds its roots numerically.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is a program that plots $f(r)=1-a/r-br^2$ for several values of $b$ (with $a=r_s=1$) and finds the horizons as positive roots of $br^3-r+a=0$.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Schwarzschild-de Sitter metric function f(r) = 1 - a/r - b r^2
+(a = r_s = 2GM/c^2, b = Lambda/3).  Plots f and finds the horizons f(r)=0,
+i.e. the roots of  b r^3 - r + a = 0.&quot;&quot;&quot;
+import numpy as np
+import matplotlib
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+
+def f(r, a, b):
+    return 1 - a / r - b * r**2
+
+def horizons(a, b):
+    roots = np.roots([b, 0.0, -1.0, a])                   # b r^3 - r + a = 0
+    real = sorted(x.real for x in roots if abs(x.imag) &lt; 1e-9 and x.real &gt; 0)
+    return real
+
+if __name__ == &quot;__main__&quot;:
+    a = 1.0                                                # units: r_s = 1
+    b_crit = 4 / (27 * a**2)                               # merger (Nariai): 9 Lambda M^2 = 1
+    r = np.linspace(0.3, 6, 2000)
+    plt.figure(figsize=(7, 4.5))
+    for b in (0.0, 0.02, 0.05, 0.1, b_crit, 0.2):
+        hs = horizons(a, b) if b &gt; 0 else [a]
+        lab = f&quot;b={b:.4f}  horizons: &quot; + (&quot;, &quot;.join(f&quot;{h:.3f}&quot; for h in hs) if hs else &quot;none&quot;)
+        plt.plot(r, f(r, a, b), label=lab)
+        print(lab)
+    plt.axhline(0, color=&quot;k&quot;, lw=0.8)
+    plt.ylim(-2, 1.2); plt.xlabel(&quot;r / r_s&quot;); plt.ylabel(&quot;f(r)&quot;)
+    plt.title(&quot;Schwarzschild-de Sitter: f(r) = 1 - a/r - b r^2  (a = r_s = 1)&quot;)
+    plt.legend(fontsize=7); plt.tight_layout(); plt.savefig(&quot;sds_f.png&quot;, dpi=130)
+    print(&quot;critical b =&quot;, b_crit, &quot; double root at r =&quot;, 1.5 * a)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code>b=0.0000  horizons: 1.000
+b=0.0200  horizons: 1.021, 6.505
+b=0.0500  horizons: 1.059, 3.847
+b=0.1000  horizons: 1.153, 2.424
+b=0.1481  horizons: 1.500, 1.500
+b=0.2000  horizons: none
+critical b = 0.14814814814814814  double root at r = 1.5
+</code></pre>
+<p><strong>Reading the results:</strong>
+- As $b$ (dark energy) grows, the black-hole horizon moves <strong>outward</strong> from $r_s=1$, and the cosmological horizon moves <strong>inward</strong>.
+- At $b=4/27\approx0.148$ they <strong>merge</strong> at $r=1.5\,r_s=3GM/c^2$: the Nariai limit, matching $9\Lambda M^2=1$.
+- For larger $b$ there is no horizon, hence no static region: the naked-singularity regime.</p>
+<p>The figure <code>sds_f.png</code> shows the curves crossing zero at the horizons. To see the same merger as the mass increases, vary $a$ instead at fixed $b$. Near the double root, floating-point roots can pick up a tiny imaginary part; loosen the <code>1e-9</code> tolerance if a root goes missing.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Friedrich Kottler. “Über die physikalischen Grundlagen der Einsteinschen Gravitationstheorie”. Annalen der Physik. 1918.</li></ol></details></div></section><section class="turn" id="cosmos-black-holes-dark-energy-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Can you analyze the dialogue using the simplex model of learning $(\mathcal{L},\mathcal{U},\mathcal{D})$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>In the simplex model, the dialogue looks like this:</p>
+<p><strong>Universe $\mathcal U$.</strong> A black hole embedded in an accelerating universe: an idealised model (SdS), connected to the real universe through the measured $\Lambda$ and the masses of real black holes and of the observable universe.</p>
+<p><strong>Discourse $\mathcal D$.</strong> General relativity (the Kottler/SdS solution, horizons, photon spheres, the Nariai limit) and cosmology ($\Lambda$ from Planck). Plus elementary algebra: Descartes' rule of signs and the discriminant of a cubic did real work here.</p>
+<p><strong>Learner $\mathcal L$.</strong> You, asking a sequence of sharp, checkable questions: Is the horizon still at $r_s$? What if the horizons merge? How big is that mass? Does dark energy move the photon sphere?</p>
+<p><strong>Dynamics:</strong>
+- <strong>The questions had definite answers that could be derived, not just quoted.</strong> Each answer came with a derivation (the cubic's roots, $f(r_s)&lt;0$, $V'_{\rm eff}=0$) that the learner could reproduce. This makes the $\mathcal L$–$\mathcal D$ edge strong: the knowledge is reconstructible.
+- <strong>Two "surprises" carried most of the learning value:</strong>
+  - the maximal mass $M_{\max}=c^2/(3G\sqrt\Lambda)$ is comparable to the mass of the observable universe (a quarter of its baryons);
+  - the photon sphere is <em>independent</em> of $\Lambda$.
+  Surprises like these force the learner to check the reasoning, which strengthens understanding.
+- <strong>The program closed the loop numerically:</strong> the merger at $b=4/27$, $r=1.5$ was confirmed computationally, matching the analytic condition. Agreement between analysis and computation is a strong form of $\mathcal U$-feedback within mathematics.
+- <strong>What could be explored next:</strong> the two temperatures (black hole versus cosmological horizon) and the slow evaporation toward equilibrium. Or embedding the result in the far future of our universe: what happens to the largest structures as $t\to\infty$?</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Friedrich Kottler. “Über die physikalischen Grundlagen der Einsteinschen Gravitationstheorie”. Annalen der Physik. 1918.</li></ol></details></div></section>

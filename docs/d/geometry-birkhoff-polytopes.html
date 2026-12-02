@@ -1,0 +1,197 @@
+<header class="dh"><p class="crumb">High-Dimensional Geometry</p><h2>Birkhoff Polytopes</h2><p class="meta">10 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="geometry-birkhoff-polytopes-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain what a Birkhoff polytope is?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The <strong>Birkhoff polytope</strong> $B_n$ is the set of $n\times n$ <strong>doubly stochastic matrices</strong>:
+$$
+B_n=\Big\{X\in\mathbb R^{n\times n}:\ x_{ij}\ge0,\ \ \sum_jx_{ij}=1\ \forall i,\ \ \sum_ix_{ij}=1\ \forall j\Big\}.
+$$</p>
+<p><strong>The Birkhoff–von Neumann theorem</strong> (König 1916; Birkhoff 1946; von Neumann 1953). The vertices of $B_n$ are exactly the $n!$ permutation matrices. So every doubly stochastic matrix is a convex combination of permutation matrices. For example,
+$$
+\begin{pmatrix}0.5&amp;0.5\\0.5&amp;0.5\end{pmatrix}=\tfrac12\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}+\tfrac12\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.
+$$
+<em>Proof idea:</em> the support of a doubly stochastic matrix contains a perfect matching (Hall's theorem). Subtract as much of that permutation matrix as possible, and repeat. At most $(n-1)^2+1$ permutations are needed (Carathéodory).</p>
+<p><strong>Geometry:</strong>
+- <strong>Dimension</strong> $(n-1)^2$: there are $n^2$ entries and $2n-1$ independent equations.
+- <strong>Facets:</strong> the $n^2$ inequalities $x_{ij}\ge0$ (for $n\ge3$).
+- <strong>Faces</strong> correspond to bipartite graphs $G\subseteq K_{n,n}$: the face $\{X\in B_n:\ x_{ij}=0\text{ for }ij\notin G\}$ is the perfect matching polytope of $G$.
+- <strong>The graph</strong> of $B_n$ has diameter 2 for $n\ge4$ (Balinski–Russakoff).
+- <strong>Volume</strong> is known exactly only up to $n=10$ (Beck–Pixton, via Ehrhart theory). There is no closed formula.</p>
+<p><strong>Why it matters:</strong>
+- The <strong>assignment problem</strong> $\min\sum c_{ij}x_{ij}$ over $B_n$ has an optimal vertex, a permutation. So an NP-looking combinatorial problem is a linear program, solved by the Hungarian algorithm.
+- <strong>Sinkhorn scaling</strong> pushes any positive matrix into $B_n$.
+- <strong>Discrete optimal transport</strong> with uniform marginals is optimisation over $B_n$.
+- Majorisation (Hardy–Littlewood–Pólya) and the Schur–Horn theorem ($x\prec y\iff x=Dy$ for some $D\in B_n$) connect it to the permutohedron.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Garrett Birkhoff. “Tres observaciones sobre el algebra lineal”. Universidad Nacional de Tucumán Revista, Serie A. 1946.</li><li>John von Neumann. “A Certain Zero-Sum Two-Person Game Equivalent to the Optimal Assignment Problem”. Contributions to the Theory of Games II. 1953.</li><li>Dénes Kőnig. “Über Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre”. Mathematische Annalen. 1916.</li><li>M. L. Balinski, Andrew Russakoff. “On the Assignment Polytope”. SIAM Review. 1974.</li><li>Matthias Beck, Dennis Pixton. “The Ehrhart Polynomial of the Birkhoff Polytope”. Discrete &amp; Computational Geometry. 2003.</li><li>Richard Sinkhorn. “A Relationship Between Arbitrary Positive Matrices and Doubly Stochastic Matrices”. Annals of Mathematical Statistics. 1964.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Suppose that I'd like to extend the concept of a Birkhoff polytope to a three-dimensional tensor table. Can you do that?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. But for a 3-dimensional table $X=(x_{ijk})\in\mathbb R^{n\times n\times n}$ there are <strong>two natural generalisations</strong>, depending on what "sums to 1" means.</p>
+<p><strong>1. Axial (plane-sum) stochastic tensors.</strong> Each 2-dimensional slice sums to 1:
+$$
+\sum_{j,k}x_{ijk}=1\ \forall i,\qquad\sum_{i,k}x_{ijk}=1\ \forall j,\qquad\sum_{i,j}x_{ijk}=1\ \forall k,\qquad x\ge0 .
+$$
+Equivalently, all three 2-dimensional marginals (contract one index) are doubly stochastic.
+- <strong>Integer points:</strong> tensors $T_{\sigma,\tau}=\sum_ie_i\otimes e_{\sigma(i)}\otimes e_{\tau(i)}$, one 1 in each slice in every direction. There are $(n!)^2$ of them.
+- <strong>Combinatorial meaning:</strong> 3-dimensional matchings in a complete 3-partite hypergraph, as in the axial 3-index assignment problem.</p>
+<p><strong>2. Planar (line-sum) stochastic tensors.</strong> Every line, obtained by fixing two indices, sums to 1:
+$$
+\sum_kx_{ijk}=1\ \forall i,j,\qquad\sum_jx_{ijk}=1\ \forall i,k,\qquad\sum_ix_{ijk}=1\ \forall j,k .
+$$
+- <strong>Integer points:</strong> exactly the <strong>Latin squares</strong> of order $n$, where $x_{ijk}=1$ means "symbol $k$ in cell $(i,j)$". There are 12 for $n=3$.
+- Linial and Luria call these <strong>3-dimensional permutations</strong>, and the polytope the 3-dimensional Birkhoff polytope.</p>
+<p>Both are natural. Axial tensors generalise "a permutation as a matching". Planar tensors generalise "a permutation matrix has exactly one 1 in every line".</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Nathan Linial, Zur Luria. “On the Vertices of the $d$-Dimensional Birkhoff Polytope”. Discrete &amp; Computational Geometry. 2014.</li><li>Egon Balas, Matthew J. Saltzman. “Facets of the Three-Index Assignment Polytope”. Discrete Applied Mathematics. 1989.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>What is the analog of the Birkhoff–von Neumann theorem in the case of a three-dimensional tensor table?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>The short answer: the Birkhoff–von Neumann theorem fails for both 3-dimensional versions.</strong> The polytopes defined by the linear constraints have <strong>fractional vertices</strong>. I checked this by solving random linear programs over them:</p>
+<p><strong>Axial, $n=2$.</strong> The tensor with $x_{000}=x_{011}=x_{101}=x_{110}=\frac12$ (zero elsewhere) satisfies all plane-sum constraints, and it is a vertex. It is <em>not</em> a convex combination of permutation tensors. The four permutation tensors have disjoint supports $\{000,111\},\{001,110\},\{010,101\},\{011,100\}$, so any convex combination has $x_{000}=x_{111}$, while here $x_{000}=\frac12\neq0=x_{111}$. Dimensions confirm it: the relaxation has dimension 4, while the 4 integer points span only a tetrahedron, of dimension 3.</p>
+<p><strong>Axial, $n=3$.</strong> Both the relaxation and the convex hull of the 36 permutation tensors have dimension $20$ $(=n^3-3n+2)$. But the relaxation still has fractional vertices with entries $\frac12$: in random LPs, about a quarter of the optima were fractional.</p>
+<p><strong>Planar, $n=3$.</strong> The relaxation and the convex hull of the 12 Latin squares both have dimension $8=(n-1)^3$. The relaxation has fractional vertices too, for example with many entries equal to $\frac12$. (For $n=2$ the planar polytope is a segment between the two Latin squares, so it is integral.)</p>
+<p><strong>Why it must fail: complexity.</strong> Optimising a linear function over permutation tensors is the <strong>3-dimensional assignment problem</strong>, which is NP-hard (3-dimensional matching is one of Karp's original NP-complete problems). If a polynomial-size linear system described the convex hull, as $x\ge0$ plus line sums does for $B_n$, we could solve it by LP in polynomial time. Moreover, Karp and Papadimitriou (1982) showed that unless NP = coNP, the facets of such polytopes don't even have a short certificate-style description.</p>
+<p><strong>What survives:</strong>
+- The <strong>integer points</strong> of the relaxations are exactly the permutation tensors (respectively, the Latin squares).
+- The permutation tensors are vertices of the convex hull (every 0/1 point is).
+- There are facet classes known for the axial 3-index assignment polytope (Balas &amp; Saltzman 1989), and decomposition theorems for special stochastic arrays (Jurkat &amp; Ryser 1968). But no complete description is expected.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Richard M. Karp. “Reducibility among Combinatorial Problems”. Complexity of Computer Computations. 1972.</li><li>Richard M. Karp, Christos H. Papadimitriou. “On Linear Characterizations of Combinatorial Optimization Problems”. SIAM Journal on Computing. 1982.</li><li>Egon Balas, Matthew J. Saltzman. “Facets of the Three-Index Assignment Polytope”. Discrete Applied Mathematics. 1989.</li><li>W. B. Jurkat, H. J. Ryser. “Extremal Configurations and Decomposition Theorems. I”. Journal of Algebra. 1968.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>No, I'd like to talk about the permutation table $\mathbb{R}^n\otimes \mathbb{R}^n\otimes \mathbb{R}^n$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Good, so we fix the setting: <strong>permutation tensors</strong> in $\mathbb R^n\otimes\mathbb R^n\otimes\mathbb R^n$,
+$$
+T_{\sigma,\tau}=\sum_{i=1}^ne_i\otimes e_{\sigma(i)}\otimes e_{\tau(i)},\qquad\sigma,\tau\in S_n .
+$$
+In tensor language:
+- contracting the third factor with $\mathbf 1$ gives the matrix $P_\sigma\in\mathbb R^n\otimes\mathbb R^n$; contracting the second gives $P_\tau$; contracting the first gives $P_{\tau\sigma^{-1}}$;
+- so $T_{\sigma,\tau}$ is a 0/1 tensor with exactly $n$ ones, all <strong>three of whose 2-index marginals are permutation matrices</strong>;
+- equivalently, it is the image of the "diagonal" tensor $\sum_ie_i\otimes e_i\otimes e_i$ under $\mathrm{id}\otimes P_\sigma\otimes P_\tau$.</p>
+<p><strong>Its polytope, and the tensor Birkhoff question.</strong> Define the tensor permutation polytope
+$$
+\mathcal T_n=\operatorname{conv}\{T_{\sigma,\tau}:\sigma,\tau\in S_n\}\subset\mathbb R^n\otimes\mathbb R^n\otimes\mathbb R^n .
+$$
+The natural "tensor Birkhoff–von Neumann statement" would be:
+$$
+\mathcal T_n\overset{?}{=}\{X\ge0:\ \text{all three 2-index marginals of }X\text{ are doubly stochastic}\}.
+$$
+The right-hand side is exactly the axial relaxation from before, because "marginals doubly stochastic" is the same as "plane sums equal 1". And the statement is <strong>false already for $n=2$</strong>: the half-integral tensor from my previous answer has all marginals equal to $\frac12J$ (doubly stochastic) but is not in $\mathcal T_2$.</p>
+<p><strong>The precise relationship:</strong>
+- <strong>Projection:</strong> the marginal map $X\mapsto(X_{\cdot\cdot+},X_{\cdot+\cdot})$ maps $\mathcal T_n$ <em>onto</em> $B_n\times B_n$, since $T_{\sigma,\tau}\mapsto(P_\sigma,P_\tau)$. But it is far from injective: $\dim\mathcal T_3=20$, while $\dim(B_3\times B_3)=8$.
+- <strong>Lifting fails:</strong> a pair of doubly stochastic matrices has many lifts to tensors with those marginals, and not all lifts lie in $\mathcal T_n$.</p>
+<p>So in the tensor setting, "doubly stochastic marginals" is the natural relaxation, $\mathcal T_n$ is the integer hull, and the gap between them is the 3-dimensional matching problem.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Egon Balas, Matthew J. Saltzman. “Facets of the Three-Index Assignment Polytope”. Discrete Applied Mathematics. 1989.</li><li>Garrett Birkhoff. “Tres observaciones sobre el algebra lineal”. Universidad Nacional de Tucumán Revista, Serie A. 1946.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Can you generalize the Birkhoff–von Neumann theorem to general permutation tensors?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For order-$k$ tensors in $(\mathbb R^n)^{\otimes k}$, here is what generalises, and what doesn't.</p>
+<p><strong>Definitions:</strong>
+- <strong>Axial permutation tensors:</strong> $T_{\sigma_2,\dots,\sigma_k}=\sum_ie_i\otimes e_{\sigma_2(i)}\otimes\dots\otimes e_{\sigma_k(i)}$. There are $(n!)^{k-1}$ of them: $k$-dimensional matchings.
+- <strong>Planar ("$k$-dimensional permutations", Linial–Luria):</strong> 0/1 arrays with exactly one 1 on every line. For $k=2$ these are permutation matrices; for $k=3$, Latin squares; for higher $k$, Latin hypercubes.</p>
+<p><strong>What generalises (the true theorems):</strong>
+1. <strong>Vertices of the convex hull.</strong> $\operatorname{conv}(\text{permutation tensors})$ has exactly the permutation tensors as vertices. This holds because they are 0/1 points (proof in my next answer).
+2. <strong>Integer points of the relaxation.</strong> The only integer points of the stochastic relaxation are the permutation tensors.
+3. <strong>Projection.</strong> The axial polytope projects onto the product of Birkhoff polytopes $B_n^{\,k-1}$, via the pairwise marginals with the first index.
+4. <strong>A transport formulation.</strong> The relaxation is the <strong>multi-marginal optimal transport</strong> polytope with uniform marginals. Optimisation over it is an LP. Its integrality gap is the price of moving from two marginals to $k$ (Pass 2015).</p>
+<p><strong>What does not generalise:</strong>
+1. <strong>Integrality.</strong> For $k\ge3$ the stochastic relaxation has fractional vertices (my explicit examples for $k=3$). Linial and Luria showed that the $k$-dimensional Birkhoff polytope has <em>many</em> non-integral vertices: far more than integral ones as $n$ grows.
+2. <strong>A short facet description.</strong> $k$-dimensional matching is NP-hard for $k\ge3$. So, by Karp–Papadimitriou, unless NP = coNP there is no NP-style characterisation of the facets.
+3. <strong>Decomposition algorithms.</strong> In $B_n$, greedy peeling of permutations always works (Hall's theorem). For $k\ge3$, Hall's condition for hypergraph matchings is not sufficient, so peeling can get stuck at a fractional point.</p>
+<p><strong>The precise generalisation:</strong>
+$$
+\operatorname{conv}\{\text{permutation tensors}\}\ \subsetneq\ \{X\ge0:\text{all marginal sums}=1\}\qquad(k\ge3),
+$$
+with equality for $k=2$ only. That is the Birkhoff–von Neumann theorem plus its exact failure.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Nathan Linial, Zur Luria. “On the Vertices of the $d$-Dimensional Birkhoff Polytope”. Discrete &amp; Computational Geometry. 2014.</li><li>Brendan Pass. “Multi-Marginal Optimal Transport: Theory and Applications”. ESAIM: Mathematical Modelling and Numerical Analysis. 2015.</li><li>Richard M. Karp, Christos H. Papadimitriou. “On Linear Characterizations of Combinatorial Optimization Problems”. SIAM Journal on Computing. 1982.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Are the extreme points of the tensor permutohedron exactly the tensor permutation matrix?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>It depends on how you define the tensor permutohedron, and the two definitions give different answers.</p>
+<p><strong>Definition A: the convex hull, $\mathcal T_n=\operatorname{conv}\{T_{\sigma,\tau}\}$. Then yes:</strong> its extreme points are exactly the permutation tensors.
+- <em>Every extreme point is a permutation tensor:</em> the extreme points of $\operatorname{conv}(S)$ always lie in $S$, for any finite $S$.
+- <em>Every permutation tensor is an extreme point:</em> each $T_{\sigma,\tau}$ is a 0/1 point, and 0/1 points are extreme points of the unit cube $[0,1]^{n^3}$. An extreme point of a convex set that lies in a smaller convex subset is extreme there too, and $\mathcal T_n\subseteq[0,1]^{n^3}$.</p>
+<p>This holds for <em>any</em> family of 0/1 tensors, which is why it's easy. All the depth is in the inequality description.</p>
+<p><strong>Definition B: the linear relaxation (nonnegativity plus plane sums equal to 1). Then no:</strong> it has additional fractional extreme points for every $n\ge2$ (axial case) and $n\ge3$ (planar case), as in the examples.</p>
+<p>So the honest statement is: <em>the extreme points of $\operatorname{conv}\{T_{\sigma,\tau}\}$ are exactly the permutation tensors, but this convex hull is not the set cut out by the natural stochastic constraints</em>. For matrices both definitions coincide. That coincidence is precisely the content of the Birkhoff–von Neumann theorem.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Günter M. Ziegler. “Lectures on Polytopes”. Springer. 1995.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Can you write a Lean 4 proof of the theorem on the vertices of the tensor permutation polytope?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is a Lean 4 / Mathlib formalisation of the theorem for Definition A: <strong>the extreme points of $\operatorname{conv}\{T_{\sigma,\tau}\}$ are exactly the permutation tensors</strong>. The proof follows the argument above: 0/1 points are extreme in the cube, and the convex hull sits inside the cube.</p>
+<p><em>Caveat:</em> I wrote this carefully against Mathlib's convexity API, but I could not compile it in this environment. Mathlib lemma names change over time, and <code>nlinarith</code> steps sometimes need small hints. Treat it as a close draft, not as checked code.</p>
+<pre><code class="language-lean">import Mathlib
+
+open Set
+
+/-- The unit cube `[0,1]^ι` in the function space `ι → ℝ`. -/
+def cube (ι : Type*) : Set (ι → ℝ) := {x | ∀ i, 0 ≤ x i ∧ x i ≤ 1}
+
+lemma convex_cube (ι : Type*) : Convex ℝ (cube ι) := by
+  intro x hx y hy a b ha hb hab i
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  obtain ⟨hx0, hx1⟩ := hx i
+  obtain ⟨hy0, hy1⟩ := hy i
+  constructor
+  · nlinarith [mul_nonneg ha hx0, mul_nonneg hb hy0]
+  · nlinarith [mul_le_mul_of_nonneg_left hx1 ha, mul_le_mul_of_nonneg_left hy1 hb]
+
+/-- A 0/1 point is an extreme point of the cube. -/
+lemma mem_extremePoints_cube {ι : Type*} {x : ι → ℝ} (hx : ∀ i, x i = 0 ∨ x i = 1) :
+    x ∈ (cube ι).extremePoints ℝ := by
+  rw [mem_extremePoints]
+  refine ⟨fun i =&gt; by rcases hx i with h | h &lt;;&gt; simp [h], ?_⟩
+  intro x₁ hx₁ x₂ hx₂ hseg
+  obtain ⟨a, b, ha, hb, hab, hxe⟩ := hseg
+  -- coordinatewise: a * x₁ i + b * x₂ i = x i with a, b &gt; 0
+  have key : ∀ i, x₁ i = x i ∧ x₂ i = x i := by
+    intro i
+    have e : a * x₁ i + b * x₂ i = x i := by
+      have := congrFun hxe i
+      simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using this
+    obtain ⟨h10, h11⟩ := hx₁ i
+    obtain ⟨h20, h21⟩ := hx₂ i
+    rcases hx i with h | h
+    · rw [h] at e ⊢
+      constructor
+      · nlinarith [mul_nonneg hb.le h20, mul_pos ha hb]
+      · nlinarith [mul_nonneg ha.le h10, mul_pos ha hb]
+    · rw [h] at e ⊢
+      constructor
+      · nlinarith [mul_nonneg hb.le (sub_nonneg.mpr h21), mul_pos ha hb]
+      · nlinarith [mul_nonneg ha.le (sub_nonneg.mpr h11), mul_pos ha hb]
+  exact ⟨funext fun i =&gt; (key i).1, funext fun i =&gt; (key i).2⟩
+
+/-- The axial permutation tensor `Σ_i e_i ⊗ e_{σ i} ⊗ e_{τ i}`. -/
+def permTensor {n : ℕ} (σ τ : Equiv.Perm (Fin n)) : Fin n × Fin n × Fin n → ℝ :=
+  fun p =&gt; if p.2.1 = σ p.1 ∧ p.2.2 = τ p.1 then 1 else 0
+
+/-- The set of all permutation tensors. -/
+def permTensors (n : ℕ) : Set (Fin n × Fin n × Fin n → ℝ) :=
+  range fun st : Equiv.Perm (Fin n) × Equiv.Perm (Fin n) =&gt; permTensor st.1 st.2
+
+lemma permTensor_zero_one {n : ℕ} (σ τ : Equiv.Perm (Fin n)) (p : Fin n × Fin n × Fin n) :
+    permTensor σ τ p = 0 ∨ permTensor σ τ p = 1 := by
+  unfold permTensor; split_ifs &lt;;&gt; simp
+
+/-- **Theorem.** The extreme points of the tensor permutation polytope are exactly
+the permutation tensors. -/
+theorem extremePoints_tensorPolytope (n : ℕ) :
+    (convexHull ℝ (permTensors n)).extremePoints ℝ = permTensors n := by
+  apply Subset.antisymm extremePoints_convexHull_subset
+  rintro _ ⟨⟨σ, τ⟩, rfl⟩
+  -- the convex hull lies in the cube
+  have hsub : convexHull ℝ (permTensors n) ⊆ cube _ := by
+    refine convexHull_min ?_ (convex_cube _)
+    rintro _ ⟨⟨σ', τ'⟩, rfl⟩ p
+    rcases permTensor_zero_one σ' τ' p with h | h &lt;;&gt; simp [h]
+  -- extreme in the cube and contained in the hull ⇒ extreme in the hull
+  exact inter_extremePoints_subset_extremePoints_of_subset hsub
+    ⟨subset_convexHull ℝ _ ⟨⟨σ, τ⟩, rfl⟩,
+     mem_extremePoints_cube (permTensor_zero_one σ τ)⟩
+</code></pre>
+<p><strong>What the proof uses from Mathlib:</strong>
+- <code>extremePoints_convexHull_subset</code>: extreme points of $\operatorname{conv}A$ lie in $A$;
+- <code>inter_extremePoints_subset_extremePoints_of_subset</code>: if $B\subseteq A$, then $B\cap\operatorname{ext}(A)\subseteq\operatorname{ext}(B)$;
+- <code>convexHull_min</code> and <code>subset_convexHull</code>.</p>
+<p><strong>Note:</strong> the theorem formalises Definition A. The interesting <em>negative</em> statement, that the stochastic relaxation has other vertices, would be formalised by exhibiting the explicit half-integral tensor for $n=2$ and checking linear algebra. That is straightforward but tedious, and I'd treat it as a separate lemma.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>The mathlib Community. “The Lean Mathematical Library”. Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP). 2020.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>I think the key to characterizing the tensor polytope using simple linear constraints is the following property: Any supporting hyperplane that intersects the tensor polytope defines an intersection that is itself a tensor polytope.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>This is a good property to examine, because it's exactly where matrices and tensors part ways. Let me separate what is automatically true from what would be needed.</p>
+<p><strong>What is automatically true.</strong> For <em>any</em> polytope $\operatorname{conv}(S)$ with $S$ finite, every face is $\operatorname{conv}(S\cap H)$ for its supporting hyperplane $H$. So every face of $\mathcal T_n$ is the convex hull of <em>some subset</em> of permutation tensors. In that weak sense, "faces are tensor polytopes" always holds.</p>
+<p><strong>The strong version, which is what makes Birkhoff work.</strong> In $B_n$, every face is the convex hull of <em>all</em> permutation matrices supported in a pattern: $F_G=\operatorname{conv}\{P_\sigma:\operatorname{supp}P_\sigma\subseteq G\}$ for a bipartite graph $G$. That's why $x\ge0$ plus line sums suffices. You can show:</p>
+<blockquote>
+<p><strong>Claim.</strong> Every face of $\operatorname{conv}(S)$ is "pattern-defined" (of the form $\operatorname{conv}\{T\in S:\operatorname{supp}T\subseteq Z\}$) <strong>if and only if</strong> $\operatorname{conv}(S)=\{x\ge0\}\cap\operatorname{aff}(S)$, i.e., the nonnegativity inequalities alone describe it.</p>
+</blockquote>
+<p><em>Proof sketch.</em> A pattern-defined face is the intersection of the facets $x_e\ge0$, $e\notin Z$. If every facet is pattern-defined, every facet is a nonnegativity facet. Conversely, faces of a polytope cut out by $x\ge0$ are intersections of such facets.</p>
+<p><strong>For tensors the strong version fails.</strong> For $n=3$ (axial), $\mathcal T_3$ and its relaxation have the same affine hull (both 20-dimensional), but the relaxation has fractional vertices. So $\mathcal T_3\neq\{x\ge0\}\cap\operatorname{aff}$. By the claim, $\mathcal T_3$ has facets, and hence faces, that are <strong>not</strong> pattern-defined. They are the Balas–Saltzman-type facets, such as clique inequalities, which involve sums of entries rather than single entries.</p>
+<p>So your property is the right one, and it is exactly equivalent to the polytope being described by simple linear constraints. But it holds for matrices and fails for tensors with $n\ge3$. That is the geometric form of "3-dimensional matching is hard".</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Egon Balas, Matthew J. Saltzman. “Facets of the Three-Index Assignment Polytope”. Discrete Applied Mathematics. 1989.</li><li>Richard M. Karp, Christos H. Papadimitriou. “On Linear Characterizations of Combinatorial Optimization Problems”. SIAM Journal on Computing. 1982.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>Since the permutohedron has a nice combinatorial description of all its faces, the tensor permutohedron enjoys a similar description, where the faces are the relevant tensor products that generate them.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Partly. There is a family of faces with exactly the tensor-product structure you describe, but it doesn't exhaust all faces, and it can't, for complexity reasons.</p>
+<p><strong>The faces that do come from tensor products.</strong> Take two faces of the Birkhoff polytope, $F_{G_1}$ and $F_{G_2}$ (bipartite graphs $G_1,G_2$ on rows × columns). Define the 3-dimensional pattern
+$$
+Z=\{(i,j,k):\ (i,j)\in G_1,\ (i,k)\in G_2\}.
+$$
+Then
+$$
+\operatorname{conv}\{T_{\sigma,\tau}:\ \sigma\in\mathrm{PM}(G_1),\ \tau\in\mathrm{PM}(G_2)\}
+$$
+is a face of $\mathcal T_n$ (pattern-defined by $Z$), where $\mathrm{PM}(G)$ denotes the perfect matchings of $G$. Equivalently, it is the preimage of the face $F_{G_1}\times F_{G_2}$ of $B_n\times B_n$ under the marginal projection, and preimages of faces under linear projections are faces. So every pair of Birkhoff faces ("tensor product of faces") gives a face of $\mathcal T_n$. This mirrors the permutohedron, whose faces are products of smaller permutohedra (ordered set partitions).</p>
+<p><strong>Why this can't be all.</strong>
+1. <strong>Dimension count.</strong> $\dim\mathcal T_3=20$, but $\dim(B_3\times B_3)=8$. The projection forgets 12 dimensions, and faces in those directions (fixing <em>how</em> the two matchings are correlated) are not products.
+2. <strong>Non-product facets exist.</strong> By the previous argument, $\mathcal T_3$ has facets that are not pattern-defined, while all product faces are pattern-defined.
+3. <strong>Complexity.</strong> A complete combinatorial description of the faces, efficient enough to check membership, would give a certificate of non-membership for 3-dimensional matching. Karp and Papadimitriou rule that out unless NP = coNP.</p>
+<p><strong>A precise version of your idea that is true:</strong> the face lattice of $\mathcal T_n$ <em>contains</em> a copy of the face lattice of $B_n\times B_n$ (via preimages), and each such face is a "tensor product" of matching polytopes. The full face lattice is strictly richer. The extra faces encode the 3-way interactions that make 3-dimensional matching hard.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>Egon Balas, Matthew J. Saltzman. “Facets of the Three-Index Assignment Polytope”. Discrete Applied Mathematics. 1989.</li><li>Richard M. Karp, Christos H. Papadimitriou. “On Linear Characterizations of Combinatorial Optimization Problems”. SIAM Journal on Computing. 1982.</li><li>Alexander Postnikov. “Permutohedra, Associahedra, and Beyond”. International Mathematics Research Notices. 2009.</li></ol></details></div></section><section class="turn" id="geometry-birkhoff-polytopes-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>Can you investigate the connection between the tensor permutohedron and Coxeter groups?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There is a clean connection, and it explains why the permutohedron is easy while the tensor polytope is hard.</p>
+<p><strong>1. The permutohedron is a Coxeter polytope.</strong> $\Pi_n=\operatorname{conv}(S_n\cdot p)$, where $S_n=A_{n-1}$ acts on $\mathbb R^n$ by its <strong>reflection representation</strong>. Every reflection group $W$ has its $W$-permutohedron $\operatorname{conv}(W\cdot p)$. Its faces are described by cosets of parabolic subgroups, and its optimisation is a greedy algorithm. This is why the permutohedron has a beautiful face description.</p>
+<p><strong>2. The Birkhoff polytope is an orbit polytope, but not of a reflection representation.</strong> $B_n=\operatorname{conv}\{(\sigma,\tau)\cdot I\}$ for $S_n\times S_n$ acting on $\mathbb R^n\otimes\mathbb R^n$ by $X\mapsto P_\sigma XP_\tau^{T}$. This tensor-product representation is <strong>not</strong> generated by reflections. $B_n$ is nevertheless nice, because of bipartite matching (total unimodularity), not because of Coxeter theory.</p>
+<p><strong>3. The tensor polytope is an orbit polytope of $S_n^3$.</strong> $\mathcal T_n=\operatorname{conv}\{(\mathrm{id},\sigma,\tau)\cdot D\}$, where $D=\sum_ie_i\otimes e_i\otimes e_i$ and $S_n^3$ acts on $(\mathbb R^n)^{\otimes3}$. This is again a non-reflection representation, now with no matching structure to rescue it.</p>
+<p>So: <strong>reflection representation gives a Coxeter permutohedron (easy); tensor representations give permutation polytopes (Guralnick–Perkinson; Baumeister et al.), which are easy only with extra structure.</strong></p>
+<p><strong>4. The Coxeter generalisation of Birkhoff itself.</strong> Take the convex hull of a Weyl group $W$ in its reflection representation, as matrices. For $W=B_n$ (signed permutation matrices), the analogue of Birkhoff–von Neumann holds:
+$$
+\operatorname{conv}\{\text{signed permutation matrices}\}=\{X:\ |X|\ \text{is doubly substochastic}\},
+$$
+where $|X|$ is the entrywise absolute value. So "Coxeter Birkhoff theorems" exist for the classical groups, at the matrix level.</p>
+<p><strong>5. The deepest link: Schur–Horn, Kostant, and the tensor version.</strong>
+- <strong>Schur–Horn:</strong> the diagonals of Hermitian matrices with spectrum $\lambda$ fill the permutohedron $\Pi(\lambda)$. Doubly stochastic matrices are the bridge: $\operatorname{diag}(U\Lambda U^*)=B\lambda$, where $B=(|u_{ij}|^2)\in B_n$.
+- <strong>Kostant's convexity theorem</strong> generalises this to all compact Lie groups. Projections of coadjoint orbits are $W$-permutohedra, for $W$ the Weyl group (a Coxeter group).
+- <strong>Tensors: moment polytopes and the quantum marginal problem.</strong> For a tensor in $\mathbb C^n\otimes\mathbb C^n\otimes\mathbb C^n$, the possible triples of spectra of its three one-body marginals form a convex polytope, the <strong>moment polytope</strong> (Kirwan's convexity theorem; Klyachko's solution of the quantum marginal problem). It is the true "tensor analogue" of Schur–Horn. Its facets are governed by Weyl groups $S_n^3$ and Schubert calculus. <strong>Tensor scaling</strong> (Bürgisser, Franks, Garg, Oliveira, Walter &amp; Wigderson 2018) is the tensor analogue of Sinkhorn scaling into $B_n$.</p>
+<p><strong>Summary.</strong> Coxeter groups explain the permutohedron (reflection representation) and the Schur–Horn/Kostant picture. The tensor permutation polytope lives in a non-reflection representation, which is why it lacks a Coxeter-style face description. The correct "Coxeter-flavoured" tensor object is the moment polytope of the quantum marginal problem, where convexity is restored by moving from permutations to unitary orbits.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>James E. Humphreys. “Reflection Groups and Coxeter Groups”. Cambridge University Press. 1990.</li><li>Robert M. Guralnick, David Perkinson. “Permutation Polytopes and Indecomposable Elements in Permutation Groups”. Journal of Combinatorial Theory, Series A. 2006.</li><li>Barbara Baumeister, Christian Haase, Benjamin Nill, Andreas Paffenholz. “On Permutation Polytopes”. Advances in Mathematics. 2009.</li><li>Alfred Horn. “Doubly Stochastic Matrices and the Diagonal of a Rotation Matrix”. American Journal of Mathematics. 1954.</li><li>Bertram Kostant. “On Convexity, the Weyl Group and the Iwasawa Decomposition”. Annales Scientifiques de l&#x27;École Normale Supérieure. 1973.</li><li>Frances Kirwan. “Convexity Properties of the Moment Mapping, III”. Inventiones Mathematicae. 1984.</li><li>Alexander Klyachko. “Quantum Marginal Problem and Representations of the Symmetric Group”. arXiv:quant-ph/0409113. 2004.</li><li>Peter Bürgisser et al.. “Efficient Algorithms for Tensor Scaling, Quantum Marginals, and Moment Polytopes”. Proceedings of the 59th IEEE Symposium on Foundations of Computer Science (FOCS). 2018.</li></ol></details></div></section>

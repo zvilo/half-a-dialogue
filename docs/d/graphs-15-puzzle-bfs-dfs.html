@@ -1,0 +1,97 @@
+<header class="dh"><p class="crumb">Graph Algorithms</p><h2>The 15-Puzzle, BFS, and DFS</h2><p class="meta">7 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="graphs-15-puzzle-bfs-dfs-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Who invented the “15 Puzzle”?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The 15 Puzzle was invented by <strong>Noyes Palmer Chapman</strong>, a postmaster in Canastota, New York, around 1874. Copies circulated locally, reached Hartford and Boston, and in early 1880 the puzzle became a sudden craze across the United States and Europe.</p>
+<p><strong>Sam Loyd</strong>, the famous American puzzle maker, claimed for decades (from the 1890s on) that he had invented it, and he popularized the story of a $1,000 prize for solving the version with 14 and 15 swapped. Historians Jerry Slocum and Dic Sonneveld, in <em>The 15 Puzzle</em> (2006), showed that Loyd had nothing to do with its invention, and that the prize story is unsupported.</p>
+<p>The mathematics was settled almost immediately: in 1879, <strong>W. W. Johnson and W. E. Story</strong> published in the <em>American Journal of Mathematics</em> a proof that exactly half of all arrangements can be solved, including a proof that the 14–15 swap can't.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Jerry Slocum, Dic Sonneveld. “The 15 Puzzle: How It Drove the World Crazy”. Slocum Puzzle Foundation. 2006.</li><li>Wm. Woolsey Johnson, William E. Story. “Notes on the ``15&#x27;&#x27; Puzzle”. American Journal of Mathematics. 1879.</li></ol></details></div></section><section class="turn" id="graphs-15-puzzle-bfs-dfs-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Can you describe the rules of the puzzle?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>The board.</strong> A $4\times4$ frame holding 15 square tiles numbered 1 to 15, with one empty cell.</p>
+<p><strong>A move.</strong> Slide a tile adjacent to the empty cell (horizontally or vertically) into it. Equivalently, the empty cell moves to a neighboring position.</p>
+<p><strong>The goal.</strong> From a scrambled arrangement, reach the ordered position:</p>
+<pre><code> 1  2  3  4
+ 5  6  7  8
+ 9 10 11 12
+13 14 15  _
+</code></pre>
+<p><strong>The famous variant.</strong> Start from the ordered position with 14 and 15 swapped. It looks one step away from solved, but it's impossible.</p>
+<p><strong>Why (the invariant).</strong> Number the cells and view an arrangement as a permutation, with the blank as a 16th tile. Each move is a transposition (blank with a tile), so it flips the permutation's parity, and it also moves the blank one step, which flips the color of its cell on a checkerboard coloring. So "parity of the permutation + color of the blank's cell" never changes. Swapping 14 and 15 with the blank in place changes the parity but not the blank's position, so it violates the invariant. Exactly half of the $16!$ arrangements are reachable from the solved one, and all of those are reachable.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Wm. Woolsey Johnson, William E. Story. “Notes on the ``15&#x27;&#x27; Puzzle”. American Journal of Mathematics. 1879.</li></ol></details></div></section><section class="turn" id="graphs-15-puzzle-bfs-dfs-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain why it was impossible to write a patent for this game?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The reason that's documented is ordinary patent law, not mathematics. Chapman applied for a patent in 1880 for a "Block Solitaire Puzzle," and it was rejected, most likely because it was too similar to an earlier patent: Ernest U. Kinsey's "Puzzle-Blocks" (US patent 207,124, granted in 1878), which already covered sliding numbered blocks in a frame. A patent requires novelty, and the idea wasn't new.</p>
+<p><strong>Loyd's version of the story</strong> is more colorful: he claimed that the patent office asked for a working model demonstrating a solution, and since the 14–15 version can't be solved, no model could be produced, so he couldn't get a patent. It's a good joke about the impossibility, but it's one of Loyd's tales, and he never applied for a patent on the puzzle as far as historians know.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Jerry Slocum, Dic Sonneveld. “The 15 Puzzle: How It Drove the World Crazy”. Slocum Puzzle Foundation. 2006.</li></ol></details></div></section><section class="turn" id="graphs-15-puzzle-bfs-dfs-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Don't you find it a little funny that Sam Loyd could not write a patent for his 14-15 Puzzle? Can you suggest a way to write a patent on it anyway?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>It is funny, especially since Loyd's claimed obstacle was the puzzle's most famous feature. Some ways one could have tried (this is playful, not legal advice, and today the basic puzzle is long in the public domain):</p>
+<ol>
+<li><strong>Patent the mechanism, not the game.</strong> Patents protect devices. A frame in which tiles are held by interlocking grooves, so they slide but can't be lifted out (preventing "solving" by picking tiles up), is a concrete mechanical invention. Later sliding puzzles were patented for exactly such mechanisms.</li>
+<li><strong>Patent a variant with a new feature.</strong> For example, a tile that can be flipped over, carrying "14" on one side and "15" on the other; flipping changes the parity, which makes the 14–15 position solvable. The novelty is the parity-switching tile, and it turns the impossibility into the selling point.</li>
+<li><strong>Claim the puzzle with its starting arrangement and instructions.</strong> Puzzle patents often claim the apparatus together with its intended use. Utility doesn't require the goal to be achievable: a puzzle is useful as a puzzle, so "unsolvable" isn't a legal obstacle, and the patent office doesn't demand that a model reach the solution.</li>
+<li><strong>A design patent</strong> protects the ornamental appearance of a specific product (shape, decoration), which needs only novelty of design, not of function.</li>
+</ol>
+<p>What can't be patented is the mathematical fact itself: the parity theorem is a discovery about permutations, and abstract ideas and mathematical truths aren't patentable.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Jerry Slocum, Dic Sonneveld. “The 15 Puzzle: How It Drove the World Crazy”. Slocum Puzzle Foundation. 2006.</li></ol></details></div></section><section class="turn" id="graphs-15-puzzle-bfs-dfs-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to invent a puzzle in the spirit of the 15-Puzzle. There are several degrees of freedom. The first is the board itself: we can change the grid into a subgraph of the grid by deleting some vertices, or we can imagine that the board is a general graph. Second, we can change the rules by allowing repeated numbers, which makes the game easier. I would like you to solve the game using the Breadth-first search (BFS) strategy. A complete example should be rather small since the graph of all possibilities tends to be exponentially big.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let's set up the generalized puzzle and solve small cases with BFS.</p>
+<p><strong>General setting.</strong>
+- A graph $G$ (the board). The grid with some vertices deleted, or any graph.
+- Tiles with labels on some vertices, possibly with <strong>repeated labels</strong>; empty vertices elsewhere.
+- A move: slide a tile along an edge into an adjacent empty vertex.
+- The <strong>state graph</strong> has all arrangements as vertices and moves as edges. BFS from the start finds a shortest solution and the whole reachable set.</p>
+<pre><code class="language-python">from collections import deque
+
+def grid(r, c, remove=()):
+    V = [(i, j) for i in range(r) for j in range(c) if (i, j) not in remove]
+    idx = {v: k for k, v in enumerate(V)}
+    adj = [[] for _ in V]
+    for (i, j), k in idx.items():
+        for di, dj in [(1, 0), (0, 1)]:
+            w = (i + di, j + dj)
+            if w in idx:
+                adj[k].append(idx[w]); adj[idx[w]].append(k)
+    return V, adj
+
+def bfs(adj, start, goal=None):
+    &quot;&quot;&quot;States are tuples of labels, 0 = empty. Returns distances (and a path to goal).&quot;&quot;&quot;
+    dist, parent = {start: 0}, {start: None}
+    q = deque([start])
+    while q:
+        s = q.popleft()
+        if s == goal:
+            break
+        for v, t in enumerate(s):
+            if t == 0:
+                for u in adj[v]:
+                    if s[u] != 0:
+                        l = list(s); l[v], l[u] = l[u], 0; ns = tuple(l)
+                        if ns not in dist:
+                            dist[ns] = dist[s] + 1; parent[ns] = s; q.append(ns)
+    path = None
+    if goal in dist:
+        path, s = [], goal
+        while s is not None:
+            path.append(s); s = parent[s]
+        path.reverse()
+    return dist, path
+
+# Example 1: the 2x3 puzzle (5 tiles, one blank)
+V, adj = grid(2, 3)
+dist, path = bfs(adj, (1, 2, 3, 4, 5, 0))
+print(len(dist), max(dist.values()))
+
+# Example 2: 3x3 board with a corner removed, labels repeated
+V, adj = grid(3, 3, remove={(2, 2)})
+dist, _ = bfs(adj, (1, 1, 2, 2, 3, 3, 4, 0))
+print(len(dist), max(dist.values()))
+</code></pre>
+<p><strong>Results (I ran this)</strong>
+- <strong>$2\times3$, tiles 1–5, one blank:</strong> 360 reachable states out of $6!=720$, exactly half (the parity invariant), and the farthest positions need <strong>21 moves</strong>.
+- <strong>$3\times3$ minus a corner, labels $1,1,2,2,3,3,4$ and one blank:</strong> all $8!/(2!\,2!\,2!)=5040$ distinguishable arrangements are reachable, with maximum distance <strong>26</strong>. Repeated labels destroy the parity obstruction: swapping two identical tiles costs nothing, so every arrangement has an even-parity representative. That's why repeated numbers make the game easier, as you said.
+- For comparison, the classic $3\times3$ (8-puzzle): 181,440 reachable states (half of $9!$), maximum distance 31.</p>
+<p><strong>DFS vs BFS.</strong> DFS uses little memory but finds long, non-shortest solutions; BFS finds shortest solutions but stores the whole frontier. For larger boards (the 15-puzzle has $16!/2\approx10^{13}$ states), the standard compromise is <strong>IDA*</strong> (iterative-deepening A*) with a heuristic like the Manhattan distance (Korf, 1985). Finding a <em>shortest</em> solution for the general $n\times n$ puzzle is NP-hard (Ratner and Warmuth, 1990), although finding <em>some</em> solution is easy.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Cormen, T.H.. “Introduction to Algorithms”. MIT Press. 2009.</li><li>Richard E. Korf. “Depth-First Iterative-Deepening: An Optimal Admissible Tree Search”. Artificial Intelligence. 1985.</li><li>Daniel Ratner, Manfred Warmuth. “The $(n^2-1)$-Puzzle and Related Relocation Problems”. Journal of Symbolic Computation. 1990.</li></ol></details></div></section><section class="turn" id="graphs-15-puzzle-bfs-dfs-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>In the original puzzle, there is only one empty space. I would like to have several empty spaces. For example, if we have two empty spaces, then the original 14-15 Puzzle becomes 13-14 puzzle, which is solvable. I'd like you to give an example where there are two empty spaces, but a game is still unsolvable.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's one on a board that's a subgraph of the grid: the <strong>ring</strong>, a $3\times3$ grid with the center removed. Its 8 cells form a cycle. Put 6 tiles and 2 blanks on it.</p>
+<p><strong>Why it's unsolvable for some targets.</strong> On a cycle, a tile can only move along the cycle, and tiles can never pass each other: there's no room to overtake. So the <strong>cyclic order</strong> of the tiles is an invariant. Any target whose cyclic order differs from the start is unreachable, for example:</p>
+<pre><code>start:  1 2 3          target:  2 1 3
+        6 . 4                   6 . 4
+        5 _ _ (two blanks       5 _ _
+               on the ring)
+</code></pre>
+<p>(with the center "." removed). Swapping 1 and 2 changes the cyclic order, so it can't be done, no matter how many blanks there are, as long as the board is a cycle.</p>
+<p><strong>BFS check.</strong> From one arrangement of 6 labeled tiles and 2 blanks on the ring, exactly 168 of the $8!/2!=20{,}160$ arrangements are reachable: choose the positions of the 2 blanks ($\binom82=28$ ways) and one of the 6 rotations of the cyclic order. So almost all targets are unsolvable.</p>
+<p><strong>Contrast.</strong> On the full $3\times3$ grid with 2 blanks, BFS shows that all $9!/2!=181{,}440$ arrangements are reachable (maximum distance 24), and similarly for the $2\times3$ board. The difference is that the full grid has cycles that cross each other, which lets tiles overtake.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Richard M. Wilson. “Graph Puzzles, Homotopy, and the Alternating Group”. Journal of Combinatorial Theory, Series B. 1974.</li></ol></details></div></section><section class="turn" id="graphs-15-puzzle-bfs-dfs-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Can you write a simple criterion that determines if you can solve the puzzle with a single space on general graphs? If so, what about two empty spaces on a general graph, and so on?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes for one blank, thanks to a beautiful theorem of <strong>Richard Wilson (1974)</strong>. For several blanks, there's an efficient algorithm and a simple criterion for the main case.</p>
+<p><strong>One blank (Wilson's theorem).</strong> Let $G$ be a <strong>2-connected</strong> graph (no single vertex whose removal disconnects it).
+1. If $G$ is a <strong>cycle</strong>: tiles can only rotate; the reachable arrangements are the cyclic shifts.
+2. If $G$ is the exceptional graph $\theta_0$ (7 vertices: a hexagon plus one extra vertex joined to two opposite corners, i.e. two vertices joined by three paths of lengths 2, 3 and 3): the reachable permutations of the 6 tiles form a group isomorphic to $PGL(2,5)$, of order 120.
+3. Otherwise, if $G$ is <strong>bipartite</strong>: the reachable arrangements (with the blank at a given vertex) are exactly the <strong>even</strong> permutations, exactly as in the 15-puzzle (the grid is bipartite). In general, an arrangement is reachable iff the parity of the permutation equals the parity of the blank's distance from its starting vertex.
+4. Otherwise (<strong>non-bipartite</strong>, i.e. containing an odd cycle): <strong>every</strong> arrangement is reachable.</p>
+<p>So the criterion is: check 2-connectivity, cycle, $\theta_0$, and bipartiteness, and compute one permutation parity, all in linear time.</p>
+<p><strong>If $G$ isn't 2-connected,</strong> decompose it into its 2-connected blocks. Tiles can't freely cross cut vertices, which adds constraints on which tiles can reach which blocks. Kornhauser, Miller and Spirakis (1984) gave a polynomial-time algorithm for the general case ("pebble motion on graphs") and showed that when a solution exists, one with $O(n^3)$ moves exists.</p>
+<p><strong>Two or more blanks.</strong>
+- On a <strong>cycle</strong>, the cyclic order of tiles is invariant, as in the previous example, regardless of the number of blanks (as long as at least one tile remains).
+- On a <strong>2-connected graph that isn't a cycle</strong>, two blanks remove the parity obstruction, and every arrangement becomes reachable. My BFS checks agree on small grids ($2\times3$ and $3\times3$ with 2 blanks: everything reachable). As I understand Kornhauser, Miller and Spirakis's analysis, this holds in general, but if you need it as a theorem, check their paper for the exact statement.
+- On general graphs with $k$ blanks, their algorithm decides solvability in polynomial time; the structure depends on how blanks can be brought into the blocks.</p>
+<p><strong>Repeated labels</strong> (your other variation) only make solvability easier: if two tiles share a label, every parity condition disappears, because swapping them changes the parity at no cost.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Richard M. Wilson. “Graph Puzzles, Homotopy, and the Alternating Group”. Journal of Combinatorial Theory, Series B. 1974.</li><li>Daniel Kornhauser, Gary Miller, Paul Spirakis. “Coordinating Pebble Motion on Graphs, the Diameter of Permutation Groups, and Applications”. Proceedings of the 25th Annual Symposium on Foundations of Computer Science. 1984.</li></ol></details></div></section>

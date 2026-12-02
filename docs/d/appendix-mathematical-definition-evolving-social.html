@@ -1,0 +1,237 @@
+<header class="dh"><p class="crumb">Mathematical Background Using AI Prompts</p><h2>Mathematical Definition of Evolving Social Networks</h2><p class="meta">5 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="appendix-mathematical-definition-evolving-social-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p><strong>Basics of evolving networks:</strong></p>
+<ul>
+<li>
+<p>Define an evolving social network in the context of graph theory. How does it differ from a static network?</p>
+</li>
+<li>
+<p>Discuss the significance of nodes (\( V_i \)) and edges (\( E_i \)) in the representation of a network at time \( t_i \).</p>
+</li>
+<li>
+<p>Explain the difference between discrete-time and continuous-time evolving networks. How might they be represented differently?</p>
+</li>
+<li>
+<p>Describe a real-world scenario where capturing the evolution of a social network is crucial for understanding its dynamics.</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>An evolving social network</strong> is a social network whose set of actors and set of relationships change over time. Mathematically, in the discrete version, it is a <strong>sequence of graphs</strong>
+$$
+\mathcal G=\big(G_1,G_2,\dots,G_T\big),\qquad G_i=(V_i,E_i),\quad E_i\subseteq V_i\times V_i,
+$$
+observed at times $t_1&lt;t_2&lt;\dots&lt;t_T$. A <strong>static network</strong> is a single graph $G=(V,E)$: a snapshot, or an aggregation of all interactions over a period into one graph.</p>
+<p><strong>The differences:</strong>
+- A static network loses <strong>order and timing</strong>. If A talked to B on Monday and B talked to C on Tuesday, information could flow from A to C, but not from C to A. The aggregated static graph shows a symmetric path A–B–C and hides this.
+- An evolving network allows questions about <strong>change</strong>: growth, densification, community formation and splitting, the rise and fall of central actors, and the timing of cascades.</p>
+<p><strong>$V_i$ and $E_i$ at time $t_i$.</strong>
+- <strong>$V_i$</strong> is the set of actors <strong>present</strong> at time $t_i$. Nodes can enter (birth, joining, a character's first appearance in a play) and leave (death, quitting, exiting the story). Whether absent actors are kept as isolated nodes or removed is a modelling choice. It affects measures like density and average degree.
+- <strong>$E_i$</strong> is the set of relationships <strong>active</strong> at $t_i$. These can be:
+  - <strong>state-like</strong> ties that persist (friendship, marriage, employment), which are present over intervals;
+  - <strong>event-like</strong> interactions that are instantaneous (a message, a meeting, a line of dialogue), which must be aggregated over a window around $t_i$ to form $E_i$.</p>
+<p>The <strong>window size</strong> is critical. Too small and the graph is nearly empty; too large and the timing is blurred.</p>
+<p>Together, $(V_i,E_i)$ is a <strong>snapshot</strong>. The changes $V_{i+1}\setminus V_i$, $V_i\setminus V_{i+1}$, $E_{i+1}\setminus E_i$ and $E_i\setminus E_{i+1}$ are the <strong>events</strong> of the network's history: who joined, who left, which ties formed and which broke.</p>
+<p><strong>Discrete-time versus continuous-time evolving networks.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>discrete time</th>
+<th>continuous time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>representation</td>
+<td>sequence of snapshots $G_1,\dots,G_T$, or a 3-tensor $A_{ij}^{(t)}$</td>
+<td>a set of time-stamped <strong>contacts</strong> $(i,j,t)$ (or intervals $(i,j,t_{\text{start}},t_{\text{end}})$)</td>
+</tr>
+<tr>
+<td>natural data</td>
+<td>yearly surveys, census, scenes of a play, daily aggregates</td>
+<td>email logs, phone calls, sensor contacts, chat messages</td>
+</tr>
+<tr>
+<td>models</td>
+<td>Markov chains on graphs, dynamic Erdős–Rényi, stochastic actor-oriented models</td>
+<td>point processes (Poisson, Hawkes), continuous-time Markov chains</td>
+</tr>
+<tr>
+<td>issues</td>
+<td>choice of window and aggregation; simultaneity within a step</td>
+<td>sparsity; need for time-respecting path definitions</td>
+</tr>
+</tbody>
+</table>
+<p>A continuous-time network can always be <strong>discretised</strong> into snapshots, losing resolution. A discrete-time network can be viewed as a continuous one observed at specific times.</p>
+<p><strong>A real-world scenario: epidemic contact tracing.</strong> During an epidemic, who infected whom depends on the <strong>sequence</strong> of contacts. A person who met an infected person <em>after</em> the latter recovered is not at risk. Static contact networks overestimate the possible paths of transmission. Time-respecting paths in the evolving network give the true set of possible infection chains. They show, for example, that hubs only matter while active, and that the timing of school terms or holidays changes outbreaks.</p>
+<p>Other examples:
+- tracking <strong>communities in a company</strong> during a merger (do the two groups integrate?);
+- <strong>financial networks</strong> before a crisis (does interconnectedness grow?);
+- <strong>the network of characters in a drama</strong>, scene by scene, where the evolution of the network <em>is</em> the plot.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Holme, Petter, Saramäki, Jari. “Temporal networks”. Physics reports. 2012.</li><li>Lotker, Zvi. “Analyzing Narratives in Social Networks: Taking Turing to the Arts”. Springer Nature. 2021.</li></ol></details></div></section><section class="turn" id="appendix-mathematical-definition-evolving-social-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p><strong>Models for evolving networks:</strong></p>
+<ul>
+<li>
+<p>Introduce the concept of temporal networks. How do they emphasize timing and sequencing in network evolution?</p>
+</li>
+<li>
+<p>Describe the dynamic Erdős–Rényi model. How does it use probabilistic methods to characterize network evolution?</p>
+</li>
+<li>
+<p>Explain agent-based models in the context of evolving social networks. What are the advantages and limitations of such models?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Temporal networks</strong> (Holme and Saramäki 2012) are evolving networks in which edges are <strong>time-stamped contacts</strong>, not permanent links. Their key concept is the <strong>time-respecting path</strong>: a sequence of contacts $(v_0,v_1,t_1),(v_1,v_2,t_2),\dots$ with $t_1\le t_2\le\dots$.</p>
+<p><strong>Why timing and sequence matter.</strong>
+- <strong>Reachability is not symmetric or transitive.</strong> A can reach C through B only if the A–B contact comes <em>before</em> the B–C contact. So the set of nodes reachable from a node depends on the starting time.
+- <strong>Latency.</strong> The fastest time-respecting path, the "temporal distance", can be very different from the static shortest path.
+- <strong>Burstiness.</strong> Human activity comes in bursts (many messages, then long silences). The inter-event times are heavy-tailed, not exponential. Burstiness slows spreading processes compared with a Poisson process of the same average rate.
+- <strong>Temporal motifs and memory.</strong> Sequences such as "A→B, then B→C within 10 minutes" (relay) occur more often than chance would predict.</p>
+<p><strong>The dynamic Erdős–Rényi model.</strong> The simplest probabilistic model of an evolving network (see, e.g., Zhang, Moore and Newman 2017). Each of the $\binom n2$ possible edges is an <strong>independent two-state Markov chain</strong>:
+- if absent, it appears with probability $a$ per step (rate $\alpha$ in continuous time);
+- if present, it disappears with probability $b$ per step (rate $\beta$).</p>
+<p><strong>What it gives:</strong>
+- the <strong>stationary density</strong> is $p=a/(a+b)$, so each snapshot is an ordinary Erdős–Rényi graph $G(n,p)$;
+- <strong>edge persistence</strong>: an edge's state is correlated with itself after $\tau$ steps by $(1-a-b)^\tau$;
+- the <strong>lifetime</strong> of an edge is geometric with mean $1/b$, and the gap between its appearances has mean $1/a$.</p>
+<p>A quick simulation confirms this ($n=200$, $a=0.002$, $b=0.02$):</p>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(0)
+n, a, b, T = 200, 0.002, 0.02, 400
+m = n * (n - 1) // 2
+p = a / (a + b)
+E = rng.random(m) &lt; p                     # start in the stationary state
+E0 = E.copy()
+for t in range(1, T + 1):
+    u = rng.random(m)
+    E = np.where(E, u &gt;= b, u &lt; a)        # present edges survive w.p. 1-b; absent appear w.p. a
+    if t in (1, 10, 50, 100):
+        print(t, np.corrcoef(E0, E)[0, 1], (1 - a - b)**t)
+</code></pre>
+<pre><code>stationary density a/(a+b) = 0.0909; simulated mean density = 0.0928
+edge autocorrelation after   1 steps: simulated 0.977, theory 0.978
+edge autocorrelation after  10 steps: simulated 0.804, theory 0.801
+edge autocorrelation after  50 steps: simulated 0.343, theory 0.329
+edge autocorrelation after 100 steps: simulated 0.100, theory 0.108
+</code></pre>
+<p>The model's strength is that everything can be calculated. Its weakness is that it has no structure: no triadic closure, no communities, no heterogeneity. Extensions include dynamic stochastic block models, activity-driven models (Perra et al. 2012), and models with preferential attachment and densification (Leskovec et al. 2005).</p>
+<p><strong>Agent-based models (ABMs)</strong> simulate individuals with rules of behaviour:
+- whom to befriend, based on similarity, proximity or popularity;
+- when to drop a tie;
+- how to update opinions.</p>
+<p>The network then emerges from many interacting agents. Examples are homophily-driven tie formation, opinion dynamics with bounded confidence, and Schelling-type segregation.</p>
+<table>
+<thead>
+<tr>
+<th>advantages</th>
+<th>limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>can encode realistic, heterogeneous behaviour and decision rules</td>
+<td>many parameters, often hard to calibrate or identify from data</td>
+</tr>
+<tr>
+<td>reproduce emergent phenomena (segregation, cascades, polarisation)</td>
+<td>results can be sensitive to arbitrary assumptions</td>
+</tr>
+<tr>
+<td>allow "what-if" experiments (interventions, policies)</td>
+<td>usually no analytical results; need many simulation runs</td>
+</tr>
+<tr>
+<td>connect micro-level behaviour to macro-level structure</td>
+<td>validation is hard: many different rules can produce the same macro patterns</td>
+</tr>
+</tbody>
+</table>
+<p>Statistical alternatives such as <strong>stochastic actor-oriented models</strong> (Snijders) combine the agent-based idea with estimation from panel data.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Holme, Petter, Saramäki, Jari. “Temporal networks”. Physics reports. 2012.</li><li>Xiao Zhang, Cristopher Moore, M. E. J. Newman. “Random Graph Models for Dynamic Networks”. The European Physical Journal B. 2017.</li><li>Nicola Perra, Bruno Gonçalves, Romualdo Pastor-Satorras, Alessandro Vespignani. “Activity Driven Modeling of Time Varying Networks”. Scientific Reports. 2012.</li><li>Leskovec, Jure, Kleinberg, Jon, Faloutsos, Christos. “Graphs over time: densification laws, shrinking diameters and possible explanations”. Proceedings of the eleventh ACM SIGKDD international conference on Knowledge discovery in data mining. 2005.</li><li>Tom A. B. Snijders, Gerhard G. van de Bunt, Christian E. G. Steglich. “Introduction to Stochastic Actor-Based Models for Network Dynamics”. Social Networks. 2010.</li></ol></details></div></section><section class="turn" id="appendix-mathematical-definition-evolving-social-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p><strong>Network dynamics and behavior:</strong></p>
+<ul>
+<li>
+<p>Discuss the factors that might drive the evolution of a social network, leading to changes in \( V_i \) and \( E_i \).</p>
+</li>
+<li>
+<p>Describe a situation where understanding the dynamics of an evolving network can lead to predictive insights.</p>
+</li>
+<li>
+<p>How can studying the evolution of a network help with identifying influential nodes or understanding the spread of information?</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>What drives changes in $V_i$ and $E_i$.</strong>
+- <strong>Changes in nodes:</strong>
+  - demographic events (birth, death, migration);
+  - joining or leaving an organisation or platform;
+  - entry and exit of characters in a story.
+- <strong>Changes in edges:</strong>
+  - <strong>endogenous structural mechanisms</strong>: triadic closure (friends of friends connect); reciprocity (A follows B, so B follows A); preferential attachment (popular nodes attract more ties); structural balance (resolving tensions in triangles such as "the enemy of my friend");
+  - <strong>homophily and influence</strong>: similar people connect, and connected people become similar;
+  - <strong>focus constraints</strong>: shared contexts (school, workplace, neighbourhood, a scene in a play) create opportunities for ties;
+  - <strong>external shocks</strong>: wars, pandemics, mergers, a new technology or platform rule, a change of plot;
+  - <strong>costs and decay</strong>: ties need maintenance; without interaction they weaken and disappear;
+  - <strong>algorithms</strong>: on platforms, recommendation systems ("people you may know") actively drive tie formation.</p>
+<p><strong>A situation where understanding the dynamics gives predictive insight: link prediction and churn.</strong>
+- <strong>Link prediction.</strong> Given the network up to time $t$, which new edges will appear? Simple scores (the number of common neighbours, the Adamic–Adar index, Katz similarity) predict future ties much better than chance, because triadic closure is a strong mechanism (Liben-Nowell and Kleinberg 2007). Platforms use this for friend suggestions.
+- <strong>Churn.</strong> In telecommunications and online platforms, a user is more likely to leave when their friends have left. Network-based churn models outperform those using individual features only.</p>
+<p><strong>Other examples:</strong>
+- predicting the <strong>break-up of a community</strong> from increasing internal polarisation (the classic case is Zachary's karate club, which split into two);
+- forecasting the next <strong>outbreak hotspots</strong> from the evolving contact or mobility network.</p>
+<p><strong>Identifying influential nodes and understanding information spread.</strong>
+1. <strong>Temporal centrality.</strong> A node is influential if it lies on many <strong>fastest time-respecting paths</strong>, or reaches many others <strong>quickly</strong>. Static centrality can be misleading. A hub that is active only once, early, matters less than a moderately connected node that is active at the right times.
+2. <strong>Rising stars and brokers.</strong> Tracking centrality over time reveals who is <em>becoming</em> central: future leaders, emerging influencers. It also shows who bridges communities at the moment they are forming.
+3. <strong>Spreading.</strong> The evolution of the network determines whether a cascade can percolate. Studying which ties are active when, and how bursty they are, explains why some information spreads explosively while some does not. It also explains why the same seed person succeeds at one time and fails at another.
+4. <strong>Feedback.</strong> Information spread itself changes the network: people follow those whose posts they shared, and unfollow those they disagree with. Only an evolving-network view captures this co-evolution.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>David Liben-Nowell, Jon Kleinberg. “The Link-Prediction Problem for Social Networks”. Journal of the American Society for Information Science and Technology. 2007.</li><li>Zachary, Wayne W. “An information flow model for conflict and fission in small groups”. Journal of anthropological research. 1977.</li></ol></details></div></section><section class="turn" id="appendix-mathematical-definition-evolving-social-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p><strong>Applications and implications:</strong></p>
+<ul>
+<li>
+<p>Consider online social media platforms. How have they provided vast datasets for studying the evolution of social networks?</p>
+</li>
+<li>
+<p>Discuss potential challenges in modeling and analyzing evolving social networks.</p>
+</li>
+<li>
+<p>Describe how the mathematical insights from evolving networks might be applied in areas like marketing, epidemiology, or disaster response.</p>
+</li>
+</ul></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Online platforms as datasets.</strong> Online social media provide unprecedented datasets:
+- <strong>Scale.</strong> Billions of users and interactions, versus hundreds in classic sociology studies.
+- <strong>Resolution.</strong> Every interaction is time-stamped to the second: posts, replies, likes, shares, follows. The network's evolution is recorded continuously, not in occasional surveys.
+- <strong>Natural experiments.</strong> Platform changes, outages and policy shifts act as interventions, and some platforms ran controlled experiments (for example, the Facebook voting experiment).
+- <strong>Rich node data:</strong> text, images and locations, allowing studies of how network position relates to content and behaviour.</p>
+<p>These datasets made possible the discovery of <strong>densification and shrinking diameters</strong> in growing networks (Leskovec et al. 2005), the measurement of four degrees of separation on Facebook, studies of the spread of true and false news on Twitter, and the empirical analysis of evolving university email networks (Kossinets and Watts 2006).</p>
+<p>The caveats: <strong>access</strong> has become restricted (API closures, costs), the data are <strong>platform-specific</strong>, and the users are <strong>not a representative sample</strong> of society. What we observe is shaped by the platform's algorithms.</p>
+<p><strong>Challenges in modelling and analysing evolving networks.</strong>
+1. <strong>Choosing the time scale.</strong> Windows that are too fine give empty snapshots; too coarse, and order and timing disappear. Results can change qualitatively with the window.
+2. <strong>Missing data and sampling.</strong> Partial observation, users who are inactive but still present, ties that exist offline but not online.
+3. <strong>Defining identity over time.</strong> How do you match communities between snapshots ("community tracking")? When is a split a new community?
+4. <strong>Non-stationarity.</strong> The rules themselves change (platform design, social norms), so a model fitted to one period may fail in the next.
+5. <strong>Causality.</strong> Distinguishing homophily from influence, or the effects of the platform from the effects of users, is very hard without experiments.
+6. <strong>Computation.</strong> Temporal paths, centrality and motifs are more expensive than their static counterparts, and the data are huge.
+7. <strong>Privacy and ethics.</strong> Detailed temporal data are highly identifying.</p>
+<p><strong>Applications of the mathematical insights.</strong>
+- <strong>Marketing.</strong>
+  - Timing campaigns to when key users are active.
+  - Seeding products with users who are central in the <em>current</em> network, not the historical one.
+  - Predicting adoption cascades with temporal diffusion models.
+  - Influence-maximisation algorithms adapted to dynamic graphs.
+- <strong>Epidemiology.</strong>
+  - Temporal contact networks give more accurate estimates of $R_0$ and of the effect of interventions (school closures, quarantine).
+  - The timing and burstiness of contacts changes the epidemic threshold.
+  - Mobility networks that evolve daily were essential for forecasting the spread of COVID-19.
+- <strong>Disaster response.</strong>
+  - Monitoring how communication networks reorganise after a disaster: who becomes a hub of information, which communities are cut off.
+  - Mobile-phone networks reveal population displacement within days, as after the 2010 Haiti earthquake.
+  - Real-time evolving networks of reports guide rescue and aid.</p>
+<p>In all three cases, the same mathematical object (a time-ordered sequence of graphs, or a time-stamped contact list) and the same concepts (time-respecting paths, temporal centrality, dynamic models) apply.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Leskovec, Jure, Kleinberg, Jon, Faloutsos, Christos. “Graphs over time: densification laws, shrinking diameters and possible explanations”. Proceedings of the eleventh ACM SIGKDD international conference on Knowledge discovery in data mining. 2005.</li><li>Kossinets, Gueorgi, Watts, Duncan J. “Empirical analysis of an evolving social network”. Science. 2006.</li><li>Lars Backstrom et al.. “Four Degrees of Separation”. Proceedings of the 4th Annual ACM Web Science Conference. 2012.</li><li>Soroush Vosoughi, Deb Roy, Sinan Aral. “The Spread of True and False News Online”. Science. 2018.</li><li>Robert M. Bond, Christopher J. Fariss, Jason J. Jones, others. “A 61-Million-Person Experiment in Social Influence and Political Mobilization”. Nature. 2012.</li></ol></details></div></section><section class="turn" id="appendix-mathematical-definition-evolving-social-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p><strong>Evolving social network as a function:</strong> How can you represent the dynamic nature of evolving social networks using a functional approach? Can you describe the advantages and disadvantages of this approach compared to the definition of evolving social networks as a sequence of graphs?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>The functional approach.</strong> Instead of a list of snapshots, define the evolving network as a <strong>function of time</strong>:
+$$
+\mathcal G:\ T\longrightarrow\mathbf{Graph},\qquad t\mapsto G(t)=(V(t),E(t)),
+$$
+where $T$ is a time domain: discrete ($\mathbb N$), continuous ($\mathbb R$), or a set of intervals. More concretely, fix a universe of possible nodes $V$ and define <strong>presence functions</strong>:
+$$
+\nu:V\times T\to\{0,1\}\ (\text{node presence}),\qquad\varepsilon:V\times V\times T\to\{0,1\}\ \text{or}\ \mathbb R_{\ge0}\ (\text{edge presence or weight}).
+$$
+This is the formalism of <strong>time-varying graphs</strong> (Casteigts et al. 2012). Equivalently, the adjacency matrix becomes a matrix-valued function $A(t)$. One can then ask about the <strong>regularity</strong> of $t\mapsto A(t)$ (continuity, piecewise constancy, smoothness of the weights), or define derivatives $dA/dt$ for weighted networks.</p>
+<p><strong>Advantages over a sequence of graphs:</strong>
+1. <strong>Unifies discrete and continuous time.</strong> Snapshots are just samples of the function, $G_i=\mathcal G(t_i)$. Time-stamped contacts are a function that is nonzero at isolated instants or intervals. One framework covers both.
+2. <strong>No arbitrary windowing.</strong> The full temporal information is kept. Aggregation becomes an explicit operation, an integral of $\varepsilon$ over a window, rather than a hidden choice.
+3. <strong>Natural for analysis.</strong> Concepts from analysis and dynamical systems apply: rates of change, differential equations for edge weights ($\dot A=F(A)$), spectral properties of $A(t)$ as functions of time, and continuity and stability of network measures. That makes it possible to state theorems, such as "if the presence functions change slowly, the centrality changes slowly".
+4. <strong>Asynchronous events.</strong> Nodes and edges can change at different, irregular times without forcing them onto a common grid.
+5. <strong>Elegant time-respecting paths.</strong> A journey is a sequence of edges $e_k$ with times $t_k$ such that $\varepsilon(e_k,t_k)=1$ and $t_k$ is non-decreasing.</p>
+<p><strong>Disadvantages:</strong>
+1. <strong>Abstraction versus data.</strong> Real data are discrete and finite (logs, surveys). The function must be <strong>inferred</strong> (interpolated) between observations, which introduces assumptions: is a friendship present between two surveys?
+2. <strong>Computation.</strong> Algorithms ultimately operate on discrete representations. The functional view must be discretised, by event lists or snapshots, to compute anything.
+3. <strong>Node identity.</strong> A fixed universe $V$ with presence functions assumes we know all potential nodes and can match them over time. With anonymous or changing identities, this is unclear.
+4. <strong>Too general.</strong> An arbitrary function from time to graphs has no structure. Useful results require restrictions (piecewise constancy, bounded rates of change, periodicity), which bring back some of the discreteness.
+5. <strong>Intuition and communication.</strong> A sequence of pictures (snapshots) is easier to visualise and explain, for example to historians or social scientists, than a function into the space of graphs.</p>
+<p><strong>In practice</strong> the two views complement each other. The functional definition is the <strong>mathematical model</strong>: the true, possibly continuous history. The sequence of graphs is the <strong>observation and computation</strong>: samples of that history. Being explicit about how the samples relate to the function (the sampling times, windows and interpolation) is what prevents artefacts in analysis.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Arnaud Casteigts, Paola Flocchini, Walter Quattrociocchi, Nicola Santoro. “Time-varying graphs and dynamic networks”. International Journal of Parallel, Emergent and Distributed Systems. 2012.</li><li>Holme, Petter, Saramäki, Jari. “Temporal networks”. Physics reports. 2012.</li></ol></details></div></section>

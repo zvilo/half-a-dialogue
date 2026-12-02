@@ -1,0 +1,393 @@
+<header class="dh"><p class="crumb">Algebra</p><h2>Infinite Polynomials with Infinite Roots</h2><p class="meta">20 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>I am interested in a theory of infinite polynomials with infinitely many roots, for example $\sin(\pi x)$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There's a well-developed theory for this: the theory of <strong>entire functions</strong>, functions given by power series that converge on the whole complex plane. They behave like polynomials of infinite degree, and the central question is exactly yours: when can such a function be written as a product over its roots?</p>
+<p><strong>The motivating example.</strong> Euler wrote
+$$
+\sin(\pi x)=\pi x\prod_{n=1}^{\infty}\Big(1-\frac{x^2}{n^2}\Big),
+$$
+a "polynomial" with roots at all the integers. He compared the coefficient of $x^3$ on both sides: on the left it's $-\pi^3/6$, on the right $-\pi\sum_n1/n^2$. So
+$$
+\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}{6},
+$$
+the solution of the Basel problem (1734). This is the Vieta formula $e_1=-a_1/a_0$, applied to infinitely many roots.</p>
+<p><strong>The difficulty.</strong> The product $\prod(1-x/a_n)$ only converges if $\sum1/|a_n|&lt;\infty$. For $\sin$, Euler paired the roots $n$ and $-n$, which works because $\sum1/n^2$ converges. For roots like $a_n=n$ (only positive integers), $\prod(1-x/n)$ diverges, and you need correction factors: $\prod(1-x/n)e^{x/n}$ converges. Choosing the right corrections is the content of the Weierstrass factorization theorem.</p>
+<p><strong>The dictionary between polynomials and entire functions</strong></p>
+<table>
+<thead>
+<tr>
+<th>Polynomials</th>
+<th>Entire functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>degree $n$</td>
+<td>order of growth $\rho$: $\lvert f(x)\rvert\le e^{\lvert x\rvert^{\rho+\varepsilon}}$</td>
+</tr>
+<tr>
+<td>$n$ roots</td>
+<td>number of roots in a disk of radius $r$ grows like $r^\rho$</td>
+</tr>
+<tr>
+<td>$f=c\prod(x-a_i)$</td>
+<td>$f=x^me^{g(x)}\prod E_p(x/a_n)$ (Weierstrass–Hadamard)</td>
+</tr>
+<tr>
+<td>Vieta's formulas</td>
+<td>coefficients $=$ symmetric functions of $1/a_n$ (when convergent)</td>
+</tr>
+<tr>
+<td>a polynomial with no roots is constant</td>
+<td>an entire function with no roots is $e^{g(x)}$</td>
+</tr>
+</tbody>
+</table>
+<p>The extra factor $e^{g(x)}$ is the genuinely new feature: roots no longer determine the function up to a constant, only up to a non-vanishing entire factor. Growth conditions (Hadamard) pin $g$ down to a polynomial of degree at most the order.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Leonhard Euler. “De summis serierum reciprocarum”. Commentarii academiae scientiarum Petropolitanae. 1740.</li><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>What is a central theorem about entire functions?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The central theorem is the <strong>Weierstrass factorization theorem</strong>, refined by <strong>Hadamard</strong> for functions of finite order.</p>
+<p><strong>Weierstrass (1876).</strong> Let $(a_n)$ be any sequence of non-zero complex numbers with $|a_n|\to\infty$. Then there's an entire function with exactly these roots (with multiplicity), and every such function has the form
+$$
+f(x)=x^m e^{g(x)}\prod_{n=1}^\infty E_{p_n}\!\Big(\frac{x}{a_n}\Big),
+$$
+where $g$ is entire, $m$ is the order of the root at $0$, and $E_p$ are the elementary factors
+$$
+E_p(u)=(1-u)\exp\Big(u+\frac{u^2}{2}+\dots+\frac{u^p}{p}\Big).
+$$
+The exponential corrects for the divergence of $\prod(1-u)$: it cancels the first $p$ terms of $\log(1-u)$.</p>
+<p><strong>Hadamard (1893).</strong> If $f$ has finite order $\rho$, then one can take all $p_n=p=\lfloor\rho\rfloor$ and $g$ a polynomial of degree at most $\rho$. So an entire function of finite order is determined by its roots up to a factor $e^{\text{polynomial}}$ of controlled degree. For $\sin(\pi x)$, order 1: $g$ is linear, and symmetry forces it to be constant.</p>
+<p><strong>Other central results</strong>
+- <strong>Liouville:</strong> a bounded entire function is constant.
+- <strong>Picard's little theorem:</strong> a non-constant entire function takes every complex value, with at most one exception ($e^x$ misses 0).
+- <strong>Jensen's formula:</strong> links the number of roots in a disk to the average of $\log|f|$ on its boundary, which is how growth controls root density.
+- <strong>Laguerre:</strong> if $f$ is real entire of order less than 2 with only real roots, so is $f'$. More precisely, the <strong>Laguerre–Pólya class</strong> (limits of real-rooted polynomials, uniformly on compact sets) is closed under differentiation. This is the infinite version of the fact that the derivative of a real-rooted polynomial is real-rooted (Rolle), and of the Gauss–Lucas theorem.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Karl Weierstrass. “Zur Theorie der eindeutigen analytischen Functionen”. Abhandlungen der Königlichen Akademie der Wissenschaften zu Berlin. 1876.</li><li>Jacques Hadamard. “Étude sur les propriétés des fonctions entières et en particulier d&#x27;une fonction considérée par Riemann”. Journal de Mathématiques Pures et Appliquées. 1893.</li><li>B. Ja. Levin. “Distribution of Zeros of Entire Functions”. American Mathematical Society. 1964.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>I'd like to connect this with representations of infinite groups.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There's a beautiful and precise connection: the characters of the <strong>infinite symmetric group</strong> $S_\infty$ and of the infinite-dimensional unitary group $U(\infty)$ are classified by "infinite polynomials" with infinitely many roots.</p>
+<p><strong>Thoma's theorem (1964).</strong> The extreme normalized characters of $S_\infty$ (the group of permutations of $\mathbb{N}$ moving finitely many points) are parametrized by two decreasing sequences
+$$
+\alpha_1\ge\alpha_2\ge\dots\ge0,\qquad\beta_1\ge\beta_2\ge\dots\ge0,\qquad\sum\alpha_i+\sum\beta_i\le1 .
+$$
+The character is encoded by a generating function: the specialization of the complete symmetric functions $h_n$ determined by the parameters has generating series
+$$
+\sum_{n\ge0}h_nz^n=e^{\gamma z}\,\frac{\prod_i(1+\beta_iz)}{\prod_i(1-\alpha_iz)},\qquad\gamma=1-\sum\alpha_i-\sum\beta_i .
+$$
+The numerator is an entire function of genus 0 times $e^{\gamma z}$, with infinitely many real roots $-1/\beta_i$; the denominator contributes infinitely many poles.</p>
+<p><strong>Edrei's theorem (1952)</strong> is the same statement in analysis: a sequence $1,a_1,a_2,\dots$ is <strong>totally positive</strong> (all minors of the Toeplitz matrix $(a_{j-i})$ are non-negative) if and only if its generating function has exactly that form. Aissen, Schoenberg and Whitney had proved the "if" direction and conjectured the rest. Thoma's classification and Edrei's theorem turn out to be equivalent, which Vershik and Kerov explained through the asymptotics of Young diagrams.</p>
+<p><strong>For $U(\infty)$</strong> (Voiculescu, 1976; Boyer; Vershik–Kerov), characters are parametrized by similar data, and the generating function is a product of two such "infinite polynomial" factors, one in $z$ and one in $z^{-1}$.</p>
+<p><strong>The meaning.</strong> A finite-dimensional representation of $S_n$ corresponds to a Young diagram, and its character to a finite polynomial-like object. As $n\to\infty$, the rows and columns of the diagram, rescaled by $n$, converge to the Thoma parameters $\alpha_i$ (rows) and $\beta_i$ (columns): the finite polynomial becomes an entire function, and its roots become the infinitely many parameters. Borodin and Olshanski's book develops this in detail.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Elmar Thoma. “Die unzerlegbaren, positiv-definiten Klassenfunktionen der abzählbar unendlichen, symmetrischen Gruppe”. Mathematische Zeitschrift. 1964.</li><li>Albert Edrei. “On the Generating Functions of Totally Positive Sequences. II”. Journal d&#x27;Analyse Mathématique. 1952.</li><li>Alexei Borodin, Grigori Olshanski. “Representations of the Infinite Symmetric Group”. Cambridge University Press. 2017.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>What are the Vieta formulas for infinitely many roots?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>If the roots $a_1,a_2,\dots$ (all non-zero) satisfy $\sum_n1/|a_n|&lt;\infty$, the product
+$$
+f(x)=\prod_{n=1}^\infty\Big(1-\frac{x}{a_n}\Big)=\sum_{k=0}^\infty c_kx^k
+$$
+converges to an entire function with $f(0)=1$, and the <strong>Vieta formulas</strong> are
+$$
+c_k=(-1)^k\,e_k\Big(\frac1{a_1},\frac1{a_2},\dots\Big),
+$$
+where $e_k$ is the elementary symmetric function in infinitely many variables,
+$$
+e_k(y_1,y_2,\dots)=\sum_{n_1&lt;n_2&lt;\dots&lt;n_k}y_{n_1}y_{n_2}\cdots y_{n_k},
+$$
+which converges absolutely under the assumption.</p>
+<p><strong>Note the reciprocals.</strong> For a polynomial normalized by its leading coefficient, Vieta gives symmetric functions of the roots. For an entire function there's no leading coefficient, so we normalize at $x=0$ instead ($f(0)=1$), and the coefficients become symmetric functions of the <em>reciprocals</em> of the roots.</p>
+<p><strong>Power sums and Newton's identities.</strong> The power sums $p_m=\sum_n a_n^{-m}$ are linked to the coefficients through
+$$
+\log f(x)=-\sum_{m\ge1}\frac{p_m}{m}x^m,
+$$
+and equivalently through Newton's identities $kc_k=-\sum_{i=1}^kp_ic_{k-i}$.</p>
+<p><strong>Example.</strong> $\dfrac{\sin(\pi x)}{\pi x}=\prod_n\Big(1-\dfrac{x^2}{n^2}\Big)$. In the variable $u=x^2$, the roots are $u=n^2$, and
+$$
+e_k\Big(\frac1{1^2},\frac1{2^2},\dots\Big)=\frac{\pi^{2k}}{(2k+1)!}.
+$$
+So $e_1=\pi^2/6=\zeta(2)$, $e_2=\pi^4/120$, and Newton's identity $p_2=e_1^2-2e_2$ gives $\zeta(4)=\pi^4/36-\pi^4/60=\pi^4/90$.</p>
+<p><strong>When $\sum1/|a_n|=\infty$</strong> (genus $p\ge1$), the coefficients of the Weierstrass product $\prod E_p(x/a_n)$ are still determined by the power sums $p_m$ for $m&gt;p$ (the divergent ones are removed by the exponential factors): $\log\prod E_p(x/a_n)=-\sum_{m&gt;p}\frac{p_m}{m}x^m$.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>I. G. Macdonald. “Symmetric Functions and Hall Polynomials”. Oxford University Press. 1995.</li><li>B. Ja. Levin. “Distribution of Zeros of Entire Functions”. American Mathematical Society. 1964.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>What happens if we replace $f'$ with the fractional derivative?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>It depends a lot on which fractional derivative you use, and the answer is different from the classical case in an instructive way.</p>
+<p><strong>Classical case.</strong> If $f$ is in the Laguerre–Pólya class (real entire, only real roots, order $&lt;2$ or of the right form), then $f'$ is too. For polynomials, this is Rolle's theorem: between two real roots of $f$ there's a root of $f'$.</p>
+<p><strong>Riemann–Liouville derivative based at 0.</strong> For $0&lt;\alpha&lt;1$,
+$$
+D^\alpha x^k=\frac{\Gamma(k+1)}{\Gamma(k+1-\alpha)}x^{k-\alpha},
+$$
+so for a polynomial $P(x)=\sum a_kx^k$,
+$$
+D^\alpha P(x)=x^{-\alpha}Q(x),\qquad Q(x)=\sum_k a_k\frac{\Gamma(k+1)}{\Gamma(k+1-\alpha)}x^k .
+$$
+The question becomes whether multiplying coefficients by $\gamma_k=\Gamma(k+1)/\Gamma(k+1-\alpha)$ preserves real roots, that is, whether $(\gamma_k)$ is a <strong>multiplier sequence</strong> in the sense of Pólya and Schur. For $\alpha=1,2,\dots$ it is ($\gamma_k=k(k-1)\cdots$). For non-integer $\alpha$, it isn't. I checked numerically: for $P(x)=(x-1)(x-2)(x-3)(x-4)(x-5)$ and $\alpha=1/2$, $Q$ has the pair of complex roots $\approx2.231\pm0.251i$. In random trials with real-rooted polynomials of degree 3–8, a large fraction lost real-rootedness for $\alpha=0.3,\,0.5,\,0.8$. So <strong>real-rootedness isn't preserved</strong>, and Rolle's theorem has no direct fractional analogue. (The Caputo derivative, which drops the constant term, behaves similarly in the examples I tried.)</p>
+<p><strong>Weyl derivative (based at $-\infty$).</strong> For exponentials, $D^\alpha e^{\lambda x}=\lambda^\alpha e^{\lambda x}$. So for $\sin$,
+$$
+D^\alpha\sin(\pi x)=\pi^\alpha\sin\Big(\pi x+\frac{\alpha\pi}{2}\Big),
+$$
+whose roots are $n-\alpha/2$: all real, shifted continuously from the roots of $\sin$ (at $\alpha=0$) to those of $\cos$ (at $\alpha=1$). So for functions of exponential type built from oscillations, the Weyl derivative acts as a phase shift and preserves real roots, interpolating between $f$ and $f'$.</p>
+<p><strong>The lesson:</strong> the classical theorem relies on locality of the derivative, which ties the roots of $f'$ to the roots of $f$ (Rolle). Fractional derivatives are non-local, depend on a base point, and the base point determines whether root structure survives. The natural open-ended question is to characterize the functions whose real-rootedness is preserved by $D^\alpha$ for all $\alpha\in[0,1]$; the sine example shows the class isn't empty.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Igor Podlubny. “Fractional Differential Equations”. Academic Press. 1999.</li><li>Georg Pólya, Issai Schur. “Über zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen”. Journal für die reine und angewandte Mathematik. 1914.</li><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Can you find the infinite polynomials with the roots
+\begin{equation}
+        f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x}{i^2}\right)
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$$
+f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^2}\Big)=\frac{\sin(\pi\sqrt x)}{\pi\sqrt x}.
+$$
+<strong>Derivation.</strong> Start from Euler's product $\dfrac{\sin(\pi z)}{\pi z}=\displaystyle\prod_{i\ge1}\Big(1-\frac{z^2}{i^2}\Big)$ and substitute $z=\sqrt x$.</p>
+<p><strong>Remarks</strong>
+- The right side is a power series in $x$ (only even powers of $\sqrt x$ appear), so it's an entire function of $x$, independent of the choice of square root:
+$$
+f(x)=\sum_{k\ge0}\frac{(-1)^k\pi^{2k}}{(2k+1)!}x^k .
+$$
+- Its roots are $x=1,4,9,16,\dots$, as required.
+- It has order $1/2$: the roots are sparser than for $\sin$.
+- For negative $x=-y$, $f(-y)=\dfrac{\sinh(\pi\sqrt y)}{\pi\sqrt y}$.
+- Vieta: $e_k(1/1^2,1/2^2,\dots)=\pi^{2k}/(2k+1)!$, so $\zeta(2)=\pi^2/6$ again.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Leonhard Euler. “De summis serierum reciprocarum”. Commentarii academiae scientiarum Petropolitanae. 1740.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Can you find the infinite polynomials with the roots
+\begin{equation}
+        f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x}{i^3}\right)
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$$
+f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^3}\Big)=\frac{1}{\Gamma(1-y)\,\Gamma(1-\omega y)\,\Gamma(1-\omega^2y)},\qquad y=x^{1/3},\ \omega=e^{2\pi i/3}.
+$$
+<strong>Derivation.</strong>
+1. Factor over cube roots of unity: $1-\dfrac{y^3}{i^3}=\displaystyle\prod_{j=0}^{2}\Big(1-\frac{\omega^jy}{i}\Big)$.
+2. The individual products $\prod_i(1-z/i)$ diverge, but with Weierstrass factors they converge, and the Gamma function gives
+$$
+\prod_{i=1}^\infty\Big(1-\frac{z}{i}\Big)e^{z/i}=\frac{e^{\gamma z}}{\Gamma(1-z)},
+$$
+where $\gamma$ is the Euler–Mascheroni constant (this is the Weierstrass product of $1/\Gamma$).
+3. Since $1+\omega+\omega^2=0$, the exponential factors cancel when we multiply over $j$: $\prod_je^{\omega^jy/i}=1$ and $\prod_je^{\gamma\omega^jy}=1$. So
+$$
+f(x)=\prod_{j=0}^{2}\frac1{\Gamma(1-\omega^jy)}.
+$$</p>
+<p><strong>Checks</strong>
+- The expression is symmetric in the three cube roots of $x$, so it doesn't depend on the choice of $x^{1/3}$, and it's entire in $x$.
+- Numerically, at $x=2.7$: the partial product up to $i=200000$ gives $-0.9086338$, and the Gamma expression gives $-0.9086338$.
+- The same method at exponent 2 gives $\dfrac{1}{\Gamma(1-y)\Gamma(1+y)}=\dfrac{\sin(\pi y)}{\pi y}$ by the reflection formula, recovering the previous answer.</p>
+<p>There's no further simplification into elementary functions: for exponent 3 the Gamma values at $1-\omega^jy$ don't pair into sines, because the cube roots of unity don't come in $\pm$ pairs.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>E. T. Whittaker, G. N. Watson. “A Course of Modern Analysis”. Cambridge University Press. 1927.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Can you find the infinite polynomials with the roots
+\begin{equation}
+        f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x}{i^4}\right)
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$$
+f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^4}\Big)=\frac{\sin(\pi x^{1/4})\,\sinh(\pi x^{1/4})}{\pi^2\sqrt x}.
+$$
+<strong>Derivation.</strong> With $y=x^{1/4}$,
+$$
+1-\frac{y^4}{i^4}=\Big(1-\frac{y^2}{i^2}\Big)\Big(1+\frac{y^2}{i^2}\Big),
+$$
+and
+$$
+\prod_i\Big(1-\frac{y^2}{i^2}\Big)=\frac{\sin(\pi y)}{\pi y},\qquad\prod_i\Big(1+\frac{y^2}{i^2}\Big)=\frac{\sinh(\pi y)}{\pi y}.
+$$
+Multiply: $\dfrac{\sin(\pi y)\sinh(\pi y)}{\pi^2y^2}$, and $y^2=\sqrt x$.</p>
+<p><strong>Checks</strong>
+- Replacing $y$ by $iy$ swaps $\sin$ and $\sinh$ (up to the same factor of $i$ in each), so the expression is independent of the choice of fourth root and entire in $x$.
+- Numerically, at $x=1.3$: partial product $-0.2685736$, formula $-0.2685736$.
+- It agrees with the general Gamma formula: $\prod_{j=0}^3\Gamma(1-i^jy)^{-1}$, with the pairs $j\in\{0,2\}$ and $j\in\{1,3\}$ combining by the reflection formula into $\sin$ and $\sinh$.
+- Vieta: $e_1=\zeta(4)=\pi^4/90$, which you can confirm from the $x$-coefficient of the series of $\sin(\pi y)\sinh(\pi y)/(\pi^2y^2)$: it's $-\pi^4/90$.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>E. T. Whittaker, G. N. Watson. “A Course of Modern Analysis”. Cambridge University Press. 1927.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>Can you find the infinite polynomials with the roots for general $k$
+\begin{equation}
+        f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x}{i^k}\right)
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For an integer $k\ge2$, with $\zeta_k=e^{2\pi i/k}$ and $y=x^{1/k}$:
+$$
+f_k(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^k}\Big)=\prod_{j=0}^{k-1}\frac{1}{\Gamma(1-\zeta_k^{\,j}y)}.
+$$
+<strong>Derivation.</strong> As for $k=3$: factor $1-y^k/i^k=\prod_j(1-\zeta_k^jy/i)$, insert the Weierstrass factors $e^{\zeta_k^jy/i}$, whose product over $j$ is 1 because $\sum_j\zeta_k^j=0$, and use $\prod_i(1-z/i)e^{z/i}=e^{\gamma z}/\Gamma(1-z)$. The factors $e^{\gamma\zeta_k^jy}$ also multiply to 1.</p>
+<p><strong>Even $k$: elementary form.</strong> Pairing $j$ with $j+k/2$ (so $\zeta_k^{j+k/2}=-\zeta_k^j$) and using $\Gamma(1-u)\Gamma(1+u)=\pi u/\sin(\pi u)$:
+$$
+f_k(x)=\prod_{j=0}^{k/2-1}\frac{\sin(\pi\zeta_k^{\,j}y)}{\pi\zeta_k^{\,j}y}.
+$$
+$k=2$ gives $\sin(\pi\sqrt x)/(\pi\sqrt x)$; $k=4$ gives the $\sin\cdot\sinh$ formula.</p>
+<p><strong>Properties</strong>
+- $f_k$ is entire of order $1/k$ in $x$; the formula is symmetric under $y\mapsto\zeta_ky$, so it's independent of the choice of root.
+- Logarithm and Vieta: for $|x|&lt;1$,
+$$
+\log f_k(x)=-\sum_{m\ge1}\frac{\zeta(km)}{m}x^m,
+$$
+so the power sums of the reciprocal roots are $p_m=\zeta(km)$, and the coefficients $e_m(1/i^k)$ are the corresponding polynomials in $\zeta(k),\zeta(2k),\dots$ via Newton's identities.
+- For even $k$ the coefficients are rational multiples of $\pi^{km}$ (consistent with Euler's evaluation of $\zeta$ at even integers); for odd $k$, they involve the odd zeta values, whose arithmetic nature is mostly unknown.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>E. T. Whittaker, G. N. Watson. “A Course of Modern Analysis”. Cambridge University Press. 1927.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>Can you find the infinite polynomials with the roots for general $k\in \mathbb{Q}$
+\begin{equation}
+        f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x}{i^k}\right)
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For rational $k$ the answer splits into two parts: the product itself always has a power-series description, but a closed form in Gamma functions exists only for a "norm" of it.</p>
+<p><strong>Convergence first.</strong> $\prod_i(1-x/i^k)$ converges iff $\sum_ii^{-k}&lt;\infty$, i.e. $k&gt;1$. For $0&lt;k\le1$, you need Weierstrass factors: $\prod_iE_p(x/i^k)$ with $p\ge\lfloor1/k\rfloor$ chosen so that $\sum i^{-k(p+1)}&lt;\infty$. For $k\le0$, the "roots" $i^k$ don't go to infinity, so no non-zero entire function has them.</p>
+<p><strong>For every real $k&gt;1$ (rational or not):</strong>
+$$
+f_k(x)=\exp\Big(-\sum_{m\ge1}\frac{\zeta(km)}{m}x^m\Big)\qquad(|x|&lt;1),
+$$
+which extends to an entire function of order $1/k$; its Taylor coefficients are the polynomials in $\zeta(k),\zeta(2k),\dots$ given by Newton's identities.</p>
+<p><strong>For $k=p/q$ in lowest terms, $p&gt;q\ge1$:</strong> multiply over the $q$-th roots of unity $\zeta_q$. Since
+$$
+\prod_{j=0}^{q-1}\Big(1-\frac{\zeta_q^jx}{i^{p/q}}\Big)=1-\frac{x^q}{i^p},
+$$
+we get
+$$
+\prod_{j=0}^{q-1}f_{p/q}(\zeta_q^jx)=f_p(x^q)=\prod_{l=0}^{p-1}\frac{1}{\Gamma\big(1-\zeta_p^{\,l}x^{q/p}\big)}
+$$
+(for $p\ge2$). So the <em>norm</em> of $f_{p/q}$, the product over its $q$ rotations, has the Gamma closed form, while $f_{p/q}$ itself is one "factor" of it.</p>
+<p><strong>Example $k=3/2$:</strong> $f_{3/2}(x)f_{3/2}(-x)=f_3(x^2)=\prod_{l=0}^{2}\Gamma(1-\omega^lx^{2/3})^{-1}$. The function $f_{3/2}$ is not even, so it isn't determined by this product alone; it is determined by the power series $\exp(-\sum\zeta(3m/2)x^m/m)$, which involves the values $\zeta(3/2),\zeta(3),\zeta(9/2),\dots$, and I don't know of a closed form for it in classical special functions.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>E. T. Whittaker, G. N. Watson. “A Course of Modern Analysis”. Cambridge University Press. 1927.</li><li>B. Ja. Levin. “Distribution of Zeros of Entire Functions”. American Mathematical Society. 1964.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p11"><div class="you"><span class="no">11</span><div class="who">Zvi</div><div class="ptext"><p>Can you find the infinite polynomials with the roots for general $1&lt;k\in \mathbb{Q}$
+\begin{equation}
+        f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x^2}{i^{2k}}\right)
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$$
+g_k(x)=\prod_{i=1}^\infty\Big(1-\frac{x^2}{i^{2k}}\Big)=f_k(x)\,f_k(-x),
+$$
+where $f_k(x)=\prod_i(1-x/i^k)$ from the previous answer. It converges for $k&gt;1/2$ (since $\sum i^{-2k}&lt;\infty$), so your condition $k&gt;1$ is more than enough.</p>
+<p><strong>Power series (any real $k&gt;1/2$).</strong> For $|x|&lt;1$:
+$$
+\log g_k(x)=-\sum_{m\ge1}\frac{\zeta(2km)}{m}x^{2m},
+$$
+an even function, entire of order $1/k$.</p>
+<p><strong>Integer $k$: elementary closed form.</strong> With $y=x^{1/k}$ and $\zeta_{2k}=e^{i\pi/k}$,
+$$
+g_k(x)=\prod_{j=0}^{2k-1}\frac{1}{\Gamma(1-\zeta_{2k}^{\,j}y)}=\prod_{j=0}^{k-1}\frac{\sin(\pi\zeta_{2k}^{\,j}x^{1/k})}{\pi\zeta_{2k}^{\,j}x^{1/k}},
+$$
+since $\zeta_{2k}^{\,k}=-1$ pairs the factors by the reflection formula. For $k=1$ this is $\sin(\pi x)/(\pi x)$; for $k=2$, $\dfrac{\sin(\pi\sqrt x)\sinh(\pi\sqrt x)}{\pi^2x}$.</p>
+<p><strong>Rational $k=p/q$.</strong> The norm trick works with the $q$-th roots of unity acting on $x^2$:
+$$
+\prod_{j=0}^{q-1}\Big(1-\frac{\zeta_q^jx^2}{i^{2p/q}}\Big)=1-\frac{x^{2q}}{i^{2p}},
+$$
+so $\prod_jg_{p/q}(\zeta_{2q}^{\,j}x)$ over $j=0,\dots,q-1$ equals $g_p(x^q)$, which has the sine product form above. As in the previous case, $g_{p/q}$ itself is one factor of this and is described by its zeta power series.</p></div><details class="refs"><summary>References for prompt 11</summary><ol><li>E. T. Whittaker, G. N. Watson. “A Course of Modern Analysis”. Cambridge University Press. 1927.</li><li>B. Ja. Levin. “Distribution of Zeros of Entire Functions”. American Mathematical Society. 1964.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p12"><div class="you"><span class="no">12</span><div class="who">Zvi</div><div class="ptext"><p>From your answer, I understand that it will be easy to find the formula for highly symmetric sets of infinitely many roots. For example, one may define, for each $m\in \mathbb{N}$, the set of complex roots of unity
+\begin{equation}
+        \mu_{m}=\{ z\in \mathbb{C}: z^m=1\}
+    \end{equation}
+and then take the set
+\begin{equation}
+        r_m=\{z s\in \mathbb{C}: z\in \mathbb{Z}, s\in \mu_{m}\}.
+    \end{equation}
+Can we now compute the function whose roots are all these points?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, and the symmetry makes it clean.</p>
+<p><strong>The set of roots.</strong> $r_m=\{zs:\ z\in\mathbb{Z},\ s\in\mu_m\}$ consists of $0$ and the points $ns$ with $n\ge1$, $s\in\pm\mu_m$. Since $-\mu_m=\mu_m$ when $m$ is even, and $\mu_m\cup(-\mu_m)=\mu_{2m}$ when $m$ is odd,
+$$
+r_m=\{0\}\cup\{n\,s:\ n\ge1,\ s\in\mu_M\},\qquad M=\operatorname{lcm}(m,2).
+$$
+So the roots lie on $M$ rays, at integer distances from the origin.</p>
+<p><strong>The function.</strong> For each $n$, $\prod_{s\in\mu_M}\Big(1-\dfrac{x}{ns}\Big)=1-\dfrac{x^M}{n^M}$, so
+$$
+F_m(x)=x\prod_{n=1}^\infty\Big(1-\frac{x^M}{n^M}\Big),
+$$
+which converges since $M\ge2$. By the previous formulas (with $k=M$, $y=x$):
+$$
+F_m(x)=\frac{x}{\prod_{j=0}^{M-1}\Gamma(1-\zeta_M^{\,j}x)}=x\prod_{j=0}^{M/2-1}\frac{\sin(\pi\zeta_M^{\,j}x)}{\pi\zeta_M^{\,j}x}.
+$$</p>
+<p><strong>Examples</strong>
+- $m=1$ or $2$ ($M=2$): $F(x)=\dfrac{\sin(\pi x)}{\pi}$, roots $\mathbb{Z}$.
+- $m=4$ ($M=4$): $F(x)=\dfrac{\sin(\pi x)\sinh(\pi x)}{\pi^2x}$, roots $\mathbb{Z}\cup i\mathbb{Z}$.
+- $m=3$ ($M=6$): roots on the six rays at angles $k\pi/3$; $F(x)=x\displaystyle\prod_{j=0}^{2}\frac{\sin(\pi\zeta_6^jx)}{\pi\zeta_6^jx}$.</p>
+<p>Each $F_m$ has order 1 (the number of roots in a disk of radius $r$ is about $Mr$), and it satisfies $F_m(\zeta_Mx)=\zeta_MF_m(x)$, reflecting the rotational symmetry of the roots.</p>
+<p><strong>A contrast worth noting.</strong> If instead you take <em>all</em> points of the ring $\mathbb{Z}[\mu_m]$ (for $m=4$: the Gaussian integers $a+bi$), the roots fill a lattice, the count in a disk grows like $r^2$, and the function is the Weierstrass $\sigma$-function, of order 2, a genuinely different object. Your set $r_m$, integers times roots of unity, lies on rays, which is why sines suffice.</p></div><details class="refs"><summary>References for prompt 12</summary><ol><li>E. T. Whittaker, G. N. Watson. “A Course of Modern Analysis”. Cambridge University Press. 1927.</li><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p13"><div class="you"><span class="no">13</span><div class="who">Zvi</div><div class="ptext"><p>Let
+\begin{equation}
+        P(x)=\sum_{i=0}^{n} a_i x^i
+    \end{equation}
+and assume the roots of $P(x)$ are
+\begin{equation}
+        \alpha_1,...,\alpha_n
+    \end{equation}
+We can write the Vieta formulas for the numbers
+\begin{equation}
+    \alpha_{1}^{-1},...,\alpha_{n}^{-1}
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. Assume $a_0\ne0$ and $a_n\ne0$, so all roots are non-zero.</p>
+<p><strong>The reversed polynomial.</strong> The numbers $1/\alpha_i$ are the roots of
+$$
+x^nP(1/x)=\sum_{i=0}^na_ix^{n-i}=a_0x^n+a_1x^{n-1}+\dots+a_n .
+$$
+Its leading coefficient is $a_0$, and its coefficients are those of $P$ in reverse order.</p>
+<p><strong>Reciprocal Vieta formulas.</strong> Apply ordinary Vieta to the reversed polynomial: for $k=1,\dots,n$,
+$$
+e_k\Big(\frac1{\alpha_1},\dots,\frac1{\alpha_n}\Big)=(-1)^k\frac{a_k}{a_0}.
+$$
+Compare with the ordinary formulas, $e_k(\alpha_1,\dots,\alpha_n)=(-1)^k\dfrac{a_{n-k}}{a_n}$: the symmetric polynomial is the same, $e_k$, and the coefficient indices are reversed, $i\leftrightarrow n-i$ (so $a_{n-k}\to a_k$ and $a_n\to a_0$).</p>
+<p><strong>Examples</strong>
+- $k=1$: $\displaystyle\sum_i\frac1{\alpha_i}=-\frac{a_1}{a_0}$.
+- $k=n$: $\displaystyle\prod_i\frac1{\alpha_i}=(-1)^n\frac{a_n}{a_0}$.</p>
+<p><strong>An equivalent identity.</strong> Since $e_k(1/\alpha)=e_{n-k}(\alpha)/e_n(\alpha)$, the same formula can be derived from ordinary Vieta without reversing the polynomial: $\dfrac{e_{n-k}(\alpha)}{e_n(\alpha)}=\dfrac{(-1)^{n-k}a_k/a_n}{(-1)^na_0/a_n}=(-1)^k\dfrac{a_k}{a_0}$.</p>
+<p><strong>Why it matters for infinite products.</strong> For $f(x)=\prod(1-x/a_i)=\sum c_kx^k$, normalized by $c_0=f(0)=1$, there is no leading coefficient, and the reciprocal form is the only one that survives: $e_k(1/a_1,1/a_2,\dots)=(-1)^kc_k$. That's exactly the infinite Vieta formula from before.</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>I. G. Macdonald. “Symmetric Functions and Hall Polynomials”. Oxford University Press. 1995.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p14"><div class="you"><span class="no">14</span><div class="who">Zvi</div><div class="ptext"><p>There is a mistake in your formulation. In the reciprocal Vieta formulas, the index changes from $i$ to $n-i$ in the coefficients of the polynomial, while the symmetric polynomial stays the same.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let me check against what I wrote. The formula I gave was
+$$
+e_k\Big(\frac1{\alpha_1},\dots,\frac1{\alpha_n}\Big)=(-1)^k\frac{a_k}{a_0},
+$$
+and I compared it with $e_k(\alpha)=(-1)^k a_{n-k}/a_n$. That's exactly the rule you describe: the symmetric polynomial stays $e_k$, and the coefficient index changes from $n-k$ to $k$ (with $a_n$ replaced by $a_0$). So I believe this formula is correct, and it agrees with your formulation.</p>
+<p>What may have looked wrong is the second identity I added, $e_k(1/\alpha)=e_{n-k}(\alpha)/e_n(\alpha)$. That one <em>does</em> change the symmetric polynomial (from $e_k$ to $e_{n-k}$), but it's a different, equivalent statement, not the reciprocal Vieta formula itself. I agree that the clean statement is yours:</p>
+<blockquote>
+<p><strong>Reciprocal Vieta.</strong> Reverse the coefficients, $a_i\mapsto a_{n-i}$, and keep the same elementary symmetric polynomial $e_k$, now evaluated at the reciprocals of the roots.</p>
+</blockquote>
+<p>The reason is structural: reversing the coefficient sequence of $P$ gives the polynomial $x^nP(1/x)$, whose roots are the reciprocals. Coefficient reversal and root inversion are the same operation seen from two sides.</p></div><details class="refs"><summary>References for prompt 14</summary><ol><li>I. G. Macdonald. “Symmetric Functions and Hall Polynomials”. Oxford University Press. 1995.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p15"><div class="you"><span class="no">15</span><div class="who">Zvi</div><div class="ptext"><p>Can you give me some applications of the reciprocal Vieta formula?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here are several, from classical to current.</p>
+<p><strong>1. Euler's evaluation of $\zeta(2k)$.</strong> For $f(x)=\sin(\pi\sqrt x)/(\pi\sqrt x)$, with roots $n^2$, the reciprocal Vieta formula gives $\sum1/n^2=-c_1/c_0=\pi^2/6$, and combined with Newton's identities, all $\zeta(2k)$.</p>
+<p><strong>2. Rayleigh sums for Bessel zeros.</strong> The zeros $j_{\nu,1}&lt;j_{\nu,2}&lt;\dots$ of the Bessel function $J_\nu$ are the roots (in $x^2$) of an entire function with explicit Taylor coefficients. Reciprocal Vieta and Newton give the <strong>Rayleigh sums</strong>:
+$$
+\sum_k\frac1{j_{\nu,k}^2}=\frac{1}{4(\nu+1)},\qquad\sum_k\frac1{j_{\nu,k}^4}=\frac1{16(\nu+1)^2(\nu+2)}.
+$$</p>
+<p><strong>3. Bounds on the smallest root.</strong> If the reciprocals $t_k=1/a_k$ are positive with $t_1$ the largest, then $t_1^m\le p_m$ and $p_{m+1}\le t_1p_m$, so
+$$
+\frac{p_{m+1}}{p_m}\le t_1\le p_m^{1/m}.
+$$
+For $J_0$ (with $t_k=1/j_{0,k}^2$, $p_1=1/4$, $p_2=1/32$): $32^{1/4}\le j_{0,1}\le\sqrt8$, i.e. $2.378\le j_{0,1}\le2.828$. The true value is $2.405$. Using higher power sums tightens the bounds; this is the idea behind Bernoulli's and Graeffe's methods for the smallest root.</p>
+<p><strong>4. Trace of an inverse matrix.</strong> If $p(x)=\det(xI-A)=\sum a_ix^i$, the eigenvalues are the roots, so
+$$
+\operatorname{tr}(A^{-1})=\sum_i\frac1{\lambda_i}=-\frac{a_1}{a_0},
+$$
+computable from the characteristic polynomial without inverting $A$.</p>
+<p><strong>5. Graphs: the Kirchhoff index.</strong> For a connected graph with Laplacian eigenvalues $0=\mu_0&lt;\mu_1\le\dots\le\mu_{n-1}$, the coefficients of the Laplacian characteristic polynomial count spanning forests (Kelmans–Chelnokov): the coefficient of $x$ is $\pm n\tau(G)$ ($\tau$ = number of spanning trees), and the coefficient of $x^2$ is $\pm\sum_F|T_1||T_2|$ over spanning forests $F$ with two trees $T_1,T_2$. Reciprocal Vieta for the non-zero eigenvalues gives
+$$
+\sum_{i\ge1}\frac1{\mu_i}=\frac{\sum_F|T_1||T_2|}{n\,\tau(G)},
+$$
+and $n\sum1/\mu_i$ is the <strong>Kirchhoff index</strong>, the sum of effective resistances between all pairs of vertices. This connects to the spanning-tree counting with eigenvalues in the graph-algorithms chapter.</p>
+<p><strong>6. Numerical stability.</strong> Reversing the polynomial maps large roots to small ones, so root-finding algorithms that are accurate near 0 can be applied to large roots of $P$ by working with the reversed polynomial.</p></div><details class="refs"><summary>References for prompt 15</summary><ol><li>G. N. Watson. “A Treatise on the Theory of Bessel Functions”. Cambridge University Press. 1944.</li><li>A. K. Kelmans, V. M. Chelnokov. “A Certain Polynomial of a Graph and Graphs with an Extremal Number of Trees”. Journal of Combinatorial Theory, Series B. 1974.</li><li>D. J. Klein, M. Randic. “Resistance Distance”. Journal of Mathematical Chemistry. 1993.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p16"><div class="you"><span class="no">16</span><div class="who">Zvi</div><div class="ptext"><p>What about Newton inequalities?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Newton's inequalities.</strong> For real numbers $x_1,\dots,x_n$, let $E_k=e_k(x_1,\dots,x_n)/\binom nk$ be the normalized elementary symmetric means. Then
+$$
+E_k^2\ge E_{k-1}E_{k+1},\qquad 1\le k\le n-1,
+$$
+with equality iff all $x_i$ are equal. For a real-rooted polynomial $P(x)=\sum a_ix^i$ of degree $n$, this says
+$$
+a_k^2\ge a_{k-1}a_{k+1}\Big(1+\frac1k\Big)\Big(1+\frac1{n-k}\Big).
+$$
+In particular, the coefficients are log-concave (and with positive coefficients, unimodal).</p>
+<p><strong>Passing to infinitely many roots.</strong> Apply the inequality to the first $N$ reciprocal roots and let $N\to\infty$. The factor $(1+1/(N-k))\to1$, so for real $a_i$ with $\sum1/|a_i|&lt;\infty$:
+$$
+e_k^2\ge\Big(1+\frac1k\Big)e_{k-1}e_{k+1},\qquad e_k=e_k\Big(\frac1{a_1},\frac1{a_2},\dots\Big).
+$$
+Equivalently, if $f(x)=\sum\gamma_kx^k/k!$ is in the Laguerre–Pólya class, the <strong>Turán inequalities</strong> hold: $\gamma_k^2-\gamma_{k-1}\gamma_{k+1}\ge0$.</p>
+<p><strong>Example.</strong> For $\sin(\pi\sqrt x)/(\pi\sqrt x)$, $e_k=\pi^{2k}/(2k+1)!$, and the inequality reduces to $\dfrac{(2k+3)(k+1)}{(2k+1)k}\ge\dfrac{k+1}{k}$, which is true.</p>
+<p><strong>Consequences for zeta values.</strong> Using Newton's identities to write $e_k(1/n^s)$ in terms of $\zeta(s),\zeta(2s),\zeta(3s),\dots$, each Newton inequality becomes an inequality among zeta values. For $k=2$, writing $\zeta_j=\zeta(js)$:
+$$
+\zeta_1^2\zeta_2+\zeta_2^2\ \ge\ 2\zeta_1\zeta_3\qquad(s&gt;1).
+$$
+I checked it numerically for $s=1.5,2,3,4,7$; it holds in each case (for $s=2$ the difference is about $0.753$).</p>
+<p><strong>The power sums go the other way.</strong> The power sums $p_m=\sum t_n^m$ of positive numbers are <strong>log-convex</strong> in $m$ (by Cauchy–Schwarz or Hölder): $p_m^2\le p_{m-1}p_{m+1}$. For $t_n=1/n^2$ this says
+$$
+\zeta(2m)^2\le\zeta(2m-2)\,\zeta(2m+2),
+$$
+and more generally $s\mapsto\log\zeta(s)$ is convex on $(1,\infty)$. Via $\zeta(2m)=\dfrac{(-1)^{m+1}B_{2m}(2\pi)^{2m}}{2(2m)!}$, this gives an inequality for Bernoulli numbers:
+$$
+\Big(\frac{|B_{2m}|}{(2m)!}\Big)^2\le\frac{|B_{2m-2}|}{(2m-2)!}\cdot\frac{|B_{2m+2}|}{(2m+2)!},
+$$
+so the sequence $|B_{2m}|/(2m)!$ is log-convex. Elementary symmetric functions are log-concave; power sums are log-convex.</p></div><details class="refs"><summary>References for prompt 16</summary><ol><li>G. H. Hardy, J. E. Littlewood, G. Pólya. “Inequalities”. Cambridge University Press. 1952.</li><li>Constantin P. Niculescu. “A New Look at Newton&#x27;s Inequalities”. Journal of Inequalities in Pure and Applied Mathematics. 2000.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p17"><div class="you"><span class="no">17</span><div class="who">Zvi</div><div class="ptext"><p>Can you provide a reference for the log-concavity statement on zeta values inequality and Bernoulli numbers inequality?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's where each statement comes from. I checked that these papers exist; please confirm the exact statements against the papers themselves.</p>
+<p><strong>Newton's inequalities and their limit form</strong>
+- Hardy, Littlewood and Pólya, <em>Inequalities</em> (§2.22 and nearby): Newton's inequalities with proof.
+- C. P. Niculescu, "A new look at Newton's inequalities," <em>J. Inequal. Pure Appl. Math.</em> 1 (2000): a survey with extensions.</p>
+<p><strong>Turán inequalities for entire functions (the limit of Newton's inequalities)</strong>
+- G. Csordas, T. S. Norfolk and R. S. Varga, "The Riemann hypothesis and the Turán inequalities," <em>Trans. Amer. Math. Soc.</em> 296 (1986), 521–541. They proved the Turán inequalities for the Taylor coefficients of the Riemann $\xi$-function, solving a problem of Pólya from 1927.
+- D. K. Dimitrov, "Higher order Turán inequalities," <em>Proc. Amer. Math. Soc.</em> 126 (1998), 2033–2037.</p>
+<p><strong>Log-convexity of zeta values.</strong> This follows directly from Hölder's inequality applied to the Dirichlet series $\sum n^{-s}$, and is usually stated as an exercise rather than a theorem. For the Bernoulli numbers:
+- Y. Shuang, B.-N. Guo and F. Qi, "Logarithmic convexity and increasing property of the Bernoulli numbers and their ratios," <em>RACSAM</em> 115 (2021). This is the closest reference to the log-convexity statement for Bernoulli numbers.
+- F. Qi, "A double inequality for the ratio of two non-zero neighbouring Bernoulli numbers," <em>J. Comput. Appl. Math.</em> 351 (2019), 1–5, which proves bounds on $|B_{2k+2}|/|B_{2k}|$ using properties of $\zeta$.
+- H. Alzer, "Sharp bounds for the Bernoulli numbers," <em>Arch. Math.</em> 74 (2000), 207–211, which gives the best constants in bounds of the form $|B_{2n}|\approx2(2n)!/(2\pi)^{2n}$.</p>
+<p><strong>A correction to the terminology in the question.</strong> What these sources support for zeta values and Bernoulli numbers is <strong>log-convexity</strong> (of $\zeta(s)$ in $s$, and of $|B_{2m}|/(2m)!$ in $m$), not log-concavity. Log-concavity holds for the elementary symmetric functions $e_k$, as in Newton's inequalities.</p></div><details class="refs"><summary>References for prompt 17</summary><ol><li>George Csordas, Timothy S. Norfolk, Richard S. Varga. “The Riemann Hypothesis and the Turán Inequalities”. Transactions of the American Mathematical Society. 1986.</li><li>Ye Shuang, Bai-Ni Guo, Feng Qi. “Logarithmic Convexity and Increasing Property of the Bernoulli Numbers and Their Ratios”. Revista de la Real Academia de Ciencias Exactas, F\&#x27;\isicas y Naturales. Serie A. Matemáticas (RACSAM). 2021.</li><li>Feng Qi. “A Double Inequality for the Ratio of Two Non-zero Neighbouring Bernoulli Numbers”. Journal of Computational and Applied Mathematics. 2019.</li><li>Horst Alzer. “Sharp Bounds for the Bernoulli Numbers”. Archiv der Mathematik. 2000.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p18"><div class="you"><span class="no">18</span><div class="who">Zvi</div><div class="ptext"><p>What is the meaning of $\binom{\infty}{k}$ or $\frac{1}{\binom{\infty}{k}}$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Literally, $\binom{\infty}{k}$ is infinite and $1/\binom{\infty}k=0$, so they have no direct meaning. But they have a precise meaning as a <strong>limit inside Newton's inequalities</strong>, because only ratios of binomial coefficients appear there.</p>
+<p><strong>What actually enters.</strong> Newton's inequality $E_k^2\ge E_{k-1}E_{k+1}$, with $E_k=e_k/\binom nk$, is equivalent to
+$$
+e_k^2\ge e_{k-1}e_{k+1}\cdot\frac{\binom nk^2}{\binom n{k-1}\binom n{k+1}}=e_{k-1}e_{k+1}\Big(1+\frac1k\Big)\Big(1+\frac1{n-k}\Big).
+$$
+As $n\to\infty$, the ratio tends to $1+1/k$.</p>
+<p><strong>The interpretation.</strong> Since $\binom nk=\dfrac{n^k}{k!}\big(1+O(1/n)\big)$, we can write
+$$
+\binom{\infty}{k}\ \text{"}=\text{"}\ \frac{n^k}{k!}\quad\text{for an infinitely large }n,
+$$
+and the powers $n^k$ cancel in every homogeneous inequality (each side has total degree $2k$ in $n$). What's left is the $1/k!$. So for infinitely many variables the right normalization is
+$$
+E_k:=k!\,e_k,
+$$
+i.e. "$1/\binom{\infty}{k}$" acts as $k!$ (up to the common factor $n^{-k}$), and Newton's inequality becomes $E_k^2\ge E_{k-1}E_{k+1}$ again, with no correction factor.</p>
+<p><strong>This is exactly the Turán normalization.</strong> Writing an entire function as $f(x)=\sum\gamma_kx^k/k!$ means $\gamma_k=k!\,c_k=(-1)^kk!\,e_k$, so the Turán inequalities $\gamma_k^2\ge\gamma_{k-1}\gamma_{k+1}$ are Newton's inequalities with $\binom\infty k$ interpreted as above. The $k!$ in the Taylor expansion is the "infinite binomial coefficient."</p>
+<p>A rigorous version uses the polynomial $\binom xk=x(x-1)\cdots(x-k+1)/k!$ and takes leading terms as $x\to\infty$, or nonstandard analysis with an infinite integer $n$, but the content is the same.</p></div><details class="refs"><summary>References for prompt 18</summary><ol><li>Constantin P. Niculescu. “A New Look at Newton&#x27;s Inequalities”. Journal of Inequalities in Pure and Applied Mathematics. 2000.</li><li>Georg Pólya, Issai Schur. “Über zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen”. Journal für die reine und angewandte Mathematik. 1914.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p19"><div class="you"><span class="no">19</span><div class="who">Zvi</div><div class="ptext"><p>But what about log-concavity statement on zeta values?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There is a genuine log-concavity statement involving zeta, but it isn't about the values $\zeta(n)$ themselves, which are log-convex. There are two places where log-concavity appears.</p>
+<p><strong>1. Symmetric functions of $1/n^s$ (elementary).</strong> Newton's inequalities for the infinitely many numbers $1/n^s$ say that $k!\,e_k(1/n^s)$ is log-concave in $k$. Since each $e_k$ is a polynomial in $\zeta(s),\zeta(2s),\dots,\zeta(ks)$, this yields a family of inequalities. The first, as computed before:
+$$
+\zeta(s)^2\zeta(2s)+\zeta(2s)^2\ \ge\ 2\,\zeta(s)\,\zeta(3s).
+$$
+Compare with log-convexity, $\zeta(2s)^2\le\zeta(s)\zeta(3s)$: the Newton inequality points the other way, with the correction term $\zeta(s)^2\zeta(2s)$.</p>
+<p><strong>2. The Riemann $\xi$-function (deep).</strong> The function $\Xi(x)=\xi(\tfrac12+ix)$ is an even entire function whose zeros are the non-trivial zeros of $\zeta$, shifted and rotated. Write $\Xi(\sqrt x)$ (up to normalization) as $\sum_k\gamma_kx^k/k!$ with alternating signs absorbed.
+- The <strong>Riemann hypothesis</strong> says that all zeros of $\Xi$ are real, which is equivalent to this function being in the Laguerre–Pólya class.
+- If RH holds, the coefficients satisfy the <strong>Turán inequalities</strong> $\gamma_k^2\ge\gamma_{k-1}\gamma_{k+1}$, a log-concavity statement.
+- Pólya asked in 1927 whether these inequalities hold, and Csordas, Norfolk and Varga proved them unconditionally in 1986. Dimitrov and Lucas (2011) proved the higher-order Turán inequalities for $\xi$.
+- Pólya showed RH is equivalent to all the <strong>Jensen polynomials</strong> $J^{d,n}(X)=\sum_{j=0}^d\binom dj\gamma_{n+j}X^j$ having only real roots, for all $d,n$. Griffin, Ono, Rolen and Zagier (2019) proved that for each fixed $d$, this holds for all sufficiently large $n$. The case $d=2$ is the Turán inequalities.</p>
+<p>So the log-concavity that matters for zeta is the log-concavity of the Taylor coefficients of $\xi$, the "infinite polynomial" whose roots are the zeros of $\zeta$. It's a necessary condition for RH, it's proved, and its infinitely many higher-order analogues together are equivalent to RH.</p></div><details class="refs"><summary>References for prompt 19</summary><ol><li>George Csordas, Timothy S. Norfolk, Richard S. Varga. “The Riemann Hypothesis and the Turán Inequalities”. Transactions of the American Mathematical Society. 1986.</li><li>Dimitar K. Dimitrov, Fábio R. Lucas. “Higher Order Turán Inequalities for the Riemann $\xi$-Function”. Proceedings of the American Mathematical Society. 2011.</li><li>Michael Griffin, Ken Ono, Larry Rolen, Don Zagier. “Jensen Polynomials for the Riemann Zeta Function and Other Sequences”. Proceedings of the National Academy of Sciences. 2019.</li></ol></details></div></section><section class="turn" id="algebra-infinite-polynomials-infinite-roots-p20"><div class="you"><span class="no">20</span><div class="who">Zvi</div><div class="ptext"><p>Is it possible to write a general inequality for $f(x)$ when $f$ is an entire function with infinitely many real (or integer) roots $a_1,a_2,\dots$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. For entire functions with only real roots, there is a whole hierarchy of inequalities, all coming from the <strong>Laguerre–Pólya class</strong>.</p>
+<p><strong>The class.</strong> A real entire function $f$ is in the Laguerre–Pólya class $\mathcal{LP}$ if
+$$
+f(x)=cx^me^{-ax^2+bx}\prod_{n}\Big(1-\frac{x}{a_n}\Big)e^{x/a_n},\qquad a\ge0,\ b,c,a_n\in\mathbb{R},\ \sum\frac1{a_n^2}&lt;\infty .
+$$
+These are exactly the uniform limits on compact sets of real-rooted polynomials (Laguerre, Pólya).</p>
+<p><strong>1. Laguerre inequality (pointwise).</strong> For $f\in\mathcal{LP}$ and real $x$,
+$$
+f'(x)^2-f(x)f''(x)\ge0 .
+$$
+<em>Proof:</em> where $f\ne0$, $\big(f'/f\big)'=-2a-\sum_n\dfrac{1}{(x-a_n)^2}\le0$, and $f'^2-ff''=-f^2(f'/f)'$. Higher-order versions (Jensen; Csordas–Varga) state that $\sum_{j=0}^{2n}(-1)^{j+n}\binom{2n}{j}f^{(j)}(x)f^{(2n-j)}(x)\ge0$ for all $n$, and together these characterize $\mathcal{LP}$ among entire functions of suitable growth.</p>
+<p><strong>2. Turán inequalities (coefficients).</strong> If $f(x)=\sum\gamma_kx^k/k!$, then $\gamma_k^2-\gamma_{k-1}\gamma_{k+1}\ge0$; higher-order Turán inequalities (Dimitrov) also hold. These come from Laguerre's inequality at $x=0$ applied to the derivatives $f^{(k-1)}$, which stay in $\mathcal{LP}$.</p>
+<p><strong>3. Jensen polynomials (characterization).</strong> $f\in\mathcal{LP}$ iff all its Jensen polynomials $\sum_j\binom dj\gamma_{n+j}X^j$ are real-rooted (Pólya–Schur). So the inequalities in 1 and 2 are necessary consequences of one condition, and that condition is also sufficient.</p>
+<p><strong>4. With positive roots (genus 0).</strong> If $f(x)=\prod(1-x/a_n)$ with $a_n&gt;0$ and $\sum1/a_n&lt;\infty$, the coefficients alternate in sign and satisfy Newton's limit inequality $c_k^2\ge(1+1/k)\,c_{k-1}c_{k+1}$, while the power sums $p_m=\sum a_n^{-m}$ are log-convex in $m$.</p>
+<p><strong>5. Integer roots: a comparison bound.</strong> If $f(x)=\prod_n(1-x^2/a_n^2)$ with distinct positive integers $a_n$, then $a_n\ge n$ after sorting, so
+$$
+|f(x)|\le\prod_n\Big(1+\frac{|x|^2}{a_n^2}\Big)\le\prod_n\Big(1+\frac{|x|^2}{n^2}\Big)=\frac{\sinh(\pi|x|)}{\pi|x|},
+$$
+and coefficientwise $|c_{2k}|=e_k(1/a_n^2)\le e_k(1/n^2)=\dfrac{\pi^{2k}}{(2k+1)!}$, since $e_k$ is increasing in each positive variable. So among even functions with distinct integer roots and $f(0)=1$, $\sin(\pi x)/(\pi x)$ has the largest coefficients in absolute value.</p>
+<p>In short: real roots imply Laguerre and Turán inequalities, real roots are equivalent to the full Jensen-polynomial family, and integer roots add comparison bounds against the sine product.</p></div><details class="refs"><summary>References for prompt 20</summary><ol><li>B. Ja. Levin. “Distribution of Zeros of Entire Functions”. American Mathematical Society. 1964.</li><li>Georg Pólya, Issai Schur. “Über zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen”. Journal für die reine und angewandte Mathematik. 1914.</li><li>Dimitar K. Dimitrov. “Higher Order Turán Inequalities”. Proceedings of the American Mathematical Society. 1998.</li></ol></details></div></section>

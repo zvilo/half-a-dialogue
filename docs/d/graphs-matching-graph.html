@@ -1,0 +1,111 @@
+<header class="dh"><p class="crumb">Graph Algorithms</p><h2>Matching in a Graph</h2><p class="meta">8 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="graphs-matching-graph-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Can you define a finite bijection?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>A <strong>finite bijection</strong> is a function $f:A\to B$ between finite sets that is
+- <strong>injective</strong> (one-to-one): $f(a)=f(a')\Rightarrow a=a'$, and
+- <strong>surjective</strong> (onto): every $b\in B$ equals $f(a)$ for some $a$.</p>
+<p>Equivalently, $f$ pairs the elements of $A$ with the elements of $B$ perfectly, and it has an inverse $f^{-1}:B\to A$. A bijection between finite sets exists iff $|A|=|B|$; this is the definition of "having the same number of elements." A bijection from a set to itself is a <strong>permutation</strong>.</p>
+<p>In graph language, a bijection $f:A\to B$ is a <strong>perfect matching</strong> in the complete bipartite graph $K_{A,B}$: each $a$ is joined to exactly one $b$, and vice versa.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Can you tell me the number of bijections?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>If $|A|=|B|=n$, there are
+$$
+n!=n\cdot(n-1)\cdots2\cdot1
+$$
+bijections: $f(a_1)$ has $n$ choices, $f(a_2)$ has $n-1$ (it must differ from $f(a_1)$), and so on. If $|A|\ne|B|$ there are none.</p>
+<p>For comparison: there are $n^n$ functions $A\to B$ in total, so a random function is a bijection with probability $n!/n^n\approx\sqrt{2\pi n}\,e^{-n}$ (Stirling's formula), which is tiny for large $n$.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Assume that I have some restrictions. For example, even elements must be mapped to the even elements, and the odd elements must be mapped to the odd elements. Can you count the bijections with restrictions?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. With the rule "even elements go to even elements and odd to odd" on $A=B=\{1,\dots,n\}$, the bijection splits into two independent bijections: one on the even numbers and one on the odd numbers. There are $\lfloor n/2\rfloor$ even and $\lceil n/2\rceil$ odd numbers, so
+$$
+\#=\Big\lfloor\frac n2\Big\rfloor!\cdot\Big\lceil\frac n2\Big\rceil! .
+$$
+For $n=4$: $2!\cdot2!=4$; for $n=5$: $2!\cdot3!=12$.</p>
+<p><strong>In general,</strong> restrictions are described by a 0/1 matrix $M$ with $m_{ij}=1$ if $i$ may be mapped to $j$ (equivalently, a bipartite graph). The number of allowed bijections is
+$$
+\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)}=\operatorname{per}(M),
+$$
+the <strong>permanent</strong> of $M$. When the restrictions split into independent blocks (as in the even/odd example, where $M$ is block diagonal after reordering), the permanent is the product of the blocks' permanents. In general there's no such simplification, and that's the subject of your next question.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain to me what a permanent is? How hard is it to compute it?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The <strong>permanent</strong> of an $n\times n$ matrix $M$ is
+$$
+\operatorname{per}(M)=\sum_{\sigma\in S_n}\prod_{i=1}^nm_{i\sigma(i)},
+$$
+the same formula as the determinant but <strong>without the signs</strong> $\operatorname{sgn}(\sigma)$. For a 0/1 matrix it counts perfect matchings of the corresponding bipartite graph (the restricted bijections).</p>
+<p><strong>How hard is it?</strong> Surprisingly, much harder than the determinant.
+- The determinant takes $O(n^3)$ by Gaussian elimination, because the signs allow cancellation and row operations.
+- <strong>Valiant (1979)</strong> proved that computing the permanent of a 0/1 matrix is <strong>#P-complete</strong>: as hard as counting the solutions of any NP problem. So no polynomial algorithm is expected.
+- The best exact algorithm is <strong>Ryser's formula</strong> (1963), via inclusion–exclusion:
+$$
+\operatorname{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
+$$
+computable in $O(2^nn)$ time with Gray-code ordering; feasible up to $n\approx30$–$40$.
+- <strong>Approximation is easy for non-negative matrices:</strong> Jerrum, Sinclair and Vigoda (2004) gave a randomized polynomial-time approximation scheme (an FPRAS), using Markov chain Monte Carlo.
+- <strong>Deciding</strong> whether the permanent of a 0/1 matrix is non-zero (whether a perfect matching exists) is easy: bipartite matching, in polynomial time.</p>
+<p>So counting matchings is hard, finding one is easy, and approximating the count is easy: a striking example of how counting differs from deciding.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>L. G. Valiant. “The Complexity of Computing the Permanent”. Theoretical Computer Science. 1979.</li><li>Herbert J. Ryser. “Combinatorial Mathematics”. Mathematical Association of America. 1963.</li><li>Mark Jerrum, Alistair Sinclair, Eric Vigoda. “A Polynomial-Time Approximation Algorithm for the Permanent of a Matrix with Nonnegative Entries”. Journal of the ACM. 2004.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Assume that we are given a set $A,B$ such that $|A|=|B|=n\in \mathbb{N}$ and some restrictions on the bijection function
+\begin{equation}
+     f:A\rightarrow B
+    \end{equation}
+which is described by a bipartite graph $G(V=A\cup B,E)$. Clearly, any bijection function $f$ has an inverse function
+\begin{equation}
+     f^{-1}:B\rightarrow A
+    \end{equation}
+which is also a bijection. I would like you to construct an equation saying that the number of bijection functions from $A$ to $B$ with the restriction described by the graph $G(V=A\cup B,E)$ is equal to the number of bijections from $B$ to $A$ with the restriction described by the graph $G(V=A\cup B,E)$. Clearly, the way to prove this equation is described in the prompt. But without knowing the prompt, this equation becomes very hard to prove.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's an equation of that kind. The natural identity is $\operatorname{per}(M)=\operatorname{per}(M^T)$: bijections $A\to B$ allowed by the graph correspond to bijections $B\to A$ (their inverses) allowed by the same graph, and $M^T$ is the restriction matrix seen from $B$. Stated as permanents it's too transparent, so write both sides with <strong>Ryser's formula</strong>: summing over subsets of columns on one side and subsets of rows on the other,
+$$
+\sum_{S\subseteq[n]}(-1)^{|S|}\prod_{i=1}^n\Big(\sum_{j\in S}m_{ij}\Big)\;=\;\sum_{S\subseteq[n]}(-1)^{|S|}\prod_{j=1}^n\Big(\sum_{i\in S}m_{ij}\Big).
+$$
+The left side multiplies <strong>row sums restricted to column sets</strong>; the right side multiplies <strong>column sums restricted to row sets</strong>. Neither side is obviously symmetric, and expanding the products creates huge numbers of terms that must cancel in different ways on the two sides. Without knowing that both sides equal $(-1)^n$ times the number of restricted bijections, one direction and its inverse, it's quite hard to see why they agree.</p>
+<p>Numerical check with a random $4\times4$ restriction matrix: both sides give $(-1)^4\cdot7$, i.e. 7 restricted bijections in each direction, matching brute-force enumeration.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Herbert J. Ryser. “Combinatorial Mathematics”. Mathematical Association of America. 1963.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Can you remove the permanent from your equation and replace it with a formula? For simplicity, assume that \begin{equation} A=B=\{1,2,...n\} \end{equation} One way to do it is to write a generative function that counts the number of bijections for an $i$ element in $A$. We can write the polynomial for fix $i\in A$ \begin{equation} p_i[x_i]=\sum_{(i,j)\in E} x_{i}^{j} \end{equation} Now we can compute the leading coefficient of $\Pi_{i=1}^n x_i$ in the polynomial \begin{equation} P[x_1,x_2,...x_n]=\Pi_{i=1}^{n} p_i[x_i] \end{equation} We can repeat the same process for a bijection from $B$ to $A$. In this case, we will have the polynomial for fixing $j\in B$ \begin{equation} q_i[y_j]=\sum_{(i,j)\in E } y_{j}^{i} \end{equation} Now we can compute the leading coefficient of $\Pi_{j=1}^n y_i$ in the polynomial \begin{equation} Q[y_1,y_2,...y_n]=\Pi_{j=1}^{n} q_i[y_j] \end{equation} Since both numbers are equal we get an equation</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The idea of extracting a coefficient from a product of polynomials is exactly right, but the encoding needs one change: the variable should record <strong>which element is hit</strong>, not <strong>which element is mapping</strong>.</p>
+<p><strong>The problem with $p_i[x_i]=\sum_{(i,j)\in E}x_i^{\,j}$.</strong> Each factor uses its own variable $x_i$, and the target $j$ is stored in the exponent. Expanding $\prod_ip_i$, a function $f$ contributes the monomial $\prod_ix_i^{f(i)}$, so the coefficient of $x_1x_2\cdots x_n$ counts functions with $f(i)=1$ for <strong>every</strong> $i$: everything mapped to element 1. Injectivity is never tested, because different $i$'s use different variables. For example, with
+$$
+M=\begin{pmatrix}1&amp;1&amp;0&amp;1\\1&amp;1&amp;1&amp;1\\0&amp;1&amp;1&amp;1\\1&amp;1&amp;0&amp;0\end{pmatrix},
+$$
+there are 7 restricted bijections, but this coefficient is 0.</p>
+<p><strong>The fix: index variables by the target.</strong> For each $i\in A$ let
+$$
+p_i(x_1,\dots,x_n)=\sum_{j:(i,j)\in E}x_j ,\qquad P=\prod_{i=1}^np_i .
+$$
+Expanding $P$ chooses one target $j=f(i)$ for each $i$ and produces $\prod_ix_{f(i)}$, which equals $x_1x_2\cdots x_n$ iff $f$ hits every target exactly once, i.e. $f$ is a bijection. So
+$$
+[x_1x_2\cdots x_n]\ \prod_{i=1}^n\Big(\sum_{j:(i,j)\in E}x_j\Big)=\#\{\text{restricted bijections }A\to B\}=\operatorname{per}(M).
+$$
+In the other direction, with $q_j(y)=\sum_{i:(i,j)\in E}y_i$,
+$$
+[y_1y_2\cdots y_n]\ \prod_{j=1}^n\Big(\sum_{i:(i,j)\in E}y_i\Big)=\#\{\text{restricted bijections }B\to A\}=\operatorname{per}(M^T),
+$$
+and the equation is that these two coefficients are equal.</p>
+<p>(If you want to keep a single variable per factor with targets in exponents, use the Kronecker substitution $x^{2^j}$: the coefficient of $x^{2+4+\dots+2^n}$ in $\prod_i\sum_jx^{2^j}$ counts bijections, because a sum of $n$ powers of 2 has $n$ binary ones only if they're distinct.)</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Compare the previous version of the question with the following one: “
+Can you remove the permanent from your equation and replace it with a formula? For simplicity, assume that
+\begin{equation}
+        A=B=\{1,2,...n\}
+    \end{equation}
+One way to do it is to write a generative function that counts the number of bijections for an $i$ element in $A$. We can write the polynomial $p_i[x_i]$ for fix $i\in A$
+\begin{equation}
+        p_i[x_1,x_2...,x_n]=\sum_{(i,j)\in E } x_j
+    \end{equation}
+Note that the polynomial $p_i[x_i]$ in code to which number is.
+Now we can compute the leading coefficient of $\Pi_{i=1}^n x_i$ in the polynomial
+\begin{equation}
+        p_i[y_1,y_2...,y_n]=\sum_{(i,j)\in E } y_i
+    \end{equation}
+We can repeat the same process for a bijection from $B$ to $A$. In this case, we will have the polynomial for fixing $j\in B$
+\begin{equation}
+        q_i[y_j]=\sum_{(i,j)\in E } y_{j}^{i}
+    \end{equation} Now we can compute the leading coefficient of $\Pi_{j=1}^n y_i$ in the polynomial
+\begin{equation}
+        Q[y_1,y_2,...y_n]=\Pi_{j=1}^{n} q_i[y_j]
+    \end{equation} Since both numbers are equal, we get an equation.”
+Can you say which version is better and why?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The second version is better in its key idea, but neither is correct as written.</p>
+<p><strong>What the second version gets right.</strong> It defines
+$$
+p_i(x_1,\dots,x_n)=\sum_{(i,j)\in E}x_j ,
+$$
+with variables indexed by the <strong>target</strong> $j$. That's the correct encoding: in the product $\prod_ip_i$, the monomial $x_1\cdots x_n$ appears exactly once for each restricted bijection. The first version stores the target in an exponent of a variable indexed by the <strong>source</strong>, which doesn't test injectivity and gives the wrong count.</p>
+<p><strong>What's wrong with the second version.</strong>
+- After defining $p_i$ correctly, it says to take the coefficient of $\prod x_i$ in "$p_i[y_1,\dots,y_n]=\sum_{(i,j)\in E}y_i$", which is a different polynomial (the summand doesn't even depend on $j$). It should be the coefficient in $P=\prod_{i=1}^np_i(x_1,\dots,x_n)$.
+- The reverse direction goes back to the exponent encoding, $q_i[y_j]=\sum_{(i,j)\in E}y_j^{\,i}$, which has the same flaw as the first version. It should be $q_j(y_1,\dots,y_n)=\sum_{(i,j)\in E}y_i$.
+- The sentence "Note that the polynomial $p_i[x_i]$ in code to which number is" is garbled; presumably it means "the polynomial $p_i$ encodes the possible images of $i$."</p>
+<p>So: version 2 has the right idea for one direction and needs the same idea applied consistently to both.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section><section class="turn" id="graphs-matching-graph-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Check again both versions and try to find a mistake</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here are all the mistakes I find, going through both versions carefully.</p>
+<p><strong>Version 1</strong>
+1. <strong>Wrong encoding.</strong> $p_i[x_i]=\sum_{(i,j)\in E}x_i^{\,j}$ puts the target in the exponent of a variable indexed by the source. The coefficient of $x_1\cdots x_n$ in $\prod p_i$ then counts functions with all $f(i)=1$, not bijections (0 instead of 7 in my example).
+2. <strong>"Leading coefficient"</strong> is the wrong term. All monomials of $\prod p_i$ (in the corrected encoding) have the same total degree $n$, so "leading" depends on a monomial order and generally picks a different monomial. What's needed is "the coefficient of the monomial $x_1x_2\cdots x_n$."
+3. <strong>The reverse direction</strong> $q_i[y_j]=\sum y_j^{\,i}$ has the same encoding flaw, and the indices are inconsistent: the factor is called $q_i$ but should be indexed by $j\in B$, and the target monomial is written $\prod_jy_i$ instead of $\prod_jy_j$.</p>
+<p><strong>Version 2</strong>
+4. The definition $p_i=\sum_{(i,j)\in E}x_j$ is correct, but it's labeled $p_i[x_i]$, which suggests a single variable.
+5. The polynomial whose coefficient is taken is given as $p_i[y_1,\dots,y_n]=\sum y_i$, which is wrong (wrong variables, and the summand doesn't depend on $j$); it should be $\prod_{i=1}^np_i$.
+6. The reverse direction repeats Version 1's exponent encoding (mistake 1) and its index inconsistency (mistake 3).
+7. "Leading coefficient" again (mistake 2), and the garbled sentence about what $p_i$ encodes.</p>
+<p><strong>The corrected statement:</strong>
+$$
+[x_1\cdots x_n]\prod_{i=1}^n\Big(\sum_{j:(i,j)\in E}x_j\Big)\;=\;[y_1\cdots y_n]\prod_{j=1}^n\Big(\sum_{i:(i,j)\in E}y_i\Big),
+$$
+both sides being the number of restricted bijections (the permanent of the restriction matrix and of its transpose). Equivalently, in the Ryser form from before, it's an identity between two inclusion–exclusion sums that look quite different.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Richard P. Stanley. “Enumerative Combinatorics, Volume 1”. Cambridge University Press. 2012.</li><li>Henryk Minc. “Permanents”. Addison-Wesley. 1978.</li></ol></details></div></section>

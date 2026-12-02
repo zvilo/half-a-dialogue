@@ -1,0 +1,258 @@
+<header class="dh"><p class="crumb">Approximation</p><h2>Mathematical Pendulum</h2><p class="meta">13 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="approx-mathematical-pendulum-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Can you define the harmonic oscillator?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The <strong>harmonic oscillator</strong> is a system whose restoring force is proportional to the displacement:
+$$
+m\ddot x=-kx\qquad\Longleftrightarrow\qquad\ddot x+\omega^2x=0,\quad\omega=\sqrt{k/m}.
+$$
+Example: a mass on an ideal spring (Hooke's law).</p>
+<p><strong>Solution.</strong> $x(t)=A\cos(\omega t+\varphi)$, with amplitude $A$ and phase $\varphi$ set by the initial conditions. The period $T=2\pi/\omega$ <strong>does not depend on the amplitude</strong> (isochronism).</p>
+<p><strong>Energy.</strong> $E=\tfrac12m\dot x^2+\tfrac12kx^2$ is conserved. In the phase plane $(x,p=m\dot x)$, trajectories are ellipses, and the area of the ellipse is $2\pi E/\omega$.</p>
+<p><strong>Why it's everywhere.</strong> Any system near a stable equilibrium behaves like a harmonic oscillator for small oscillations: expand the potential $V(x)=V(x_0)+\frac12V''(x_0)(x-x_0)^2+\dots$, and the quadratic term dominates. Molecular vibrations, electrical LC circuits, small pendulum swings, and the modes of a field all reduce to harmonic oscillators.</p>
+<p><strong>Quantum version.</strong> Energies are $E_n=\hbar\omega(n+\frac12)$, equally spaced, with a non-zero ground-state energy $\frac12\hbar\omega$.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Herbert Goldstein, Charles Poole, John Safko. “Classical Mechanics”. Addison-Wesley. 2002.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain the connection between your answer and Morse functions?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The connection is the <strong>Morse lemma</strong>, which says that near a non-degenerate critical point, every smooth function looks like a quadratic form.</p>
+<p><strong>Morse functions.</strong> A smooth function $V$ is Morse if at each critical point ($\nabla V=0$) the Hessian is non-degenerate. The <strong>Morse lemma</strong>: near such a point, there are coordinates in which
+$$
+V=V(x_0)-y_1^2-\dots-y_\lambda^2+y_{\lambda+1}^2+\dots+y_n^2,
+$$
+where $\lambda$ is the <strong>index</strong> (the number of negative eigenvalues of the Hessian).</p>
+<p><strong>For mechanics:</strong>
+- <strong>Index 0 (minimum):</strong> the potential is locally a positive quadratic, $V\approx\sum\frac12k_iy_i^2$, so small motions are <strong>harmonic oscillators</strong>, one per normal mode.
+- <strong>Index $&gt;0$ (saddle or maximum):</strong> some directions are $-y^2$, giving "inverted oscillators" $\ddot y=+\kappa y$ with exponentially growing solutions: unstable equilibria.</p>
+<p><strong>For the energy function.</strong> The Hamiltonian $H=\frac{p^2}{2m}+V(x)$ is itself a function on phase space. At a minimum of $V$, $H$ has a Morse critical point of index 0, and its level sets near it are ellipses: the harmonic-oscillator orbits.</p>
+<p><strong>Morse theory: topology changes at critical values.</strong> As the energy $E$ increases, the level set $\{H=E\}$ changes topology only when $E$ passes a critical value. For the pendulum, the energy levels below the unstable equilibrium (inverted pendulum, index 1) are closed loops around the bottom; at the critical energy the level set becomes a figure-eight-like separatrix; above it, the orbits go around the circle (rotations). That's exactly the transition from oscillation to rotation.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>John Milnor. “Morse Theory”. Princeton University Press. 1963.</li><li>Vladimir I. Arnold. “Mathematical Methods of Classical Mechanics”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>What is a mathematical pendulum? What is the difference between a mathematical pendulum and a harmonic oscillator?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>A <strong>mathematical (simple) pendulum</strong> is an idealization: a point mass $m$ on a massless, rigid rod of length $l$, swinging without friction in a uniform gravitational field. With $\theta$ the angle from the vertical:
+$$
+ml\ddot\theta=-mg\sin\theta\qquad\Longleftrightarrow\qquad\ddot\theta+\omega_0^2\sin\theta=0,\quad\omega_0=\sqrt{g/l}.
+$$
+(A <em>physical</em> pendulum is a real rigid body; its equation has the same form with an effective length.)</p>
+<p><strong>Differences from the harmonic oscillator</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>harmonic oscillator</th>
+<th>mathematical pendulum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>equation</td>
+<td>$\ddot x+\omega^2x=0$ (linear)</td>
+<td>$\ddot\theta+\omega_0^2\sin\theta=0$ (nonlinear)</td>
+</tr>
+<tr>
+<td>period</td>
+<td>independent of amplitude</td>
+<td>grows with amplitude, $\to\infty$ at $\theta_0\to\pi$</td>
+</tr>
+<tr>
+<td>solutions</td>
+<td>$\cos,\sin$</td>
+<td>Jacobi elliptic functions</td>
+</tr>
+<tr>
+<td>motions</td>
+<td>oscillations only</td>
+<td>oscillations, separatrix, full rotations</td>
+</tr>
+<tr>
+<td>configuration space</td>
+<td>line $\mathbb{R}$</td>
+<td>circle $S^1$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The relation:</strong> for small angles, $\sin\theta\approx\theta$, and the pendulum becomes a harmonic oscillator with $\omega=\sqrt{g/l}$. Galileo's claim that the period doesn't depend on the amplitude is true only in this limit; Huygens found that the cycloidal pendulum is exactly isochronous.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Can you solve the mathematical pendulum equation?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. The solution uses Jacobi elliptic functions.</p>
+<p><strong>Energy integral.</strong> Multiply by $\dot\theta$ and integrate:
+$$
+\tfrac12\dot\theta^2-\omega_0^2\cos\theta=-\omega_0^2\cos\theta_0,
+$$
+where $\theta_0$ is the amplitude (turning point). Using $\cos\theta=1-2\sin^2\frac\theta2$,
+$$
+\dot\theta^2=4\omega_0^2\Big(\sin^2\frac{\theta_0}2-\sin^2\frac\theta2\Big).
+$$</p>
+<p><strong>Substitution.</strong> Let $k=\sin\frac{\theta_0}{2}$ (the <strong>modulus</strong>) and $\sin\frac\theta2=k\sin\varphi$. Then the equation becomes $\dot\varphi^2=\omega_0^2(1-k^2\sin^2\varphi)$, so
+$$
+\omega_0t=\int_0^\varphi\frac{d\phi}{\sqrt{1-k^2\sin^2\phi}}=F(\varphi,k),
+$$
+the incomplete elliptic integral of the first kind. Inverting gives $\varphi=\operatorname{am}(\omega_0t,k)$, the Jacobi amplitude, and $\sin\varphi=\operatorname{sn}(\omega_0t,k)$.</p>
+<p><strong>Solution (oscillation, $\theta_0&lt;\pi$, starting at $\theta=0$ moving upward):</strong>
+$$
+\theta(t)=2\arcsin\big(k\,\operatorname{sn}(\omega_0t,k)\big),\qquad k=\sin\frac{\theta_0}{2}.
+$$</p>
+<p><strong>Period.</strong>
+$$
+T=\frac{4K(k)}{\omega_0}=4\sqrt{\frac lg}\,K(k),
+$$
+where $K(k)=F(\pi/2,k)$ is the complete elliptic integral. For small $\theta_0$, $K\to\pi/2$ and $T\to2\pi\sqrt{l/g}$.</p>
+<p><strong>Other regimes</strong>
+- <strong>Separatrix</strong> ($\theta_0=\pi$, $k=1$): $\theta(t)=4\arctan(e^{\omega_0t})-\pi$, taking infinite time to approach the top.
+- <strong>Rotation</strong> (energy above the top): $\theta(t)=2\operatorname{am}\big(\omega_0t/\kappa,\kappa\big)$ with $\kappa&lt;1$ determined by the energy, $\kappa^2=\dfrac{2\omega_0^2}{\frac12\dot\theta^2_{\text{bottom}}}$.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>Can you write explicitly $K(k)$, the complete elliptic integral?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>$$
+K(k)=\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}=\int_0^1\frac{dt}{\sqrt{(1-t^2)(1-k^2t^2)}}\qquad(0\le k&lt;1).
+$$</p>
+<p><strong>Series.</strong> Expanding $(1-k^2\sin^2\varphi)^{-1/2}$ binomially and integrating term by term:
+$$
+K(k)=\frac\pi2\sum_{n=0}^\infty\left(\frac{(2n)!}{2^{2n}(n!)^2}\right)^2k^{2n}=\frac\pi2\Big(1+\frac14k^2+\frac9{64}k^4+\frac{25}{256}k^6+\dots\Big).
+$$
+In hypergeometric notation, $K(k)=\frac\pi2\,{}_2F_1\big(\tfrac12,\tfrac12;1;k^2\big)$.</p>
+<p><strong>Arithmetic–geometric mean (fast computation).</strong> Gauss discovered
+$$
+K(k)=\frac{\pi}{2\,\operatorname{AGM}\big(1,\sqrt{1-k^2}\big)},
+$$
+where the AGM iterates $a\leftarrow\frac{a+b}{2}$, $b\leftarrow\sqrt{ab}$, which converges quadratically. A few iterations give machine precision. (It's the same arithmetic-mean idea as the rectangle algorithm for square roots.)</p>
+<p><strong>Pendulum period expansion.</strong> With $k=\sin\frac{\theta_0}2$:
+$$
+T=2\pi\sqrt{\frac lg}\Big(1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\dots\Big).
+$$
+At $\theta_0=90^\circ$ the period is about 18% longer than the small-angle value; it diverges logarithmically as $\theta_0\to\pi$: $K(k)\approx\ln\frac{4}{\sqrt{1-k^2}}$.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li><li>Jonathan M. Borwein, Peter B. Borwein. “Pi and the AGM: A Study in Analytic Number Theory and Computational Complexity”. Wiley. 1987.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Can you solve the general equation
+\begin{equation}
+    l m \frac{d^2 \theta}{ d t^2}= -m g f(\theta)
+\end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For any $f$, the equation can be solved <strong>by quadrature</strong>, using energy conservation, though the result is a closed-form function only for special $f$.</p>
+<p><strong>Energy integral.</strong> Write $\ddot\theta=-\omega_0^2f(\theta)$ with $\omega_0^2=g/l$, and let $F(\theta)=\int_0^\theta f$ (the potential, per unit $\omega_0^2$). Multiplying by $\dot\theta$:
+$$
+\tfrac12\dot\theta^2+\omega_0^2F(\theta)=E .
+$$
+So
+$$
+t=\int_{\theta(0)}^{\theta}\frac{d\vartheta}{\sqrt{2\big(E-\omega_0^2F(\vartheta)\big)}} .
+$$
+This gives $t$ as a function of $\theta$; the solution $\theta(t)$ is its inverse.</p>
+<p><strong>Period of oscillation</strong> between turning points $\theta_-&lt;\theta_+$ (where $\omega_0^2F=E$):
+$$
+T(E)=2\int_{\theta_-}^{\theta_+}\frac{d\vartheta}{\sqrt{2\big(E-\omega_0^2F(\vartheta)\big)}} .
+$$</p>
+<p><strong>When is the inverse an explicit function?</strong>
+- If $E-\omega_0^2F$ is a polynomial of degree $\le2$ in $\theta$: trigonometric functions (harmonic oscillator).
+- Degree 3 or 4 (in $\theta$, or in a variable like $\cos\theta$): elliptic functions. Examples: the pendulum, the Duffing oscillator $f=\theta+\varepsilon\theta^3$.
+- Higher degree: hyperelliptic integrals, whose inverses aren't single-valued functions of $t$ in general.</p>
+<p><strong>Qualitative behavior</strong> follows from the potential $F$: oscillations around its minima, separatrices through its maxima, and the period $T(E)$ near a minimum $\theta^*$ tends to $2\pi/\big(\omega_0\sqrt{f'(\theta^*)}\big)$.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Vladimir I. Arnold. “Mathematical Methods of Classical Mechanics”. Springer. 1989.</li><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>What about the specific equation
+\begin{equation}
+    l m \frac{d^2 \theta}{ d t^2}= -m g \sin(\alpha \theta)
+\end{equation}
+where $\alpha\in \mathbb{R}$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>This one reduces exactly to the ordinary pendulum by rescaling the angle.</p>
+<p><strong>Substitution.</strong> Let $\phi=\alpha\theta$ (for $\alpha&gt;0$). Then
+$$
+\ddot\phi=\alpha\ddot\theta=-\frac{g\alpha}{l}\sin\phi,
+$$
+a pendulum with frequency $\omega_\alpha=\sqrt{g\alpha/l}$.</p>
+<p><strong>Solution (oscillation around $\theta=0$, amplitude $\theta_0&lt;\pi/\alpha$):</strong>
+$$
+\theta(t)=\frac2\alpha\arcsin\big(k\,\operatorname{sn}(\omega_\alpha t,k)\big),\qquad k=\sin\frac{\alpha\theta_0}{2},\qquad T=\frac{4K(k)}{\omega_\alpha}=4\sqrt{\frac{l}{g\alpha}}\,K(k).
+$$</p>
+<p><strong>Interpretation</strong>
+- The force has period $2\pi/\alpha$ in $\theta$, so there are stable equilibria at $\theta=2\pi j/\alpha$ and unstable ones at $\theta=(2j+1)\pi/\alpha$. Larger $\alpha$ means more, narrower potential wells, and faster small oscillations ($\omega_\alpha\propto\sqrt\alpha$).
+- <strong>$\alpha&lt;0$:</strong> $\sin(\alpha\theta)=-\sin(|\alpha|\theta)$, so $\theta=0$ becomes unstable (an inverted pendulum) and the stable equilibria are at $\theta=\pi/|\alpha|+2\pi j/|\alpha|$; shifting $\theta$ by $\pi/|\alpha|$ reduces it to the case above.
+- <strong>$\alpha=0$:</strong> no force; uniform motion.
+- If $\theta$ is a true angle (on a circle), $\alpha$ should be an integer for the force to be single-valued; for non-integer $\alpha$, $\theta$ lives on the line.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>In general, any continuous periodic function $f$ can be approximated by a Fourier series. I'd like to have the same statement, but instead of sine and cosine, use the Jacobi elliptic functions.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, and there's a clean way to do it: Fourier series in the <strong>amplitude variable</strong>.</p>
+<p><strong>The key fact.</strong> $\operatorname{sn}(u,k)=\sin\big(\operatorname{am}(u,k)\big)$ and $\operatorname{cn}(u,k)=\cos\big(\operatorname{am}(u,k)\big)$, where $\operatorname{am}$ is an increasing bijection from $[0,4K)$ onto $[0,2\pi)$, with $\frac{d}{du}\operatorname{am}(u)=\operatorname{dn}(u)$.</p>
+<p><strong>Statement.</strong> Let $f$ be continuous with period $4K$. Then $f$ can be uniformly approximated by polynomials in $\operatorname{sn}u$ and $\operatorname{cn}u$, and if $f$ is smooth (say $C^1$), it has a uniformly convergent expansion
+$$
+f(u)=\frac{a_0}2+\sum_{n\ge1}\Big(a_n\cos\big(n\operatorname{am}u\big)+b_n\sin\big(n\operatorname{am}u\big)\Big),
+$$
+with
+$$
+a_n=\frac1\pi\int_0^{4K}f(u)\cos\big(n\operatorname{am}u\big)\operatorname{dn}(u)\,du,\qquad b_n=\frac1\pi\int_0^{4K}f(u)\sin\big(n\operatorname{am}u\big)\operatorname{dn}(u)\,du .
+$$
+Each basis function is a polynomial in the Jacobi functions: $\cos(n\operatorname{am}u)=T_n(\operatorname{cn}u)$ and $\sin(n\operatorname{am}u)=\operatorname{sn}u\;U_{n-1}(\operatorname{cn}u)$, with Chebyshev polynomials $T_n,U_{n-1}$.</p>
+<p><strong>Proof.</strong> Substitute $\varphi=\operatorname{am}u$: $g(\varphi)=f(u)$ is $2\pi$-periodic and continuous, so ordinary Fourier theory applies to $g$, and $d\varphi=\operatorname{dn}(u)\,du$ gives the weight. Density of polynomials in $\operatorname{sn},\operatorname{cn}$ also follows from Stone–Weierstrass, since $(\operatorname{sn},\operatorname{cn})$ separates points of the period.</p>
+<p><strong>Orthogonality.</strong> The functions are orthogonal with respect to the weight $\operatorname{dn}(u)\,du$, not $du$. For $k\to0$, $\operatorname{am}u\to u$, $\operatorname{dn}\to1$, and this is the usual Fourier series.</p>
+<p><strong>An alternative with weight $du$.</strong> The periodic eigenfunctions of the Lamé equation $y''+\big(h-\nu(\nu+1)k^2\operatorname{sn}^2u\big)y=0$ form a complete orthogonal system on a period with the ordinary weight $du$, by Sturm–Liouville theory for periodic problems. They're the most "elliptic" analogue of sines and cosines, but less explicit.</p></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li><li>F. M. Arscott. “Periodic Differential Equations: An Introduction to Mathieu, Lamé, and Allied Functions”. Pergamon Press. 1964.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>So now we can combine the Fourier series of the Jacobi elliptic functions together with the solution of the equation
+\begin{equation}
+    l m \frac{d^2 \theta}{ d t^2}= -m g \sin(\alpha \theta)
+\end{equation}
+for $\alpha \in \mathbb{N}$ to get a general solution of the equation
+\begin{equation}
+    l m \frac{d^2 \theta}{ d t^2}= -m g f(\theta)
+\end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The idea is attractive, but it runs into the nonlinearity: <strong>solutions of nonlinear equations can't be superposed.</strong> If $\theta_1$ solves $\ddot\theta=-\omega^2\sin\theta$ and $\theta_2$ solves $\ddot\theta=-\omega^2\sin2\theta$, then $\theta_1+\theta_2$ doesn't solve $\ddot\theta=-\omega^2(\sin\theta+\sin2\theta)$, because $\sin(\theta_1+\theta_2)\ne\sin\theta_1+\sin\theta_2$. Fourier series work for linear equations because the response to a sum is the sum of responses; for the pendulum that's false.</p>
+<p><strong>What does work</strong></p>
+<p><strong>1. Expand the solution, not the force.</strong> For any $f$, the motion is periodic (between turning points), so the solution itself has an expansion in a basis adapted to its period, such as the elliptic Fourier basis from the previous answer. The coefficients come from the quadrature formula, not from superposition.</p>
+<p><strong>2. Exact elliptic solutions for two harmonics.</strong> If $f(\theta)=c_1\sin\theta+c_2\sin2\theta$, the potential is $F=-c_1\cos\theta-\frac{c_2}2\cos2\theta$. With $u=\cos\theta$,
+$$
+\dot u^2=\sin^2\theta\,\dot\theta^2=(1-u^2)\cdot2\Big(E+\omega_0^2\big(c_1u+\tfrac{c_2}2(2u^2-1)\big)\Big),
+$$
+a <strong>quartic</strong> polynomial in $u$. So $u(t)=\cos\theta(t)$ is an elliptic function of $t$ (expressible with Weierstrass's $\wp$). The solution is elliptic, but with new parameters, not a sum of the separate solutions.</p>
+<p><strong>3. Beyond two harmonics.</strong> With $\sin3\theta$ or higher, $\dot u^2$ is a polynomial of degree $\ge5$ in $u$, and the inversion becomes a hyperelliptic problem. The solutions are no longer elliptic functions of $t$.</p>
+<p><strong>4. Perturbation theory.</strong> If the extra harmonics are small, $f=\sin\theta+\varepsilon g(\theta)$, the Lindstedt–Poincaré method or averaging expands the solution around the pendulum solution, with corrections expressed in elliptic functions, order by order in $\varepsilon$.</p>
+<p>So the general solution of $\ddot\theta=-\omega_0^2f(\theta)$ is always given by the quadrature; elliptic functions describe it exactly when the potential is (in a suitable variable) a polynomial of degree at most 4.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>Vladimir I. Arnold. “Mathematical Methods of Classical Mechanics”. Springer. 1989.</li><li>Derek F. Lawden. “Elliptic Functions and Applications”. Springer. 1989.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>It is well known that the simplest solution of the Kepler problem describing planetary motion is a circle. When we project the circular motion of the planet onto one of the axes, we get a harmonic oscillator. I'd like to extend this result to the general solution of the Kepler problem, where the planet's trajectory is an ellipse rather than a circle.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There's an exact and beautiful extension: the elliptical Kepler orbit is a harmonic oscillator <strong>in a different time variable</strong>, and even more strikingly, it's the <strong>square</strong> of a harmonic-oscillator orbit.</p>
+<p><strong>1. Eccentric anomaly: harmonic in a new time.</strong> For an ellipse with semi-axes $a,b$, eccentricity $e=\sqrt{1-b^2/a^2}$, and the Sun at the focus (origin):
+$$
+x=a(\cos E-e),\qquad y=b\sin E,
+$$
+where the <strong>eccentric anomaly</strong> $E$ is related to time by <strong>Kepler's equation</strong>
+$$
+M=E-e\sin E,\qquad M=nt=\frac{2\pi t}{T}.
+$$
+As functions of $E$, $x$ and $y$ are pure harmonic oscillations, the projections of a uniform circular motion (on the auxiliary circle, then squeezed vertically by $b/a$). As functions of $t$ they aren't: the planet moves faster near the Sun. The clock is reparametrized by $dt=\frac{1-e\cos E}{n}dE$.</p>
+<p><strong>2. Fourier series in time: Bessel functions.</strong> Expanding in the mean anomaly $M$ (Lagrange, Bessel):
+$$
+\frac xa=-\frac32e+\sum_{n\ge1}\frac2n\,J_n'(ne)\cos(nM),\qquad\frac yb=\frac2e\sum_{n\ge1}\frac{J_n(ne)}{n}\sin(nM).
+$$
+(I checked both numerically for $e=0.5$.) For $e\to0$ only $n=1$ survives, giving the harmonic oscillator. Bessel functions were introduced precisely for this problem.</p>
+<p><strong>3. Kepler as the square of Hooke (Bohlin, Levi-Civita).</strong> Write the plane as $\mathbb{C}$. A harmonic oscillator (Hooke's law, force toward the center) has orbits
+$$
+w(\tau)=A\cos\tau+iB\sin\tau,
+$$
+ellipses <strong>centered</strong> at the origin. Square them:
+$$
+z=w^2=\frac{A^2-B^2}{2}+\frac{A^2+B^2}{2}\cos2\tau+iAB\sin2\tau .
+$$
+This is an ellipse with semi-axes $a=\frac{A^2+B^2}2$, $b=AB$, centered at $\frac{A^2-B^2}2$, so its focal distance is $\sqrt{a^2-b^2}=\frac{A^2-B^2}2$: the origin is a <strong>focus</strong>. The map $w\mapsto w^2$ sends Hooke orbits to Kepler orbits, with $2\tau=E$ the eccentric anomaly and a change of time $dt\propto|z|\,d\tau$. Arnold called this the duality between Newton's and Hooke's laws. In 3D, the Kustaanheimo–Stiefel transformation does the same with a 4D oscillator, and it's used to regularize collisions in celestial mechanics.</p>
+<p>So: the circular orbit is a harmonic oscillator in time $t$; the elliptical orbit is a harmonic oscillator in eccentric-anomaly time, and the square of a harmonic oscillator.</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>G. N. Watson. “A Treatise on the Theory of Bessel Functions”. Cambridge University Press. 1944.</li><li>V. I. Arnold. “Huygens and Barrow, Newton and Hooke”. Birkhäuser. 1990.</li><li>P. Kustaanheimo, E. Stiefel. “Perturbation Theory of Kepler Motion Based on Spinor Regularization”. Journal für die reine und angewandte Mathematik. 1965.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p11"><div class="you"><span class="no">11</span><div class="who">Zvi</div><div class="ptext"><p>Can you write Wolfram Mathematica code that takes the parameters $a,b$ of the ellipse and shows the coordinates $x(t)$ and $y(t)$ of the motion?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's a function that solves Kepler's equation numerically and plots $x(t)$, $y(t)$ and the orbit. Time is measured in orbital periods.</p>
+<pre><code class="language-mathematica">KeplerMotion[a_?Positive, b_?Positive] /; b &lt;= a :=
+ Module[{ecc, ecAnom, x, y},
+  ecc = Sqrt[1 - (b/a)^2];
+  (* eccentric anomaly from Kepler's equation u - ecc Sin[u] == 2 Pi t *)
+  ecAnom[t_?NumericQ] := Module[{u},
+    u /. FindRoot[u - ecc Sin[u] == 2 Pi t, {u, 2 Pi t + ecc Sin[2 Pi t]}]];
+  x[t_?NumericQ] := a (Cos[ecAnom[t]] - ecc);   (* Sun at the origin (focus) *)
+  y[t_?NumericQ] := b Sin[ecAnom[t]];
+  GraphicsRow[{
+    Plot[{x[t], y[t]}, {t, 0, 2},
+     PlotLegends -&gt; {&quot;x(t)&quot;, &quot;y(t)&quot;}, AxesLabel -&gt; {&quot;t (periods)&quot;, None},
+     PlotLabel -&gt; &quot;coordinates&quot;],
+    ParametricPlot[{x[t], y[t]}, {t, 0, 1}, AspectRatio -&gt; Automatic,
+     Epilog -&gt; {Red, PointSize[Large], Point[{0, 0}]},
+     PlotLabel -&gt; &quot;orbit (Sun at the focus)&quot;]},
+   ImageSize -&gt; 800]]
+
+KeplerMotion[2, 1.2]
+
+(* interactive version *)
+Manipulate[KeplerMotion[a, b], {{a, 2}, 0.5, 3}, {{b, 1.2}, 0.1, a}]
+</code></pre>
+<p><strong>What to look for.</strong> For $a=b$ (a circle), $x(t)$ and $y(t)$ are pure cosine and sine. As $b/a$ decreases, $x(t)$ develops sharp troughs (fast passage near the Sun at perihelion, where $x=a(1-e)$ is closest) and flat crests (slow motion at aphelion), and $y(t)$ becomes asymmetric in the same way.</p>
+<p><strong>Notes</strong>
+- <code>E</code> is a protected symbol in Mathematica (Euler's number), so I named the eccentric anomaly <code>ecAnom</code>.
+- The starting value $M+e\sin M$ makes <code>FindRoot</code> converge quickly for all $e&lt;1$.
+- I haven't run this code. If <code>Plot</code> is slow because of the <code>FindRoot</code> inside, precompute a table of $E$ values and interpolate.
+- To compare with the Bessel series, add <code>-3/2 ecc a + a Sum[2/n BesselJ'[n, n ecc] ... ]</code>; Mathematica writes the derivative as <code>Derivative[0, 1][BesselJ][n, n ecc]</code>.</p></div><details class="refs"><summary>References for prompt 11</summary><ol><li>Stephen Wolfram. “The Mathematica Book”. Wolfram Media. 2003.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p12"><div class="you"><span class="no">12</span><div class="who">Zvi</div><div class="ptext"><p>What happens if you look at the trajectory in Einstein's general relativity in the context of Kepler's or Newton's trajectory?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>In general relativity, Newton's closed ellipses become <strong>precessing ellipses</strong>: the orbit doesn't close, and the perihelion advances a little each revolution.</p>
+<p><strong>The orbit equation.</strong> For a test mass in the Schwarzschild field of a mass $M$, with $u=1/r$, $\varphi$ the angle, and $h$ the angular momentum per unit mass:
+$$
+\text{Newton:}\quad\frac{d^2u}{d\varphi^2}+u=\frac{GM}{h^2},\qquad\text{Einstein:}\quad\frac{d^2u}{d\varphi^2}+u=\frac{GM}{h^2}+\frac{3GM}{c^2}u^2 .
+$$
+Newton's equation is a harmonic oscillator in $\varphi$ (the Binet equation), with solution $u=\frac{GM}{h^2}(1+e\cos\varphi)$: an ellipse. The relativistic term $\frac{3GM}{c^2}u^2$ makes the "oscillator" nonlinear, like going from the harmonic oscillator to the pendulum.</p>
+<p><strong>Perihelion precession.</strong> To first order, the solution is $u\approx\frac{GM}{h^2}\big(1+e\cos((1-\delta)\varphi)\big)$ with $\delta=\frac{3G^2M^2}{c^2h^2}$, so the perihelion advances per orbit by
+$$
+\Delta\varphi=\frac{6\pi GM}{c^2a(1-e^2)} .
+$$
+For Mercury this is about $43''$ per century, the anomaly that Newtonian theory couldn't explain and that Einstein derived in 1915.</p>
+<p><strong>Strong field: new phenomena.</strong> Close to the black hole the orbits change qualitatively:
+- there's an <strong>innermost stable circular orbit</strong> at $r=6GM/c^2$;
+- unstable circular orbits for light at $r=3GM/c^2$ (the photon sphere);
+- "zoom–whirl" orbits that wind around the black hole several times before returning;
+- plunging orbits that fall in.</p>
+<p>So the Kepler problem's hidden symmetry (the conserved Runge–Lenz vector, which keeps ellipses closed) is broken by relativity, and the exact solutions involve elliptic functions, as the next answer shows.</p></div><details class="refs"><summary>References for prompt 12</summary><ol><li>Albert Einstein. “Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie”. Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften. 1915.</li><li>Charles W. Misner, Kip S. Thorne, John Archibald Wheeler. “Gravitation”. W. H. Freeman. 1973.</li></ol></details></div></section><section class="turn" id="approx-mathematical-pendulum-p13"><div class="you"><span class="no">13</span><div class="who">Zvi</div><div class="ptext"><p>Can you show me how elliptic functions and Weierstrass functions appear in exact solutions of general relativity?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>Schwarzschild orbits (Hagihara, 1931).</strong> Multiplying the orbit equation by $2u'$ and integrating:
+$$
+\Big(\frac{du}{d\varphi}\Big)^2=\frac{2GM}{c^2}u^3-u^2+\frac{2GM}{h^2}u+C,
+$$
+a <strong>cubic</strong> polynomial in $u$. A general fact: if $(u')^2=au^3+bu^2+cu+d$, then
+$$
+u(\varphi)=\frac4a\,\wp(\varphi-\varphi_0;g_2,g_3)-\frac{b}{3a},\qquad g_2=\frac{b^2}{12}-\frac{ac}{4},\qquad g_3=-\frac{b^3}{216}+\frac{abc}{48}-\frac{a^2d}{16},
+$$
+where $\wp$ is the Weierstrass elliptic function, satisfying $\wp'^2=4\wp^3-g_2\wp-g_3$. With $G=c=1$, $a=2M$, $b=-1$:
+$$
+u(\varphi)=\frac{2}{M}\,\wp(\varphi-\varphi_0;g_2,g_3)+\frac{1}{6M}.
+$$
+For bound orbits, $\wp$ is periodic in $\varphi$ with a real period slightly larger than $2\pi$; the excess is the perihelion advance, now exact rather than first-order. For timelike orbits $g_2=\frac1{12}-\frac{M^2}{h^2}$.</p>
+<p><strong>Light rays.</strong> For null geodesics, $(u')^2=2Mu^3-u^2+\frac1{b^2}$ with impact parameter $b$, so $g_2=\frac1{12}$ and $g_3=\frac1{216}-\frac{M^2}{4b^2}$. The exact deflection angle is an elliptic integral (Darwin, 1959), reducing to Einstein's $4M/b$ for large $b$. When $g_2^3=27g_3^2$ the discriminant vanishes and the elliptic function degenerates to elementary functions: that's the photon sphere at $b=3\sqrt3M$, the critical impact parameter that defines the black hole's shadow.</p>
+<p><strong>Other exact solutions</strong>
+- <strong>Kerr (rotating) black holes:</strong> the geodesic equations separate (thanks to the Carter constant), and bound orbits are solved with elliptic functions and integrals; Fujita and Hikida gave the analytic solutions for bound timelike orbits in 2009.
+- <strong>With a cosmological constant</strong> (Schwarzschild–de Sitter), the polynomial becomes higher degree and the solutions are <strong>hyperelliptic</strong>; Hackmann and Lämmerzahl solved them in 2008 using the Jacobi inversion problem.
+- <strong>Cosmology:</strong> Friedmann models with matter, curvature and a cosmological constant (and radiation) have scale factors expressed through Weierstrass functions, because the Friedmann equation $\dot a^2=\text{polynomial}(a)$ has the same structure.</p>
+<p>So the pattern is the one from the pendulum: whenever an energy equation has the form $(\text{derivative})^2=\text{polynomial of degree 3 or 4}$, the exact solution is elliptic; higher degrees give hyperelliptic functions.</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>Yusuke Hagihara. “Theory of the Relativistic Trajectories in a Gravitational Field of Schwarzschild”. Japanese Journal of Astronomy and Geophysics. 1931.</li><li>Charles Darwin. “The Gravity Field of a Particle”. Proceedings of the Royal Society of London, Series A. 1959.</li><li>Ryuichi Fujita, Wataru Hikida. “Analytical Solutions of Bound Timelike Geodesic Orbits in Kerr Spacetime”. Classical and Quantum Gravity. 2009.</li><li>Eva Hackmann, Claus Lämmerzahl. “Complete Analytic Solution of the Geodesic Equation in Schwarzschild–(Anti-)de Sitter Space-Times”. Physical Review Letters. 2008.</li></ol></details></div></section>

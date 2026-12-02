@@ -1,0 +1,470 @@
+<header class="dh"><p class="crumb">Abstraction and Verification</p><h2>Fractional Derivatives</h2><p class="meta">21 prompts · replies by Claude Opus 5.5, December 2026</p></header><section class="turn" id="verification-fractional-derivatives-p1"><div class="you"><span class="no">1</span><div class="who">Zvi</div><div class="ptext"><p>Can you define the derivatives of a function $f$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The derivative of a function $f$ at a point $x$ is the limit of difference quotients:
+$$
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h},
+$$
+when this limit exists. It measures the instantaneous rate of change of $f$ at $x$, and geometrically it's the slope of the tangent line to the graph.</p>
+<p><strong>Higher derivatives</strong> are defined by iteration: $f''=(f')'$, and in general $f^{(n)}=\big(f^{(n-1)}\big)'$. The second derivative can also be written directly as a limit of a second difference:
+$$
+f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2},
+$$
+when $f$ is twice differentiable.</p>
+<p><strong>Properties</strong>
+- <em>Linearity:</em> $(af+bg)'=af'+bg'$.
+- <em>Product rule:</em> $(fg)'=f'g+fg'$.
+- <em>Chain rule:</em> $(f\circ g)'=(f'\circ g)\,g'$.
+- <em>Locality:</em> $f'(x)$ depends only on the values of $f$ in an arbitrarily small neighborhood of $x$.</p>
+<p><strong>Examples:</strong> $(x^n)'=nx^{n-1}$, $(e^x)'=e^x$, $(\sin x)'=\cos x$.</p>
+<p>The derivative can also be seen as an operator $D$ acting on functions, $Df=f'$, with $D^n$ the $n$-th derivative. That operator view is the natural starting point for asking what $D^{1/2}$ should mean.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>Can you define the half derivative of a function $f$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. A half derivative is an operator $D^{1/2}$ such that applying it twice gives the ordinary derivative: $D^{1/2}D^{1/2}f=f'$. There are several standard definitions, which agree on many functions but differ in important details.</p>
+<p><strong>Riemann–Liouville definition.</strong> First define the fractional integral of order $\alpha&gt;0$, with base point $a$:
+$$
+(I^{\alpha}_a f)(x)=\frac{1}{\Gamma(\alpha)}\int_a^x (x-t)^{\alpha-1}f(t)\,dt .
+$$
+For $\alpha=n$ an integer, this is Cauchy's formula for repeated integration, so it generalizes "integrate $n$ times". Then
+$$
+D^{1/2}_a f(x)=\frac{d}{dx}\,I^{1/2}_a f(x)=\frac{1}{\Gamma(1/2)}\frac{d}{dx}\int_a^x\frac{f(t)}{\sqrt{x-t}}\,dt,
+$$
+with $\Gamma(1/2)=\sqrt\pi$.</p>
+<p><strong>Caputo definition.</strong> Differentiate first, then integrate:
+$$
+{}^{C}\!D^{1/2}_a f(x)=\frac{1}{\sqrt\pi}\int_a^x\frac{f'(t)}{\sqrt{x-t}}\,dt .
+$$
+It differs from Riemann–Liouville by a term involving $f(a)$:
+$$
+{}^{C}\!D^{1/2}_a f(x)=D^{1/2}_a f(x)-\frac{f(a)}{\sqrt{\pi(x-a)}} .
+$$</p>
+<p><strong>Power functions</strong> (with $a=0$). For $\beta&gt;-1$:
+$$
+D^{1/2}x^{\beta}=\frac{\Gamma(\beta+1)}{\Gamma(\beta+1/2)}\,x^{\beta-1/2}.
+$$
+Examples: $D^{1/2}x=\dfrac{2}{\sqrt\pi}\sqrt{x}$, and applying it again gives $D^{1/2}\big(\tfrac{2}{\sqrt\pi}x^{1/2}\big)=1=(x)'$. For a constant, Riemann–Liouville gives $D^{1/2}1=\dfrac{1}{\sqrt{\pi x}}$, while Caputo gives $0$.</p>
+<p><strong>Grünwald–Letnikov definition.</strong> A limit of generalized difference quotients:
+$$
+D^{1/2}_a f(x)=\lim_{h\to0^+}h^{-1/2}\sum_{k=0}^{\lfloor (x-a)/h\rfloor}(-1)^k\binom{1/2}{k}f(x-kh),
+$$
+which agrees with Riemann–Liouville for reasonable $f$.</p>
+<p>The essential new feature in every definition is the <strong>base point</strong> $a$: the half derivative depends on the values of $f$ on the whole interval $[a,x]$, not only near $x$.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Keith B. Oldham, Jerome Spanier. “The Fractional Calculus”. Academic Press. 1974.</li><li>Igor Podlubny. “Fractional Differential Equations”. Academic Press. 1999.</li><li>Stefan G. Samko, Anatoly A. Kilbas, Oleg I. Marichev. “Fractional Integrals and Derivatives: Theory and Applications”. Gordon and Breach. 1993.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Can you give a formula for the following expression when $2n\in \mathbb{N}$?
+\begin{equation}
+        \frac{\Gamma(n+1)}{\Gamma(n+1/2)}
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. There are two cases, according to whether $n$ is an integer or a half-integer. I'll use the standard values
+$$
+\Gamma(m+1)=m!,\qquad \Gamma\!\left(m+\tfrac12\right)=\frac{(2m)!}{4^m\,m!}\sqrt\pi .
+$$</p>
+<p><strong>Case 1: $n=m$ is an integer.</strong>
+$$
+\frac{\Gamma(m+1)}{\Gamma(m+1/2)}=\frac{m!\cdot 4^m\,m!}{(2m)!\,\sqrt\pi}=\frac{4^m\,(m!)^2}{(2m)!\,\sqrt\pi}=\frac{4^m}{\sqrt\pi\binom{2m}{m}} .
+$$
+Check: $m=1$ gives $\frac{4}{2\sqrt\pi}=\frac{2}{\sqrt\pi}\approx1.128$, which matches $D^{1/2}x=\frac{2}{\sqrt\pi}x^{1/2}$.</p>
+<p><strong>Case 2: $n=m+\tfrac12$ is a half-integer.</strong> Then $\Gamma(n+1)=\Gamma(m+\tfrac32)$ and $\Gamma(n+\tfrac12)=\Gamma(m+1)=m!$, so
+$$
+\frac{\Gamma(m+3/2)}{m!}=\frac{(2m+2)!\,\sqrt\pi}{4^{m+1}\,(m+1)!\,m!}=\frac{(2m+1)!!}{2^{m+1}\,m!}\sqrt\pi .
+$$
+Check: $m=0$ ($n=\tfrac12$) gives $\frac{\sqrt\pi}{2}\approx0.886$.</p>
+<p><strong>Numerical values</strong></p>
+<table>
+<thead>
+<tr>
+<th>$n$</th>
+<th>$\tfrac12$</th>
+<th>$1$</th>
+<th>$\tfrac32$</th>
+<th>$2$</th>
+<th>$\tfrac52$</th>
+<th>$3$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ratio</td>
+<td>0.886</td>
+<td>1.128</td>
+<td>1.329</td>
+<td>1.505</td>
+<td>1.662</td>
+<td>1.805</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Asymptotics.</strong> For large $n$, $\frac{\Gamma(n+1)}{\Gamma(n+1/2)}\sim\sqrt{n}\,\big(1+\frac{1}{8n}+\cdots\big)$, which is why the half derivative of $x^n$ is roughly $\sqrt{n}\,x^{n-1/2}$: halfway between $x^n$ and $nx^{n-1}$ in the size of the coefficient.</p></div><details class="refs"><summary>References for prompt 3</summary><ol><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>So, for polynomials, we have a formula for the half derivative, and therefore it is local. In fact, half derivatives are local in the same way that derivatives are local. If we know that the function is analytic and we know all its derivatives at a point, we can compute the function everywhere using the Taylor series.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>I'd disagree with the conclusion, and the reason is instructive: having a formula for polynomials doesn't make the operator local.</p>
+<p><strong>Where the formula comes from.</strong> The formula $D^{1/2}x^{\beta}=\frac{\Gamma(\beta+1)}{\Gamma(\beta+1/2)}x^{\beta-1/2}$ is for the half derivative <em>with base point $0$</em>. With base point $a$, the half derivative of $x^n$ is different: expand $x^n$ in powers of $(x-a)$ and apply the formula to each $(x-a)^k$. So "the half derivative of a polynomial" isn't one thing: it depends on the base point, which is the non-locality in disguise.</p>
+<p><strong>A direct test of locality.</strong> An operator $T$ is local if $Tf(x)$ depends only on $f$ near $x$. Take two functions that agree on $(x-\varepsilon,x+\varepsilon)$ but differ on $[0,x-\varepsilon]$. For the ordinary derivative, $f'(x)=g'(x)$. For the half derivative,
+$$
+D^{1/2}_0 f(x)-D^{1/2}_0 g(x)=\frac{1}{\sqrt\pi}\frac{d}{dx}\int_0^{x-\varepsilon}\frac{f(t)-g(t)}{\sqrt{x-t}}\,dt\ \neq\ 0
+$$
+in general. So the half derivative is not local.</p>
+<p><strong>Analytic functions and Taylor series.</strong> You're right that for an analytic function, all its derivatives at one point determine it everywhere (on a connected domain), so in principle one point determines $D^{1/2}f$ everywhere. But that's a property of the <em>class of functions</em> (rigidity of analytic functions), not of the <em>operator</em>. Any operator whatsoever, local or not, is determined on analytic functions by their Taylor coefficients at a point, because the function itself is. Locality is about what the operator needs to look at for general functions, and the half derivative needs the whole interval $[a,x]$.</p>
+<p>A good way to see the difference: polynomials and analytic functions are too rigid to detect non-locality. Smooth functions with compact support, which are zero near $x$ but nonzero elsewhere, have zero ordinary derivative at $x$ and nonzero half derivative.</p></div><details class="refs"><summary>References for prompt 4</summary><ol><li>Stefan G. Samko, Anatoly A. Kilbas, Oleg I. Marichev. “Fractional Integrals and Derivatives: Theory and Applications”. Gordon and Breach. 1993.</li><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p5"><div class="you"><span class="no">5</span><div class="who">Zvi</div><div class="ptext"><p>According to Cauchy's integral formula, we can compute the derivative of a function using contour integrals. So, we can say that derivatives are also not local. Perhaps this means that there is no definition for half derivatives using the limit operation. But again, I am not sure about that.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Interesting observation, but Cauchy's formula actually shows that derivatives <em>are</em> local, and it also explains why fractional derivatives aren't.</p>
+<p><strong>Cauchy's formula.</strong> For $f$ analytic inside and on a closed contour $\Gamma$ around $z_0$,
+$$
+f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_\Gamma\frac{f(z)}{(z-z_0)^{n+1}}\,dz .
+$$
+The integral uses values of $f$ on the contour, which can be far from $z_0$. But by Cauchy's theorem, the contour can be shrunk to an arbitrarily small circle around $z_0$ without changing the value. So $f^{(n)}(z_0)$ depends only on $f$ in an arbitrarily small neighborhood: the derivative is local, and the contour integral is a convenient way of computing it, not a sign of non-locality.</p>
+<p><strong>Why fractional orders differ.</strong> Replace $n$ by a non-integer $\alpha$: the kernel $(z-z_0)^{-\alpha-1}$ is multi-valued, with a branch point at $z_0$. The contour can no longer be closed around $z_0$; it must go around a branch cut, which has to end somewhere, at the base point $a$. That's exactly where the dependence on the whole interval comes from. Deforming the contour into a Hankel contour wrapped around the cut from $a$ to $z_0$ gives back the Riemann–Liouville integral. So Cauchy's formula reveals the difference between integer and fractional orders: for integers the contour closes and shrinks; for fractions it can't.</p>
+<p><strong>On a limit definition.</strong> There <em>is</em> a limit definition of the half derivative, the Grünwald–Letnikov formula:
+$$
+D^{1/2}_a f(x)=\lim_{h\to0^+}h^{-1/2}\sum_{k=0}^{\lfloor (x-a)/h\rfloor}(-1)^k\binom{1/2}{k}f(x-kh).
+$$
+For an integer order $n$, the binomial coefficients $\binom{n}{k}$ vanish for $k&gt;n$, so the sum has only $n+1$ terms, all near $x$: local. For $\alpha=1/2$, $\binom{1/2}{k}\ne0$ for all $k$, so the sum reaches all the way back to $a$: non-local. So the limit definition exists, and it displays the non-locality directly.</p></div><details class="refs"><summary>References for prompt 5</summary><ol><li>Stefan G. Samko, Anatoly A. Kilbas, Oleg I. Marichev. “Fractional Integrals and Derivatives: Theory and Applications”. Gordon and Breach. 1993.</li><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>Would you say that the second derivative is local?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. The second derivative is local: $f''(x)$ depends only on the values of $f$ in an arbitrarily small neighborhood of $x$.</p>
+<p>Two ways to see it:
+1. <strong>Iteration.</strong> $f''=(f')'$. Since $f'(x)$ depends only on $f$ near $x$, and $f''(x)$ depends only on $f'$ near $x$, $f''(x)$ depends only on $f$ near $x$. Compositions of local operators are local.
+2. <strong>Direct formula.</strong> For twice differentiable $f$,
+$$
+f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2},
+$$
+which uses only $f(x)$ and values arbitrarily close to $x$.</p>
+<p>In Grünwald–Letnikov terms, the coefficients for order 2 are $\binom{2}{k}(-1)^k=1,-2,1$ and then zero, so only three points near $x$ are involved.</p>
+<p><strong>A theorem behind this.</strong> Peetre's theorem says that any linear operator on smooth functions that is local (doesn't increase supports) is, locally, a differential operator of finite order: a finite combination $\sum_k a_k(x)D^k$. So integer-order derivatives and their combinations are essentially the <em>only</em> local linear operators. Fractional derivatives are necessarily non-local; that's not a defect of a particular definition but a consequence of this theorem.</p></div><details class="refs"><summary>References for prompt 6</summary><ol><li>Jaak Peetre. “Une caractérisation abstraite des opérateurs différentiels”. Mathematica Scandinavica. 1959.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p7"><div class="you"><span class="no">7</span><div class="who">Zvi</div><div class="ptext"><p>Can you explain the fundamental theorem of calculus?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The fundamental theorem of calculus links differentiation and integration as inverse operations. It has two parts.</p>
+<p><strong>Part 1.</strong> If $f$ is continuous on $[a,b]$ and
+$$
+F(x)=\int_a^x f(t)\,dt,
+$$
+then $F$ is differentiable and $F'(x)=f(x)$. Integrating and then differentiating returns the original function.</p>
+<p><strong>Part 2.</strong> If $f$ is integrable on $[a,b]$ and $F$ is any antiderivative of $f$ (so $F'=f$), then
+$$
+\int_a^b f(t)\,dt=F(b)-F(a).
+$$
+Differentiating and then integrating returns the original function, up to its value at the base point.</p>
+<p><strong>In operator form.</strong> Let $I_a f(x)=\int_a^x f(t)\,dt$ and $D=\frac{d}{dx}$. Then
+$$
+D\,I_a f=f,\qquad I_a\,D f=f-f(a).
+$$
+So $D$ is a left inverse of $I_a$, but not a right inverse: $I_aD$ loses the constant $f(a)$. This asymmetry, a lost "initial condition", is exactly what reappears in the fractional case.</p>
+<p><strong>Why it matters.</strong> It turns the computation of areas, a limit of sums, into finding antiderivatives, and it's the foundation of solving differential equations: the constant $f(a)$ is the initial condition.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Can you extend the fundamental theorem of calculus to the half derivative and its inverse operation?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes. Using the Riemann–Liouville fractional integral $I^{1/2}_a$ as the inverse operation, there are fractional analogues of both parts of the theorem.</p>
+<p><strong>Setup</strong> (base point $a$):
+$$
+I^{1/2}_a f(x)=\frac{1}{\sqrt\pi}\int_a^x\frac{f(t)}{\sqrt{x-t}}\,dt,\qquad
+D^{1/2}_a f=D\,I^{1/2}_a f .
+$$
+A key property is the semigroup law $I^{1/2}_aI^{1/2}_a=I_a$: half-integrating twice integrates once.</p>
+<p><strong>Part 1: differentiate the half integral.</strong> For continuous $f$,
+$$
+D^{1/2}_a\,I^{1/2}_a f=f .
+$$
+Proof: $D^{1/2}_aI^{1/2}_af=D\,I^{1/2}_aI^{1/2}_af=D\,I_af=f$, by the semigroup law and the ordinary fundamental theorem.</p>
+<p><strong>Part 2: half-integrate the half derivative.</strong> For suitable $f$ (for example, $I^{1/2}_af$ absolutely continuous),
+$$
+I^{1/2}_a\,D^{1/2}_a f(x)=f(x)-\frac{\big(I^{1/2}_af\big)(a^+)}{\Gamma(1/2)}\,(x-a)^{-1/2}.
+$$
+The correction term is the analogue of $f(a)$ in the ordinary theorem, but it involves the <em>half integral</em> at the base point and comes with the factor $(x-a)^{-1/2}$. For nice functions (bounded near $a$), $\big(I^{1/2}_af\big)(a^+)=0$ and the correction vanishes.</p>
+<p><strong>With the Caputo derivative</strong> the analogy is even closer to the classical one:
+$$
+I^{1/2}_a\,{}^{C}\!D^{1/2}_a f(x)=f(x)-f(a),
+$$
+exactly like $I_aDf=f-f(a)$. That's why Caputo derivatives are preferred in applications: initial conditions are ordinary values $f(a)$.</p>
+<p><strong>Summary</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Ordinary</th>
+<th>Riemann–Liouville</th>
+<th>Caputo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$D\circ I=\mathrm{id}$</td>
+<td>$D I_a f=f$</td>
+<td>$D^{1/2}_aI^{1/2}_af=f$</td>
+<td>${}^{C}\!D^{1/2}_aI^{1/2}_af=f$</td>
+</tr>
+<tr>
+<td>$I\circ D$</td>
+<td>$f-f(a)$</td>
+<td>$f-\frac{(I^{1/2}_af)(a^+)}{\sqrt\pi}(x-a)^{-1/2}$</td>
+<td>$f-f(a)$</td>
+</tr>
+</tbody>
+</table></div><details class="refs"><summary>References for prompt 8</summary><ol><li>Stefan G. Samko, Anatoly A. Kilbas, Oleg I. Marichev. “Fractional Integrals and Derivatives: Theory and Applications”. Gordon and Breach. 1993.</li><li>Anatoly A. Kilbas, Hari M. Srivastava, Juan J. Trujillo. “Theory and Applications of Fractional Differential Equations”. Elsevier. 2006.</li><li>Michele Caputo. “Linear Models of Dissipation whose Q Is Almost Frequency Independent–-II”. Geophysical Journal of the Royal Astronomical Society. 1967.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p9"><div class="you"><span class="no">9</span><div class="who">Zvi</div><div class="ptext"><p>Let $\alpha,\beta,x\in \mathbb{R}^+$. Can you write a function that takes a function $f(x)=x^\beta$ and computes
+\begin{equation}
+        D^{\alpha} (f(x))
+    \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here's a function in Wolfram Mathematica, with a Python version below. It uses the Riemann–Liouville (base point $0$) power rule
+$$
+D^{\alpha}x^{\beta}=\frac{\Gamma(\beta+1)}{\Gamma(\beta+1-\alpha)}\,x^{\beta-\alpha},
+$$
+valid for $\beta&gt;-1$. When $\beta+1-\alpha$ is a non-positive integer, $1/\Gamma$ vanishes and the result is $0$ (for example, the first derivative of a constant). Using <code>1/Gamma</code> in that form handles this automatically.</p>
+<pre><code class="language-mathematica">(* Riemann-Liouville fractional derivative of x^beta, base point 0 *)
+fracDPower[alpha_?NonNegative, beta_ /; beta &gt; -1, x_] :=
+  Gamma[beta + 1] * (1/Gamma[beta + 1 - alpha]) * x^(beta - alpha)
+
+(* Checks *)
+fracDPower[1, 3, x]          (* 3 x^2 *)
+fracDPower[1/2, 1, x]        (* 2 Sqrt[x]/Sqrt[Pi] *)
+fracDPower[1/2, 1/2, x]      (* Sqrt[Pi]/2 *)
+Simplify[fracDPower[1/2, 1/2, x] /. x -&gt; 1]
+(* applying 1/2 twice to x gives 1 *)
+fracDPower[1/2, 1/2, x] * 2/Sqrt[Pi]   (* = D^(1/2) of (2/Sqrt[Pi]) x^(1/2) = 1 *)
+</code></pre>
+<pre><code class="language-python">from math import gamma, isclose
+
+def frac_d_power(alpha, beta, x):
+    &quot;&quot;&quot;Riemann-Liouville D^alpha of x^beta (base point 0), beta &gt; -1, x &gt; 0.&quot;&quot;&quot;
+    c = beta + 1 - alpha
+    if c &lt;= 0 and float(c).is_integer():
+        return 0.0                      # 1/Gamma has a zero here
+    return gamma(beta + 1) / gamma(c) * x ** (beta - alpha)
+
+assert isclose(frac_d_power(1, 3, 2.0), 3 * 2.0**2)
+assert isclose(frac_d_power(0.5, 1, 4.0), 2 / 3.141592653589793**0.5 * 2.0)
+</code></pre>
+<p><strong>Notes</strong>
+- For the Caputo derivative, the rule is the same for $\beta&gt;0$ (and for $\beta&gt;\lceil\alpha\rceil-1$ in general), but the derivative of a constant is $0$ for all $\alpha&gt;0$.
+- Mathematica also has a built-in <code>FractionalD[f, {x, alpha}]</code> (Riemann–Liouville) and <code>CaputoD</code> in recent versions, which you can use to check the function.</p></div><details class="refs"><summary>References for prompt 9</summary><ol><li>Igor Podlubny. “Fractional Differential Equations”. Academic Press. 1999.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p10"><div class="you"><span class="no">10</span><div class="who">Zvi</div><div class="ptext"><p>Can you write the Taylor series for half derivatives of the function $f$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>There's a generalized Taylor formula in powers of $(x-a)^{1/2}$, built from repeated half derivatives at the base point. It works best with the Caputo derivative.</p>
+<p><strong>The formula.</strong> Let $D^{k/2}$ denote $k$ successive applications of the Caputo half derivative ${}^{C}\!D^{1/2}_a$ (a "sequential" derivative). If these exist and are continuous on $[a,b]$, then
+$$
+f(x)=\sum_{k=0}^{N}\frac{\big(D^{k/2}f\big)(a)}{\Gamma\!\big(\tfrac{k}{2}+1\big)}\,(x-a)^{k/2}+R_N(x),
+$$
+with a remainder of order $(x-a)^{(N+1)/2}$. This is the case $\alpha=1/2$ of the generalized Taylor formula of Odibat and Shawagfeh (2007), which states it for any $0&lt;\alpha\le1$:
+$$
+f(x)=\sum_{k=0}^{N}\frac{(D^{k\alpha}f)(a)}{\Gamma(k\alpha+1)}(x-a)^{k\alpha}+R_N(x).
+$$</p>
+<p><strong>Why it works.</strong> The basis functions $\varphi_k(x)=\frac{(x-a)^{k/2}}{\Gamma(k/2+1)}$ satisfy
+$$
+{}^{C}\!D^{1/2}_a\varphi_k=\varphi_{k-1}\ (k\ge1),\qquad {}^{C}\!D^{1/2}_a\varphi_0=0,
+$$
+just as $\frac{d}{dx}\frac{x^k}{k!}=\frac{x^{k-1}}{(k-1)!}$. So the half derivative shifts the series by one step, and the coefficients are the iterated half derivatives at $a$, exactly as in the classical Taylor series.</p>
+<p><strong>Two observations</strong>
+- When $f$ is smooth, the odd-indexed coefficients $\big(D^{(2j+1)/2}f\big)(a)$ are typically zero, and the series reduces to the ordinary Taylor series. The half-integer powers capture functions that behave like $\sqrt{x-a}$ near the base point, which ordinary Taylor series can't represent.
+- The expansion is tied to the base point $a$ of the fractional derivative, which reflects the non-locality again: the series is a natural object only at the point where the half derivative "starts".</p></div><details class="refs"><summary>References for prompt 10</summary><ol><li>Zaid M. Odibat, Nabil T. Shawagfeh. “Generalized Taylor&#x27;s Formula”. Applied Mathematics and Computation. 2007.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p11"><div class="you"><span class="no">11</span><div class="who">Zvi</div><div class="ptext"><p>The function $y=e^{x}$ is a fixed point of the derivative operator. What is the fixed point of the half derivative operator?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>It depends on the definition and the base point, and the answer differs in an interesting way between them.</p>
+<p><strong>With base point $-\infty$ (Weyl derivative):</strong> $e^x$ is itself a fixed point. The Weyl fractional integral is $W^{\alpha}f(x)=\frac{1}{\Gamma(\alpha)}\int_{-\infty}^x(x-t)^{\alpha-1}f(t)\,dt$, and for $f=e^{x}$, substituting $u=x-t$ gives $e^x\frac{1}{\Gamma(\alpha)}\int_0^\infty u^{\alpha-1}e^{-u}du=e^x$. So $W^{1/2}e^x=e^x$ and then $D^{1/2}e^x=e^x$ for every order. More generally, $D^{\alpha}e^{\lambda x}=\lambda^{\alpha}e^{\lambda x}$ for $\lambda&gt;0$, and that's the natural setting for exponentials and Fourier analysis.</p>
+<p><strong>With base point $0$ (Riemann–Liouville or Caputo):</strong> $e^x$ is <em>not</em> a fixed point. For example,
+$$
+D^{1/2}_0e^x=e^x\operatorname{erf}(\sqrt{x})+\frac{1}{\sqrt{\pi x}} .
+$$
+The fixed point is a Mittag-Leffler function:
+$$
+E_{1/2}\big(x^{1/2}\big)=\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\frac k2+1\big)}=e^x\big(1+\operatorname{erf}\sqrt{x}\big),
+$$
+which is a fixed point of the Caputo half derivative. For the Riemann–Liouville half derivative, the fixed point is slightly different (it includes a term $x^{-1/2}/\sqrt\pi$), as I can show if you'd like.</p>
+<p>So: $e^x$ for the Weyl derivative, and $e^x(1+\operatorname{erf}\sqrt{x})$ for the Caputo derivative based at $0$.</p></div><details class="refs"><summary>References for prompt 11</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Stefan G. Samko, Anatoly A. Kilbas, Oleg I. Marichev. “Fractional Integrals and Derivatives: Theory and Applications”. Gordon and Breach. 1993.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p12"><div class="you"><span class="no">12</span><div class="who">Zvi</div><div class="ptext"><p>I think that the function $f(x)=e^{x}$ is not a fixed point of the half derivative; instead, it should be the following function:
+\begin{equation}
+        f(x)=\sum_{i=0}^\infty c_i x^{i/2}
+    \end{equation}
+which is a fixed point of the half-derivative operator for some $c_i$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Yes, with base point $0$ that's right, and the coefficients can be found exactly.</p>
+<p><strong>Caputo half derivative.</strong> Write $f(x)=\sum_i c_i x^{i/2}$. Using ${}^{C}\!D^{1/2}x^{i/2}=\frac{\Gamma(i/2+1)}{\Gamma(i/2+1/2)}x^{(i-1)/2}$ for $i\ge1$ and ${}^{C}\!D^{1/2}1=0$, the fixed-point equation ${}^{C}\!D^{1/2}f=f$ gives the recursion
+$$
+c_{i-1}=c_i\,\frac{\Gamma(i/2+1)}{\Gamma\big((i-1)/2+1\big)} ,
+$$
+so $c_i=\dfrac{c_0}{\Gamma(i/2+1)}$. With $c_0=1$:
+$$
+f_{1/2}(x)=\sum_{i=0}^\infty\frac{x^{i/2}}{\Gamma(i/2+1)}=E_{1/2}\big(\sqrt x\big)=e^x\big(1+\operatorname{erf}\sqrt x\big).
+$$
+The even terms give $\sum x^k/k!=e^x$, and the odd terms give $e^x\operatorname{erf}\sqrt x$. The fixed-point space is one-dimensional, spanned by this function.</p>
+<p><strong>Riemann–Liouville half derivative.</strong> Now $D^{1/2}1=x^{-1/2}/\sqrt\pi$, so the term $i=0$ doesn't disappear; it produces a $x^{-1/2}$ term. Allowing $i=-1$ in the series fixes this:
+$$
+g(x)=\sum_{i=-1}^{\infty}\frac{x^{i/2}}{\Gamma(i/2+1)}=\frac{1}{\sqrt{\pi x}}+e^x\big(1+\operatorname{erf}\sqrt x\big),
+$$
+and since $D^{1/2}x^{-1/2}=\frac{\Gamma(1/2)}{\Gamma(0)}x^{-1}=0$, one checks $D^{1/2}g=g$. So for Riemann–Liouville, the fixed point has a singular term at $0$.</p>
+<p>So your form $\sum c_ix^{i/2}$ is exactly right, with $c_i=1/\Gamma(i/2+1)$ for Caputo.</p></div><details class="refs"><summary>References for prompt 12</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Stefan G. Samko, Anatoly A. Kilbas, Oleg I. Marichev. “Fractional Integrals and Derivatives: Theory and Applications”. Gordon and Breach. 1993.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p13"><div class="you"><span class="no">13</span><div class="who">Zvi</div><div class="ptext"><p>If we look at the operator “second derivative” $f''$, what is the dimension of the space of fixed functions?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>The space of solutions of $f''=f$ is two-dimensional:
+$$
+f(x)=Ae^{x}+Be^{-x},
+$$
+or equivalently $A'\cosh x+B'\sinh x$.</p>
+<p><strong>Why two.</strong> It's a linear second-order ordinary differential equation, and by the existence and uniqueness theorem, a solution is determined by two initial values $f(0)$ and $f'(0)$, so the solution space has dimension 2. The characteristic equation $\lambda^2=1$ has the two roots $\lambda=\pm1$.</p>
+<p><strong>In general,</strong> the fixed points of $D^n$ form an $n$-dimensional space, spanned by $e^{\omega x}$ for the $n$-th roots of unity $\omega$ (giving real solutions such as $\cos x$, $\sin x$ combinations for $n=4$).</p></div><details class="refs"><summary>References for prompt 13</summary><ol><li>Lars V. Ahlfors. “Complex Analysis”. McGraw-Hill. 1979.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p14"><div class="you"><span class="no">14</span><div class="who">Zvi</div><div class="ptext"><p>If we look at the operator “$r$-fractional derivative”, where $r&gt;0$, what is the dimension of the space of fixed functions? Do we get some fractal behavior?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For the standard fractional derivatives with a base point, the dimension is $\lceil r\rceil$, a step function of $r$, so there's no fractal behavior. With the Weyl derivative on exponentials, the count of exponential solutions grows roughly like $r$, again without fractal structure. Here are the details.</p>
+<p><strong>Caputo or Riemann–Liouville with base point $0$.</strong> For $n-1&lt;r\le n$, the equation $D^r f=f$ is a fractional differential equation that needs $n=\lceil r\rceil$ initial conditions:
+- <em>Caputo:</em> $f(0),f'(0),\dots,f^{(n-1)}(0)$. The solutions are
+$$
+f(x)=\sum_{j=0}^{n-1}c_j\,x^{j}E_{r,j+1}\big(x^r\big),
+$$
+where $E_{\alpha,\beta}(z)=\sum_k \frac{z^k}{\Gamma(\alpha k+\beta)}$ is the two-parameter Mittag-Leffler function.
+- <em>Riemann–Liouville:</em> initial conditions on fractional integrals; solutions $x^{r-j}E_{r,r-j+1}(x^r)$, $j=1,\dots,n$.</p>
+<p>So the dimension is $1$ for $0&lt;r\le1$, $2$ for $1&lt;r\le2$, and so on: it jumps at integers.</p>
+<p><strong>Weyl derivative on exponentials.</strong> On $e^{\lambda x}$, $D^r e^{\lambda x}=\lambda^r e^{\lambda x}$ (principal branch), so we need $\lambda^r=1$, that is $\lambda=e^{2\pi i k/r}$ with $|\arg\lambda|&lt;\pi$, giving $|k|&lt;r/2$. The number of such exponential solutions is $2\lceil r/2\rceil-1$, which grows linearly in $r$. For $r=2$ this gives $\lambda=1$ only, and the solution $e^{-x}$ of $f''=f$ is missed, because it blows up at $-\infty$ where the Weyl integral starts. That's a reminder that the function space matters as much as the operator.</p>
+<p><strong>So: no fractal.</strong> The dimension depends on $r$ only through $\lceil r\rceil$ (or a similar step function). Fractal behavior would need something like a dependence on the arithmetic of $r$ (rational versus irrational), and I don't see a mechanism for that in these definitions. If you have a different definition in mind, for instance with a branch structure chosen by $r$, that might change.</p></div><details class="refs"><summary>References for prompt 14</summary><ol><li>Anatoly A. Kilbas, Hari M. Srivastava, Juan J. Trujillo. “Theory and Applications of Fractional Differential Equations”. Elsevier. 2006.</li><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p15"><div class="you"><span class="no">15</span><div class="who">Zvi</div><div class="ptext"><p>Let $f_{1/2}(x)$ be the fixed-point function of the half-derivative operator, i.e.,
+\begin{equation}
+        f_{1/2}(x)=\sum_{i=0}^\infty c_i x^{i/2}
+    \end{equation}
+for some $c_i$. Clearly, this is a continuous function on the positive real numbers. So, there is a Taylor series $T(x)$ approximating $f_{1/2}(x)$. What is it? Please develop the Taylor series at the point 1 and not at 0.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let's compute the Taylor series of $f_{1/2}(x)=e^x\big(1+\operatorname{erf}\sqrt{x}\big)$ at $x=1$. There's a neat shortcut through a differential equation.</p>
+<p><strong>A first-order equation for $f_{1/2}$.</strong> Since $\frac{d}{dx}\operatorname{erf}\sqrt{x}=\frac{e^{-x}}{\sqrt{\pi x}}$,
+$$
+f_{1/2}'(x)=f_{1/2}(x)+\frac{1}{\sqrt{\pi x}} .
+$$
+Differentiating repeatedly,
+$$
+f_{1/2}^{(k)}(x)=f_{1/2}(x)+\sum_{j=0}^{k-1}\frac{d^j}{dx^j}\frac{1}{\sqrt{\pi x}},\qquad
+\frac{d^j}{dx^j}x^{-1/2}=(-1)^j\frac{(2j-1)!!}{2^j}x^{-1/2-j},
+$$
+with $(-1)!!=1$. At $x=1$:
+$$
+f_{1/2}^{(k)}(1)=f_{1/2}(1)+\frac{1}{\sqrt\pi}\sum_{j=0}^{k-1}(-1)^j\frac{(2j-1)!!}{2^j},\qquad f_{1/2}(1)=e\,(1+\operatorname{erf}1)\approx5.00898 .
+$$</p>
+<p><strong>The series.</strong>
+$$
+T(x)=\sum_{k=0}^\infty a_k(x-1)^k,\qquad a_k=\frac{f_{1/2}^{(k)}(1)}{k!},
+$$
+with numerical values</p>
+<table>
+<thead>
+<tr>
+<th>$k$</th>
+<th>$f^{(k)}(1)$</th>
+<th>$a_k$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>5.00898</td>
+<td>5.00898</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5.57317</td>
+<td>5.57317</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5.29107</td>
+<td>2.64554</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5.71422</td>
+<td>0.95237</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.65636</td>
+<td>0.19402</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8.35886</td>
+<td>0.06966</td>
+</tr>
+<tr>
+<td>6</td>
+<td>−8.30237</td>
+<td>−0.01153</td>
+</tr>
+</tbody>
+</table>
+<p>So
+$$
+T(x)\approx5.00898+5.57317(x-1)+2.64554(x-1)^2+0.95237(x-1)^3+0.19402(x-1)^4+\cdots
+$$</p>
+<p><strong>Radius of convergence: 1.</strong> The function has a branch point at $x=0$ (from $\sqrt x$), at distance 1 from the center, so the series converges for $|x-1|&lt;1$, that is on $(0,2)$. The growing, alternating corrections in $f^{(k)}(1)$ for large $k$ reflect that singularity.</p>
+<p>I computed these values numerically; it's worth confirming them with <code>Series[Exp[x](1 + Erf[Sqrt[x]]), {x, 1, 6}]</code> in Mathematica.</p></div><details class="refs"><summary>References for prompt 15</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p16"><div class="you"><span class="no">16</span><div class="who">Zvi</div><div class="ptext"><p>Can you check by taking the half derivative of the function $e^{x}(1+\operatorname{erf}(\sqrt{x}))$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let's check, using the series $f(x)=e^x\big(1+\operatorname{erf}\sqrt x\big)=\sum_{i\ge0}\varphi_i(x)$ with $\varphi_i(x)=\dfrac{x^{i/2}}{\Gamma(i/2+1)}$, base point $0$.</p>
+<p><strong>The half derivative of each term.</strong> By the power rule,
+$$
+D^{1/2}\varphi_i=\frac{1}{\Gamma(i/2+1)}\cdot\frac{\Gamma(i/2+1)}{\Gamma(i/2+1/2)}x^{(i-1)/2}=\varphi_{i-1}\quad(i\ge1).
+$$
+For $i=0$: Caputo gives $0$, and Riemann–Liouville gives $\varphi_{-1}=\frac{x^{-1/2}}{\sqrt\pi}$.</p>
+<p><strong>Caputo.</strong>
+$$
+{}^{C}\!D^{1/2}f=\sum_{i\ge1}\varphi_{i-1}=\sum_{i\ge0}\varphi_i=f .
+$$
+So $f$ is a fixed point. ✓</p>
+<p><strong>Riemann–Liouville.</strong>
+$$
+D^{1/2}f=\frac{1}{\sqrt{\pi x}}+f,
+$$
+so $f$ is a fixed point only up to the singular term, consistent with the earlier remark.</p>
+<p><strong>A closed-form cross-check.</strong> Split $f=e^x+e^x\operatorname{erf}\sqrt x$. Known Riemann–Liouville results (base $0$) are
+$$
+D^{1/2}e^x=e^x\operatorname{erf}\sqrt x+\frac{1}{\sqrt{\pi x}},\qquad D^{1/2}\big(e^x\operatorname{erf}\sqrt x\big)=e^x .
+$$
+Adding them gives $D^{1/2}f=f+\frac{1}{\sqrt{\pi x}}$, matching the series computation. Note how the two pieces swap roles, like $\cosh$ and $\sinh$ under $d/dx$.</p></div><details class="refs"><summary>References for prompt 16</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p17"><div class="you"><span class="no">17</span><div class="who">Zvi</div><div class="ptext"><p>No, we need to examine the neighborhood of the point 1, not of 0, because this is $T(x)$ and not $f(x)$.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>You're right: $T$ is a different object from $f$, and the question about $T$ is about the neighborhood of $1$. Let me redo it properly, because the answer is subtle.</p>
+<p><strong>What $T$ is.</strong> $T(x)=\sum_k a_k(x-1)^k$ is the Taylor series of $f$ at $1$. On its disk of convergence, $0&lt;x&lt;2$, it <em>equals</em> $f$: $T(x)=f(x)$ there. So on $(0,2)$, any operator applied to $T$ gives the same result as applied to $f$, as long as the operator only uses values in $(0,2)$.</p>
+<p><strong>Which half derivative?</strong> That's the key choice.
+1. <strong>Base point $0$</strong>, evaluated at points $x\in(0,2)$. The half derivative uses the values on $[0,x]\subset[0,2)$, where $T=f$ (on $(0,2)$, with the endpoint $0$ handled as a limit). So ${}^{C}\!D^{1/2}_0T(x)=f(x)=T(x)$: in this sense $T$ is a fixed point on $(0,2)$. But it's not visible term by term: each power $(x-1)^k$ has a complicated half derivative based at $0$, and only the infinite sum recombines.
+2. <strong>Base point $1$</strong>, the center of $T$, which is natural if you think of $T$ as "living" at $1". Then each term transforms simply:
+$$
+{}^{C}!D^{1/2}_1(x-1)^k=\frac{\Gamma(k+1)}{\Gamma(k+1/2)}(x-1)^{k-1/2},
+$$
+so ${}^{C}\!D^{1/2}_1T$ is a series in half-integer powers $(x-1)^{k-1/2}$, which is certainly not $T$. So with base point $1$, $T$ is <em>not</em> a fixed point.</p>
+<p><strong>The lesson.</strong> The fixed-point property of $f$ belongs to the half derivative based at $0$, where $f$ has its branch point. Re-expanding at $1$ gives a perfectly good representation of the same function, but the half derivative based at $1$ is a different operator. In the ordinary case, $\frac{d}{dx}$ doesn't care about the base point, so $e^x$ is a fixed point whichever point you expand around; in the fractional case the base point is part of the operator, and the fixed point is tied to it.</p></div><details class="refs"><summary>References for prompt 17</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p18"><div class="you"><span class="no">18</span><div class="who">Zvi</div><div class="ptext"><p>Can you summarize the formula for the fixed-point function from the Caputo rule?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is the summary for the Caputo half derivative with base point $0$.</p>
+<p><strong>Fixed-point equation:</strong> ${}^{C}\!D^{1/2}_0f=f$, with initial value $f(0)=c$.</p>
+<p><strong>Solution:</strong>
+$$
+f(x)=c\,E_{1/2}\big(x^{1/2}\big)=c\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\frac k2+1\big)}=c\,e^{x}\big(1+\operatorname{erf}\sqrt x\big)=c\,e^x\operatorname{erfc}\big(-\sqrt x\big).
+$$</p>
+<p><strong>Properties</strong>
+- The solution space is one-dimensional, parametrized by $f(0)$.
+- Termwise: ${}^{C}\!D^{1/2}\varphi_k=\varphi_{k-1}$ and ${}^{C}\!D^{1/2}\varphi_0=0$, where $\varphi_k=\frac{x^{k/2}}{\Gamma(k/2+1)}$.
+- It satisfies the ordinary equation $f'=f+\frac{c}{\sqrt{\pi x}}$.
+- Large $x$: $f(x)\approx2c\,e^{x}$, since $\operatorname{erf}\sqrt x\to1$.</p>
+<p><strong>General order $0&lt;r\le1$:</strong> the Caputo fixed point with $f(0)=c$ is $f(x)=c\,E_r(x^r)$, where $E_r(z)=\sum_k\frac{z^k}{\Gamma(rk+1)}$. For $r=1$ this is $e^x$; for $r=1/2$ it's the function above. More generally, ${}^{C}\!D^{r}f=\lambda f$ has solution $c\,E_r(\lambda x^r)$, which is the fractional analogue of $e^{\lambda x}$.</p></div><details class="refs"><summary>References for prompt 18</summary><ol><li>Michele Caputo. “Linear Models of Dissipation whose Q Is Almost Frequency Independent–-II”. Geophysical Journal of the Royal Astronomical Society. 1967.</li><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p19"><div class="you"><span class="no">19</span><div class="who">Zvi</div><div class="ptext"><p>Can you develop the formula for a function that solves the harmonic equation
+\begin{equation}
+       D^{1/2}D^{1/2} f= -f
+   \end{equation}
+I'd like the solution to be of the form
+\begin{equation}
+       f(x)=\sum_{i=0}^\infty c_ix^{i/2}
+   \end{equation}
+Note that there are two solutions.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Let's solve it with the series you suggest, using the sequential Caputo half derivative with base point $0$. Write
+$$
+f(x)=\sum_{i\ge0}a_i\varphi_i(x),\qquad \varphi_i(x)=\frac{x^{i/2}}{\Gamma(i/2+1)} .
+$$</p>
+<p><strong>Applying $D^{1/2}$ twice.</strong> Since $D^{1/2}\varphi_i=\varphi_{i-1}$ for $i\ge1$ and $D^{1/2}\varphi_0=0$,
+$$
+D^{1/2}f=\sum_{i\ge1}a_i\varphi_{i-1},\qquad D^{1/2}D^{1/2}f=\sum_{i\ge2}a_i\varphi_{i-2}=\sum_{i\ge0}a_{i+2}\varphi_i .
+$$</p>
+<p><strong>The equation</strong> $D^{1/2}D^{1/2}f=-f$ gives $a_{i+2}=-a_i$. So $a_0$ and $a_1$ are free, which is why there are two solutions:</p>
+<ol>
+<li>$a_0=1,\ a_1=0$:
+$$
+f_1(x)=\sum_{k\ge0}(-1)^k\varphi_{2k}=\sum_{k\ge0}\frac{(-1)^kx^k}{k!}=e^{-x}.
+$$</li>
+<li>$a_0=0,\ a_1=1$:
+$$
+f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\operatorname{erfi}\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),
+$$
+where $\operatorname{erfi}$ is the imaginary error function and $F(z)=\frac{\sqrt\pi}{2}e^{-z^2}\operatorname{erfi}(z)$ is Dawson's function.</li>
+</ol>
+<p><strong>The analogy with $\cos$ and $\sin$.</strong>
+$$
+D^{1/2}f_2=f_1,\qquad D^{1/2}f_1=-f_2,
+$$
+exactly as $\frac{d}{dx}\sin=\cos$ and $\frac{d}{dx}\cos=-\sin$. And $f_1+if_2=E_{1/2}\big(i\sqrt x\big)$, the analogue of $e^{ix}=\cos x+i\sin x$.</p>
+<p><strong>A difference from the classical case.</strong> Here $D^{1/2}D^{1/2}$ is not the ordinary second derivative in disguise: $e^{-x}$ satisfies $f''=f$, not $f''=-f$. The fractional "harmonic oscillator" $D^{1/2}D^{1/2}f=-f$ behaves like a first-order relaxation equation: on these series, $D^{1/2}D^{1/2}f=f'-\frac{a_1}{\sqrt{\pi x}}$, so the equation reads $f'=-f+\frac{a_1}{\sqrt{\pi x}}$, and its solutions decay instead of oscillating.</p></div><details class="refs"><summary>References for prompt 19</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p20"><div class="you"><span class="no">20</span><div class="who">Zvi</div><div class="ptext"><p>Let $f_1(x)=e^{-x}$ and $f_2(x)=\frac{\sqrt{\pi}}{2}\,e^{-x}\operatorname{erfi}(\sqrt{x})$.</p>
+<p>I am looking for a relationship between $f_1(x)$  and $f_2(x)$ similar to
+\begin{equation}
+       \sin^2(x)+\cos^2(x)=1
+   \end{equation}</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Good question. With your normalization, $f_2=\frac{\sqrt\pi}{2}e^{-x}\operatorname{erfi}(\sqrt x)$, which is Dawson's function $F(\sqrt x)$. It's $\frac{\sqrt\pi}{2}$ times the $f_2$ I wrote above, so it's the same solution up to scaling. I'll write $g_2=e^{-x}\operatorname{erfi}\sqrt x$ for my normalization, so that $D^{1/2}g_2=f_1$ and $D^{1/2}f_1=-g_2$.</p>
+<p><strong>The Pythagorean identity doesn't carry over.</strong> Compute $f_1^2+g_2^2=e^{-2x}\big(1+\operatorname{erfi}^2\sqrt x\big)$:</p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>0</th>
+<th>0.5</th>
+<th>1</th>
+<th>2</th>
+<th>5</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$f_1^2+g_2^2$</td>
+<td>1</td>
+<td>0.702</td>
+<td>0.504</td>
+<td>0.279</td>
+<td>0.085</td>
+<td>0.036</td>
+</tr>
+</tbody>
+</table>
+<p>It starts at 1 and decays to 0, roughly like $\frac{1}{\pi x}$ for large $x$. No rescaling of $g_2$ makes it constant, since $f_1\to0$ much faster than $g_2$.</p>
+<p><strong>Why it fails.</strong> For $\sin$ and $\cos$, $\frac{d}{dx}(\sin^2+\cos^2)=2\sin\cos-2\cos\sin=0$ uses the product rule. Fractional derivatives don't obey the ordinary product (Leibniz) rule: $D^{1/2}(fg)\ne(D^{1/2}f)g+f(D^{1/2}g)$. So the argument has no fractional analogue, and the "energy" isn't conserved. In complex form, $f_1+ig_2=E_{1/2}(i\sqrt x)$, and $|E_{1/2}(i\sqrt x)|^2=f_1^2+g_2^2$, which isn't 1 because $E_{1/2}(z)E_{1/2}(-z)\ne1$, unlike $e^{z}e^{-z}=1$.</p>
+<p><strong>Identities that do hold</strong>
+1. The derivative relations: $D^{1/2}g_2=f_1$, $D^{1/2}f_1=-g_2$.
+2. The complex form: $f_1+ig_2=E_{1/2}(i\sqrt x)=e^{-x}\operatorname{erfc}(-i\sqrt x)$.
+3. Ordinary-derivative relations: $f_1'=-f_1$ and, from Dawson's equation $F'(z)=1-2zF(z)$, $g_2'=-g_2+\frac{1}{\sqrt{\pi x}}$, which links them through the same $\frac{1}{\sqrt{\pi x}}$ term that appeared in the fixed-point problem.</p>
+<p>So the analogue of the trigonometric <em>derivative</em> structure survives, but the analogue of $\sin^2+\cos^2=1$ doesn't, and the reason is precisely the failure of the Leibniz rule for fractional derivatives.</p></div><details class="refs"><summary>References for prompt 20</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section><section class="turn" id="verification-fractional-derivatives-p21"><div class="you"><span class="no">21</span><div class="who">Zvi</div><div class="ptext"><p>Let us assume that $y=x^2$. Can you write the solutions as functions of $y$?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Taken literally, $y=x^2$ means $x=\sqrt y$, and the solutions become
+$$
+f_1=e^{-\sqrt y},\qquad g_2=e^{-\sqrt y}\operatorname{erfi}\big(y^{1/4}\big),
+$$
+which is less natural, since fourth roots appear.</p>
+<p>I suspect the more useful substitution is the reverse, $x=y^2$, that is $y=\sqrt x$, because the series are in powers of $\sqrt x$. Then everything becomes an ordinary power series in $y$:
+$$
+f_1=e^{-y^2},\qquad g_2=e^{-y^2}\operatorname{erfi}(y)=\frac{2}{\sqrt\pi}F(y),
+$$
+where $F$ is Dawson's function, and your normalization $\frac{\sqrt\pi}{2}g_2$ is exactly $F(y)$.</p>
+<p><strong>Why this is nice.</strong> In the variable $y$:
+- $f_1=e^{-y^2}$ is the Gaussian, even in $y$; $F(y)$ is odd. They're the "cosine" and "sine" of the half-derivative oscillator, and their parity matches $\cos$ and $\sin$.
+- The half derivative in $x$ becomes an ordinary-looking shift operator on the coefficients of the power series in $y$: it sends $\frac{y^{i}}{\Gamma(i/2+1)}$ to $\frac{y^{i-1}}{\Gamma((i-1)/2+1)}$.
+- Dawson's function satisfies $F'(y)=1-2yF(y)$, and the Gaussian satisfies $\big(e^{-y^2}\big)'=-2ye^{-y^2}$. So the pair $(e^{-y^2},F(y))$ is related to the Hilbert transform: $F$ is, up to a constant factor, the Hilbert transform of the Gaussian, which is a classical relation in signal processing and spectroscopy.</p>
+<p>So with $x=y^2$, the solutions of $D^{1/2}D^{1/2}f=-f$ are the Gaussian and Dawson's function, a pair that plays the role of cosine and sine, linked by the Hilbert transform rather than by a Pythagorean identity.</p></div><details class="refs"><summary>References for prompt 21</summary><ol><li>Rudolf Gorenflo, Anatoly A. Kilbas, Francesco Mainardi, Sergei V. Rogosin. “Mittag-Leffler Functions, Related Topics and Applications”. Springer. 2014.</li><li>Frank W. J. Olver, Daniel W. Lozier, Ronald F. Boisvert, Charles W. Clark. “NIST Handbook of Mathematical Functions”. Cambridge University Press. 2010.</li></ol></details></div></section>
