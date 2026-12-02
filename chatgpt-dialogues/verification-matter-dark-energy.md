@@ -100,19 +100,19 @@ the Weierstrass elliptic functions? Please also write Wolfram
 functions: 
  
  
-  JacobiSN[u, m]  quad $\operatorname{sn}(u \mid m)$ 
+  JacobiSN[u, m]  quad $\mathrm{sn}(u \mid m)$ 
  
  
-  JacobiCN[u, m]  quad $\operatorname{cn}(u \mid m)$ 
+  JacobiCN[u, m]  quad $\mathrm{cn}(u \mid m)$ 
  
  
-  JacobiDN[u, m]  quad $\operatorname{dn}(u \mid m)$ 
+  JacobiDN[u, m]  quad $\mathrm{dn}(u \mid m)$ 
  
  
-  JacobiSC[u, m]  quad $\operatorname{sc}(u \mid m)$ 
+  JacobiSC[u, m]  quad $\mathrm{sc}(u \mid m)$ 
  
  
-  JacobiCD[u, m]  quad $\operatorname{cd}(u \mid m)$ 
+  JacobiCD[u, m]  quad $\mathrm{cd}(u \mid m)$ 
  
  
  textttWeierstrassP[z, {g2, g3}] quad $\wp(z; g_2, g_3)$ 

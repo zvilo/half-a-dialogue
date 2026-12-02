@@ -90,7 +90,7 @@ Your six quadratics do span all homogeneous degree-two polynomials. The angular 
 
 $$
 
-       \operatorname{Span}\{x^2,y^2,z^2,xy,xz,yz\}/\operatorname{Span}\{x^2+y^2+z^2\}?
+       \mathrm{Span}\{x^2,y^2,z^2,xy,xz,yz\}/\mathrm{Span}\{x^2+y^2+z^2\}?
    
 $$
 
@@ -104,7 +104,7 @@ Exactly. Each quotient class has a unique harmonic representative: send a quadra
 
 **ChatGPT:**
 
-For $f$ orbitals $\ell=3$. There are ten homogeneous cubics and a three-dimensional trace part $r^2\operatorname{span}\{x,y,z\}$. The remaining seven dimensions form the harmonic cubics. For example $xyz$ is harmonic, and $z^3-\tfrac35zr^2$ is another harmonic cubic.
+For $f$ orbitals $\ell=3$. There are ten homogeneous cubics and a three-dimensional trace part $r^2\mathrm{span}\{x,y,z\}$. The remaining seven dimensions form the harmonic cubics. For example $xyz$ is harmonic, and $z^3-\tfrac35zr^2$ is another harmonic cubic.
 
 ## Prompt 11
 
@@ -112,7 +112,7 @@ For $f$ orbitals $\ell=3$. There are ten homogeneous cubics and a three-dimensio
 
 $$
 
-       \operatorname{Sym}^k(\mathbb{R}^3)/\operatorname{Sym}^{k-2}(\mathbb{R}^3)
+       \mathrm{Sym}^k(\mathbb{R}^3)/\mathrm{Sym}^{k-2}(\mathbb{R}^3)
    
 $$
 
@@ -150,7 +150,7 @@ A flat torus, a punctured plane and a torus embedded in three-dimensional space 
 
 $$
 
-        V_l=\operatorname{Sym}^l(\mathbb{R}^3)/\left(\operatorname{Sym}^{l-2}\left(\mathbb{R}^3\right)\oplus \operatorname{Sym}^{l-4}\left(\mathbb{R}^3\right)...\right)
+        V_l=\mathrm{Sym}^l(\mathbb{R}^3)/\left(\mathrm{Sym}^{l-2}\left(\mathbb{R}^3\right)\oplus \mathrm{Sym}^{l-4}\left(\mathbb{R}^3\right)...\right)
     
 $$
 
@@ -160,11 +160,11 @@ Lower-degree traces are already nested: $r^4 P_{\ell-4}$ is contained in $r^2 P_
 
 ## Prompt 16
 
-**Zvi:** So if $\operatorname{Sym}^k(\mathbb{R}^3)$ is the space of symmetric tensors of degree $k$, then the formula for the relevant orbitals is
+**Zvi:** So if $\mathrm{Sym}^k(\mathbb{R}^3)$ is the space of symmetric tensors of degree $k$, then the formula for the relevant orbitals is
 
 $$
 
-    \operatorname{Sym}^k(\mathbb{R}^3)/\operatorname{Sym}^{k-2}(\mathbb{R}^3)?
+    \mathrm{Sym}^k(\mathbb{R}^3)/\mathrm{Sym}^{k-2}(\mathbb{R}^3)?
     
 $$
 
@@ -182,7 +182,7 @@ An electric quadrupole provides a physical example. Its angular field is encoded
 
 ## Prompt 18
 
-**Zvi:** No; in the equation for $V_l$, do we forbid $\operatorname{Sym}^{l-2}(\mathbb{R}^3)$?
+**Zvi:** No; in the equation for $V_l$, do we forbid $\mathrm{Sym}^{l-2}(\mathbb{R}^3)$?
 
 **ChatGPT:**
 

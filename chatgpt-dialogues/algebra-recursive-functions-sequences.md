@@ -55,7 +55,7 @@ What is the mathematical structure of all the homogeneous recursive identities o
 
 **ChatGPT:**
 
-For one sequence $a$ the set is $\operatorname{Ann}(a)=\{p\in K[x]:p(E)a=0\}$. It is closed under addition and under multiplication by arbitrary polynomials. Because $K[x]$ is a principal ideal domain, a unique monic generator exists whenever the annihilator is nonzero. Its degree is the minimal recurrence order of that specific sequence.
+For one sequence $a$ the set is $\mathrm{Ann}(a)=\{p\in K[x]:p(E)a=0\}$. It is closed under addition and under multiplication by arbitrary polynomials. Because $K[x]$ is a principal ideal domain, a unique monic generator exists whenever the annihilator is nonzero. Its degree is the minimal recurrence order of that specific sequence.
 
 ## Prompt 4
 
@@ -128,7 +128,7 @@ Yes. Use the initial values to compute enough terms to test candidate orders $d=
 
 **ChatGPT:**
 
-The sequences form a $K[x]$-module by letting $x$ act as shift. For a single sequence the cyclic submodule it generates is isomorphic to $K[x]/(m_a)$, where $m_a$ is its minimal annihilator. For the pair $(a,b)$ in the direct sum the annihilator is $(m_a)\cap(m_b)=(\operatorname{lcm}(m_a,m_b))$.
+The sequences form a $K[x]$-module by letting $x$ act as shift. For a single sequence the cyclic submodule it generates is isomorphic to $K[x]/(m_a)$, where $m_a$ is its minimal annihilator. For the pair $(a,b)$ in the direct sum the annihilator is $(m_a)\cap(m_b)=(\mathrm{lcm}(m_a,m_b))$.
 
 ## Prompt 9
 

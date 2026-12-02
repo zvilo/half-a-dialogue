@@ -150,15 +150,15 @@ for some $c_i$. Clearly, this is a continuous function on the positive real numb
 
 **ChatGPT:**
 
-Write $h=x-1$ and $A=e(1+\operatorname{erf}(1))$. The normalized solution satisfies $f'=f+1/\sqrt{\pi x}$. Its Taylor expansion is $A+(A+1/\sqrt\pi)h+(A+1/(2\sqrt\pi))h^2/2+O(h^3)$. For higher coefficients repeatedly differentiate that first-order identity. Continuity alone would not have implied analyticity.
+Write $h=x-1$ and $A=e(1+\mathrm{erf}(1))$. The normalized solution satisfies $f'=f+1/\sqrt{\pi x}$. Its Taylor expansion is $A+(A+1/\sqrt\pi)h+(A+1/(2\sqrt\pi))h^2/2+O(h^3)$. For higher coefficients repeatedly differentiate that first-order identity. Continuity alone would not have implied analyticity.
 
 ## Prompt 16
 
-**Zvi:** Can you check by taking the half derivative of the function $e^{x}(1+\operatorname{erf}(\sqrt{x}))$?
+**Zvi:** Can you check by taking the half derivative of the function $e^{x}(1+\mathrm{erf}(\sqrt{x}))$?
 
 **ChatGPT:**
 
-Expand $e^x(1+\operatorname{erf}\sqrt{x})$ in normalized half powers $u_j=x^{j/2}/\Gamma(1+j/2)$. The coefficients are all one. Since $D_C^{1/2}u_j=u_{j-1}$ for $j\ge1$ and $D_C^{1/2}u_0=0$, reindexing gives the original function.
+Expand $e^x(1+\mathrm{erf}\sqrt{x})$ in normalized half powers $u_j=x^{j/2}/\Gamma(1+j/2)$. The coefficients are all one. Since $D_C^{1/2}u_j=u_{j-1}$ for $j\ge1$ and $D_C^{1/2}u_0=0$, reindexing gives the original function.
 
 ## Prompt 17
 
@@ -174,7 +174,7 @@ The Taylor series centered at one equals $f$ on $|x-1|<1$. The derivative's term
 
 **ChatGPT:**
 
-With terminal zero, order $0<\alpha\le1$ and $f(0)=c$, the fixed functions are $cE_\alpha(x^\alpha)$. At half order this specializes to $ce^x(1+\operatorname{erf}\sqrt{x})$.
+With terminal zero, order $0<\alpha\le1$ and $f(0)=c$, the fixed functions are $cE_\alpha(x^\alpha)$. At half order this specializes to $ce^x(1+\mathrm{erf}\sqrt{x})$.
 
 ## Prompt 19
 
@@ -198,11 +198,11 @@ Note that there are two solutions.
 
 **ChatGPT:**
 
-Write $f=\sum a_ju_j$ using the normalized powers above. The sequential equation gives $a_{j+2}=-a_j$, leaving $a_0,a_1$ free. The even and odd basis sums are $e^{-x}$ and $e^{-x}\operatorname{erfi}(\sqrt{x})$.
+Write $f=\sum a_ju_j$ using the normalized powers above. The sequential equation gives $a_{j+2}=-a_j$, leaving $a_0,a_1$ free. The even and odd basis sums are $e^{-x}$ and $e^{-x}\mathrm{erfi}(\sqrt{x})$.
 
 ## Prompt 20
 
-**Zvi:** Let $f_1(x)=e^{-x}$ and $f_2(x)=\frac{\sqrt{\pi}}{2}\,e^{-x}\operatorname{erfi}(\sqrt{x})$. 
+**Zvi:** Let $f_1(x)=e^{-x}$ and $f_2(x)=\frac{\sqrt{\pi}}{2}\,e^{-x}\mathrm{erfi}(\sqrt{x})$. 
  I am looking for a relationship between $f_1(x)$  and $f_2(x)$ similar to
 
 $$
@@ -221,6 +221,6 @@ A constant sum of their squares cannot hold: both approach zero as $x\to\infty$,
 
 **ChatGPT:**
 
-On $x\ge0$, substitute $x=\sqrt y$. The solutions become $e^{-\sqrt y}$ and $(\sqrt\pi/2)e^{-\sqrt y}\operatorname{erfi}(y^{1/4})$. This substitution gives their values; transforming the fractional differential equation also requires transforming its kernel.
+On $x\ge0$, substitute $x=\sqrt y$. The solutions become $e^{-\sqrt y}$ and $(\sqrt\pi/2)e^{-\sqrt y}\mathrm{erfi}(y^{1/4})$. This substitution gives their values; transforming the fractional differential equation also requires transforming its kernel.
 
 [Dialogue index](README.md)

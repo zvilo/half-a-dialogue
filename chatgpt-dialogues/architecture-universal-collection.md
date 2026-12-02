@@ -115,7 +115,7 @@ For the graph formula with several components, replace one by the component coun
 
 **ChatGPT:**
 
-In dimension $d$ build the full cubical boundary matrices. Over a field, $\beta_j=\dim C_j-\operatorname{rank}\partial_j-\operatorname{rank}\partial_{j+1}$. The computation works in every dimension and identifies exactly which higher-dimensional faces fill which cycles.
+In dimension $d$ build the full cubical boundary matrices. Over a field, $\beta_j=\dim C_j-\mathrm{rank}\partial_j-\mathrm{rank}\partial_{j+1}$. The computation works in every dimension and identifies exactly which higher-dimensional faces fill which cycles.
 
 ## Prompt 13
 

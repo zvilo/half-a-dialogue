@@ -46,7 +46,7 @@ Yes. A student can execute a formula without reconstructing the maps it combines
 
 ## Prompt 5
 
-**Zvi:** Is it not sufficient to know $f$, since knowing $f$ determines $\operatorname{dom} f=A$ and $\operatorname{codom} f=B$? I think that one reason why it is better to know the triple $(A,B,f)$ is that we do not need to probe $f$ if we want to discuss $A$ or $B$. So, instead of having minimal information, we are focusing on the simplicity of the language. By doing that, we no longer need to specify $f$, so $f$ can become a variable, which allows us to generate analogies.
+**Zvi:** Is it not sufficient to know $f$, since knowing $f$ determines $\mathrm{dom} f=A$ and $\mathrm{codom} f=B$? I think that one reason why it is better to know the triple $(A,B,f)$ is that we do not need to probe $f$ if we want to discuss $A$ or $B$. So, instead of having minimal information, we are focusing on the simplicity of the language. By doing that, we no longer need to specify $f$, so $f$ can become a variable, which allows us to generate analogies.
 
 **ChatGPT:**
 

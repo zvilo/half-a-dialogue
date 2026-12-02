@@ -10,7 +10,7 @@ Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lot
 
 **ChatGPT:**
 
-Every square matrix $A$ satisfies its characteristic polynomial. For a $2\times2$ matrix this says $A^2-(\operatorname{tr}A)A+(\det A)I=0$. For example, the Fibonacci matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ has trace one and determinant minus one, so $A^2=A+I$. Multiplying by $A^n$ now turns that single quadratic identity into a recurrence for *every* matrix power.
+Every square matrix $A$ satisfies its characteristic polynomial. For a $2\times2$ matrix this says $A^2-(\mathrm{tr}(A))A+(\det A)I=0$. For example, the Fibonacci matrix $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ has trace one and determinant minus one, so $A^2=A+I$. Multiplying by $A^n$ now turns that single quadratic identity into a recurrence for *every* matrix power.
 
 ## Prompt 2
 

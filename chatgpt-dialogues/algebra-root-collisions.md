@@ -171,7 +171,7 @@ $$
 
 **ChatGPT:**
 
-Let $F=|x|^4+|y|^4+\lambda|x|^2|y|^2$. On a regular fixed level take the metric induced from Euclidean $\mathbb C^2$. A constant-speed geodesic $q$ has normal acceleration. Differentiating $F(q)=t$ twice gives $\ddot q=-[\dot q^\top(\mathrm{Hess}\,F)\dot q/\|\nabla F\|^2]\nabla F$. The separate phase symmetries conserve $\operatorname{Im}(\bar x\dot x)$ and $\operatorname{Im}(\bar y\dot y)$ for unit mass. A starting point and tangent velocity are still needed. For $\lambda=2$ the level is a round three-sphere and its geodesics are great circles.
+Let $F=|x|^4+|y|^4+\lambda|x|^2|y|^2$. On a regular fixed level take the metric induced from Euclidean $\mathbb C^2$. A constant-speed geodesic $q$ has normal acceleration. Differentiating $F(q)=t$ twice gives $\ddot q=-[\dot q^\top(\mathrm{Hess}\,F)\dot q/\|\nabla F\|^2]\nabla F$. The separate phase symmetries conserve $\mathrm{Im}(\bar x\dot x)$ and $\mathrm{Im}(\bar y\dot y)$ for unit mass. A starting point and tangent velocity are still needed. For $\lambda=2$ the level is a round three-sphere and its geodesics are great circles.
 
 ## Prompt 16
 
