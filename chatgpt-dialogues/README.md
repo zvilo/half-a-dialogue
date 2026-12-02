@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-50 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (445 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+51 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (467 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -74,7 +74,7 @@
 ## Algebra
 
 - [Root Collisions](algebra-root-collisions.md) — 22 prompts and replies · illustrated
-- [Matrix Products and Determinants](algebra-matrix-products-determinants.md) — condensed
+- [Matrix Products and Determinants](algebra-matrix-products-determinants.md) — 22 prompts and replies · illustrated
 - [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md) — 15 prompts and replies · illustrated
 - [Two-Dimensional Cayley–Hamilton Theorem](algebra-two-dimensional-cayley-hamilton.md) — condensed
 - [The Spectrum of Matrices](algebra-spectrum-matrices.md) — condensed
