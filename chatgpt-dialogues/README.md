@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-48 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (420 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+50 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (445 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -75,11 +75,11 @@
 
 - [Root Collisions](algebra-root-collisions.md) — 22 prompts and replies · illustrated
 - [Matrix Products and Determinants](algebra-matrix-products-determinants.md) — condensed
-- [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md) — condensed
+- [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md) — 15 prompts and replies · illustrated
 - [Two-Dimensional Cayley–Hamilton Theorem](algebra-two-dimensional-cayley-hamilton.md) — condensed
 - [The Spectrum of Matrices](algebra-spectrum-matrices.md) — condensed
 - [Symmetric Polynomials](algebra-symmetric-polynomials.md) — condensed
-- [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md) — condensed
+- [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md) — 10 prompts and replies · illustrated
 - [Algebraic Topology](algebra-algebraic-topology.md) — 8 prompts and replies
 - [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md) — condensed
 - [Electron Orbitals](algebra-electron-orbitals.md) — 20 prompts and replies · illustrated
