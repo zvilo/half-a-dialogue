@@ -1,7 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-44 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (368 of 1219 manuscript prompts). Other entries are earlier condensed dialogues. Code listings identify checks where available.
-
+48 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (420 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -58,7 +57,7 @@
 
 ## The Architecture of Knowledge
 
-- [The Universal Collection](architecture-universal-collection.md) — 51 prompts and replies
+- [The Universal Collection](architecture-universal-collection.md) — 51 prompts and replies · illustrated
 
 ## Recursion and Induction
 
@@ -74,7 +73,7 @@
 
 ## Algebra
 
-- [Root Collisions](algebra-root-collisions.md) — condensed
+- [Root Collisions](algebra-root-collisions.md) — 22 prompts and replies · illustrated
 - [Matrix Products and Determinants](algebra-matrix-products-determinants.md) — condensed
 - [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md) — condensed
 - [Two-Dimensional Cayley–Hamilton Theorem](algebra-two-dimensional-cayley-hamilton.md) — condensed
@@ -83,15 +82,15 @@
 - [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md) — condensed
 - [Algebraic Topology](algebra-algebraic-topology.md) — 8 prompts and replies
 - [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md) — condensed
-- [Electron Orbitals](algebra-electron-orbitals.md) — condensed
+- [Electron Orbitals](algebra-electron-orbitals.md) — 20 prompts and replies · illustrated
 
 ## Approximation
 
 - [Roots of Quadratic Polynomials](approx-roots-quadratic-polynomials.md) — condensed
 - [L'Hôpital's Rule](approx-lhopitals-rule.md) — condensed
 - [Regression](approx-regression.md) — condensed
-- [Circles and Roots](approx-circles-roots.md) — condensed
-- [Arc Length of a Curve](approx-arc-length-curve.md) — condensed
+- [Circles and Roots](approx-circles-roots.md) — 7 prompts and replies · illustrated
+- [Arc Length of a Curve](approx-arc-length-curve.md) — 3 prompts and replies · illustrated
 - [Ants' Walks](approx-ants-walks.md) — condensed
 - [Mathematical Pendulum](approx-mathematical-pendulum.md) — condensed
 
@@ -99,7 +98,7 @@
 
 - [Tic-Tac-Toe](graphs-tic-tac-toe.md) — condensed
 - [The 15-Puzzle, BFS, and DFS](graphs-15-puzzle-bfs-dfs.md) — condensed
-- [When Fractals Are Connected](graphs-fractals-connected.md) — 17 prompts and replies
+- [When Fractals Are Connected](graphs-fractals-connected.md) — 17 prompts and replies · illustrated
 - [Counting Subgraphs](graphs-counting-subgraphs.md) — condensed
 - [Counting Spanning Trees](graphs-counting-spanning-trees.md) — condensed
 - [Counting with Eigenvalues](graphs-counting-eigenvalues.md) — condensed

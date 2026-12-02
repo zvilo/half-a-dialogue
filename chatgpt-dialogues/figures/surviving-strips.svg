@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="605.99952pt" height="223.629458pt" viewBox="0 0 605.99952 223.629458" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.629458 
+L 605.99952 223.629458 
+L 605.99952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g clip-path="url(#p0a1f6d098c)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAQ0AAAENCAYAAAAVEjAIAAADYElEQVR4nO3UsQ3CUBTAwJcswp5IVJHYk5YKZQGYwdUP0t0Errydn/d3mJmZ2/NYncBFve6P1QmXsa8OAP6LaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQCJaQDJDxDxCOXAfTcQAAAAAElFTkSuQmCC" id="image0806fbcf53" transform="scale(1 -1) translate(0 -193.68)" x="7.2" y="-22.749458" width="193.68" height="193.68"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 13.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="103.79976" y="17.229938" transform="rotate(-0 103.79976 17.229938)">Level 1 · 1 strip</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g clip-path="url(#p3eeae35991)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAQ0AAAENCAYAAAAVEjAIAAADY0lEQVR4nO3UwQkCURQEwbcmYp6CJ8E8vXqSTWCNoWHho1RFMMyht/3zPobTXJ+P1RNmZuZ1u6+e4Is/dVk9APgtogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkogEkX/KkC+XMyYDFAAAAAElFTkSuQmCC" id="image599c09ed38" transform="scale(1 -1) translate(0 -193.68)" x="206.4" y="-22.749458" width="193.68" height="193.68"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="302.99976" y="17.229938" transform="rotate(-0 302.99976 17.229938)">Level 2 · 2 strips</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g clip-path="url(#pa21e8c39bb)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAQ0AAAENCAYAAAAVEjAIAAADaklEQVR4nO3UwQnCQBBAUbUR+xQ8BdKn15yCDZgSwmcVE3jvPLvs7OFf3+vyufAz93nanXk9nkN37J0/ktFdvvGfjLn9+wHAuYgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkIgGkGwsqBHlJ+KndQAAAABJRU5ErkJggg==" id="image7b24397efb" transform="scale(1 -1) translate(0 -193.68)" x="405.6" y="-22.749457" width="193.68" height="193.68"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 13.2px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="502.19976" y="17.229938" transform="rotate(-0 502.19976 17.229938)">Level 3 · 4 strips</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0a1f6d098c">
+   <rect x="7.2" y="23.229938" width="193.19952" height="193.19952"/>
+  </clipPath>
+  <clipPath id="p3eeae35991">
+   <rect x="206.4" y="23.229938" width="193.19952" height="193.19952"/>
+  </clipPath>
+  <clipPath id="pa21e8c39bb">
+   <rect x="405.6" y="23.229938" width="193.19952" height="193.19952"/>
+  </clipPath>
+ </defs>
+</svg>

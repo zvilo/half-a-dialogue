@@ -97,6 +97,10 @@ example : (4 : ℤ) - 4 + 1 ≠ 1 - 9 + 12 - 4 := by norm_num
 
 Take four unit cells forming a filled two-by-two block. Their adjacency graph is the cycle $C_4$ and has first Betti number one. Their geometric union is a square, hence contractible and has first Betti number zero. The proposed equality fails in the smallest possible four-cycle on a square grid.
 
+![Filled square beside the four-cycle of its cell centers](figures/filled-cells-and-graph.svg)
+
+*The four edges on the right enclose a graph cycle. In the union of squares on the left the enclosed region is filled.*
+
 ## Prompt 11
 
 **Zvi:** Can you identify the minimal assumptions required for the claim to hold?

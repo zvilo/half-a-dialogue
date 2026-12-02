@@ -84,6 +84,10 @@ For periodic transport, yes. Lift a path in the quotient and record its net latt
 
 For the disconnected example every row has the same horizontal pattern, so one row describes the entire picture at that level. Write $K$ for a retained pixel and a dot for a deleted pixel. Level one: .KK. . Level two: each K becomes .KK. and each dot becomes four dots, giving .....KK..KK..... . Level three: replace each K of that row by .KK. again. The four surviving vertical strips now have horizontal pixel indices 21–22, 25–26, 37–38 and 41–42 (zero based). The first internal gap appears at level two.
 
+![Three iterations of the middle-column pattern, producing one, two and four vertical strips](figures/surviving-strips.svg)
+
+*Eight retained cells form a connected rectangle on the first pass. On the second pass a gap opens between its two middle columns. Every later approximation retains that gap.*
+
 ## Prompt 11
 
 **Zvi:** Can you prove that the fractal is connected if and only if the graph of its surviving intersections is connected?
