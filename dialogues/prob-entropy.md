@@ -150,8 +150,7 @@ where $`H_2^{-1}:[0,1]\to[0,\frac12]`$ is the inverse branch. A binary $`\overli
 ```math
 P_X=\left[
 \begin{array}{cc}
-\frac{3}{4} & \frac{1}{4} \\
-\frac{1}{4} & \frac{3}{4}
+\frac{3}{4} & \frac{1}{4} \\ \frac{1}{4} & \frac{3}{4}
 \end{array}
 \right]
 ```
@@ -222,8 +221,7 @@ i.e., assume that $`X`$ is a Markov chain with transition matrix
 ```math
 P_X=\left[
 \begin{array}{cc}
-\frac{1}{2}-\epsilon & \frac{1}{2}+\epsilon \\
-\frac{1}{2}+\epsilon & \frac{1}{2}-\epsilon
+\frac{1}{2}-\epsilon & \frac{1}{2}+\epsilon \\ \frac{1}{2}+\epsilon & \frac{1}{2}-\epsilon
 \end{array}
 \right].
 ```

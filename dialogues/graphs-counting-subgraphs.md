@@ -211,8 +211,7 @@ and equivalently in powers of $`L=dI-A`$.
 
 ```math
 ind_{i,j}=\begin{cases}
-0, & \text{if } i\neq j,\\
-c_{i,j}, & \text{if } i= j.
+0, & \text{if } i\neq j,\\ c_{i,j}, & \text{if } i= j.
 \end{cases}
 ```
 

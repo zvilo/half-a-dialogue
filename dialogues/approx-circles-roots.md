@@ -67,7 +67,7 @@ so for Fibonacci, all roots of $`P_8`$ lie in $`\frac{55}{34}\le|z|\le\frac{34}{
 
 ![Left: blue roots on a ring of radius about 1.618 around an orange empty disc. Right: log-scale deviations from phi falling linearly with N, even and odd N in two colours.](fig/approx-circles-roots-p01-1.svg)
 
-*Figure 1. Roots of P$`_N`$(z) = Σ a$`_{2N−i}`$ zⁱ built from Fibonacci numbers. They lie very close to the circle |z| = φ, at the points φ·e$`^{2πik/(N+1)}`$, so the largest root-free disc centred at 0 (orange) has radius r$`_N`$ → φ. The deviation shrinks like φ$`^{−2N}`$ and alternates in sign with N, as the dialogue found: for even N the disc of radius φ is empty, for odd N it is not.*
+*Figure 1. Roots of $`P_N(z)=\sum_i a_{2N-i}z^i`$ built from Fibonacci numbers. They lie very close to the circle $`|z|=\varphi`$, at the points $`\varphi e^{2\pi ik/(N+1)}`$, so the largest root-free disc centred at 0 (orange) has radius $`r_N\to\varphi`$. The deviation shrinks like $`\varphi^{-2N}`$ and alternates in sign with $`N`$, as the dialogue found: for even $`N`$ the disc of radius $`\varphi`$ is empty, for odd $`N`$ it is not.*
 
 
 ## Prompt 2

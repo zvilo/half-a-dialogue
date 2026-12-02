@@ -350,9 +350,7 @@ H(0)=Q,\qquad H(1)=\partial Q,\qquad \dim_HH(t)=\dim_BH(t)=2-t .
 
 ```math
 \begin{aligned}
-H(0)&=Q, & H(1)&=\partial Q,\\
-H(u)&\subseteq H(t) &&(0\leq t\leq u\leq1),\\
-\dim_H H(t)&=\dim_B H(t)=2-t.
+H(0)&=Q, & H(1)&=\partial Q,\\ H(u)&\subseteq H(t) &&(0\leq t\leq u\leq1),\\ \dim_H H(t)&=\dim_B H(t)=2-t.
 \end{aligned}
 ```
 

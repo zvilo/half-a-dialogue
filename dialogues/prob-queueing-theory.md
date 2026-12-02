@@ -220,8 +220,7 @@ The delay tail is **one index heavier** than the service tail.
 The transient M/M/1 is a birth–death chain. Let $`p_n(t)=P(L(t)=n)`$. The **Kolmogorov forward (master) equations** are
 ```math
 \begin{aligned}
-p_0'(t)&=-\lambda p_0(t)+\mu p_1(t),\\
-p_n'(t)&=\lambda p_{n-1}(t)-(\lambda+\mu)p_n(t)+\mu p_{n+1}(t),\qquad n\ge1 .
+p_0'(t)&=-\lambda p_0(t)+\mu p_1(t),\\ p_n'(t)&=\lambda p_{n-1}(t)-(\lambda+\mu)p_n(t)+\mu p_{n+1}(t),\qquad n\ge1 .
 \end{aligned}
 ```
 In matrix form this is $`\mathbf p'(t)=\mathbf p(t)\,Q`$, where the tridiagonal generator $`Q`$ has $`Q_{n,n+1}=\lambda`$, $`Q_{n,n-1}=\mu`$ and $`Q_{nn}=-(\lambda+\mu\,\mathbf 1_{n\ge1})`$. The solution is $`\mathbf p(t)=\mathbf p(0)e^{tQ}`$.

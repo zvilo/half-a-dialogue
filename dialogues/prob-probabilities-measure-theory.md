@@ -116,8 +116,7 @@ The initial distribution is $`\lambda_0=(1/2,1/2)`$, which is the stationary dis
 ```math
 P=\left[
 \begin{array}{cc}
-\frac{3}{4} & \frac{1}{4} \\
-\frac{1}{4} & \frac{3}{4}
+\frac{3}{4} & \frac{1}{4} \\ \frac{1}{4} & \frac{3}{4}
 \end{array}
 \right]
 ```

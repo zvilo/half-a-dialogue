@@ -43,8 +43,7 @@ We assume that the roots have the same mass. We calculate the roots of $`p(z,t)`
 
 ```math
 \begin{aligned}
-a_1&=\frac{-1+\sqrt{1-4t}}{2},\\
-a_2&=\frac{-1-\sqrt{1-4t}}{2}.
+a_1&=\frac{-1+\sqrt{1-4t}}{2},\\ a_2&=\frac{-1-\sqrt{1-4t}}{2}.
 \end{aligned}
 ```
 

@@ -133,9 +133,7 @@ Pick a random direction $`v\in \mathbb{S}^{d-1}`$ on the unit sphere of $`\mathb
 
 ```math
 \begin{array}{ll}
-\text{maximize}   & v^\top x \\
-\text{subject to} & Ax \le b \\
-\end{array}
+\text{maximize}   & v^\top x \\ \text{subject to} & Ax \le b \\ \end{array}
 ```
 
 Since the objective function $`v^\top x`$ is random, the outcome is also random. Note that an optimal solution of a linear program (LP) can always be found at a vertex. Is the distribution we generate using LP discrete or continuous?

@@ -45,8 +45,7 @@ S_n=\sum_{k=1}^n a_k=\frac{n\,(a_1+a_n)}{2}=\frac{n\,\big(2a+(n-1)d\big)}{2}.
 **Derivation (Gauss's pairing trick).** Write the sum forwards and backwards:
 ```math
 \begin{aligned}
-S_n&=a_1+a_2+\cdots+a_n,\\
-S_n&=a_n+a_{n-1}+\cdots+a_1 .
+S_n&=a_1+a_2+\cdots+a_n,\\ S_n&=a_n+a_{n-1}+\cdots+a_1 .
 \end{aligned}
 ```
 Adding term by term, each pair sums to $`a_1+a_n`$ (since moving one step in from each end adds $`d`$ to one term and subtracts $`d`$ from the other), and there are $`n`$ pairs:

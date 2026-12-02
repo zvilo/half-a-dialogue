@@ -103,8 +103,7 @@ In words: the smallest long-run frequency of disagreement you can achieve by run
 ```math
 P_X=\left[
 \begin{array}{cc}
-\frac{3}{4} & \frac{1}{4} \\
-\frac{1}{4} & \frac{3}{4}
+\frac{3}{4} & \frac{1}{4} \\ \frac{1}{4} & \frac{3}{4}
 \end{array}
 \right]
 ```
@@ -270,8 +269,7 @@ So $`1/8`$ is a genuine **lower bound** (from two-letter words, or from flip cou
 ```math
 P_{Y}=\left[
 \begin{array}{cc}
-\frac{1}{4} & \frac{3}{4} \\
-\frac{3}{4} & \frac{1}{4}
+\frac{1}{4} & \frac{3}{4} \\ \frac{3}{4} & \frac{1}{4}
 \end{array}
 \right]
 ```
@@ -281,8 +279,7 @@ and let $`X`$ be a Markov process with two states, 0 and 1, with stationary dist
 ```math
 P_X=\left[
 \begin{array}{cc}
-\frac{3}{4} & \frac{1}{4} \\
-\frac{1}{4} & \frac{3}{4}
+\frac{3}{4} & \frac{1}{4} \\ \frac{1}{4} & \frac{3}{4}
 \end{array}
 \right]
 ```

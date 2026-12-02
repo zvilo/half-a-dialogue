@@ -334,8 +334,7 @@ In the reflection example, the eigenvalues of $`M_U`$ involve the irrational rot
 
 ```math
 M_U=\left[\begin{array}{cc}
-U_1 & 0 \\
-0& U_2
+U_1 & 0 \\ 0& U_2
 \end{array}\right]
 ```
 

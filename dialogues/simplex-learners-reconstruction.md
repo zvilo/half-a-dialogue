@@ -201,9 +201,7 @@ e:\ S_{\text{prep}}\longrightarrow S_{\text{out}}.
 **A useful diagram.** The ideal is that the following square commutes:
 ```math
 \begin{array}{ccc}
-S_{\text{prep}} & \xrightarrow{\ e\ } & S_{\text{out}}\\
-\downarrow & & \downarrow{\scriptstyle \mathrm{int}\circ\mathrm{sen}}\\
-\widehat{S}_{\text{prep}} & \xrightarrow{\ \widehat{e}\ } & \widehat{S}_{\text{out}}
+S_{\text{prep}} & \xrightarrow{\ e\ } & S_{\text{out}}\\ \downarrow & & \downarrow{\scriptstyle \mathrm{int}\circ\mathrm{sen}}\\ \widehat{S}_{\text{prep}} & \xrightarrow{\ \widehat{e}\ } & \widehat{S}_{\text{out}}
 \end{array}
 ```
 The bottom row is the learner's model of the experiment. If the square commutes (the learner's prediction agrees with the interpreted signal), the experiment confirms the model on this case. If not, there's an error, either in the model $`\widehat{e}`$, the sensor, or the interpretation, and the learner must find which.

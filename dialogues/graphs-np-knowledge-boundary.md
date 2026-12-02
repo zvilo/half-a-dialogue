@@ -575,9 +575,7 @@ print(len(edges), all(color[u] != color[v] for u, v in edges))     # 66 True
 **Yes, it's 3-colorable.** The graph has 30 vertices and 150 edges (no duplicates), and a backtracking search found the coloring
 ```math
 \begin{aligned}
-\text{color 1: }&\{1,4,7,9,12,17,21,23,28,29\},\\
-\text{color 2: }&\{2,10,13,18,19,20,22,26,27,30\},\\
-\text{color 3: }&\{3,5,6,8,11,14,15,16,24,25\}.
+\text{color 1: }&\{1,4,7,9,12,17,21,23,28,29\},\\ \text{color 2: }&\{2,10,13,18,19,20,22,26,27,30\},\\ \text{color 3: }&\{3,5,6,8,11,14,15,16,24,25\}.
 \end{aligned}
 ```
 I checked all 150 edges by computer: each joins two different color classes. The largest clique is a triangle, so 3 colors are necessary as well.

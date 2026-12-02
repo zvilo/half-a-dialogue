@@ -448,10 +448,7 @@ If you'd like, I can turn one part at a time into a fully worked proof attempt f
 
 ```math
 \begin{pmatrix}
-1&0&0&1\\
-0&1&1&0\\
-0&1&1&0\\
-1&0&0&1
+1&0&0&1\\ 0&1&1&0\\ 0&1&1&0\\ 1&0&0&1
 \end{pmatrix}?
 ```
 
@@ -474,10 +471,7 @@ Here the four corner squares meet the central block only at vertices. Do these p
 
 ```math
 \begin{pmatrix}
-0&0&0&1\\
-0&1&1&0\\
-0&1&1&0\\
-1&0&0&0
+0&0&0&1\\ 0&1&1&0\\ 0&1&1&0\\ 1&0&0&0
 \end{pmatrix}?
 ```
 
