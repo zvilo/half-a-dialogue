@@ -186,7 +186,7 @@ I tested it against brute-force matrix powering on 300 random monomial matrices 
 **Zvi:** Now suppose that instead of replacing the ones with $`i`$, $`-i`$, or $`-1`$, I replace them with unitary matrices from the set $`U=\{U_1,\dots,U_k\}`$, where each $`U_i`$ is a $`d\times d`$ unitary matrix of finite order
 
 ```math
-\operatorname{ord}(U_i)= n_i.
+\mathrm{ord}(U_i)= n_i.
 ```
 
 Clearly, we replace each $`0`$ with the $`d\times d`$ zero matrix.
@@ -248,7 +248,7 @@ Both diagonal blocks are rotations by $`\mp a`$, which never return to the ident
 
 **Claude:**
 
-Yes. By the formula, $`\mathrm{ord}(M_U)<\infty`$ if and only if every cycle holonomy $`W_c`$ has finite order. So the question reduces to: **does a given unitary matrix $`W`$ have finite order?**
+Yes. By the formula, $`\mathrm{ord}(M_U)< \infty`$ if and only if every cycle holonomy $`W_c`$ has finite order. So the question reduces to: **does a given unitary matrix $`W`$ have finite order?**
 
 **Criterion.** A unitary matrix is diagonalisable, so $`W`$ has finite order if and only if **all its eigenvalues are roots of unity**. In that case $`\mathrm{ord}(W)`$ is the lcm of their orders.
 
@@ -318,9 +318,9 @@ On the example from the previous answer this returns `inf`, and on $`\mathrm{dia
 
 **No. If $`n=\infty`$, the orbit is infinite.**
 
-**Proof.** Suppose $`\mathit{Orb}=\{M_U^i:i\in\mathbb N\}`$ were finite. Then $`M_U^i=M_U^j`$ for some $`i<j`$. Since $`M_U`$ is invertible (it is unitary), $`M_U^{\,j-i}=I`$, so the order is finite, at most $`j-i`$. Contradiction. So for invertible matrices,
+**Proof.** Suppose $`\mathit{Orb}=\{M_U^i:i\in\mathbb N\}`$ were finite. Then $`M_U^i=M_U^j`$ for some $`i< j`$. Since $`M_U`$ is invertible (it is unitary), $`M_U^{\,j-i}=I`$, so the order is finite, at most $`j-i`$. Contradiction. So for invertible matrices,
 ```math
-\mathrm{ord}(M)<\infty\iff \mathit{Orb}(M)\ \text{is finite}.
+\mathrm{ord}(M)< \infty\iff \mathit{Orb}(M)\ \text{is finite}.
 ```
 
 **What the infinite orbit looks like.** It is infinite but **bounded**, since all its elements are unitary. Its closure is a compact abelian subgroup of $`U(md)`$. If the eigenvalues of $`M_U`$ are $`e^{2\pi i\theta_1},\dots`$, the closure of the orbit is a torus (times a finite group), whose dimension is the rank of $`\{\theta_1,\dots,\theta_r\}`$ over $`\mathbb Q`$ modulo $`\mathbb Z`$ (Kronecker's approximation theorem). The orbit is dense in that torus and never repeats.
@@ -349,7 +349,7 @@ M_U=\begin{pmatrix}U_1&0\\0&U_2\end{pmatrix}
 ```
 corresponds to the **identity permutation**, two 1-cycles. Each block evolves on its own, $`M_U^k=\mathrm{diag}(U_1^k,U_2^k)`$, so
 ```math
-\mathrm{ord}(M_U)=\mathrm{lcm}(n_1,n_2)<\infty,\qquad |\mathit{Orb}|=\mathrm{lcm}(n_1,n_2).
+\mathrm{ord}(M_U)=\mathrm{lcm}(n_1,n_2)< \infty,\qquad |\mathit{Orb}|=\mathrm{lcm}(n_1,n_2).
 ```
 For the two reflections, $`\mathrm{ord}=\mathrm{lcm}(2,2)=2`$: the orbit is $`\{M_U,I\}`$.
 

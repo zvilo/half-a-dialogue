@@ -87,10 +87,10 @@ Yes, exactly. The recurrence $`V_n=AV_{n-1}`$ has the solution $`V_n=A^nV_0`$, a
 **Two equivalent ways**
 1. **Through $`A^n`$:** compute $`A^n=\sum_{j=0}^{k-1}c_j(n)A^j`$ as in the previous answer, then $`V_n=\sum_jc_j(n)A^jV_0`$.
 2. **Through a scalar recurrence:** Cayley–Hamilton says $`A^k+c_{k-1}A^{k-1}+\cdots+c_0I=0`$. Multiplying by $`A^{n-k}V_0`$:
-   ```math
-   V_n+c_{k-1}V_{n-1}+\cdots+c_0V_{n-k}=0 .
-   ```
-   So *each coordinate* $`v_{i,n}`$ satisfies the same scalar linear recurrence of order $`k`$, with the characteristic polynomial of $`A`$. Its solution is $`v_{i,n}=\sum_j\beta_{ij}\lambda_j^n`$ (for distinct eigenvalues), with constants fixed by $`V_0,AV_0,\dots,A^{k-1}V_0`$.
+$$
+V_n+c_{k-1}V_{n-1}+\cdots+c_0V_{n-k}=0 .
+$$
+So *each coordinate* $`v_{i,n}`$ satisfies the same scalar linear recurrence of order $`k`$, with the characteristic polynomial of $`A`$. Its solution is $`v_{i,n}=\sum_j\beta_{ij}\lambda_j^n`$ (for distinct eigenvalues), with constants fixed by $`V_0,AV_0,\dots,A^{k-1}V_0`$.
 
 **Example.** The Fibonacci recurrence in vector form: $`\binom{F_{n+1}}{F_n}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\binom{F_n}{F_{n-1}}`$. The characteristic polynomial is $`\lambda^2-\lambda-1`$, so each coordinate satisfies $`F_{n+1}=F_n+F_{n-1}`$, and $`F_n=\frac{\varphi^n-\psi^n}{\sqrt5}`$.
 

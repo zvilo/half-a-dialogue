@@ -85,7 +85,7 @@ In general it's **NP-complete**.
 
 **In NP:** a certificate lists each piece's rotation and position; checking that each placement is legal, that pieces don't overlap, and that all 1-cells are covered takes polynomial time.
 
-**NP-hard:** by reduction from **3-PARTITION**, which is strongly NP-complete: given $`3m`$ integers $`a_1,\dots,a_{3m}`$ with $`\sum a_i=mT`$ and $`T/4<a_i<T/2`$, can they be split into $`m`$ triples each summing to $`T`$? Encode it as a jigsaw: the board is $`m`$ separate horizontal strips of length $`T`$ (height 1), and piece $`i`$ is a horizontal bar of length $`a_i`$ (strong NP-completeness means the numbers can be written in unary, so the board stays polynomial in size). An exact cover is exactly a 3-partition. With rotations allowed, the strips force the bars to stay horizontal (they're height 1).
+**NP-hard:** by reduction from **3-PARTITION**, which is strongly NP-complete: given $`3m`$ integers $`a_1,\dots,a_{3m}`$ with $`\sum a_i=mT`$ and $`T/4< a_i< T/2`$, can they be split into $`m`$ triples each summing to $`T`$? Encode it as a jigsaw: the board is $`m`$ separate horizontal strips of length $`T`$ (height 1), and piece $`i`$ is a horizontal bar of length $`a_i`$ (strong NP-completeness means the numbers can be written in unary, so the board stays polynomial in size). An exact cover is exactly a 3-partition. With rotations allowed, the strips force the bars to stay horizontal (they're height 1).
 
 So even with pieces that are simple rectangles, the problem is NP-complete. Demaine and Demaine (2007) prove stronger versions: NP-completeness holds even for square boards and jigsaw-style pieces.
 

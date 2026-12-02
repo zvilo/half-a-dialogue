@@ -87,9 +87,9 @@ P=\frac{N_{\text{LLM}}}{t_{\text{eff}}}.
 **Plugging in**
 - $`N_{\text{LLM}}\approx 10^{12}`$ sentences (about $`1.5\times10^{13}`$ tokens at 15 tokens per sentence).
 - Two years of waking time at 10 hours a day: $`t_{\text{eff}}\approx 2.6\times10^{7}`$ s, giving
-  ```math
-  P\approx\frac{10^{12}}{2.6\times10^{7}}\approx 4\times10^{4}.
-  ```
+$$
+P\approx\frac{10^{12}}{2.6\times10^{7}}\approx 4\times10^{4}.
+$$
 - If processing continues 24 hours a day: $`t_{\text{eff}}\approx 6.3\times10^{7}`$ s, and $`P\approx 1.6\times10^{4}`$.
 
 So $`P`$ is between roughly $`10^{4}`$ and $`5\times10^{4}`$.
@@ -234,10 +234,10 @@ m=p\cdot n\cdot I .
 1. **$`I\ge1`$.** By construction, isolation can't make the total smaller than the neurons in use. $`I=1`$ means processes are packed with no separation, which would cause interference.
 2. **Interpretation via sparsity.** If only a fraction $`s`$ of neurons is active at any time, a natural choice is $`I\approx 1/s`$. In the dentate gyrus, $`s`$ may be a few percent or less, so $`I`$ could be 20–100 there.
 3. **Trade-off.** For fixed $`m`$, more isolation means fewer or smaller processes:
-   ```math
-   p=\frac{m}{n\,I}.
-   ```
-   With $`m=8\times10^7`$ and $`p=10^4`$: if $`I=1`$, then $`n=8000`$; if $`I=10`$, then $`n=800`$; if $`I=100`$, then $`n=80`$.
+$$
+p=\frac{m}{n\,I}.
+$$
+With $`m=8\times10^7`$ and $`p=10^4`$: if $`I=1`$, then $`n=8000`$; if $`I=10`$, then $`n=800`$; if $`I=100`$, then $`n=80`$.
 4. **Biological meaning of $`n`$.** Cell assemblies, groups of neurons that fire together to represent an item, are thought to involve tens to thousands of neurons. So $`n`$ between 80 and 8000 is within the plausible range, which makes $`p\sim10^4`$ arithmetically consistent across a range of isolation factors.
 
 The model is simple enough to be useful, and it makes clear which numbers would need to be measured: the size of an assembly ($`n`$) and the sparsity of activity ($`1/I`$).

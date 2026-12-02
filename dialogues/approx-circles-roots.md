@@ -86,7 +86,7 @@ What is the maximum radius of a circle centered at the origin that contains no r
 ```math
 P^i_N(z)=\sum_{j=0}^Na^i_{2N-j}z^j .
 ```
-We want the largest $`r`$ such that the disk $`|z|<r`$ contains no root of any of the $`k`$ polynomials: $`r_N=\min_i\min\{|z|:P^i_N(z)=0\}`$.
+We want the largest $`r`$ such that the disk $`|z|< r`$ contains no root of any of the $`k`$ polynomials: $`r_N=\min_i\min\{|z|:P^i_N(z)=0\}`$.
 
 **Reduction to the scalar case.** Each coordinate satisfies a scalar linear recurrence: by Cayley–Hamilton, $`\chi_A(A)=0`$, so every coordinate sequence satisfies the recurrence whose characteristic polynomial is $`\chi_A`$ (or a divisor of it, the minimal polynomial of that coordinate sequence). Explicitly, if $`A`$ is diagonalizable with eigenvalues $`\lambda_1,\dots,\lambda_k`$,
 ```math
@@ -111,7 +111,7 @@ So the previous analysis applies coordinate by coordinate.
 
 **Claude:**
 
-For a square centered at the origin with axis-parallel sides, the natural measure is the $`L_\infty`$ norm: the open square of half-side $`s`$ is $`\{z=x+iy:\ \max(|x|,|y|)<s\}`$. So the largest empty square has half-side
+For a square centered at the origin with axis-parallel sides, the natural measure is the $`L_\infty`$ norm: the open square of half-side $`s`$ is $`\{z=x+iy:\ \max(|x|,|y|)< s\}`$. So the largest empty square has half-side
 ```math
 s^*=\min_j\|z_j\|_\infty=\min_j\max\big(|\mathrm{Re}\,z_j|,|\mathrm{Im}\,z_j|\big),
 ```
@@ -164,7 +164,7 @@ One small wording point: it's the root **closest** to the origin (smallest modul
 
 **Claude:**
 
-Yes. A square of half-side $`s`$ centered at 0 and rotated by $`\theta`$ contains $`z`$ in its interior iff $`\|e^{-i\theta}z\|_\infty<s`$. So we want
+Yes. A square of half-side $`s`$ centered at 0 and rotated by $`\theta`$ contains $`z`$ in its interior iff $`\|e^{-i\theta}z\|_\infty< s`$. So we want
 ```math
 s^{**}=\max_{\theta\in[0,\pi/2)}\ \min_j\ f_j(\theta),\qquad f_j(\theta)=\|e^{-i\theta}z_j\|_\infty=|z_j|\max\big(|\cos(\varphi_j-\theta)|,|\sin(\varphi_j-\theta)|\big),
 ```

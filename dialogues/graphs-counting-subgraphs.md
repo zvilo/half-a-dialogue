@@ -111,7 +111,7 @@ For sparse graphs, a combinatorial method is better: order vertices by degree, a
 **Zvi:** Now suppose we are given that there are no triangles in $`G`$, i.e.,
 
 ```math
-\operatorname{Tr}(A^3)=0
+\mathrm{Tr}(A^3)=0
 ```
 
 I'd like to count the number of subgraphs $`C_4`$, i.e., cycles with 4 nodes and 4 edges.
@@ -261,11 +261,11 @@ where $`p_{k-1}(i,j)`$ is the number of **simple** paths of length $`k-1`$ from 
 
 **How to compute simple paths.**
 - **In general,** counting simple paths of length $`k-1`$ is hard: it's #W[1]-hard with parameter $`k`$, and exact algorithms are exponential in $`k`$ (inclusion–exclusion, or color coding in $`2^{O(k)}n^{\omega}`$ for approximate counting).
-- **Under your assumption (no cycles shorter than $`k`$),** it's easy: a non-backtracking walk of length $`\le k-1`$ that revisited a vertex would contain a cycle of length $`<k`$, so **simple paths of length $`k-1`$ are exactly the non-backtracking walks of length $`k-1`$**. Therefore $`p_{k-1}(i,j)=(A_{k-1})_{ij}`$ from the non-backtracking recursion, and
-  ```math
-  c_k=\frac{\mathrm{tr}(A\,A_{k-1})}{2k}.
-  ```
-  This agrees with $`\mathrm{tr}(A_k)/(2k)`$, because $`AA_{k-1}=A_k+(D-I)A_{k-2}`$ and the girth assumption makes $`\mathrm{tr}\big((D-I)A_{k-2}\big)=0`$ for $`k\ge3`$.
+- **Under your assumption (no cycles shorter than $`k`$),** it's easy: a non-backtracking walk of length $`\le k-1`$ that revisited a vertex would contain a cycle of length $`< k`$, so **simple paths of length $`k-1`$ are exactly the non-backtracking walks of length $`k-1`$**. Therefore $`p_{k-1}(i,j)=(A_{k-1})_{ij}`$ from the non-backtracking recursion, and
+$$
+c_k=\frac{\mathrm{tr}(A\,A_{k-1})}{2k}.
+$$
+This agrees with $`\mathrm{tr}(A_k)/(2k)`$, because $`AA_{k-1}=A_k+(D-I)A_{k-2}`$ and the girth assumption makes $`\mathrm{tr}\big((D-I)A_{k-2}\big)=0`$ for $`k\ge3`$.
 
 
 ## Prompt 12
@@ -393,7 +393,7 @@ for k in [5, 6, 8, 9]:
 ```
 - $`k=5`$: everything agrees, including the $`\circ`$ count (odd $`k`$, girth $`=5`$).
 - $`k=6`$: the non-backtracking methods are exact; the $`\circ`$ count is 30 instead of 10, because of tree-like walks (even $`k`$).
-- $`k=8,9`$: the girth assumption fails ($`5<k`$); Hashimoto is still exact (since $`k<10`$), while the vertex method and $`\circ`$ overcount.
+- $`k=8,9`$: the girth assumption fails ($`5< k`$); Hashimoto is still exact (since $`k<10`$), while the vertex method and $`\circ`$ overcount.
 
 So use the method that matches your assumption: vertex non-backtracking or $`\circ`$ (odd $`k`$ only) for girth $`\ge k`$, and Hashimoto for girth $`\le k<2\cdot`$girth. (The last column is printed as a float on purpose, since in general it needn't be an integer.)
 

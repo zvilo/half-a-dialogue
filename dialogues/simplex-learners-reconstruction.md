@@ -114,10 +114,10 @@ Yes. Knowing the pieces is not knowing how they fit, and composition errors are 
 3. **Function composition in calculus.** Knowing derivatives of $`\sin`$ and $`x^2`$ but computing $`\frac{d}{dx}\sin(x^2)`$ as $`\cos(x^2)\cdot x^2`$ or $`\cos(2x)`$: the chain rule is a composition law.
 4. **Probability.** Knowing $`P(A)`$ and $`P(B)`$ but computing $`P(A\cap B)=P(A)P(B)`$ when the events aren't independent.
 5. **Physics.** Adding velocities as $`u+v`$ at relativistic speeds, when the correct composition is
-   ```math
-   \frac{u+v}{1+uv/c^2}.
-   ```
-   Here the objects (reference frames) and morphisms (boosts) are known, but the composition law is the thing Newtonian intuition gets wrong.
+$$
+\frac{u+v}{1+uv/c^2}.
+$$
+Here the objects (reference frames) and morphisms (boosts) are known, but the composition law is the thing Newtonian intuition gets wrong.
 6. **Programs.** Knowing every function in a codebase but calling them in an order that violates their assumptions, for example using a resource after it was released.
 
 **In the model,** these are errors in $`X_2`$ (wrongly filled horns) with $`X_0`$ and $`X_1`$ correct. They're particularly dangerous because each piece checks out individually. Only testing composites, doing $`f`$ then $`g`$ and comparing with the predicted $`h`$, reveals them. That's a strong argument for exercises and experiments that test combinations, not just individual facts.

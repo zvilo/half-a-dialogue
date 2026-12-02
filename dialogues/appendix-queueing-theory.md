@@ -66,10 +66,10 @@ and cumulative distribution $`F(t)=1-e^{-\lambda t}`$, so the survival function 
 **Key properties:**
 - **Mean $`1/\lambda`$**, variance $`1/\lambda^2`$, so the standard deviation equals the mean (coefficient of variation 1). The median is $`\ln2/\lambda\approx0.69/\lambda`$, less than the mean.
 - **Memorylessness:**
-  ```math
-  P(T>s+t\mid T>s)=P(T>t).
-  ```
-  Having waited $`s`$ time units tells you nothing about the remaining wait. It is the **only** continuous distribution with this property. In other words, the hazard rate (the instantaneous probability of the event, given that it hasn't happened yet) is constant and equal to $`\lambda`$.
+$$
+P(T>s+t\mid T>s)=P(T>t).
+$$
+Having waited $`s`$ time units tells you nothing about the remaining wait. It is the **only** continuous distribution with this property. In other words, the hazard rate (the instantaneous probability of the event, given that it hasn't happened yet) is constant and equal to $`\lambda`$.
 - **Minimum of exponentials.** If $`T_1,\dots,T_n`$ are independent exponentials with rates $`\lambda_i`$, then $`\min_iT_i`$ is exponential with rate $`\sum\lambda_i`$, and $`T_j`$ is the minimum with probability $`\lambda_j/\sum\lambda_i`$. This "competing clocks" property is the basis of simulating continuous-time Markov chains.
 
 **The role of $`\lambda`$.** It is the **rate**: the larger $`\lambda`$, the shorter the typical wait. The density starts at $`\lambda`$ at $`t=0`$ and decays with time scale $`1/\lambda`$. Note the potential confusion: some texts use the **scale** $`\beta=1/\lambda`$ (the mean) instead.
@@ -122,7 +122,7 @@ A steady state exists if and only if the sum converges. Intuitively, deaths must
 |---|---|---|---|
 | M/M/1 | $`\lambda`$ | $`\mu`$ | $`p_n=(1-\rho)\rho^n`$, $`\rho=\lambda/\mu<1`$ |
 | M/M/$`c`$ ($`c`$ servers) | $`\lambda`$ | $`\min(n,c)\,\mu`$ | Erlang C formula for the probability of waiting |
-| M/M/$`c`$/$`c`$ (no waiting room) | $`\lambda`$ for $`n<c`$, 0 otherwise | $`n\mu`$ | **Erlang B**: blocking probability $`p_c=\dfrac{a^c/c!}{\sum_{k=0}^ca^k/k!}`$, $`a=\lambda/\mu`$ |
+| M/M/$`c`$/$`c`$ (no waiting room) | $`\lambda`$ for $`n< c`$, 0 otherwise | $`n\mu`$ | **Erlang B**: blocking probability $`p_c=\dfrac{a^c/c!}{\sum_{k=0}^ca^k/k!}`$, $`a=\lambda/\mu`$ |
 | M/M/$`\infty`$ | $`\lambda`$ | $`n\mu`$ | Poisson($`\lambda/\mu`$) |
 | discouraged arrivals | $`\lambda/(n+1)`$ | $`\mu`$ | Poisson($`\lambda/\mu`$) |
 
@@ -159,10 +159,10 @@ Further assumptions: an infinite waiting room, first-come-first-served (though m
 **Key quantities.**
 - **Utilisation** $`\rho=\lambda/\mu`$: the fraction of time the server is busy. **Stability requires $`\rho<1`$.**
 - **The steady-state distribution** of the number $`N`$ in the system (a birth–death process with constant rates) is
-  ```math
-  P(N=n)=(1-\rho)\rho^n,\qquad n=0,1,2,\dots
-  ```
-  a geometric distribution. The server is idle with probability $`1-\rho`$.
+$$
+P(N=n)=(1-\rho)\rho^n,\qquad n=0,1,2,\dots
+$$
+a geometric distribution. The server is idle with probability $`1-\rho`$.
 
 **Performance metrics:**
 

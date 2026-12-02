@@ -15,7 +15,7 @@
 
 **Definition (standard one-dimensional Brownian motion, or Wiener process).** A stochastic process $`(B_t)_{t\ge0}`$ with
 1. $`B_0=0`$;
-2. **independent increments**: $`B_{t_1}-B_{t_0},\dots,B_{t_n}-B_{t_{n-1}}`$ are independent for $`t_0<t_1<\dots<t_n`$;
+2. **independent increments**: $`B_{t_1}-B_{t_0},\dots,B_{t_n}-B_{t_{n-1}}`$ are independent for $`t_0< t_1< \dots< t_n`$;
 3. **Gaussian stationary increments**: $`B_t-B_s\sim\mathcal N(0,\,t-s)`$;
 4. **continuous paths**: $`t\mapsto B_t`$ is continuous.
 
@@ -25,7 +25,7 @@ Equivalently, it is the centred Gaussian process with covariance $`\mathbb E[B_s
 
 **Key properties:**
 - **Scaling (self-similarity):** $`c^{-1/2}B_{ct}`$ is again a Brownian motion. Distance grows like $`\sqrt{t}`$, not $`t`$.
-- **Rough paths:** almost surely nowhere differentiable, Hölder continuous of every order $`<\tfrac12`$ but not $`\tfrac12`$. The graph has Hausdorff dimension $`3/2`$.
+- **Rough paths:** almost surely nowhere differentiable, Hölder continuous of every order $`< \tfrac12`$ but not $`\tfrac12`$. The graph has Hausdorff dimension $`3/2`$.
 - **Quadratic variation:** $`\sum (B_{t_{i+1}}-B_{t_i})^2\to t`$. This is the seed of Itô calculus.
 - **Markov and martingale:** the future depends only on the present, and $`\mathbb E[B_t\mid\mathcal F_s]=B_s`$.
 - **Heat equation:** $`u(t,x)=\mathbb E[f(x+B_t)]`$ solves $`\partial_tu=\tfrac12\partial_{xx}u`$. The generator of Brownian motion is $`\tfrac12\Delta`$.
@@ -61,7 +61,7 @@ These are Möbius maps of the time axis ($`t\mapsto ct`$ and $`t\mapsto1/t`$) co
 ```math
 (1-t)\,B\!\left(\tfrac{t}{1-t}\right),\quad 0\le t<1,\quad\text{is a Brownian bridge}.
 ```
-Check: for $`s<t`$, the covariance is $`(1-s)(1-t)\cdot\frac{s}{1-s}=s(1-t)`$. ✓
+Check: for $`s< t`$, the covariance is $`(1-s)(1-t)\cdot\frac{s}{1-s}=s(1-t)`$. ✓
 
 This is the probabilistic face of a classical fact. The **symmetry group of the heat equation** (the Schrödinger group; Lie 1881, Niederer 1972) contains $`SL(2,\mathbb R)`$ acting on space-time by
 ```math
@@ -87,7 +87,7 @@ It depends on which way you compose, and in which dimension.
 ```math
 t\mapsto c\,t\ \ (\text{with factor }c^{-1/2})\qquad\text{and}\qquad t\mapsto 1/t\ \ (\text{with factor }t).
 ```
-Indeed, for increasing $`f`$ with $`ad-bc=1`$, the covariance of $`(ct+d)B(f(t))`$ at $`s<t`$ is $`(as+b)(ct+d)`$. This equals $`s`$ only when $`b=c=0`$.
+Indeed, for increasing $`f`$ with $`ad-bc=1`$, the covariance of $`(ct+d)B(f(t))`$ at $`s< t`$ is $`(as+b)(ct+d)`$. This equals $`s`$ only when $`b=c=0`$.
 
 So the Möbius group *acts* on a family of Brownian-type processes, with Brownian motion a single point of an orbit, while in 2D it fixes the Brownian traces exactly.
 
@@ -242,7 +242,7 @@ so
 ```math
 B_t=\sum_{k\ge1}\sqrt{\lambda_k}\,\xi_k\,e_k(t),\qquad \xi_k\ \text{i.i.d. }\mathcal N(0,1).
 ```
-This is a "Fourier series with random coefficients" (Wiener's original construction was of this type). The decay $`\lambda_k\sim k^{-2}`$ is again the $`1/f^2`$ law. It also explains the regularity: Hölder of every order $`<\frac12`$, because the coefficients decay like $`k^{-1}`$.
+This is a "Fourier series with random coefficients" (Wiener's original construction was of this type). The decay $`\lambda_k\sim k^{-2}`$ is again the $`1/f^2`$ law. It also explains the regularity: Hölder of every order $`< \frac12`$, because the coefficients decay like $`k^{-1}`$.
 
 **3. The spectrum of the generator.** The semigroup $`P_tf(x)=\mathbb E f(x+B_t)`$ has generator $`\frac12\frac{d^2}{dx^2}`$, with purely continuous spectrum $`(-\infty,0]`$ on $`L^2(\mathbb R)`$ and Fourier modes $`e^{i\xi x}`$ as generalised eigenfunctions: $`P_t e^{i\xi x}=e^{-t\xi^2/2}e^{i\xi x}`$. On a bounded interval with boundary conditions, the spectrum becomes discrete, and the lowest eigenvalue governs the exit-time tail.
 
@@ -268,7 +268,7 @@ This is a "Fourier series with random coefficients" (Wiener's original construct
 \mathbb E\,e^{iuX_t}=e^{t\psi(u)},\qquad
 \psi(u)=ibu-\frac{\sigma^2u^2}{2}+\int_{\mathbb R\setminus\{0\}}\big(e^{iux}-1-iux\mathbf 1_{|x|<1}\big)\,\nu(dx) .
 ```
-Here $`b`$ is a drift, $`\sigma^2`$ the **Gaussian (Brownian) part**, and $`\nu`$ the **Lévy measure** describing jumps, with $`\int\min(1,x^2)\,\nu(dx)<\infty`$.
+Here $`b`$ is a drift, $`\sigma^2`$ the **Gaussian (Brownian) part**, and $`\nu`$ the **Lévy measure** describing jumps, with $`\int\min(1,x^2)\,\nu(dx)< \infty`$.
 
 **The Lévy–Itô decomposition** gives the same thing at the level of paths:
 ```math
@@ -295,17 +295,17 @@ So **Brownian motion is precisely the continuous part of every Lévy process**. 
 "Spectrum" can mean two things for infinitely divisible processes. In both readings the Radon–Nikodym theorem plays a real role.
 
 **Reading 1: the jump spectrum, i.e. the Lévy measure $`\nu`$.** Physicists sometimes call $`\nu`$ the jump-size spectrum.
-- **The Radon–Nikodym theorem applies.** It needs $`\sigma`$-finiteness, not finiteness. $`\nu`$ can have infinite total mass (infinitely many small jumps), but $`\int\min(1,x^2)\,\nu(dx)<\infty`$ makes it $`\sigma`$-finite on $`\mathbb R\setminus\{0\}`$.
+- **The Radon–Nikodym theorem applies.** It needs $`\sigma`$-finiteness, not finiteness. $`\nu`$ can have infinite total mass (infinitely many small jumps), but $`\int\min(1,x^2)\,\nu(dx)< \infty`$ makes it $`\sigma`$-finite on $`\mathbb R\setminus\{0\}`$.
 - **Lebesgue decomposition:** $`\nu=\nu_{ac}+\nu_{sc}+\nu_{pp}`$. The absolutely continuous part has a Radon–Nikodym density $`k(x)=d\nu_{ac}/dx`$. Examples: $`\alpha`$-stable, $`k(x)=c_\pm|x|^{-1-\alpha}`$; Gamma, $`k(x)=e^{-x}/x`$ for $`x>0`$. The pure point part corresponds to jumps of fixed sizes, as in a Poisson process with $`\nu=\lambda\delta_1`$.
-- **Radon–Nikodym on path space.** By a theorem in Sato's book (Thm 33.1), the laws of two Lévy processes on path space are equivalent if and only if they have the same Gaussian part, their Lévy measures are equivalent with $`\int\big(\sqrt{d\nu'/d\nu}-1\big)^2d\nu<\infty`$, and a drift condition holds. The density $`\frac{dP'}{dP}`$ is then explicit: an Esscher, or Girsanov-type, change of measure. For Gaussian processes there is the **Feldman–Hájek dichotomy**: two Gaussian measures are either equivalent or mutually singular, never anything in between.
+- **Radon–Nikodym on path space.** By a theorem in Sato's book (Thm 33.1), the laws of two Lévy processes on path space are equivalent if and only if they have the same Gaussian part, their Lévy measures are equivalent with $`\int\big(\sqrt{d\nu'/d\nu}-1\big)^2d\nu< \infty`$, and a drift condition holds. The density $`\frac{dP'}{dP}`$ is then explicit: an Esscher, or Girsanov-type, change of measure. For Gaussian processes there is the **Feldman–Hájek dichotomy**: two Gaussian measures are either equivalent or mutually singular, never anything in between.
 
 **Reading 2: the spectral measure of a stationary infinitely divisible process.**
 - **With second moments.** Wiener–Khinchin gives a spectral measure $`F`$ with $`r(\tau)=\int e^{i\tau\omega}F(d\omega)`$. By Lebesgue decomposition, $`F=F_{ac}+F_s`$. The spectral density is the Radon–Nikodym derivative $`f=dF_{ac}/d\omega`$. The Wold–Kolmogorov theory says the process is purely non-deterministic (unpredictable from its past) if and only if $`F`$ is absolutely continuous with $`\int\log f>-\infty`$ (Kolmogorov–Szegő).
 - **Without second moments** (for example, stable processes): covariance and Wiener–Khinchin fail. Instead one writes $`X_t=\int f_t(x)\,M(dx)`$ with an infinitely divisible random measure $`M`$ (Maruyama 1970; Samorodnitsky & Taqqu). For stationary symmetric $`\alpha`$-stable processes, **Rosiński (1995)** showed that the kernel has the form
-  ```math
-  f_t(x)=\pm\left(\frac{d(\mu\circ\phi_t)}{d\mu}(x)\right)^{1/\alpha} f_0(\phi_t(x)),
-  ```
-  for a non-singular flow $`\phi_t`$. **A Radon–Nikodym derivative sits in the middle of the spectral representation.** The Hopf decomposition of the flow into dissipative and conservative parts then splits the process into a mixed moving average and a part with long memory. This is the analogue of the absolutely continuous / singular split.
+$$
+f_t(x)=\pm\left(\frac{d(\mu\circ\phi_t)}{d\mu}(x)\right)^{1/\alpha} f_0(\phi_t(x)),
+$$
+for a non-singular flow $`\phi_t`$. **A Radon–Nikodym derivative sits in the middle of the spectral representation.** The Hopf decomposition of the flow into dissipative and conservative parts then splits the process into a mixed moving average and a part with long memory. This is the analogue of the absolutely continuous / singular split.
 
 So yes: whichever "spectrum" you take, absolute continuity is the organising principle. The ac/singular dichotomy separates processes with short memory from those with long memory, and processes whose laws are mutually equivalent from those that are singular.
 
@@ -320,19 +320,19 @@ There are several precise connections, depending on whether the fractional deriv
 
 **1. Fractional integration of white noise gives fractional Brownian motion.** Brownian motion is the integral of white noise. Integrating to a *fractional* order $`H-\frac12`$ instead gives fractional Brownian motion (Mandelbrot & Van Ness 1968):
 ```math
-B_H(t)=\frac{1}{\Gamma(H+\frac12)}\int_{\mathbb R}\Big[(t-s)_+^{H-\frac12}-(-s)_+^{H-\frac12}\Big]\,dB(s),\qquad 0<H<1 .
+B_H(t)=\frac{1}{\Gamma(H+\frac12)}\int_{\mathbb R}\Big[(t-s)_+^{H-\frac12}-(-s)_+^{H-\frac12}\Big]\,dB(s),\qquad 0< H<1 .
 ```
 This is the Weyl, or Riemann–Liouville, fractional integral. It is self-similar with $`B_H(ct)\overset d=c^HB_H(t)`$, has spectrum $`|\omega|^{-(2H+1)}`$, and has long memory for $`H>\frac12`$.
 
 **2. A fractional time derivative gives subdiffusion.** The time-fractional heat equation
 ```math
-{}^{C}\!D_t^{\beta}u=\tfrac12\partial_{xx}u,\qquad 0<\beta<1,
+{}^{C}\!D_t^{\beta}u=\tfrac12\partial_{xx}u,\qquad 0< \beta<1,
 ```
 is solved by $`u(t,x)=\mathbb E f(x+B(\mathcal E_\beta(t)))`$. Here $`\mathcal E_\beta`$ is an inverse $`\beta`$-stable subordinator, independent of $`B`$. The particle is a Brownian motion that keeps getting *trapped* for heavy-tailed periods. Its mean squared displacement grows like $`t^{\beta}`$ instead of $`t`$. This is the continuous-time random walk limit of Metzler–Klafter and Meerschaert–Scheffler.
 
-**3. A fractional space derivative gives Lévy flights.** Replacing $`\frac12\Delta`$ by $`-(-\Delta)^{\alpha/2}`$ gives the generator of the symmetric $`\alpha`$-stable Lévy process, for $`0<\alpha<2`$. The result is superdiffusion with heavy-tailed jumps. Combining (2) and (3) gives space-time fractional diffusion, $`B`$ replaced by stable processes, time-changed.
+**3. A fractional space derivative gives Lévy flights.** Replacing $`\frac12\Delta`$ by $`-(-\Delta)^{\alpha/2}`$ gives the generator of the symmetric $`\alpha`$-stable Lévy process, for $`0< \alpha<2`$. The result is superdiffusion with heavy-tailed jumps. Combining (2) and (3) gives space-time fractional diffusion, $`B`$ replaced by stable processes, time-changed.
 
-**4. Fractional derivatives of the path itself.** Brownian paths are Hölder of every order $`<\frac12`$. Correspondingly, the Riemann–Liouville derivative $`D^\gamma B`$ exists as a function for $`\gamma<\frac12`$ but not for $`\gamma\ge\frac12`$; there it exists only as a distribution. "Brownian motion has exactly half a derivative" is a fair slogan. White noise is $`D^1B`$, a distribution of regularity $`-\frac12-\varepsilon`$.
+**4. Fractional derivatives of the path itself.** Brownian paths are Hölder of every order $`< \frac12`$. Correspondingly, the Riemann–Liouville derivative $`D^\gamma B`$ exists as a function for $`\gamma< \frac12`$ but not for $`\gamma\ge\frac12`$; there it exists only as a distribution. "Brownian motion has exactly half a derivative" is a fair slogan. White noise is $`D^1B`$, a distribution of regularity $`-\frac12-\varepsilon`$.
 
 **5. Local time and fractional integrals.** The inverse local time at $`0`$ of Brownian motion is a $`\frac12`$-stable subordinator. Its inverse is $`\mathcal E_{1/2}`$, the clock in (2) with $`\beta=\frac12`$. So *Brownian motion's own time spent at zero generates the Caputo derivative of order $`\frac12`$*. A Brownian motion time-changed by the local time at $`0`$ of an independent Brownian motion solves $`{}^{C}\!D_t^{1/2}u=c\,\partial_{xx}u`$, where the constant $`c`$ depends on how local time is normalised. Its one-dimensional laws agree with those of the "iterated Brownian motion" $`B(|W_t|)`$, by Lévy's identity $`L_t\overset d=|W_t|`$.
 

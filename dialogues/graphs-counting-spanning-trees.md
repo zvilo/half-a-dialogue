@@ -36,17 +36,17 @@ A **minimum spanning tree (MST)** of a connected graph $`G=(V,E)`$ with edge wei
 Yes. The idea is that ties only matter **within one weight class**, and within a class the choices are counted by the matrix-tree theorem.
 
 **Algorithm**
-1. Sort the edges by weight and group them into classes $`E_{w_1},E_{w_2},\dots`$ with $`w_1<w_2<\cdots`$.
+1. Sort the edges by weight and group them into classes $`E_{w_1},E_{w_2},\dots`$ with $`w_1< w_2< \cdots`$.
 2. Process the classes in increasing order, maintaining the components formed by lighter MST edges (as in Kruskal; any MST gives the same components after each class).
 3. For the class $`E_w`$: contract each current component to a single vertex. The edges of $`E_w`$ become edges of a multigraph $`H_w`$ on these super-vertices (discard loops, i.e. edges inside a component). Every MST chooses, from $`E_w`$, a **spanning forest** of $`H_w`$ (a spanning tree in each connected component of $`H_w`$), and every such choice can be completed.
 4. For each connected component $`C`$ of $`H_w`$, count its spanning trees with Kirchhoff's theorem (a determinant, with multi-edges counted with multiplicity).
 5. The number of MSTs is the product of all these counts over all classes and components:
-   ```math
-   \#\text{MST}(G)=\prod_w\ \prod_{C\text{ component of }H_w}\tau(C).
-   ```
+$$
+\#\text{MST}(G)=\prod_w\ \prod_{C\text{ component of }H_w}\tau(C).
+$$
 6. Merge components using the chosen edges and continue.
 
-**Why it's correct.** By the cut property, the components after processing all edges of weight $`<w`$ are the same for every MST, and the MST edges of weight $`w`$ must connect these components exactly as much as the class allows. Choices in different classes, and in different components of $`H_w`$, are independent.
+**Why it's correct.** By the cut property, the components after processing all edges of weight $`< w`$ are the same for every MST, and the MST edges of weight $`w`$ must connect these components exactly as much as the class allows. Choices in different classes, and in different components of $`H_w`$, are independent.
 
 **Complexity.** Sorting $`O(m\log m)`$; union–find for the contractions; and a determinant of size $`k\times k`$ for each component with $`k`$ super-vertices, $`O(k^3)`$ each (exact integer arithmetic, or modular arithmetic if only the count mod $`p`$ is needed). A component with $`k`$ super-vertices merges them into one, reducing the number of super-vertices by $`k-1`$, so the sizes satisfy $`\sum(k-1)\le n-1`$ and $`\sum k^3=O(n^3)`$. Total: $`O(m\log m+n^3)`$.
 
@@ -147,7 +147,7 @@ Each independence test costs $`O(m\cdot r)`$ arithmetic with an echelon basis, f
 
 Yes. This is the **simplicial matrix-tree theorem**, and your "three-dimensional table" fits it naturally.
 
-**The data.** Store triangle weights in a symmetric 3-index table $`W[i][j][k]`$ ($`W=1`$ for every present triangle, $`0`$ if absent, or arbitrary weights). From it build the **boundary matrix** $`\partial_2`$: rows are edges $`\{i,j\}`$, columns are triangles $`\{i,j,k\}`$ with $`i<j<k`$, and
+**The data.** Store triangle weights in a symmetric 3-index table $`W[i][j][k]`$ ($`W=1`$ for every present triangle, $`0`$ if absent, or arbitrary weights). From it build the **boundary matrix** $`\partial_2`$: rows are edges $`\{i,j\}`$, columns are triangles $`\{i,j,k\}`$ with $`i< j< k`$, and
 ```math
 \partial_2[i,j,k]=[j,k]-[i,k]+[i,j].
 ```
@@ -253,7 +253,7 @@ print(brute(5))
 
 For $`n=6`$ the determinant exceeds the plain number of spanning 2-trees by $`12\times(4-1)=36`$: the 12 extra contributions come from the twelve labeled 6-vertex triangulations of the **real projective plane**, each with $`|H_1|^2=4`$. That's exactly the torsion weighting predicted by the theorem, and it first appears at $`n=6`$.
 
-**Using the 3D table.** Pass `table[i][j][k]` (with $`i<j<k`$ used) to `weighted_count` to get the weighted sum $`\sum_T\big(\prod_{t\in T}W_t\big)|H_1(T)|^2`$; setting a weight to 0 removes that triangle from the complex. For $`n=6`$, the brute force checks $`\binom{20}{10}=184{,}756`$ subsets and runs in about a minute; the determinant is instant.
+**Using the 3D table.** Pass `table[i][j][k]` (with $`i< j< k`$ used) to `weighted_count` to get the weighted sum $`\sum_T\big(\prod_{t\in T}W_t\big)|H_1(T)|^2`$; setting a weight to 0 removes that triangle from the complex. For $`n=6`$, the brute force checks $`\binom{20}{10}=184{,}756`$ subsets and runs in about a minute; the determinant is instant.
 
 
 ## Prompt 9

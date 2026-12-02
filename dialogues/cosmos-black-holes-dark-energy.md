@@ -37,7 +37,7 @@ Horizons are where $`f(r)=0`$, that is (multiplying by $`-r`$)
 b\,r^3-r+a=0 .
 ```
 **Counting roots.** By Descartes' rule of signs ($`+,-,+`$), there are 0 or 2 positive roots, and exactly 1 negative root (unphysical).
-- **Two positive roots** $`r_{\mathrm{bh}}<r_c`$ when $`0<27a^2b<4`$, i.e. $`9\Lambda(GM/c^2)^2<1`$:
+- **Two positive roots** $`r_{\mathrm{bh}}< r_c`$ when $`0<27a^2b<4`$, i.e. $`9\Lambda(GM/c^2)^2<1`$:
   - $`r_{\mathrm{bh}}`$: the **black-hole event horizon**;
   - $`r_c`$: the **cosmological horizon**, beyond which objects recede faster than light can return.
   Between them, $`f>0`$: this is the static region where observers can hover.
@@ -92,7 +92,7 @@ This is the **Nariai limit**. The static region between the horizons shrinks to 
 
 **The maximal mass.** A black hole surrounded by a static region (an "ordinary" black hole in a de Sitter universe) exists only for
 ```math
-\boxed{\;M<M_{\max}=\frac{c^2}{3G\sqrt\Lambda}\;}
+\boxed{\;M< M_{\max}=\frac{c^2}{3G\sqrt\Lambda}\;}
 ```
 At the limit, the black hole fills the whole cosmological horizon. Physically, it is the largest black hole a de Sitter universe can hold.
 

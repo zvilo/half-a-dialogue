@@ -239,10 +239,10 @@ Thanks for flagging it; that's an easy error to make, and worth checking explici
 In the formulas I gave:
 - In Faulhaber's form, the $`j=0`$ term is $`\alpha_0S_0(m)=\alpha_0m`$, which is included.
 - In the finite-difference form, $`c_0=p(0)=\alpha_0`$ contributes $`\alpha_0\binom{m+1}{1}`$, but notice that this is $`\alpha_0(m+1)`$, not $`\alpha_0m`$! The difference form, as I wrote it, sums from $`i=0`$ to $`m`$, including $`p(0)=\alpha_0`$. For the sum from $`i=1`$, subtract $`p(0)`$:
-  ```math
-  a_m=\sum_{k=0}^{n}c_k\binom{m+1}{k+1}-\alpha_0 .
-  ```
-  So my earlier statement of the difference formula was off by exactly this term when $`\alpha_0\ne0`$, the same family of error you saw. The code's `sum_poly_differences` inherits it, and its test against direct summation (which includes nonzero $`\alpha_0`$ and starts at $`i=1`$) would fail on the first random case with $`\alpha_0\ne0`$, which is precisely what the test is for. The fix in the code is to subtract `alpha[0]` from `beta[0]` at the end.
+$$
+a_m=\sum_{k=0}^{n}c_k\binom{m+1}{k+1}-\alpha_0 .
+$$
+So my earlier statement of the difference formula was off by exactly this term when $`\alpha_0\ne0`$, the same family of error you saw. The code's `sum_poly_differences` inherits it, and its test against direct summation (which includes nonzero $`\alpha_0`$ and starts at $`i=1`$) would fail on the first random case with $`\alpha_0\ne0`$, which is precisely what the test is for. The fix in the code is to subtract `alpha[0]` from `beta[0]` at the end.
 
 This is a good example for the book: the error hides in a constant term, appears only for a subset of inputs, and is caught immediately by a test that includes those inputs.
 

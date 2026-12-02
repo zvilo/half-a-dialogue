@@ -102,10 +102,10 @@ Lorentz contraction depends on *who* measures. Consider an electron (a small sph
 
 1. **In its own rest frame** (a freely falling local inertial frame), the sphere remains a sphere, apart from **tidal deformation**: stretched radially and squeezed sideways ("spaghettification"). For a small electron and a large black hole this is negligible at the horizon.
 2. **Measured by a local static observer** at radius $`r`$ (hovering with rockets), the electron passes at speed $`v=c\sqrt{r_s/r}`$, so $`\gamma=(1-r_s/r)^{-1/2}`$. Its **radial** dimension is contracted by
-   ```math
-   \frac{L_{\mathrm{radial}}}{L_0}=\sqrt{1-\frac{r_s}{r}},
-   ```
-   while transverse dimensions are unchanged. Near the horizon, $`\gamma\to\infty`$, and static observers measure an ever-thinner pancake. Static observers can't exist at or inside $`r_s`$, though, so this limit is never reached.
+$$
+\frac{L_{\mathrm{radial}}}{L_0}=\sqrt{1-\frac{r_s}{r}},
+$$
+while transverse dimensions are unchanged. Near the horizon, $`\gamma\to\infty`$, and static observers measure an ever-thinner pancake. Static observers can't exist at or inside $`r_s`$, though, so this limit is never reached.
 3. **Measured by an observer falling alongside** at a slightly different speed: only a small relative velocity, hence little contraction. There is no absolute shape, only shapes relative to frames.
 
 **And what you *see*** is something else again: the Terrell–Penrose effect (next question), plus gravitational lensing.

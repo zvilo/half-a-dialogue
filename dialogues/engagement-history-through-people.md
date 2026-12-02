@@ -60,7 +60,7 @@ Euclid's algorithm for the greatest common divisor reduces a problem to a smalle
 **Why it's recursive**
 - **Base case:** $`\gcd(a,0)=a`$.
 - **Recursive step:** the problem $`(a,b)`$ is replaced by $`(b,a\bmod b)`$, and any common divisor of $`a`$ and $`b`$ is a common divisor of $`b`$ and $`a\bmod b`$, and conversely. So the answer is unchanged.
-- **Termination:** the second argument strictly decreases ($`0\le a\bmod b<b`$), so the process must stop: a well-founded descent.
+- **Termination:** the second argument strictly decreases ($`0\le a\bmod b< b`$), so the process must stop: a well-founded descent.
 
 **Example.**
 ```math
@@ -229,10 +229,10 @@ General recursive (partial recursive) functions add minimization:
 **Examples**
 - *Primitive recursive:* addition, multiplication, exponentiation, factorial, "is $`n`$ prime?", the $`n`$th prime. Almost every function used in everyday mathematics.
 - *Recursive but not primitive recursive:* the Ackermann function
-  ```math
-  A(0,n)=n+1,\quad A(m+1,0)=A(m,1),\quad A(m+1,n+1)=A\big(m,A(m+1,n)\big).
-  ```
-  It's total and computable, but it grows faster than any primitive recursive function: $`A(4,2)=2^{65536}-3`$. Its recursion is nested, which primitive recursion can't express.
+$$
+A(0,n)=n+1,\quad A(m+1,0)=A(m,1),\quad A(m+1,n+1)=A\big(m,A(m+1,n)\big).
+$$
+It's total and computable, but it grows faster than any primitive recursive function: $`A(4,2)=2^{65536}-3`$. Its recursion is nested, which primitive recursion can't express.
 - *Partial recursive, not total:* "search for a counterexample to Goldbach's conjecture and output it": defined by minimization, it halts only if a counterexample exists.
 
 **In terms of Turing machines.** Partial recursive functions are exactly the functions computed by Turing machines (which may not halt). Primitive recursive functions correspond to programs with only bounded loops, `for i in range(n)` where $`n`$ is fixed before the loop starts, and no `while` loops. This is the "LOOP" language of Meyer and Ritchie (1967).
@@ -286,7 +286,7 @@ A well-defined recursive function needs three components, and each prevents a di
 
 **3. Termination: a decreasing measure.** Every chain of recursive calls must reach a base case. The standard way to guarantee this is a *measure*, a function $`\mu`$ from inputs to a well-founded set such as $`\mathbb{N}`$, that strictly decreases with each call.
 - Factorial: $`\mu(n)=n`$.
-- Euclid's algorithm: $`\mu(a,b)=b`$, since $`a\bmod b<b`$.
+- Euclid's algorithm: $`\mu(a,b)=b`$, since $`a\bmod b< b`$.
 - Ackermann: the pair $`(m,n)`$ decreases in lexicographic order, which is well-founded even though $`n`$ can increase.
 
 **Additional conditions**

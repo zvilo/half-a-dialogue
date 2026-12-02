@@ -15,7 +15,7 @@
 
 **The solution (Bouton, 1901).** Write the heap sizes in binary and XOR them; the result is the **nim-sum** $`h_1\oplus h_2\oplus\cdots\oplus h_k`$.
 - If the nim-sum is 0, the position is lost for the player to move (a **P-position**: the *previous* player wins).
-- If it's non-zero, the player to move wins by moving to a position with nim-sum 0: find a heap $`h_i`$ with $`h_i\oplus s<h_i`$ (where $`s`$ is the nim-sum) and reduce it to $`h_i\oplus s`$.
+- If it's non-zero, the player to move wins by moving to a position with nim-sum 0: find a heap $`h_i`$ with $`h_i\oplus s< h_i`$ (where $`s`$ is the nim-sum) and reduce it to $`h_i\oplus s`$.
 
 **Example.** Heaps $`3,4,5`$: $`011\oplus100\oplus101=010\ne0`$, so the first player wins, e.g. by reducing 3 to $`3\oplus2=1`$, leaving $`1,4,5`$ with nim-sum 0.
 
@@ -54,7 +54,7 @@ Let me fix the rules, then give the criterion.
 
 **Rules.** A connected graph $`G`$, one stone on every vertex, and a token on a starting vertex $`v`$. On a turn, the player moves the token along an edge to a vertex that still has its stone, and the stone of the vertex being left is removed (that vertex is deleted). A player who can't move loses. This game is also known as **Undirected Vertex Geography**.
 
-**Criterion.** The first player wins from $`v`$ if and only if **every maximum matching of $`G`$ covers $`v`$**. Equivalently, $`v`$ wins iff deleting $`v`$ lowers the matching number: $`\nu(G-v)<\nu(G)`$.
+**Criterion.** The first player wins from $`v`$ if and only if **every maximum matching of $`G`$ covers $`v`$**. Equivalently, $`v`$ wins iff deleting $`v`$ lowers the matching number: $`\nu(G-v)< \nu(G)`$.
 
 **Proof sketch.**
 - *If every maximum matching covers $`v`$:* fix a maximum matching $`M`$. The first player always moves along the edge of $`M`$ at the current vertex. If the second player could ever reach a vertex not covered by $`M`$, then alternating the path traced so far would produce a maximum matching avoiding $`v`$, a contradiction. So the first player always has a matching edge to use, and the second player runs out of moves first.

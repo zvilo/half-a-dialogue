@@ -214,7 +214,7 @@ The relations found, together with the defining relations of $`\mathcal{U}`$, ge
 
 Yes. $`\mathcal{U}`$ is a **PBW algebra** (also called a G-algebra or an algebra of solvable type), and Gröbner basis theory extends to such algebras with only small changes.
 
-**Why it works.** In $`\mathcal{U}`$, with variables ordered $`x<y<z`$ and a degree-compatible monomial order, the commutation rules are
+**Why it works.** In $`\mathcal{U}`$, with variables ordered $`x< y< z`$ and a degree-compatible monomial order, the commutation rules are
 ```math
 yx=xy-z,\qquad zx=xz,\qquad zy=yz,
 ```

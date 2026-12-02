@@ -100,10 +100,10 @@ For a finite state space it's described by an initial distribution $`\lambda_0`$
 
 **The measure-theoretic side**
 - The path $`(X_0,X_1,\dots)`$ is a random element of the sequence space $`S^{\mathbb N}`$, and the **law of the chain** is a probability measure on that space, defined on cylinders by
-  ```math
-  P(X_0=i_0,\dots,X_n=i_n)=\lambda_0(i_0)\,p_{i_0i_1}\cdots p_{i_{n-1}i_n}
-  ```
-  and extended by Kolmogorov's theorem, just as for independent coins.
+$$
+P(X_0=i_0,\dots,X_n=i_n)=\lambda_0(i_0)\,p_{i_0i_1}\cdots p_{i_{n-1}i_n}
+$$
+and extended by Kolmogorov's theorem, just as for independent coins.
 - For continuous state spaces, transition probabilities become **kernels** $`K(x,A)`$, measurable in $`x`$ and a measure in $`A`$, and the Markov property is stated with conditional expectations: $`\mathbb E[f(X_{n+1})\mid\mathcal F_n]=\int f(y)K(X_n,dy)`$.
 - Long-run behavior (ergodic theorems: time averages equal space averages $`\pi`$-almost surely) is a statement about this path-space measure.
 
@@ -148,7 +148,7 @@ So it's a **singular continuous** distribution: no density, no atoms, yet it cha
 
 **Claude:**
 
-Yes. The CDF $`F(x)=P(X\le x)`$ can be written digit by digit. Let $`x=0.x_1x_2x_3\ldots`$ in binary. $`X<x`$ happens when the digits of $`X`$ agree with those of $`x`$ up to some position $`k-1`$ and then $`X`$ has a 0 where $`x`$ has a 1. So
+Yes. The CDF $`F(x)=P(X\le x)`$ can be written digit by digit. Let $`x=0.x_1x_2x_3\ldots`$ in binary. $`X< x`$ happens when the digits of $`X`$ agree with those of $`x`$ up to some position $`k-1`$ and then $`X`$ has a 0 where $`x`$ has a 1. So
 ```math
 F(x)=\sum_{k:\,x_k=1}P\big(b_1=x_1,\dots,b_{k-1}=x_{k-1},\ b_k=0\big),
 ```
@@ -159,9 +159,9 @@ P(b_1=c_1,\dots,b_k=c_k)=\tfrac12\,p_{c_1c_2}p_{c_2c_3}\cdots p_{c_{k-1}c_k},\qq
 
 **Self-similar form.** Let $`H_a(y)`$ be the CDF of the remaining digits given that the current digit is $`a`$. Then
 ```math
-F(x)=\begin{cases}\frac12H_0(2x),&x<\frac12,\\[2pt]\frac12+\frac12H_1(2x-1),&x\ge\frac12,\end{cases}
+F(x)=\begin{cases}\frac12H_0(2x),&x< \frac12,\\[2pt]\frac12+\frac12H_1(2x-1),&x\ge\frac12,\end{cases}
 \qquad
-H_a(y)=\begin{cases}p_{a0}H_0(2y),&y<\frac12,\\[2pt]p_{a0}+p_{a1}H_1(2y-1),&y\ge\frac12,\end{cases}
+H_a(y)=\begin{cases}p_{a0}H_0(2y),&y< \frac12,\\[2pt]p_{a0}+p_{a1}H_1(2y-1),&y\ge\frac12,\end{cases}
 ```
 and by the symmetry of the chain, $`H_1(y)=1-H_0(1-y)`$ and $`F(1-x)=1-F(x)`$.
 

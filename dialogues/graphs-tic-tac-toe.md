@@ -193,7 +193,7 @@ Yes. A few ideas, from most general to most specific.
 
 **Why the standard tools don't settle it**
 - **Pairing strategy for O:** needs $`2\times109=218`$ cells, but there are only 125. Not possible.
-- **Erdős–Selfridge criterion:** O can force a draw if $`\sum_{\text{lines}}2^{-|\text{line}|}<\frac12`$. Here $`109\cdot2^{-5}\approx3.4`$, far above $`\frac12`$. Not applicable.
+- **Erdős–Selfridge criterion:** O can force a draw if $`\sum_{\text{lines}}2^{-|\text{line}|}< \frac12`$. Here $`109\cdot2^{-5}\approx3.4`$, far above $`\frac12`$. Not applicable.
 - **Hales–Jewett theorem:** for each $`n`$, in high enough dimension the first player wins (draws become impossible). But that threshold is far above 3 for $`n=5`$.
 - **Search:** the state space is up to $`3^{125}\approx10^{60}`$ positions, and the forcing-threat methods that solved $`4^3`$ haven't been reported to solve $`5^3`$.
 

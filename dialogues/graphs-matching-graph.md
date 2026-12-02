@@ -70,10 +70,10 @@ the same formula as the determinant but **without the signs** $`\mathrm{sgn}(\si
 - The determinant takes $`O(n^3)`$ by Gaussian elimination, because the signs allow cancellation and row operations.
 - **Valiant (1979)** proved that computing the permanent of a 0/1 matrix is **#P-complete**: as hard as counting the solutions of any NP problem. So no polynomial algorithm is expected.
 - The best exact algorithm is **Ryser's formula** (1963), via inclusion–exclusion:
-  ```math
-  \mathrm{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
-  ```
-  computable in $`O(2^nn)`$ time with Gray-code ordering; feasible up to $`n\approx30`$–$`40`$.
+$$
+\mathrm{per}(M)=(-1)^n\sum_{S\subseteq\{1,\dots,n\}}(-1)^{|S|}\prod_{i=1}^n\sum_{j\in S}m_{ij},
+$$
+computable in $`O(2^nn)`$ time with Gray-code ordering; feasible up to $`n\approx30`$–$`40`$.
 - **Approximation is easy for non-negative matrices:** Jerrum, Sinclair and Vigoda (2004) gave a randomized polynomial-time approximation scheme (an FPRAS), using Markov chain Monte Carlo.
 - **Deciding** whether the permanent of a 0/1 matrix is non-zero (whether a perfect matching exists) is easy: bipartite matching, in polynomial time.
 

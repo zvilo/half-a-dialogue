@@ -394,7 +394,7 @@ This is a famous problem: **Hermite's problem** (1848). Hermite asked Jacobi for
 
 **The idea.** A cubic irrational $`\theta`$ lives in a 3-dimensional space over $`\mathbb{Q}`$, spanned by $`1,\theta,\theta^2`$. So instead of one number, expand a **pair** $`(x_1,x_2)`$, such as the fractional parts of $`\theta`$ and $`\theta^2`$, and at each step extract a pair of integer "digits."
 
-**The Jacobi–Perron algorithm (Jacobi 1868, Perron 1907).** For $`(x_1,x_2)`$ with $`0<x_1<1`$, $`0\le x_2<1`$:
+**The Jacobi–Perron algorithm (Jacobi 1868, Perron 1907).** For $`(x_1,x_2)`$ with $`0< x_1<1`$, $`0\le x_2<1`$:
 ```math
 b_1=\Big\lfloor\frac{x_2}{x_1}\Big\rfloor,\quad b_2=\Big\lfloor\frac{1}{x_1}\Big\rfloor;\qquad(x_1,x_2)\ \longmapsto\ \Big(\frac{x_2}{x_1}-b_1,\ \frac1{x_1}-b_2\Big).
 ```

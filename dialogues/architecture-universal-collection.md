@@ -264,10 +264,10 @@ Algorithm for computing $`s^{(k)}_n`$, with three options:
 
 1. **Direct iteration** (follows the definition): maintain an array $`A`$ of length $`n`$ initialized to $`1`$'s; apply prefix sums $`k`$ times; read the last entry. Time $`O(nk)`$.
 2. **Closed form:** compute $`\binom{n+k-1}{k}`$ by the multiplicative formula
-   ```math
-   \binom{m}{k}=\prod_{j=1}^{k}\frac{m-k+j}{j},
-   ```
-   keeping the partial products integral by multiplying before dividing. Time $`O(k)`$ arithmetic operations (on big integers).
+$$
+\binom{m}{k}=\prod_{j=1}^{k}\frac{m-k+j}{j},
+$$
+keeping the partial products integral by multiplying before dividing. Time $`O(k)`$ arithmetic operations (on big integers).
 3. **Pascal's triangle by dynamic programming:** fill a table $`T[i][j]=T[i-1][j-1]+T[i-1][j]`$ up to row $`n+k-1`$. Time $`O((n+k)k)`$, useful when many values are needed at once.
 
 The closed form is fastest for one value; the dynamic program is best for a whole table; the direct iteration is the best check, because it implements the definition independently of the theorem.
@@ -875,7 +875,7 @@ Applying the simplex model $`(\mathcal{L},\mathcal{U},\mathcal{D})`$ to the iter
 
 Three good next questions after the iterated-sums dialogue:
 
-1. **"What are iterated sums over a partially ordered set?"** Replace the chain $`1<2<\cdots<n`$ by a general poset (a tree, a Boolean lattice). Counting multichains gives the zeta polynomial of the poset, and comparing posets reveals how the structure controls the counts. This leaves the canon quickly.
+1. **"What are iterated sums over a partially ordered set?"** Replace the chain $`1<2< \cdots< n`$ by a general poset (a tree, a Boolean lattice). Counting multichains gives the zeta polynomial of the poset, and comparing posets reveals how the structure controls the counts. This leaves the canon quickly.
 2. **"What is the half-sum $`S^{1/2}`$, and what are its eigenfunctions?"** This connects the example with the book's fractional-derivative chapter and asks for discrete analogues of Mittag-Leffler functions.
 3. **"Can the Lean proof be generalized to an arbitrary commutative ring and to the polynomial identity?"** This tests the minimal assumptions and teaches how formal libraries handle polynomials versus numbers.
 

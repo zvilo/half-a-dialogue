@@ -112,9 +112,9 @@ be the number of identifications. With $`3n\ll2^{d/2}`$, the chosen vertices are
 
 - **Upper bound.** Identifying two vertices is the same as adding an edge between them and then contracting it. Adding an edge raises the genus by at most 1, and contracting never raises it. So $`\gamma(G')\le\gamma(Q_d)+m`$.
 - **Lower bound (Euler).** Because the glued vertices are far apart, $`G'`$ still has no faces of length $`<4`$ (w.h.p. no new short cycles). Note that I am not claiming bipartiteness; gluing two vertices of opposite parity destroys it. With $`F'\le E'/2`$, Euler's formula gives
-  ```math
-  \gamma(G')\ \ge\ 1+\frac{E'}{4}-\frac{V'}{2}=1+(d-4)2^{d-3}+\frac m2 .
-  ```
+$$
+\gamma(G')\ \ge\ 1+\frac{E'}{4}-\frac{V'}{2}=1+(d-4)2^{d-3}+\frac m2 .
+$$
 
 **Result (w.h.p.):**
 ```math

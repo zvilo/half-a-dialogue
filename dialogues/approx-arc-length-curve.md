@@ -13,7 +13,7 @@
 
 The idea is to approximate the curve by polygons and take the limit.
 
-**Definition (by polygons).** Let $`r:[a,b]\to\mathbb{R}^n`$ be a continuous curve. For a partition $`a=t_0<t_1<\dots<t_k=b`$, the inscribed polygon has length $`\sum_i\|r(t_i)-r(t_{i-1})\|`$. The **length** of the curve is the supremum over all partitions:
+**Definition (by polygons).** Let $`r:[a,b]\to\mathbb{R}^n`$ be a continuous curve. For a partition $`a=t_0< t_1< \dots< t_k=b`$, the inscribed polygon has length $`\sum_i\|r(t_i)-r(t_{i-1})\|`$. The **length** of the curve is the supremum over all partitions:
 ```math
 L=\sup_{\text{partitions}}\sum_{i=1}^k\|r(t_i)-r(t_{i-1})\| .
 ```
@@ -152,15 +152,15 @@ Use the Chebyshev polynomial $`T_k`$, with $`\cos ku=T_k(\cos u)`$. Squaring and
 a polynomial equation in $`c`$ of degree $`2k`$, even, so of degree $`k`$ in $`c^2`$. So the switching points are explicit algebraic values of $`\cos u`$.
 
 - **$`k=1`$ ($`m=n`$):** $`|\sin u|=|\cos u|`$, so $`u=\frac\pi4+j\frac\pi2`$. Over each quarter period, $`\int_0^{\pi/2}\max(\sin u,\cos u)\,du=2\int_{\pi/4}^{\pi/2}\sin u\,du=\sqrt2`$, and $`u`$ runs over $`4m`$ quarter periods, so
-  ```math
-  L_\infty=4\sqrt2\,m .
-  ```
-  For $`m=n=1`$ this is the $`L_\infty`$ length of the Euclidean unit circle, $`4\sqrt2\approx5.657`$.
+$$
+L_\infty=4\sqrt2\,m .
+$$
+For $`m=n=1`$ this is the $`L_\infty`$ length of the Euclidean unit circle, $`4\sqrt2\approx5.657`$.
 - **$`k=2`$ ($`n=2m`$):** $`T_2(c)=2c^2-1`$, so $`1-c^2=4(2c^2-1)^2`$, i.e. $`16c^4-15c^2+3=0`$:
-  ```math
-  c^2=\frac{15\pm\sqrt{33}}{32}\approx0.6483,\ 0.2893 .
-  ```
-  For $`m=1`$, $`n=2`$ (a figure-eight Lissajous curve), the eight switching points in $`[0,2\pi]`$ are $`t\approx0.635,\ 1.003,\ 2.139,\ 2.507,\ 3.777,\ 4.145,\ 5.280,\ 5.648`$. Between them the integrand is either $`|\sin t|`$ or $`2|\cos2t|`$, both with elementary antiderivatives, so $`L_\infty`$ is a finite sum of values of $`\cos`$ and $`\sin`$ at these points. Numerically, $`L_\infty\approx8.5167`$ (compare $`L_1=12`$ and the Euclidean $`L_2\approx9.4294`$).
+$$
+c^2=\frac{15\pm\sqrt{33}}{32}\approx0.6483,\ 0.2893 .
+$$
+For $`m=1`$, $`n=2`$ (a figure-eight Lissajous curve), the eight switching points in $`[0,2\pi]`$ are $`t\approx0.635,\ 1.003,\ 2.139,\ 2.507,\ 3.777,\ 4.145,\ 5.280,\ 5.648`$. Between them the integrand is either $`|\sin t|`$ or $`2|\cos2t|`$, both with elementary antiderivatives, so $`L_\infty`$ is a finite sum of values of $`\cos`$ and $`\sin`$ at these points. Numerically, $`L_\infty\approx8.5167`$ (compare $`L_1=12`$ and the Euclidean $`L_2\approx9.4294`$).
 - **General $`k`$:** solve the degree-$`k`$ polynomial in $`c^2`$, then sum elementary integrals between consecutive roots.
 
 ## 2. $`r(t)=(t,\ t^n)`$, $`t\in[0,1]`$
@@ -169,10 +169,10 @@ $`r'(t)=(1,\ nt^{n-1})`$.
 
 - **$`L_1`$:** $`\int_0^1(1+nt^{n-1})\,dt=2`$, as for every monotone curve from $`(0,0)`$ to $`(1,1)`$.
 - **$`L_\infty`$:** $`\max(1,nt^{n-1})`$ switches at $`t^*=n^{-1/(n-1)}`$. Using $`(t^*)^n=t^*/n`$:
-  ```math
-  L_\infty=t^*+\big(1-(t^*)^n\big)=1+\Big(1-\frac1n\Big)n^{-1/(n-1)} .
-  ```
-  For $`n=2`$: $`t^*=\frac12`$ and $`L_\infty=1.25`$. As $`n\to\infty`$, $`L_\infty\to2`$: the curve approaches the path along the bottom and right edges of the square, whose $`L_\infty`$ length is $`1+1`$.
+$$
+L_\infty=t^*+\big(1-(t^*)^n\big)=1+\Big(1-\frac1n\Big)n^{-1/(n-1)} .
+$$
+For $`n=2`$: $`t^*=\frac12`$ and $`L_\infty=1.25`$. As $`n\to\infty`$, $`L_\infty\to2`$: the curve approaches the path along the bottom and right edges of the square, whose $`L_\infty`$ length is $`1+1`$.
 
 ## 3. Surface area
 

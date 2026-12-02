@@ -67,9 +67,9 @@ By the 16th century the equinox was falling around March 11. This mattered to th
 
 1. **It removed ten days, once.** Thursday 4 October 1582 was followed by Friday 15 October 1582. The weekday cycle was not interrupted.
 2. **It changed the leap rule.** A year divisible by 4 is a leap year, *except* century years, which are leap years only if divisible by 400. So 1600 and 2000 were leap years; 1700, 1800 and 1900 were not. This gives 97 leap years in 400 years:
-   ```math
-   365+\frac{97}{400}=365.2425\ \text{days}.
-   ```
+$$
+365+\frac{97}{400}=365.2425\ \text{days}.
+$$
 3. **It reformed the Easter computus.** The ecclesiastical Moon tables were corrected as well, with "epacts" adjusted by solar and lunar equations.
 
 **Why ten days and not thirteen?** The aim was to restore the equinox to where it had been at the Council of Nicaea, about March 21, not where it had been in Caesar's time (about March 23). The drift from 325 to 1582 was about 9.8 days, rounded to 10.
@@ -92,9 +92,9 @@ about one day in 3,200 years. Measured against the March-equinox year (365.24237
 **The Hebrew calendar is lunisolar.** Months follow the Moon; years follow the Sun.
 
 - **Months.** Each month begins near the new moon. The calendar uses a fixed mean lunation, the *molad* interval, of 29 days 12 hours and 793 *halakim* ("parts", 1 hour = 1080 parts):
-  ```math
-  29+\frac{13753}{25920}=29.5305941\ \text{days}.
-  ```
+$$
+29+\frac{13753}{25920}=29.5305941\ \text{days}.
+$$
 - **The problem.** Twelve lunar months make about 354.37 days, 10.9 days short of a solar year. A purely lunar calendar (like the Islamic one) lets every month, including Nisan, migrate through all seasons in about 33 years. The Torah requires Passover in the spring (*hodesh ha-aviv*, Deuteronomy 16:1).
 - **The fix: a 13th month.** In 7 out of every 19 years a leap month, Adar I, is inserted. These are years **3, 6, 8, 11, 14, 17 and 19** of the cycle.
 

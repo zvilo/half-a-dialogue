@@ -43,10 +43,10 @@ Two good points. The first one is a serious scientific hypothesis. The second is
 
 **2. General relativity: yes, clocks on the Earth's surface run slower.**
 - **A refinement.** What matters is not the strength of gravity (the acceleration $`g`$) but the **gravitational potential** $`\Phi`$, how deep the clock sits in the gravity well. The rate of a clock relative to a distant observer is
-  ```math
-  \frac{d\tau}{dt}\approx1+\frac{\Phi}{c^2}-\frac{v^2}{2c^2},
-  ```
-  where $`\Phi<0`$ is the potential and $`v`$ the clock's speed.
+$$
+\frac{d\tau}{dt}\approx1+\frac{\Phi}{c^2}-\frac{v^2}{2c^2},
+$$
+where $`\Phi<0`$ is the potential and $`v`$ the clock's speed.
 - **The Earth's surface.** $`\Phi/c^2\approx-GM_E/(R_Ec^2)\approx-7.0\times10^{-10}`$.
 - **The Moon's surface.** The Moon's own well is much shallower, $`-GM_M/(R_Mc^2)\approx-3.1\times10^{-11}`$. The Moon also sits in the Earth's well, which at the Moon's distance contributes only $`-1.2\times10^{-11}`$.
 

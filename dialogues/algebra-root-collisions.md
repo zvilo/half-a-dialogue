@@ -18,7 +18,7 @@ It depends on the kind of collision and on whether the system is isolated, but t
 3. **Total energy: always**, including heat, sound, deformation and so on. But **kinetic energy** is conserved only in *elastic* collisions. In *inelastic* collisions, some kinetic energy becomes internal energy; in a *perfectly inelastic* (plastic) collision the bodies stick together and the maximum kinetic energy compatible with momentum conservation is lost.
 4. **Mass** (in Newtonian mechanics), or more generally mass–energy in relativity; charge; and other conserved quantum numbers in particle physics.
 
-The *coefficient of restitution* $`e`$, the ratio of relative speed after to before, classifies collisions: $`e=1`$ elastic, $`0<e<1`$ inelastic, $`e=0`$ plastic.
+The *coefficient of restitution* $`e`$, the ratio of relative speed after to before, classifies collisions: $`e=1`$ elastic, $`0< e<1`$ inelastic, $`e=0`$ plastic.
 
 **An important consequence:** the center of mass of an isolated system moves with constant velocity, whatever happens in the collision.
 
@@ -65,7 +65,7 @@ for all $`t`$, by Vieta's formula (the sum of the roots of $`z^2+bz+c`$ is $`-b`
 m\dot a_1+m\dot a_2=m\frac{d}{dt}(a_1+a_2)=0 .
 ```
 
-**The velocities.** For $`t<\frac14`$,
+**The velocities.** For $`t< \frac14`$,
 ```math
 \dot a_{1,2}=\mp\frac{1}{\sqrt{1-4t}},
 ```
@@ -203,7 +203,7 @@ With three bodies, several new phenomena appear.
 
 So the three roots come in along three rays, collide at the origin at $`t=0`$, and leave along three rays rotated by $`60°=\pi/3`$. The center of mass is fixed at 0 (the $`z^2`$ coefficient is 0), so momentum is conserved. This is $`\pi/k`$ scattering with $`k=3`$, and the same result holds for three vortices colliding symmetrically.
 
-**Sequential collisions.** In a generic one-parameter family, three roots don't collide at once; pairs collide at different times. For example, take $`p(z,t)=z^3-3z+t`$. For $`t<-2`$ there's one real root and a complex-conjugate pair. At $`t=-2`$, $`p=(z+1)^2(z-2)`$: the complex pair meets on the real axis at $`z=-1`$ and splits into two real roots. For $`-2<t<2`$ all three roots are real. At $`t=2`$, $`p=(z-1)^2(z+2)`$: two real roots meet at $`z=1`$ and leave as a complex pair. Each event is an orthogonal collision between two roots, while the third root is a spectator.
+**Sequential collisions.** In a generic one-parameter family, three roots don't collide at once; pairs collide at different times. For example, take $`p(z,t)=z^3-3z+t`$. For $`t<-2`$ there's one real root and a complex-conjugate pair. At $`t=-2`$, $`p=(z+1)^2(z-2)`$: the complex pair meets on the real axis at $`z=-1`$ and splits into two real roots. For $`-2< t<2`$ all three roots are real. At $`t=2`$, $`p=(z-1)^2(z+2)`$: two real roots meet at $`z=1`$ and leave as a complex pair. Each event is an orthogonal collision between two roots, while the third root is a spectator.
 
 **Three-body conservation laws.** With three roots, more symmetric functions are available: the sum (momentum, fixed by the $`z^2`$ coefficient), the sum of pairwise products (fixed by the $`z`$ coefficient), and the product. Fixing more coefficients gives more conservation laws, and with only the constant term moving, two of the three symmetric functions are conserved.
 
@@ -479,7 +479,7 @@ theorem orthogonal_separation (u v : ℝ) :
   simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
 ```
 
-**What these prove.** For any choice of square root $`s`$ of $`1-4t`$ (real before the collision, purely imaginary after), the two numbers $`(-1\pm s)/2`$ are the roots, their sum is $`-1`$, and the difference $`a_1-a_2=s`$ is real for $`t<\frac14`$ and purely imaginary for $`t>\frac14`$, so the separations are orthogonal.
+**What these prove.** For any choice of square root $`s`$ of $`1-4t`$ (real before the collision, purely imaginary after), the two numbers $`(-1\pm s)/2`$ are the roots, their sum is $`-1`$, and the difference $`a_1-a_2=s`$ is real for $`t< \frac14`$ and purely imaginary for $`t>\frac14`$, so the separations are orthogonal.
 
 As usual, I can't compile this here. The first three are standard uses of `linear_combination` and `ring`; the last may need a slightly different `simp` set depending on the Mathlib version (for example, `Complex.mul_re` and `Complex.conj_ofReal`). Please run it in the Lean web editor.
 

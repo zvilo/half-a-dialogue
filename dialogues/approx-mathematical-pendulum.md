@@ -101,7 +101,7 @@ where $`\theta_0`$ is the amplitude (turning point). Using $`\cos\theta=1-2\sin^
 ```
 the incomplete elliptic integral of the first kind. Inverting gives $`\varphi=\mathrm{am}(\omega_0t,k)`$, the Jacobi amplitude, and $`\sin\varphi=\mathrm{sn}(\omega_0t,k)`$.
 
-**Solution (oscillation, $`\theta_0<\pi`$, starting at $`\theta=0`$ moving upward):**
+**Solution (oscillation, $`\theta_0< \pi`$, starting at $`\theta=0`$ moving upward):**
 ```math
 \theta(t)=2\arcsin\big(k\,\mathrm{sn}(\omega_0t,k)\big),\qquad k=\sin\frac{\theta_0}{2}.
 ```
@@ -173,7 +173,7 @@ t=\int_{\theta(0)}^{\theta}\frac{d\vartheta}{\sqrt{2\big(E-\omega_0^2F(\vartheta
 ```
 This gives $`t`$ as a function of $`\theta`$; the solution $`\theta(t)`$ is its inverse.
 
-**Period of oscillation** between turning points $`\theta_-<\theta_+`$ (where $`\omega_0^2F=E`$):
+**Period of oscillation** between turning points $`\theta_-< \theta_+`$ (where $`\omega_0^2F=E`$):
 ```math
 T(E)=2\int_{\theta_-}^{\theta_+}\frac{d\vartheta}{\sqrt{2\big(E-\omega_0^2F(\vartheta)\big)}} .
 ```
@@ -206,7 +206,7 @@ This one reduces exactly to the ordinary pendulum by rescaling the angle.
 ```
 a pendulum with frequency $`\omega_\alpha=\sqrt{g\alpha/l}`$.
 
-**Solution (oscillation around $`\theta=0`$, amplitude $`\theta_0<\pi/\alpha`$):**
+**Solution (oscillation around $`\theta=0`$, amplitude $`\theta_0< \pi/\alpha`$):**
 ```math
 \theta(t)=\frac2\alpha\arcsin\big(k\,\mathrm{sn}(\omega_\alpha t,k)\big),\qquad k=\sin\frac{\alpha\theta_0}{2},\qquad T=\frac{4K(k)}{\omega_\alpha}=4\sqrt{\frac{l}{g\alpha}}\,K(k).
 ```

@@ -15,9 +15,9 @@ Several independent lines of evidence point to far more gravitating mass than we
 
 **1. Galaxy rotation curves.** For a star in a circular orbit of radius $`r`$ around a galaxy, Newtonian gravity gives
 ```math
-\frac{v^2}{r}=\frac{GM(<r)}{r^2}\quad\Longrightarrow\quad v(r)=\sqrt{\frac{GM(<r)}{r}} .
+\frac{v^2}{r}=\frac{GM(< r)}{r^2}\quad\Longrightarrow\quad v(r)=\sqrt{\frac{GM(< r)}{r}} .
 ```
-If the mass were concentrated where the light is, then outside the visible disk $`M(<r)\approx`$ const, and $`v`$ should fall like $`r^{-1/2}`$ (Keplerian decline, as for the planets). Instead, Vera Rubin, Kent Ford and others (1970s), and radio observations of hydrogen gas far beyond the stars, found **flat rotation curves**: $`v(r)\approx`$ const out to large radii. That requires $`M(<r)\propto r`$, so there must be mass growing linearly with radius, well beyond the visible galaxy. This is a "dark halo".
+If the mass were concentrated where the light is, then outside the visible disk $`M(< r)\approx`$ const, and $`v`$ should fall like $`r^{-1/2}`$ (Keplerian decline, as for the planets). Instead, Vera Rubin, Kent Ford and others (1970s), and radio observations of hydrogen gas far beyond the stars, found **flat rotation curves**: $`v(r)\approx`$ const out to large radii. That requires $`M(< r)\propto r`$, so there must be mass growing linearly with radius, well beyond the visible galaxy. This is a "dark halo".
 
 **2. Galaxy clusters.** Zwicky (1933) found that galaxies in the Coma cluster move too fast to be bound by the visible mass (virial theorem). Hot X-ray gas in clusters, held in place by gravity, confirms that clusters contain about 5–6 times more mass than all their baryons.
 
@@ -113,7 +113,7 @@ So someone who knew only about $`M`$ would infer the law
 
 **Local value.** $`\rho_{\mathrm{DM}}\approx7\times10^{-22}`$ kg/m³, while $`\rho_\Lambda\approx6\times10^{-27}`$ kg/m³, so $`\alpha_l\approx10^{5}\gg2`$. The extra term is attractive, with $`k\approx2\times10^{-31}`$ s⁻². Compare the Sun's pull at 1 AU, $`GM_\odot/r^3\approx4\times10^{-14}`$ s⁻²: the correction is about $`10^{-17}`$ of Newtonian gravity. A Newton in our solar system would infer an exact inverse-square law, as Newton did.
 
-**At galactic scales**, the dark matter is not uniform but concentrated in halos with $`\rho\propto r^{-2}`$. That gives $`M_{\mathrm{DM}}(<r)\propto r`$, and an inferred law $`g\approx-\frac{GM}{r^2}-\frac{v_\infty^2}{r}`$: an extra $`1/r`$ force. That is precisely the flat-rotation-curve law that MOND tries to explain by modifying gravity itself.
+**At galactic scales**, the dark matter is not uniform but concentrated in halos with $`\rho\propto r^{-2}`$. That gives $`M_{\mathrm{DM}}(< r)\propto r`$, and an inferred law $`g\approx-\frac{GM}{r^2}-\frac{v_\infty^2}{r}`$: an extra $`1/r`$ force. That is precisely the flat-rotation-curve law that MOND tries to explain by modifying gravity itself.
 
 **The lesson.** The law we infer depends on the *ratio* of the hidden components *on the scale we observe*: inverse-square in the solar system, an extra $`1/r`$ in galaxies, an extra repulsive $`+r`$ term cosmologically. Without knowing about dark components, we would conclude that "gravity is scale-dependent".
 

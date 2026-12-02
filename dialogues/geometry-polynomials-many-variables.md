@@ -42,10 +42,10 @@ For two variables, the picture changes completely. A polynomial $`P(x,y)`$ has *
 **Over $`\mathbb C`$:**
 - **Factorisation still exists, but not into linear factors.** $`\mathbb C[x,y]`$ is a unique factorisation domain, so $`P=\prod P_i^{e_i}`$ with irreducible $`P_i`$. But irreducible polynomials of any degree exist (for example $`y^2-x^3-x`$).
 - **The zero set** $`\{P=0\}\subset\mathbb C^2`$ of an irreducible $`P`$ is a complex algebraic curve: a Riemann surface with finitely many punctures and singular points. A smooth plane curve of degree $`d`$, completed in the projective plane, has genus
-  ```math
-  g=\frac{(d-1)(d-2)}{2}.
-  ```
-  Lines and conics are spheres, cubics are tori, and quartics have genus 3.
+$$
+g=\frac{(d-1)(d-2)}{2}.
+$$
+Lines and conics are spheres, cubics are tori, and quartics have genus 3.
 - **The analogue of "$`n`$ roots" is Bézout's theorem:** two curves of degrees $`m`$ and $`n`$ meet in $`mn`$ points (see the next answer).
 
 **Over $`\mathbb R`$:**
@@ -154,7 +154,7 @@ So SINR diagrams are a natural example where Euclidean convexity holds in the un
 |---|---|---|
 | Euclidean disk in $`\{y>0\}`$ | ✓ | ✓ (it is a hyperbolic disk, with a different centre) |
 | $`\{y\ge c\}`$ (horoball at $`\infty`$) | ✓ | ✓ |
-| $`\{0<y\le c\}`$ | ✓ | ✗ (semicircles bulge above $`y=c`$) |
+| $`\{0< y\le c\}`$ | ✓ | ✗ (semicircles bulge above $`y=c`$) |
 | region inside a semicircle centred on $`\mathbb R`$ | ✓ | ✓ (a hyperbolic half-plane) |
 | region outside a semicircle | ✗ | ✓ (also a hyperbolic half-plane) |
 
@@ -180,10 +180,10 @@ I agree. For real polynomials the upper half-plane is the natural model, for thr
 1. **The symmetry matches.** For a polynomial with real coefficients, complex conjugation $`z\mapsto\bar z`$ (reflection in the real axis) maps zeros to zeros. The real axis is the mirror, and the upper half-plane is a fundamental domain: the zeros in $`\mathbb H`$ (plus the real zeros) determine everything. In the Poincaré disk, the mirror becomes a diameter or a circle, and the Cayley transform $`z\mapsto\frac{z-i}{z+i}`$ turns real coefficients into complex ones.
 
 2. **The isometry group acts on real polynomials.** The orientation-preserving isometries of $`\mathbb H`$ are $`PSL(2,\mathbb R)`$, the Möbius maps with *real* coefficients. They act on polynomials of degree $`\le n`$ by
-   ```math
-   (g\cdot p)(z)=(cz+d)^n\,p\!\left(\frac{az+b}{cz+d}\right),
-   ```
-   which preserves real coefficients and real-rootedness. In the disk model, the isometries $`PSU(1,1)`$ have complex coefficients and do not act naturally on real polynomials.
+$$
+(g\cdot p)(z)=(cz+d)^n\,p\!\left(\frac{az+b}{cz+d}\right),
+$$
+which preserves real coefficients and real-rootedness. In the disk model, the isometries $`PSU(1,1)`$ have complex coefficients and do not act naturally on real polynomials.
 
 3. **Stability theory lives there.** A polynomial with no zeros in $`\mathbb H`$ is **stable**. Real stable polynomials are exactly the real-rooted polynomials in one variable and the hyperbolic polynomials in several variables. The Lee–Yang and Pólya–Schur programmes (Borcea & Brändén) classify the linear operators preserving stability, all in the upper half-plane language.
 
@@ -215,7 +215,7 @@ k_h=\frac{Q(x,y)}{|\nabla P|^3},\qquad
 Q\ge0\quad\text{on }\gamma .
 ```
 - **Check:** for the circle $`P=x^2+(y-y_0)^2-r^2`$, $`Q=8r^2y_0>0`$. Euclidean circles in $`\mathbb H`$ are hyperbolically convex. ✓
-- **Check (a local test on a line):** for the region $`\{y\ge c\}`$ take $`P=c-y`$ (negative on the region); then $`Q=1>0`$, convex (a horoball). For $`\{0<y\le c\}`$ take $`P=y-c`$; then $`Q=-1<0`$, not convex. ✓
+- **Check (a local test on a line):** for the region $`\{y\ge c\}`$ take $`P=c-y`$ (negative on the region); then $`Q=1>0`$, convex (a horoball). For $`\{0< y\le c\}`$ take $`P=y-c`$; then $`Q=-1<0`$, not convex. ✓
 
 **Counting hyperbolic inflection points.** $`Q`$ has degree at most $`3d-3`$ if $`\deg P=d`$. Hyperbolic inflection points, where $`k_h`$ changes sign, lie on $`\{P=0\}\cap\{Q=0\}`$. By **Bézout** there are at most $`d(3d-3)`$ of them (if $`P`$ and $`Q`$ share no component). The oval is hyperbolically convex exactly when it carries none at which $`Q`$ changes sign.
 

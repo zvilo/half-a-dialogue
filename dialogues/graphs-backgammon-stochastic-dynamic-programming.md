@@ -249,7 +249,7 @@ been properly defined. In particular, the terminal condition
 should be
 
 ```math
-\operatorname{ExpVal}(\{0,0\})=0.
+\mathrm{ExpVal}(\{0,0\})=0.
 ```
 
 Can you ensure that all the necessary base cases are defined
@@ -293,7 +293,7 @@ expPair[i_, j_] := expPair[j, i]      (* loops forever: (i,j) -> (j,i) -> (i,j) 
 ```
 Fix: add a condition so the rule fires only in one direction (`/; i > j`), or, better, canonicalize the state (sort it, or use count vectors) so the issue can't arise.
 
-**2. Undefined (unevaluated) recursive expressions.** If the recursion produces arguments that don't match any definition, Mathematica leaves them unevaluated, like `expPair[-2, 3]` or `expPair[4.0, 1]`, and they propagate through `Min` and `Sum` as symbolic expressions. Causes: computing $`p-d`$ without handling $`p<d`$ (bear-off), or mixing integers and reals. Fix: generate successor states only through a function like `singleMoves`, which handles bearing off explicitly and always returns valid states.
+**2. Undefined (unevaluated) recursive expressions.** If the recursion produces arguments that don't match any definition, Mathematica leaves them unevaluated, like `expPair[-2, 3]` or `expPair[4.0, 1]`, and they propagate through `Min` and `Sum` as symbolic expressions. Causes: computing $`p-d`$ without handling $`p< d`$ (bear-off), or mixing integers and reals. Fix: generate successor states only through a function like `singleMoves`, which handles bearing off explicitly and always returns valid states.
 
 **3. Summation over dice outcomes.** Two common mistakes: summing over the 21 *unordered* rolls with weight $`1/36`$ (non-doubles must count twice, or weights $`2/36`$ and $`1/36`$), and placing the minimum outside the sum (the player chooses *after* seeing each roll, so it's $`\sum_{\text{roll}}\min_{\text{play}}`$, not $`\min\sum`$). Fix: sum over all 36 ordered rolls with `Tuples[Range[6], 2]`, applying `Min` inside, as in `Total[(Min[expVal /@ plays[m, #]] &) /@ rolls]/36`.
 
@@ -310,9 +310,9 @@ symmetric. Since the two checkers are indistinguishable, we
 should have
 
 ```math
-\operatorname{ExpVal}(i,j)
+\mathrm{ExpVal}(i,j)
 =
-\operatorname{ExpVal}(j,i).
+\mathrm{ExpVal}(j,i).
 ```
 
 Can you explain why this symmetry is violated and correct
@@ -435,9 +435,9 @@ Yes. The code above already works for any number of checkers, because the state 
 1. **State:** $`\mathbf m=(m_1,\dots,m_6)`$, $`m_i`$ = checkers on point $`i`$. With up to $`N`$ checkers there are $`\binom{N+6}{6}`$ states; for the full 15 checkers, $`\binom{21}{6}=54{,}264`$, the standard "one-sided bear-off database."
 2. **Successors:** for each of the 21 distinct rolls (15 non-doubles with probability $`2/36`$, 6 doubles with probability $`1/36`$), enumerate all legal plays: sequences of single-die moves obeying the rules, collected as the set of distinct resulting count vectors.
 3. **Bellman equation:** $`\mathrm{ExpVal}(\mathbf 0)=0`$ and
-   ```math
-   \mathrm{ExpVal}(\mathbf m)=1+\sum_{\text{rolls }r}p_r\min_{\mathbf m'\in\mathrm{Plays}(\mathbf m,r)}\mathrm{ExpVal}(\mathbf m').
-   ```
+$$
+\mathrm{ExpVal}(\mathbf m)=1+\sum_{\text{rolls }r}p_r\min_{\mathbf m'\in\mathrm{Plays}(\mathbf m,r)}\mathrm{ExpVal}(\mathbf m').
+$$
 
 The same structure works for boards with $`k`$ points and other dice (I'll use this for the simplified models later). Memoization computes each state once.
 
@@ -719,13 +719,13 @@ In the models I computed, **no such constant exists**: there are counterexamples
 
 **Counterexample family (one die with faces 1–3, three points).** Here the decision for a roll of 1 with $`m_1=0`$ is
 ```math
-\text{move }2\to1\ \text{ iff }\ m_3<\tfrac32\,m_2,\qquad\text{otherwise move }3\to2,
+\text{move }2\to1\ \text{ iff }\ m_3< \tfrac32\,m_2,\qquad\text{otherwise move }3\to2,
 ```
 with switching points exactly at $`m_3=\frac32m_2`$ (computed for $`m_2`$ up to 20 and counts up to 40). Now take
 ```math
 \mathbf m=(0,\,2j+1,\,3j+1),\qquad\mathbf m'=(0,\,2j,\,3j).
 ```
-For $`\mathbf m`$, $`m_3/m_2=\frac{3j+1}{2j+1}<\frac32`$, so the optimal move is $`2\to1`$; for $`\mathbf m'`$, the ratio is exactly $`\frac32`$, and the optimal move is $`3\to2`$. Every occupied count of $`\mathbf m`$ exceeds $`2j`$, so for every $`c`$ there's a counterexample with all counts $`>c`$. My exhaustive check found exactly this family: $`(0,3,4),(0,5,7),(0,7,10),(0,9,13),\dots`$
+For $`\mathbf m`$, $`m_3/m_2=\frac{3j+1}{2j+1}< \frac32`$, so the optimal move is $`2\to1`$; for $`\mathbf m'`$, the ratio is exactly $`\frac32`$, and the optimal move is $`3\to2`$. Every occupied count of $`\mathbf m`$ exceeds $`2j`$, so for every $`c`$ there's a counterexample with all counts $`>c`$. My exhaustive check found exactly this family: $`(0,3,4),(0,5,7),(0,7,10),(0,9,13),\dots`$
 
 **Why it happens.** Subtracting one checker from every occupied point moves the configuration in the direction $`(0,1,1)`$, while the decision boundary is the line $`m_3=\frac32m_2`$, whose direction is $`(0,2,3)`$. Since they're not parallel, every point close to the boundary can be pushed across it.
 
@@ -858,9 +858,9 @@ Yes, it's small enough to solve completely, and it answers the question: **the d
 - **Roll 3:** forced: bear off from point 3, or from the highest occupied point.
 - **Roll 2:** bear off from point 2 if it's occupied (otherwise move $`3\to1`$, or bear off from point 1 if it's the only occupied point). In the region I computed, the alternative $`3\to1`$ was never strictly better (exact ties occur in a handful of states).
 - **Roll 1:** if $`m_1>0`$, bear off from point 1. If $`m_1=0`$:
-  ```math
-  \text{move }2\to1\ \text{ if }\ 2m_3<3m_2,\qquad\text{move }3\to2\ \text{ if }\ 2m_3\ge3m_2 .
-  ```
+$$
+\text{move }2\to1\ \text{ if }\ 2m_3<3m_2,\qquad\text{move }3\to2\ \text{ if }\ 2m_3\ge3m_2 .
+$$
 
 **With faces 1–6** the structure is the same (larger rolls are forced), and the roll-1 threshold is $`m_3\approx4.5\,m_2`$ instead of $`\frac32m_2`$.
 

@@ -23,7 +23,7 @@ a "polynomial" with roots at all the integers. He compared the coefficient of $`
 ```
 the solution of the Basel problem (1734). This is the Vieta formula $`e_1=-a_1/a_0`$, applied to infinitely many roots.
 
-**The difficulty.** The product $`\prod(1-x/a_n)`$ only converges if $`\sum1/|a_n|<\infty`$. For $`\sin`$, Euler paired the roots $`n`$ and $`-n`$, which works because $`\sum1/n^2`$ converges. For roots like $`a_n=n`$ (only positive integers), $`\prod(1-x/n)`$ diverges, and you need correction factors: $`\prod(1-x/n)e^{x/n}`$ converges. Choosing the right corrections is the content of the Weierstrass factorization theorem.
+**The difficulty.** The product $`\prod(1-x/a_n)`$ only converges if $`\sum1/|a_n|< \infty`$. For $`\sin`$, Euler paired the roots $`n`$ and $`-n`$, which works because $`\sum1/n^2`$ converges. For roots like $`a_n=n`$ (only positive integers), $`\prod(1-x/n)`$ diverges, and you need correction factors: $`\prod(1-x/n)e^{x/n}`$ converges. Choosing the right corrections is the content of the Weierstrass factorization theorem.
 
 **The dictionary between polynomials and entire functions**
 
@@ -100,7 +100,7 @@ The numerator is an entire function of genus 0 times $`e^{\gamma z}`$, with infi
 
 **Claude:**
 
-If the roots $`a_1,a_2,\dots`$ (all non-zero) satisfy $`\sum_n1/|a_n|<\infty`$, the product
+If the roots $`a_1,a_2,\dots`$ (all non-zero) satisfy $`\sum_n1/|a_n|< \infty`$, the product
 ```math
 f(x)=\prod_{n=1}^\infty\Big(1-\frac{x}{a_n}\Big)=\sum_{k=0}^\infty c_kx^k
 ```
@@ -110,7 +110,7 @@ c_k=(-1)^k\,e_k\Big(\frac1{a_1},\frac1{a_2},\dots\Big),
 ```
 where $`e_k`$ is the elementary symmetric function in infinitely many variables,
 ```math
-e_k(y_1,y_2,\dots)=\sum_{n_1<n_2<\dots<n_k}y_{n_1}y_{n_2}\cdots y_{n_k},
+e_k(y_1,y_2,\dots)=\sum_{n_1< n_2< \dots< n_k}y_{n_1}y_{n_2}\cdots y_{n_k},
 ```
 which converges absolutely under the assumption.
 
@@ -141,7 +141,7 @@ It depends a lot on which fractional derivative you use, and the answer is diffe
 
 **Classical case.** If $`f`$ is in the Laguerre–Pólya class (real entire, only real roots, order $`<2`$ or of the right form), then $`f'`$ is too. For polynomials, this is Rolle's theorem: between two real roots of $`f`$ there's a root of $`f'`$.
 
-**Riemann–Liouville derivative based at 0.** For $`0<\alpha<1`$,
+**Riemann–Liouville derivative based at 0.** For $`0< \alpha<1`$,
 ```math
 D^\alpha x^k=\frac{\Gamma(k+1)}{\Gamma(k+1-\alpha)}x^{k-\alpha},
 ```
@@ -178,9 +178,9 @@ f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^2}\Big)=\frac{\sin(\pi\sqrt x)}{\pi\sqr
 
 **Remarks**
 - The right side is a power series in $`x`$ (only even powers of $`\sqrt x`$ appear), so it's an entire function of $`x`$, independent of the choice of square root:
-  ```math
-  f(x)=\sum_{k\ge0}\frac{(-1)^k\pi^{2k}}{(2k+1)!}x^k .
-  ```
+$$
+f(x)=\sum_{k\ge0}\frac{(-1)^k\pi^{2k}}{(2k+1)!}x^k .
+$$
 - Its roots are $`x=1,4,9,16,\dots`$, as required.
 - It has order $`1/2`$: the roots are sparser than for $`\sin`$.
 - For negative $`x=-y`$, $`f(-y)=\dfrac{\sinh(\pi\sqrt y)}{\pi\sqrt y}`$.
@@ -204,14 +204,14 @@ f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^3}\Big)=\frac{1}{\Gamma(1-y)\,\Gamma(1-
 **Derivation.**
 1. Factor over cube roots of unity: $`1-\dfrac{y^3}{i^3}=\displaystyle\prod_{j=0}^{2}\Big(1-\frac{\omega^jy}{i}\Big)`$.
 2. The individual products $`\prod_i(1-z/i)`$ diverge, but with Weierstrass factors they converge, and the Gamma function gives
-   ```math
-   \prod_{i=1}^\infty\Big(1-\frac{z}{i}\Big)e^{z/i}=\frac{e^{\gamma z}}{\Gamma(1-z)},
-   ```
-   where $`\gamma`$ is the Euler–Mascheroni constant (this is the Weierstrass product of $`1/\Gamma`$).
+$$
+\prod_{i=1}^\infty\Big(1-\frac{z}{i}\Big)e^{z/i}=\frac{e^{\gamma z}}{\Gamma(1-z)},
+$$
+where $`\gamma`$ is the Euler–Mascheroni constant (this is the Weierstrass product of $`1/\Gamma`$).
 3. Since $`1+\omega+\omega^2=0`$, the exponential factors cancel when we multiply over $`j`$: $`\prod_je^{\omega^jy/i}=1`$ and $`\prod_je^{\gamma\omega^jy}=1`$. So
-   ```math
-   f(x)=\prod_{j=0}^{2}\frac1{\Gamma(1-\omega^jy)}.
-   ```
+$$
+f(x)=\prod_{j=0}^{2}\frac1{\Gamma(1-\omega^jy)}.
+$$
 
 **Checks**
 - The expression is symmetric in the three cube roots of $`x`$, so it doesn't depend on the choice of $`x^{1/3}`$, and it's entire in $`x`$.
@@ -278,10 +278,10 @@ $`k=2`$ gives $`\sin(\pi\sqrt x)/(\pi\sqrt x)`$; $`k=4`$ gives the $`\sin\cdot\s
 **Properties**
 - $`f_k`$ is entire of order $`1/k`$ in $`x`$; the formula is symmetric under $`y\mapsto\zeta_ky`$, so it's independent of the choice of root.
 - Logarithm and Vieta: for $`|x|<1`$,
-  ```math
-  \log f_k(x)=-\sum_{m\ge1}\frac{\zeta(km)}{m}x^m,
-  ```
-  so the power sums of the reciprocal roots are $`p_m=\zeta(km)`$, and the coefficients $`e_m(1/i^k)`$ are the corresponding polynomials in $`\zeta(k),\zeta(2k),\dots`$ via Newton's identities.
+$$
+\log f_k(x)=-\sum_{m\ge1}\frac{\zeta(km)}{m}x^m,
+$$
+so the power sums of the reciprocal roots are $`p_m=\zeta(km)`$, and the coefficients $`e_m(1/i^k)`$ are the corresponding polynomials in $`\zeta(k),\zeta(2k),\dots`$ via Newton's identities.
 - For even $`k`$ the coefficients are rational multiples of $`\pi^{km}`$ (consistent with Euler's evaluation of $`\zeta`$ at even integers); for odd $`k`$, they involve the odd zeta values, whose arithmetic nature is mostly unknown.
 
 
@@ -298,7 +298,7 @@ f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x}{i^k}\right)
 
 For rational $`k`$ the answer splits into two parts: the product itself always has a power-series description, but a closed form in Gamma functions exists only for a "norm" of it.
 
-**Convergence first.** $`\prod_i(1-x/i^k)`$ converges iff $`\sum_ii^{-k}<\infty`$, i.e. $`k>1`$. For $`0<k\le1`$, you need Weierstrass factors: $`\prod_iE_p(x/i^k)`$ with $`p\ge\lfloor1/k\rfloor`$ chosen so that $`\sum i^{-k(p+1)}<\infty`$. For $`k\le0`$, the "roots" $`i^k`$ don't go to infinity, so no non-zero entire function has them.
+**Convergence first.** $`\prod_i(1-x/i^k)`$ converges iff $`\sum_ii^{-k}< \infty`$, i.e. $`k>1`$. For $`0< k\le1`$, you need Weierstrass factors: $`\prod_iE_p(x/i^k)`$ with $`p\ge\lfloor1/k\rfloor`$ chosen so that $`\sum i^{-k(p+1)}< \infty`$. For $`k\le0`$, the "roots" $`i^k`$ don't go to infinity, so no non-zero entire function has them.
 
 **For every real $`k>1`$ (rational or not):**
 ```math
@@ -321,7 +321,7 @@ we get
 
 ## Prompt 11
 
-**Zvi:** Can you find the infinite polynomials with the roots for general $`1<k\in \mathbb{Q}`$
+**Zvi:** Can you find the infinite polynomials with the roots for general $`1< k\in \mathbb{Q}`$
 
 ```math
 f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x^2}{i^{2k}}\right)
@@ -333,7 +333,7 @@ f(x)= \lim_{n\rightarrow \infty} \prod_{i=1}^n \left(1-\frac{x^2}{i^{2k}}\right)
 ```math
 g_k(x)=\prod_{i=1}^\infty\Big(1-\frac{x^2}{i^{2k}}\Big)=f_k(x)\,f_k(-x),
 ```
-where $`f_k(x)=\prod_i(1-x/i^k)`$ from the previous answer. It converges for $`k>1/2`$ (since $`\sum i^{-2k}<\infty`$), so your condition $`k>1`$ is more than enough.
+where $`f_k(x)=\prod_i(1-x/i^k)`$ from the previous answer. It converges for $`k>1/2`$ (since $`\sum i^{-2k}< \infty`$), so your condition $`k>1`$ is more than enough.
 
 **Power series (any real $`k>1/2`$).** For $`|x|<1`$:
 ```math
@@ -474,7 +474,7 @@ Here are several, from classical to current.
 
 **1. Euler's evaluation of $`\zeta(2k)`$.** For $`f(x)=\sin(\pi\sqrt x)/(\pi\sqrt x)`$, with roots $`n^2`$, the reciprocal Vieta formula gives $`\sum1/n^2=-c_1/c_0=\pi^2/6`$, and combined with Newton's identities, all $`\zeta(2k)`$.
 
-**2. Rayleigh sums for Bessel zeros.** The zeros $`j_{\nu,1}<j_{\nu,2}<\dots`$ of the Bessel function $`J_\nu`$ are the roots (in $`x^2`$) of an entire function with explicit Taylor coefficients. Reciprocal Vieta and Newton give the **Rayleigh sums**:
+**2. Rayleigh sums for Bessel zeros.** The zeros $`j_{\nu,1}< j_{\nu,2}< \dots`$ of the Bessel function $`J_\nu`$ are the roots (in $`x^2`$) of an entire function with explicit Taylor coefficients. Reciprocal Vieta and Newton give the **Rayleigh sums**:
 ```math
 \sum_k\frac1{j_{\nu,k}^2}=\frac{1}{4(\nu+1)},\qquad\sum_k\frac1{j_{\nu,k}^4}=\frac1{16(\nu+1)^2(\nu+2)}.
 ```
@@ -491,7 +491,7 @@ For $`J_0`$ (with $`t_k=1/j_{0,k}^2`$, $`p_1=1/4`$, $`p_2=1/32`$): $`32^{1/4}\le
 ```
 computable from the characteristic polynomial without inverting $`A`$.
 
-**5. Graphs: the Kirchhoff index.** For a connected graph with Laplacian eigenvalues $`0=\mu_0<\mu_1\le\dots\le\mu_{n-1}`$, the coefficients of the Laplacian characteristic polynomial count spanning forests (Kelmans–Chelnokov): the coefficient of $`x`$ is $`\pm n\tau(G)`$ ($`\tau`$ = number of spanning trees), and the coefficient of $`x^2`$ is $`\pm\sum_F|T_1||T_2|`$ over spanning forests $`F`$ with two trees $`T_1,T_2`$. Reciprocal Vieta for the non-zero eigenvalues gives
+**5. Graphs: the Kirchhoff index.** For a connected graph with Laplacian eigenvalues $`0=\mu_0< \mu_1\le\dots\le\mu_{n-1}`$, the coefficients of the Laplacian characteristic polynomial count spanning forests (Kelmans–Chelnokov): the coefficient of $`x`$ is $`\pm n\tau(G)`$ ($`\tau`$ = number of spanning trees), and the coefficient of $`x^2`$ is $`\pm\sum_F|T_1||T_2|`$ over spanning forests $`F`$ with two trees $`T_1,T_2`$. Reciprocal Vieta for the non-zero eigenvalues gives
 ```math
 \sum_{i\ge1}\frac1{\mu_i}=\frac{\sum_F|T_1||T_2|}{n\,\tau(G)},
 ```
@@ -516,7 +516,7 @@ a_k^2\ge a_{k-1}a_{k+1}\Big(1+\frac1k\Big)\Big(1+\frac1{n-k}\Big).
 ```
 In particular, the coefficients are log-concave (and with positive coefficients, unimodal).
 
-**Passing to infinitely many roots.** Apply the inequality to the first $`N`$ reciprocal roots and let $`N\to\infty`$. The factor $`(1+1/(N-k))\to1`$, so for real $`a_i`$ with $`\sum1/|a_i|<\infty`$:
+**Passing to infinitely many roots.** Apply the inequality to the first $`N`$ reciprocal roots and let $`N\to\infty`$. The factor $`(1+1/(N-k))\to1`$, so for real $`a_i`$ with $`\sum1/|a_i|< \infty`$:
 ```math
 e_k^2\ge\Big(1+\frac1k\Big)e_{k-1}e_{k+1},\qquad e_k=e_k\Big(\frac1{a_1},\frac1{a_2},\dots\Big).
 ```
@@ -627,7 +627,7 @@ Yes. For entire functions with only real roots, there is a whole hierarchy of in
 
 **The class.** A real entire function $`f`$ is in the Laguerre–Pólya class $`\mathcal{LP}`$ if
 ```math
-f(x)=cx^me^{-ax^2+bx}\prod_{n}\Big(1-\frac{x}{a_n}\Big)e^{x/a_n},\qquad a\ge0,\ b,c,a_n\in\mathbb{R},\ \sum\frac1{a_n^2}<\infty .
+f(x)=cx^me^{-ax^2+bx}\prod_{n}\Big(1-\frac{x}{a_n}\Big)e^{x/a_n},\qquad a\ge0,\ b,c,a_n\in\mathbb{R},\ \sum\frac1{a_n^2}< \infty .
 ```
 These are exactly the uniform limits on compact sets of real-rooted polynomials (Laguerre, Pólya).
 
@@ -641,7 +641,7 @@ f'(x)^2-f(x)f''(x)\ge0 .
 
 **3. Jensen polynomials (characterization).** $`f\in\mathcal{LP}`$ iff all its Jensen polynomials $`\sum_j\binom dj\gamma_{n+j}X^j`$ are real-rooted (Pólya–Schur). So the inequalities in 1 and 2 are necessary consequences of one condition, and that condition is also sufficient.
 
-**4. With positive roots (genus 0).** If $`f(x)=\prod(1-x/a_n)`$ with $`a_n>0`$ and $`\sum1/a_n<\infty`$, the coefficients alternate in sign and satisfy Newton's limit inequality $`c_k^2\ge(1+1/k)\,c_{k-1}c_{k+1}`$, while the power sums $`p_m=\sum a_n^{-m}`$ are log-convex in $`m`$.
+**4. With positive roots (genus 0).** If $`f(x)=\prod(1-x/a_n)`$ with $`a_n>0`$ and $`\sum1/a_n< \infty`$, the coefficients alternate in sign and satisfy Newton's limit inequality $`c_k^2\ge(1+1/k)\,c_{k-1}c_{k+1}`$, while the power sums $`p_m=\sum a_n^{-m}`$ are log-convex in $`m`$.
 
 **5. Integer roots: a comparison bound.** If $`f(x)=\prod_n(1-x^2/a_n^2)`$ with distinct positive integers $`a_n`$, then $`a_n\ge n`$ after sorting, so
 ```math

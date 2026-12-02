@@ -25,7 +25,7 @@ The **permutohedron** (or permutahedron) of order $`n`$ is the convex hull of al
 - **Small cases:** $`\Pi_2`$ is a segment, $`\Pi_3`$ a regular hexagon, $`\Pi_4`$ the truncated octahedron (14 faces: 6 squares and 8 hexagons), which tiles 3-space.
 
 **Two beautiful descriptions:**
-1. **Zonotope.** $`\Pi_n=(1,\dots,1)+\sum_{i<j}[e_i,e_j]`$ is a Minkowski sum of $`\binom n2`$ segments, one for each pair of coordinates.
+1. **Zonotope.** $`\Pi_n=(1,\dots,1)+\sum_{i< j}[e_i,e_j]`$ is a Minkowski sum of $`\binom n2`$ segments, one for each pair of coordinates.
 2. **Counting.** Its normalised volume is $`n^{n-2}`$, which is Cayley's number of labelled trees. Its lattice points are counted by the number of labelled forests on $`n`$ vertices (Stanley). The reason: a zonotope decomposes into parallelepipeds indexed by spanning trees of the underlying graph, here $`K_n`$.
 
 **History.** It was studied by Schoute (1911). The name *permutoèdre* comes from Guilbaud and Rosenstiehl (1963), who used it to analyse voting and rankings. Rankings of $`n`$ candidates are its vertices, and "one adjacent swap" is an edge.
@@ -74,7 +74,7 @@ The right-hand side is called the Weber set; it always contains the core. In pol
 **Zvi:** I'd like to extend the result that connects the symmetry group $`S_n`$ and the core of a cooperative game with a permutohedron structure to a general game whose group is $`G`$, with the general solution concept
 
 ```math
-\mathrm{solution}=\operatorname{conv}\{\sigma(p):\sigma\in G\},
+\mathrm{solution}=\mathrm{conv}\{\sigma(p):\sigma\in G\},
 ```
 
 where the action of the game is defined by the group $`G`$. For example, consider the $`n`$-seller–$`n`$-buyer game, where the group describes the actions between the sellers and the buyers; in this case the group is $`\mathbb{Z}_{2}^{n}`$, and the relevant solution concept is the $`n`$-dimensional hypercube.
@@ -122,7 +122,7 @@ $`G=S_n\times S_m`$ is the symmetry group of a game with **two types of players*
 Each factor is the permutohedron of the type's payoff vector.
 
 **But the core can look very different.** The glove game is *not* convex. Its core:
-- If $`n<m`$ (left gloves scarce), the core is the single point where each left-glove owner gets 1 and each right-glove owner gets 0. The scarce side takes everything.
+- If $`n< m`$ (left gloves scarce), the core is the single point where each left-glove owner gets 1 and each right-glove owner gets 0. The scarce side takes everything.
 - If $`n=m`$, the core is the segment {left owners get $`\alpha`$, right owners get $`1-\alpha`$}, $`\alpha\in[0,1]`$.
 
 Both are invariant under $`S_n\times S_m`$, as they must be, but neither is a product of permutohedra. The Shapley value is less extreme. For $`n=1`$, $`m=2`$: the left-glove owner gets $`\frac23`$ and each right-glove owner gets $`\frac16`$.
@@ -177,11 +177,11 @@ This is a **graph game** (Deng & Papadimitriou 1994) on the complete graph $`K_{
 1. **It is convex** (supermodular), because the edge weights are non-negative. So the core is non-empty and equals the convex hull of the marginal vectors (Shapley's theorem).
 2. **Symmetry:** $`v_\tau`$ is invariant under $`S_n\times S_m`$ for every $`\tau`$, and under the full $`S_{n+m}`$ only when $`\tau=0`$. When $`n=m`$ there is the extra symmetry of exchanging the two markets.
 3. **Shapley value:** in a graph game each player gets half the weight of their edges:
-   ```math
-   \varphi_i=\tfrac w2\big[(n-1)+(1-\tau)m\big]\ (i\in A),\qquad \varphi_j=\tfrac w2\big[(m-1)+(1-\tau)n\big]\ (j\in B).
-   ```
-   The tax hurts traders in the *smaller* market more in relative terms, since more of their potential partners are across the border.
-4. **Tax revenue** is $`\tau wnm`$. In this simple model all trades still happen, so there is no deadweight loss. To get deadweight loss, make pair surpluses heterogeneous ($`w_{ij}`$) with a per-unit tax $`t`$. Then cross trades with $`w_{ij}<t`$ disappear.
+$$
+\varphi_i=\tfrac w2\big[(n-1)+(1-\tau)m\big]\ (i\in A),\qquad \varphi_j=\tfrac w2\big[(m-1)+(1-\tau)n\big]\ (j\in B).
+$$
+The tax hurts traders in the *smaller* market more in relative terms, since more of their potential partners are across the border.
+4. **Tax revenue** is $`\tau wnm`$. In this simple model all trades still happen, so there is no deadweight loss. To get deadweight loss, make pair surpluses heterogeneous ($`w_{ij}`$) with a per-unit tax $`t`$. Then cross trades with $`w_{ij}< t`$ disappear.
 
 **Competitive-equilibrium view.** If goods have prices $`p_A`$ and $`p_B`$, arbitrage across the border is profitable only when the price gap exceeds the tax. So in equilibrium,
 ```math
@@ -200,13 +200,13 @@ Here is a way to put the tax into the geometry. The group alone can't carry it, 
 
 **The geometric solution concept: a weighted graphical zonotope.** For the graph game $`v_\tau`$, the core (= Weber set, since the game is convex) is the Minkowski sum of one segment per pair of players, scaled by the edge weight:
 ```math
-\boxed{\;\mathrm{Core}(v_\tau)=Z_\tau=w\Big(\sum_{\substack{i<j\\ \text{same market}}}[e_i,e_j]\;+\;(1-\tau)\sum_{i\in A,\,j\in B}[e_i,e_j]\Big).\;}
+\boxed{\;\mathrm{Core}(v_\tau)=Z_\tau=w\Big(\sum_{\substack{i< j\\ \text{same market}}}[e_i,e_j]\;+\;(1-\tau)\sum_{i\in A,\,j\in B}[e_i,e_j]\Big).\;}
 ```
 This holds because $`v_\tau`$ is a sum of one-edge games, and the core of a sum of convex games is the Minkowski sum of their cores. The core of the one-edge game "the pair $`\{i,j\}`$ is worth $`w_{ij}`$" is the segment $`w_{ij}[e_i,e_j]`$.
 
 **The tax as a deformation parameter:**
 - **$`\tau=0`$:** $`Z_0`$ is the full $`(n+m)`$-permutohedron, scaled by $`w`$ and shifted. Its symmetry group is $`S_{n+m}`$: one market.
-- **$`0<\tau<1`$:** the edges in the *cross-market* directions $`e_i-e_j`$ ($`i\in A`$, $`j\in B`$) shrink by the factor $`(1-\tau)`$. The polytope keeps its combinatorial type (the same $`(n+m)!`$ vertices and the same normal fan), but its metric symmetry drops to $`S_n\times S_m`$, or to $`(S_n\times S_n)\rtimes\mathbb Z_2`$ when $`n=m`$.
+- **$`0< \tau<1`$:** the edges in the *cross-market* directions $`e_i-e_j`$ ($`i\in A`$, $`j\in B`$) shrink by the factor $`(1-\tau)`$. The polytope keeps its combinatorial type (the same $`(n+m)!`$ vertices and the same normal fan), but its metric symmetry drops to $`S_n\times S_m`$, or to $`(S_n\times S_n)\rtimes\mathbb Z_2`$ when $`n=m`$.
 - **$`\tau=1`$:** the cross segments vanish, and $`Z_1=w(\Pi_n\times\Pi_m)`$, up to translation. That is the product of two permutohedra: two separate markets, with symmetry group $`S_n\times S_m`$.
 
 So the tax is literally the **length of the cross-market edges**, and the polytope "breaks" from $`S_{n+m}`$-symmetry to $`S_n\times S_m`$-symmetry as $`\tau`$ goes from 0 to 1. Every intermediate polytope is a generalised permutohedron. They are the cores of a one-parameter family of convex games.

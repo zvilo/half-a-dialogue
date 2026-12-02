@@ -51,9 +51,9 @@ and $`\int n\,ds`$ is the **optical path length**.
 - In a homogeneous medium: straight lines.
 - **Reflection:** angle of incidence equals angle of reflection (Heron of Alexandria already derived this from shortest length).
 - **Refraction (Snell's law):** light going from medium 1 to medium 2 crosses the interface at the point minimizing $`n_1d_1+n_2d_2`$, which gives
-  ```math
-  n_1\sin\theta_1=n_2\sin\theta_2 .
-  ```
+$$
+n_1\sin\theta_1=n_2\sin\theta_2 .
+$$
 - **Mirages:** in hot air near the ground, $`n`$ increases with height, so light curves upward, and you see the sky reflected on the road.
 
 **Why "stationary," not "least."** For reflection in a concave mirror, the actual path can be a maximum of the time among nearby paths. Fermat's principle is the optical ancestor of the **principle of least action** in mechanics, and in quantum mechanics it emerges from Feynman's sum over paths: near the stationary path the phases add constructively.

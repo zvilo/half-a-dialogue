@@ -14,7 +14,7 @@
 **Brownian motion** $`(B_t)_{t\ge0}`$ is the continuous random path with
 - $`B_0=0`$,
 - independent increments,
-- $`B_t-B_s\sim\mathcal N(0,t-s)`$ for $`s<t`$,
+- $`B_t-B_s\sim\mathcal N(0,t-s)`$ for $`s< t`$,
 - continuous sample paths.
 
 Equivalently, it is the centred Gaussian process with $`\mathbb E[B_sB_t]=s\wedge t`$. Physically, it is the motion of a particle hit by innumerable small independent kicks (Brown, Einstein). Mathematically, it is the scaling limit of every random walk with finite variance (Donsker's theorem).
@@ -22,10 +22,10 @@ Equivalently, it is the centred Gaussian process with $`\mathbb E[B_sB_t]=s\wedg
 **The properties that matter for stochastic integration:**
 1. **The paths are rough.** They are nowhere differentiable and have infinite total variation on every interval. So $`\int H\,dB`$ cannot be defined path by path as a Riemann–Stieltjes integral.
 2. **Quadratic variation is deterministic.** Along partitions with mesh $`\to0`$,
-   ```math
-   \sum_i\big(B_{t_{i+1}}-B_{t_i}\big)^2\ \longrightarrow\ t \quad(\text{in }L^2).
-   ```
-   Informally, $`(dB_t)^2=dt`$. This one rule produces the extra term in Itô's lemma.
+$$
+\sum_i\big(B_{t_{i+1}}-B_{t_i}\big)^2\ \longrightarrow\ t \quad(\text{in }L^2).
+$$
+Informally, $`(dB_t)^2=dt`$. This one rule produces the extra term in Itô's lemma.
 3. **Martingale structure.** With respect to its filtration $`\mathcal F_t=\sigma(B_s:s\le t)`$, the processes $`B_t`$, $`B_t^2-t`$ and $`e^{\theta B_t-\theta^2t/2}`$ are martingales. Lévy's characterisation says the first two properties together *characterise* Brownian motion among continuous processes.
 4. **Markov property and the heat equation.** The generator is $`\frac12\frac{d^2}{dx^2}`$, and $`u(t,x)=\mathbb E f(x+B_t)`$ solves $`\partial_tu=\frac12u_{xx}`$.
 
@@ -48,7 +48,7 @@ The integrand is evaluated at the **left endpoint**: you place your bet before t
 ```math
 \mathbb E\Big[\Big(\int_0^tH\,dB\Big)^2\Big]=\mathbb E\int_0^tH_s^2\,ds .
 ```
-**Step 3: extend by continuity.** Simple processes are dense in adapted $`L^2(\Omega\times[0,t])`$, so the integral extends uniquely. Localisation extends it further to all adapted $`H`$ with $`\int_0^tH^2ds<\infty`$ almost surely.
+**Step 3: extend by continuity.** Simple processes are dense in adapted $`L^2(\Omega\times[0,t])`$, so the integral extends uniquely. Localisation extends it further to all adapted $`H`$ with $`\int_0^tH^2ds< \infty`$ almost surely.
 
 **Properties:**
 - $`M_t=\int_0^tH\,dB`$ is a (local) martingale with mean zero and quadratic variation $`\langle M\rangle_t=\int_0^tH_s^2ds`$.
@@ -108,9 +108,9 @@ and you can check that $`\mathrm{Var}=(1-t)^2\int_0^t\frac{ds}{(1-s)^2}=t(1-t)`$
 ```math
 X_t=W_t+\int_0^tb_s\,ds,\qquad b_s=\frac{e-X_s}{1-s}.
 ```
-The drift looks singular at $`s=1`$, but it is integrable: $`\mathbb E|e-X_s|\asymp\sqrt{1-s}`$, so $`\int_0^1|b_s|\,ds<\infty`$ almost surely. The decomposition holds on the closed interval $`[0,1]`$.
+The drift looks singular at $`s=1`$, but it is integrable: $`\mathbb E|e-X_s|\asymp\sqrt{1-s}`$, so $`\int_0^1|b_s|\,ds< \infty`$ almost surely. The decomposition holds on the closed interval $`[0,1]`$.
 
-**Definition.** For $`H`$ adapted to the bridge's filtration, with $`\int_0^1H_s^2ds<\infty`$ and $`\int_0^1|H_sb_s|\,ds<\infty`$ almost surely,
+**Definition.** For $`H`$ adapted to the bridge's filtration, with $`\int_0^1H_s^2ds< \infty`$ and $`\int_0^1|H_sb_s|\,ds< \infty`$ almost surely,
 ```math
 \boxed{\;\int_0^tH_s\,dX_s:=\int_0^tH_s\,dW_s+\int_0^tH_s\,\frac{e-X_s}{1-s}\,ds .\;}
 ```
@@ -119,9 +119,9 @@ Left-endpoint Riemann sums $`\sum H_{t_i}(X_{t_{i+1}}-X_{t_i})`$ converge in pro
 **What changes compared with Brownian motion:**
 - **It is no longer a martingale:** $`\mathbb E\int H\,dX=\mathbb E\int Hb\,ds`$, in general nonzero.
 - **The plain isometry fails.** Instead,
-  ```math
-  \mathbb E\Big[\Big(\int H\,dX\Big)^2\Big]=\mathbb E\int H^2ds+\mathbb E\Big[\Big(\int Hb\,ds\Big)^2\Big]+2\,\mathbb E\Big[\int H\,dW\int Hb\,ds\Big].
-  ```
+$$
+\mathbb E\Big[\Big(\int H\,dX\Big)^2\Big]=\mathbb E\int H^2ds+\mathbb E\Big[\Big(\int Hb\,ds\Big)^2\Big]+2\,\mathbb E\Big[\int H\,dW\int Hb\,ds\Big].
+$$
 - **Quadratic variation is unchanged:** $`\langle X\rangle_t=t`$, because the drift has finite variation. This is why Itô's lemma keeps its form in terms of $`dX`$.
 
 **A striking example.** By Itô's lemma,
@@ -176,18 +176,18 @@ X_t=B_t-tB_1+t\,E,\qquad E\ \text{independent of }B .
 **The answer depends on the filtration.**
 - **If you know $`E`$ from the start** (enlarged filtration), you are on one of the two bridges. Itô's lemma is the one from before with $`e=E`$.
 - **If you only observe the path** (its own filtration), you must *learn* the endpoint as you go. The process is an $`h`$-transform of Brownian motion with
-  ```math
-  h(t,x)=\sum_{i=1}^2p_i\,\frac{\varphi_{1-t}(e_i-x)}{\varphi_1(e_i)},
-  ```
-  and drift $`b=\partial_x\log h`$:
-  ```math
-  b(t,x)=\frac{\hat e(t,x)-x}{1-t},\qquad \hat e(t,x)=\sum_iw_i(t,x)\,e_i ,
-  ```
-  where the weights
-  ```math
-  w_i(t,x)=\frac{p_i\exp\!\Big(\frac{e_ix-\frac t2e_i^2}{1-t}\Big)}{\sum_jp_j\exp\!\Big(\frac{e_jx-\frac t2e_j^2}{1-t}\Big)}=P\big(E=e_i\mid X_t=x\big)
-  ```
-  are the **posterior probabilities** of the two endings. Since $`X_t`$ is a sufficient statistic, it is the same as conditioning on the whole past.
+$$
+h(t,x)=\sum_{i=1}^2p_i\,\frac{\varphi_{1-t}(e_i-x)}{\varphi_1(e_i)},
+$$
+and drift $`b=\partial_x\log h`$:
+$$
+b(t,x)=\frac{\hat e(t,x)-x}{1-t},\qquad \hat e(t,x)=\sum_iw_i(t,x)\,e_i ,
+$$
+where the weights
+$$
+w_i(t,x)=\frac{p_i\exp\!\Big(\frac{e_ix-\frac t2e_i^2}{1-t}\Big)}{\sum_jp_j\exp\!\Big(\frac{e_jx-\frac t2e_j^2}{1-t}\Big)}=P\big(E=e_i\mid X_t=x\big)
+$$
+are the **posterior probabilities** of the two endings. Since $`X_t`$ is a sufficient statistic, it is the same as conditioning on the whole past.
 
 **Itô's lemma in its own filtration:**
 ```math
@@ -233,20 +233,20 @@ Here $`\phi`$ and $`\Phi`$ are the standard normal density and distribution func
 
 ## Prompt 8
 
-**Zvi:** Can you compute the expectation $`\mathbb{E}[BU(t)]`$ of the Brownian uniform bridge at time $`0<t<1`$?
+**Zvi:** Can you compute the expectation $`\mathbb{E}[BU(t)]`$ of the Brownian uniform bridge at time $`0< t<1`$?
 
 **Claude:**
 
 Since $`BU(t)=(B_t-tB_1)+tU`$, the bridge part has mean $`0`$, and $`\mathbb E U=0`$:
 ```math
-\mathbb E[BU(t)]=0+t\,\mathbb E[U]=0\qquad(0<t<1).
+\mathbb E[BU(t)]=0+t\,\mathbb E[U]=0\qquad(0< t<1).
 ```
 More generally, for an endpoint with mean $`\mu`$, $`\mathbb E[X_t]=t\mu`$: the mean moves on a straight line from $`0`$ to $`\mu`$.
 
 
 ## Prompt 9
 
-**Zvi:** Can you compute the variance $`\operatorname{Var}[BU(t)]`$ of the Brownian uniform bridge at time $`0<t<1`$?
+**Zvi:** Can you compute the variance $`\mathrm{Var}[BU(t)]`$ of the Brownian uniform bridge at time $`0< t<1`$?
 
 **Claude:**
 
@@ -336,7 +336,7 @@ M_{X_t}(s)=M_f\big((1-t)s\big)\,M_f(ts)\,e^{\frac{s^2t(1-t)}{2}},\qquad
 ```math
 \mathrm{Cov}(X_s,X_t)=\tfrac12-\tfrac12|t-s| .
 ```
-The process is **stationary** and has the law of the **Slepian process** $`\frac{1}{\sqrt2}(B_{t+1}-B_t)`$, normalised Brownian increments over a sliding unit window. For other $`f`$ the intermediate marginals differ from $`f`$: the variance dips in the middle if $`\sigma_f^2>\frac12`$, and rises if $`\sigma_f^2<\frac12`$.
+The process is **stationary** and has the law of the **Slepian process** $`\frac{1}{\sqrt2}(B_{t+1}-B_t)`$, normalised Brownian increments over a sliding unit window. For other $`f`$ the intermediate marginals differ from $`f`$: the variance dips in the middle if $`\sigma_f^2>\frac12`$, and rises if $`\sigma_f^2< \frac12`$.
 
 **Option B: the Schrödinger bridge (the most Brownian process).** Among all processes with $`X_0\sim f`$, $`X_1\sim f`$, choose the one closest in relative entropy to Brownian motion started from $`f`$. This is **Schrödinger's problem** (1931). The solution is a Markov $`h`$-transform of Brownian motion whose endpoint coupling is the entropic optimal transport plan
 ```math

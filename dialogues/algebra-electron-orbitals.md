@@ -146,9 +146,9 @@ There are two good explanations: one from angular momentum, one from polynomials
 - homogeneous polynomials of degree $`l`$ in 3 variables: $`\binom{l+2}{2}`$;
 - the Laplacian maps them onto polynomials of degree $`l-2`$: $`\binom{l}{2}`$ of those;
 - the kernel (the harmonic ones) has dimension
-  ```math
-  \binom{l+2}{2}-\binom{l}{2}=\frac{(l+2)(l+1)-l(l-1)}{2}=2l+1 .
-  ```
+$$
+\binom{l+2}{2}-\binom{l}{2}=\frac{(l+2)(l+1)-l(l-1)}{2}=2l+1 .
+$$
 
 For $`l=2`$: $`6-1=5`$. For $`l=3`$: $`10-3=7`$.
 
@@ -206,7 +206,7 @@ Under rotations, the 6-dimensional space of quadratic polynomials splits as
 **Zvi:** So the correct model is
 
 ```math
-\operatorname{Span}\{x^2,y^2,z^2,xy,xz,yz\}/\operatorname{Span}\{x^2+y^2+z^2\}?
+\mathrm{Span}\{x^2,y^2,z^2,xy,xz,yz\}/\mathrm{Span}\{x^2+y^2+z^2\}?
 ```
 
 
@@ -259,7 +259,7 @@ Each is harmonic; for example, $`\Delta[z(5z^2-3r^2)]=\Delta(2z^3-3x^2z-3y^2z)=1
 **Zvi:** Can you write this as a quotient space? Is it
 
 ```math
-\operatorname{Sym}^k(\mathbb{R}^3)/\operatorname{Sym}^{k-2}(\mathbb{R}^3)
+\mathrm{Sym}^k(\mathbb{R}^3)/\mathrm{Sym}^{k-2}(\mathbb{R}^3)
 ```
 
 
@@ -298,10 +298,10 @@ so the count is $`\binom{l+1}{1}-\binom{l-1}{1}=2`$ for $`l\ge1`$, and 1 for $`l
 
 **Energy levels: depends on the force law.**
 - *Keeping the $`1/r`$ potential* (the usual 2D hydrogen model): the Schrödinger equation is solvable, with
-  ```math
-  E_n=-\frac{R}{(n-\frac12)^2},\qquad n=1,2,\dots,
-  ```
-  where $`R=13.6`$ eV, and shell $`n`$ contains $`l=0,\dots,n-1`$, so $`1+2(n-1)=2n-1`$ orbitals. The ground state is four times more tightly bound than in 3D.
+$$
+E_n=-\frac{R}{(n-\frac12)^2},\qquad n=1,2,\dots,
+$$
+where $`R=13.6`$ eV, and shell $`n`$ contains $`l=0,\dots,n-1`$, so $`1+2(n-1)=2n-1`$ orbitals. The ground state is four times more tightly bound than in 3D.
 - *True 2D electrostatics* (Gauss's law in two dimensions): the potential is logarithmic, $`V\propto\ln r`$. It's confining: all states are bound, the spectrum goes up without limit, and there's no ionization.
 
 **A 2D periodic table** (1/r model, with spin, ignoring screening): shells hold $`2(2n-1)=2,6,10,14,\dots`$ electrons, so the closed-shell totals are $`2,8,18,32,\dots`$, the 3D shell sizes $`2n^2`$ appearing as cumulative sums. Real 2D chemistry would differ further because screening would reorder the levels, as it does in 3D.
@@ -360,7 +360,7 @@ In both readings, the analogue of "$`2l+1`$" is replaced by something depending 
 **Zvi:** Can you write the dimension of
 
 ```math
-V_l=\operatorname{Sym}^l(\mathbb{R}^3)/\left(\operatorname{Sym}^{l-2}\left(\mathbb{R}^3\right)\oplus \operatorname{Sym}^{l-4}\left(\mathbb{R}^3\right)...\right)
+V_l=\mathrm{Sym}^l(\mathbb{R}^3)/\left(\mathrm{Sym}^{l-2}\left(\mathbb{R}^3\right)\oplus \mathrm{Sym}^{l-4}\left(\mathbb{R}^3\right)...\right)
 ```
 
 
@@ -390,10 +390,10 @@ so you can also write $`V_l=\mathrm{Sym}^l/(r^2H_{l-2}\oplus r^4H_{l-4}\oplus\cd
 
 ## Prompt 16
 
-**Zvi:** So if $`\operatorname{Sym}^k(\mathbb{R}^3)`$ is the space of symmetric tensors of degree $`k`$, then the formula for the relevant orbitals is
+**Zvi:** So if $`\mathrm{Sym}^k(\mathbb{R}^3)`$ is the space of symmetric tensors of degree $`k`$, then the formula for the relevant orbitals is
 
 ```math
-\operatorname{Sym}^k(\mathbb{R}^3)/\operatorname{Sym}^{k-2}(\mathbb{R}^3)?
+\mathrm{Sym}^k(\mathbb{R}^3)/\mathrm{Sym}^{k-2}(\mathbb{R}^3)?
 ```
 
 
@@ -440,7 +440,7 @@ Very much so. The decomposition into harmonic pieces of degree $`l`$, dimension 
 
 ## Prompt 18
 
-**Zvi:** No; in the equation for $`V_l`$, do we forbid $`\operatorname{Sym}^{l-2}(\mathbb{R}^3)`$?
+**Zvi:** No; in the equation for $`V_l`$, do we forbid $`\mathrm{Sym}^{l-2}(\mathbb{R}^3)`$?
 
 **Claude:**
 

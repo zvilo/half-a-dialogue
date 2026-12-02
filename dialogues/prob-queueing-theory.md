@@ -76,7 +76,7 @@ Check with Little's law: $`\lambda\,\mathbb E[W]=\lambda/(\mu-\lambda)=\rho/(1-\
 
 Since $`L`$ is geometric, $`P(L=n)=(1-\rho)\rho^n`$:
 ```math
-M_L(s)=\mathbb E\!\left[e^{sL}\right]=\sum_{n=0}^{\infty}(1-\rho)\rho^n e^{sn}=\frac{1-\rho}{1-\rho e^{s}},\qquad s<\ln\frac1\rho .
+M_L(s)=\mathbb E\!\left[e^{sL}\right]=\sum_{n=0}^{\infty}(1-\rho)\rho^n e^{sn}=\frac{1-\rho}{1-\rho e^{s}},\qquad s< \ln\frac1\rho .
 ```
 The domain matters. $`M_L(s)`$ is finite only for $`s<-\ln\rho`$, and the singularity at $`s=\ln(1/\rho)`$ encodes the exponential tail $`P(L\ge n)=\rho^n`$.
 
@@ -109,7 +109,7 @@ Averaging over the geometric $`n`$:
 ```math
 M_W(s)=\sum_{n\ge0}(1-\rho)\rho^n\left(\frac{\mu}{\mu-s}\right)^{n+1}
 =\frac{(1-\rho)\mu}{\mu-s}\cdot\frac{1}{1-\frac{\lambda}{\mu-s}}
-=\frac{\mu-\lambda}{\mu-\lambda-s},\qquad s<\mu-\lambda .
+=\frac{\mu-\lambda}{\mu-\lambda-s},\qquad s< \mu-\lambda .
 ```
 So
 ```math
@@ -173,15 +173,15 @@ So you get one equation for every $`k`$, in terms of factorial moments:
 **The first few:**
 - $`k=1`$: $`\mathbb E[L]=\lambda\mathbb E[W]`$. This is ordinary Little's law.
 - $`k=2`$: $`\mathbb E[L^2]-\mathbb E[L]=\lambda^2\mathbb E[W^2]`$. Equivalently, for the variance,
-  ```math
-  \mathrm{Var}(L)=\lambda\,\mathbb E[W]+\lambda^2\mathrm{Var}(W).
-  ```
-  This is the law of total variance for the Poisson mixture: Poisson noise plus the variability of $`W`$.
+$$
+\mathrm{Var}(L)=\lambda\,\mathbb E[W]+\lambda^2\mathrm{Var}(W).
+$$
+This is the law of total variance for the Poisson mixture: Poisson noise plus the variability of $`W`$.
 - $`k=3`$: $`\mathbb E[L^3]=\lambda\mathbb E[W]+3\lambda^2\mathbb E[W^2]+\lambda^3\mathbb E[W^3]`$.
 
 **Check on M/M/1.** Here $`\mathbb E[W^k]=k!/(\mu-\lambda)^k`$, so $`\mathbb E[L^{\underline k}]=k!\,\rho^k/(1-\rho)^k`$, which are exactly the factorial moments of the geometric distribution. For the variance: $`\lambda/(\mu-\lambda)+\lambda^2/(\mu-\lambda)^2=\rho/(1-\rho)+\rho^2/(1-\rho)^2=\rho/(1-\rho)^2`$. ✓
 
-**A caution:** these hold under the same assumptions as the distributional law (Poisson arrivals, FCFS or more generally no overtaking, stationarity). Ordinary Little's law ($`k=1`$) needs far less. A useful consequence: $`\mathbb E[L^k]<\infty`$ if and only if $`\mathbb E[W^k]<\infty`$, which becomes relevant for your next question.
+**A caution:** these hold under the same assumptions as the distributional law (Poisson arrivals, FCFS or more generally no overtaking, stationarity). Ordinary Little's law ($`k=1`$) needs far less. A useful consequence: $`\mathbb E[L^k]< \infty`$ if and only if $`\mathbb E[W^k]< \infty`$, which becomes relevant for your next question.
 
 
 ## Prompt 7
@@ -199,16 +199,16 @@ The criticism is fair, with one correction to the wording.
 so the standard deviation is always at least the mean. What M/M/1 has is an **exponentially decaying tail**: $`P(L\ge n)=\rho^n`$ and $`P(W>t)=e^{-(\mu-\lambda)t}`$. All moments are finite, and very long delays are astronomically rare.
 
 **What real systems often show.** Measurements of computer and communication systems repeatedly found **heavy tails**, $`P(X>x)\approx c\,x^{-\alpha}`$:
-- **Job and file sizes:** UNIX process lifetimes, web file sizes and transfer durations are approximately Pareto, often with $`1<\alpha<2`$ (Crovella & Bestavros 1997; Harchol-Balter's work on job sizes).
+- **Job and file sizes:** UNIX process lifetimes, web file sizes and transfer durations are approximately Pareto, often with $`1< \alpha<2`$ (Crovella & Bestavros 1997; Harchol-Balter's work on job sizes).
 - **Traffic:** Ethernet and web traffic are self-similar with long-range dependence (Leland, Taqqu, Willinger & Wilson 1994). Burstiness persists across time scales instead of averaging out, as Poisson traffic would.
 
 **What heavy tails do to a queue.**
 1. **Heavy-tailed service gives a heavier-tailed delay.** For M/G/1 with regularly varying service time, $`P(S>x)\sim x^{-\alpha}`$, the waiting time satisfies (Cohen 1973; Pakes 1975)
-   ```math
-   P(W_q>x)\sim\frac{\rho}{1-\rho}\cdot\frac{1}{\mathbb E S}\int_x^\infty P(S>u)\,du\ \propto\ x^{-(\alpha-1)} .
-   ```
-   The delay tail is **one index heavier** than the service tail.
-2. **Moments disappear.** By Pollaczek–Khinchine, $`\mathbb E[W_q]=\lambda\mathbb E[S^2]/(2(1-\rho))`$. If $`1<\alpha\le2`$, then $`\mathbb E[S^2]=\infty`$ and **the mean wait is infinite, even at low load**. By the moment equations from the previous answer, the corresponding moments of $`L`$ are infinite too.
+$$
+P(W_q>x)\sim\frac{\rho}{1-\rho}\cdot\frac{1}{\mathbb E S}\int_x^\infty P(S>u)\,du\ \propto\ x^{-(\alpha-1)} .
+$$
+The delay tail is **one index heavier** than the service tail.
+2. **Moments disappear.** By Pollaczek–Khinchine, $`\mathbb E[W_q]=\lambda\mathbb E[S^2]/(2(1-\rho))`$. If $`1< \alpha\le2`$, then $`\mathbb E[S^2]=\infty`$ and **the mean wait is infinite, even at low load**. By the moment equations from the previous answer, the corresponding moments of $`L`$ are infinite too.
 3. **Long-range dependent input changes the shape.** With fractional-Brownian-motion input with Hurst index $`H>1/2`$, the queue tail is Weibull-like, $`\exp(-c\,x^{2-2H})`$ (Norros 1994). That is slower than exponential, and buffers barely help.
 4. **Policy matters a lot.** Under FCFS one huge job blocks everyone behind it. Processor sharing, or size-based scheduling (SRPT), isolates small jobs and can restore finite mean response times.
 

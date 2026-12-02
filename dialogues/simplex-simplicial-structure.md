@@ -34,7 +34,7 @@ d_2\sigma=f,\qquad d_0\sigma=g,\qquad d_1\sigma=h.
 3. **Abstraction by forgetting.** Taking the face $`d_1\sigma=h`$ forgets the intermediate object $`B`$: "from $`A`$ we can get to $`C`$". That's how a learner summarizes a long derivation as a single result, which is how lemmas are used.
 4. **Retrieval.** In memory, a rich episode (a 2- or 3-simplex of related ideas) can be accessed through any of its faces: remembering one relation brings back the configuration it belongs to.
 
-The simplicial identities, such as $`d_id_j=d_{j-1}d_i`$ for $`i<j`$, say that forgetting two vertices gives the same result in either order. For learning, that's a consistency requirement: the way you decompose an understanding shouldn't matter for the parts you end up with.
+The simplicial identities, such as $`d_id_j=d_{j-1}d_i`$ for $`i< j`$, say that forgetting two vertices gives the same result in either order. For learning, that's a consistency requirement: the way you decompose an understanding shouldn't matter for the parts you end up with.
 
 
 ## Prompt 2
@@ -124,7 +124,7 @@ LLMs make operational knowledge very cheap: they supply composites on demand. Th
 
 ## Prompt 5
 
-**Zvi:** Is it not sufficient to know $`f`$, since knowing $`f`$ determines $`\operatorname{dom} f=A`$ and $`\operatorname{codom} f=B`$? I think that one reason why it is better to know the triple $`(A,B,f)`$ is that we do not need to probe $`f`$ if we want to discuss $`A`$ or $`B`$. So, instead of having minimal information, we are focusing on the simplicity of the language. By doing that, we no longer need to specify $`f`$, so $`f`$ can become a variable, which allows us to generate analogies.
+**Zvi:** Is it not sufficient to know $`f`$, since knowing $`f`$ determines $`\mathrm{dom}\, f=A`$ and $`\mathrm{codom}\, f=B`$? I think that one reason why it is better to know the triple $`(A,B,f)`$ is that we do not need to probe $`f`$ if we want to discuss $`A`$ or $`B`$. So, instead of having minimal information, we are focusing on the simplicity of the language. By doing that, we no longer need to specify $`f`$, so $`f`$ can become a variable, which allows us to generate analogies.
 
 **Claude:**
 

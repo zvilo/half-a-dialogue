@@ -15,7 +15,7 @@
 
 **Hausdorff dimension.** For $`F\subseteq\mathbb R^n`$ and $`s\ge0`$, the $`s`$-dimensional Hausdorff measure is
 ```math
-\mathcal H^s(F)=\lim_{\delta\to0}\ \inf\Big\{\sum_i(\mathrm{diam}\,U_i)^s:\ F\subseteq\bigcup U_i,\ \mathrm{diam}\,U_i<\delta\Big\}.
+\mathcal H^s(F)=\lim_{\delta\to0}\ \inf\Big\{\sum_i(\mathrm{diam}\,U_i)^s:\ F\subseteq\bigcup U_i,\ \mathrm{diam}\,U_i< \delta\Big\}.
 ```
 There is a critical value where $`\mathcal H^s`$ jumps from $`\infty`$ to $`0`$. That value is
 ```math
@@ -29,7 +29,7 @@ For self-similar sets with $`k`$ pieces scaled by $`r`$ (under the open set cond
 ```math
 \dim_T F\ \le\ \dim_H F\qquad\text{for every }F\subseteq\mathbb R^n .
 ```
-**Mandelbrot's definition (1977):** a fractal is a set with $`\dim_H F>\dim_T F`$, strictly. For example, the Koch curve has $`\dim_T=1<\log4/\log3\approx1.26`$. He later regarded this definition as too narrow (it excludes some sets everyone calls fractal). Today "fractal" usually means: fine structure at every scale, some self-similarity (exact or statistical), and a non-integer (or anomalous) dimension, with no single formal definition.
+**Mandelbrot's definition (1977):** a fractal is a set with $`\dim_H F>\dim_T F`$, strictly. For example, the Koch curve has $`\dim_T=1< \log4/\log3\approx1.26`$. He later regarded this definition as too narrow (it excludes some sets everyone calls fractal). Today "fractal" usually means: fine structure at every scale, some self-similarity (exact or statistical), and a non-integer (or anomalous) dimension, with no single formal definition.
 
 
 ## Prompt 2
@@ -266,14 +266,14 @@ but such that $`H_1(D_1(Q);\mathbb Z)\not\cong H_1(D_2(Q);\mathbb Z)`$?
 Yes. Here are two paths, $`D_1`$ and $`D_2`$, with the same endpoints, whose half-boundaries have different first homology. (Explicit constructions and proofs follow in the next answers.)
 
 - **Path 1, the "one-sided comb":** $`H^{(1)}(t)=\partial Q\,\cup\,`$(vertical hairs growing up from the bottom edge, over a Cantor set of dimension $`1-t`$, with heights less than $`1`$). The complement of $`H^{(1)}(\frac12)`$ inside $`Q`$ is connected, so
-  ```math
-  \check H^1\big(D_1(Q)\big)=\check H^1\big(H^{(1)}(\tfrac12)\big)\cong\mathbb Z .
-  ```
-  In fact $`H^{(1)}(\frac12)`$ deformation retracts onto $`\partial Q`$ (slide each hair down), so its singular $`H_1`$ is $`\mathbb Z`$ as well.
+$$
+\check H^1\big(D_1(Q)\big)=\check H^1\big(H^{(1)}(\tfrac12)\big)\cong\mathbb Z .
+$$
+In fact $`H^{(1)}(\frac12)`$ deformation retracts onto $`\partial Q`$ (slide each hair down), so its singular $`H_1`$ is $`\mathbb Z`$ as well.
 - **Path 2, the "two-sided comb":** hairs grow from the top *and* the bottom edges. Over a Cantor set of positions they meet in the middle and form full vertical segments, which cut $`Q`$ into infinitely many cells. So
-  ```math
-  \check H^1\big(D_2(Q)\big)\cong\bigoplus_{\mathbb N}\mathbb Z .
-  ```
+$$
+\check H^1\big(D_2(Q)\big)\cong\bigoplus_{\mathbb N}\mathbb Z .
+$$
 
 Both satisfy $`D_i^2(Q)=H^{(i)}(1)=\partial Q`$, and both $`D_i(Q)`$ have dimension $`3/2`$. So, just as different fractional-derivative kernels give different operators that agree on the semigroup structure, **different admissible paths give fractional boundaries with different homology.** In fact the difference holds at every intermediate order $`t\in(0,1)`$, not only at $`t=\frac12`$.
 
@@ -326,7 +326,7 @@ Yes. Cantor sets plus box counting give exactly the dimension control you want. 
 
 **A first attempt (exact dimension, wrong continuity).** Let $`E(s)\subseteq[0,1]`$ be a Cantor set with $`\dim_HE(s)=\dim_BE(s)=s`$. A convenient nested family uses digit sets: fix an irrational $`\alpha`$ and let
 ```math
-A_s=\{n\ge1:\ \{n\alpha\}<s\},\qquad E(s)=\Big\{\sum_{n\in A_s}\varepsilon_n2^{-n}:\ \varepsilon_n\in\{0,1\}\Big\}.
+A_s=\{n\ge1:\ \{n\alpha\}< s\},\qquad E(s)=\Big\{\sum_{n\in A_s}\varepsilon_n2^{-n}:\ \varepsilon_n\in\{0,1\}\Big\}.
 ```
 By Weyl equidistribution, $`A_s`$ has density exactly $`s`$. For digit sets, $`\dim_H`$ equals the lower density and $`\dim_B`$ the upper density, so both equal $`s`$. Then
 ```math
@@ -334,7 +334,7 @@ H(t)=\partial Q\cup\big(E(1-t)\times[0,1]\big)
 ```
 satisfies $`H(0)=Q`$ and $`H(1)=\partial Q\cup\{0\}\times[0,1]=\partial Q`$. It is nested, with $`\dim_H=\dim_B=1+(1-t)=2-t`$. **But it is not continuous**: when a digit $`n`$ is switched off, whole vertical segments vanish at once, and the Hausdorff distance jumps by about $`2^{-n}`$.
 
-**Why some such jump is unavoidable: an obstruction lemma.** Let $`H(t)`$ be any nested, Hausdorff-continuous family of compact sets. Then for $`t<u`$, **every clopen subset of $`H(t)`$ meets $`H(u)`$**.
+**Why some such jump is unavoidable: an obstruction lemma.** Let $`H(t)`$ be any nested, Hausdorff-continuous family of compact sets. Then for $`t< u`$, **every clopen subset of $`H(t)`$ meets $`H(u)`$**.
 
 *Proof.* Suppose $`C\subseteq H(t)`$ is clopen and misses $`H(u)`$. Let $`\tau`$ be the last time at which $`C`$ still meets $`H(\cdot)`$; then $`C\cap H(\tau)\neq\emptyset`$ by compactness. After $`\tau`$, all of $`H`$ lies in $`H(t)\setminus C`$, which is at positive distance $`\delta`$ from $`C`$. So the Hausdorff distance jumps by at least $`\delta`$ at $`\tau`$. ∎
 
@@ -370,10 +370,10 @@ Yes. Here is an explicit construction, with proofs.
 - Fix the golden ratio $`\alpha=\frac{\sqrt5-1}2`$, and set $`t_n=1-\{n\alpha\}\in(0,1)`$. This is the "removal time" of binary digit $`n`$.
 - Window widths $`w_n=\min(2^{-n},\,t_n/2)`$, and the clamp $`\varphi(z)=\min(1,\max(0,z))`$.
 - For a binary sequence $`\varepsilon\in\{0,1\}^{\mathbb N}`$, let $`\pi(\varepsilon)=\sum\varepsilon_n2^{-n}`$, and define the **hair length**
-  ```math
-  \lambda(\varepsilon,t)=\min_{n:\ \varepsilon_n=1}\varphi\!\Big(\frac{t_n-t}{w_n}\Big)\qquad(\min\emptyset=1).
-  ```
-  A hair is at full length until time $`t_n-w_n`$ for each of its 1-digits $`n`$. It then shrinks linearly, and it is gone by time $`t_n`$.
+$$
+\lambda(\varepsilon,t)=\min_{n:\ \varepsilon_n=1}\varphi\!\Big(\frac{t_n-t}{w_n}\Big)\qquad(\min\emptyset=1).
+$$
+A hair is at full length until time $`t_n-w_n`$ for each of its 1-digits $`n`$. It then shrinks linearly, and it is gone by time $`t_n`$.
 
 **Definition (the one-sided comb):**
 ```math
@@ -396,7 +396,7 @@ Yes. Here is an explicit construction, with proofs.
 - *Upper bound:* $`H(t)\subseteq\partial Q\cup E(t)\times[0,1]`$, so $`\overline{\dim}_B\le1+\overline{\dim}_BE(t)=2-t`$.
 - *Lower bound:* digits with $`t_n-w_n\ge t`$ give full-length hairs. They form $`A''=\{n:\{n\alpha\}<1-t-w_n\}`$, which still has density $`1-t`$ because $`w_n\to0`$. So $`H(t)\supseteq D_{A''}\times[0,1-t]`$, and by Marstrand's product inequality $`\dim_H\ge1+(1-t)`$.
 
-*(4) Continuity.* For $`t<u`$, take a point $`(\pi(\varepsilon),y)\in H(t)`$. Truncate $`\varepsilon`$ after digit $`N`$ to get $`\varepsilon'`$, so the horizontal move is at most $`2^{-N}`$. Since $`\varphi`$ is 1-Lipschitz, $`\lambda(\varepsilon',u)\ge\lambda(\varepsilon,t)-(u-t)/\min_{n\le N}w_n`$. For the golden ratio, $`\|n\alpha\|\ge c/n`$, so $`\min_{n\le N}w_n\ge2^{-N}`$ for large $`N`$. Hence the point is within $`2^{-N}+2^N(u-t)+|u-t|`$ of $`H(u)`$. Choosing $`2^N\approx(u-t)^{-1/2}`$ gives $`d_H\le C\sqrt{u-t}`$. The other half of the Hausdorff distance is $`0`$ by nestedness. ∎
+*(4) Continuity.* For $`t< u`$, take a point $`(\pi(\varepsilon),y)\in H(t)`$. Truncate $`\varepsilon`$ after digit $`N`$ to get $`\varepsilon'`$, so the horizontal move is at most $`2^{-N}`$. Since $`\varphi`$ is 1-Lipschitz, $`\lambda(\varepsilon',u)\ge\lambda(\varepsilon,t)-(u-t)/\min_{n\le N}w_n`$. For the golden ratio, $`\|n\alpha\|\ge c/n`$, so $`\min_{n\le N}w_n\ge2^{-N}`$ for large $`N`$. Hence the point is within $`2^{-N}+2^N(u-t)+|u-t|`$ of $`H(u)`$. Choosing $`2^N\approx(u-t)^{-1/2}`$ gives $`d_H\le C\sqrt{u-t}`$. The other half of the Hausdorff distance is $`0`$ by nestedness. ∎
 
 **Remarks.**
 - The construction respects the obstruction lemma: every hair is attached to the bottom edge, so each $`H(t)`$ is connected.
@@ -470,7 +470,7 @@ The **fractional boundary** of order $`s`$ along $`H`$ is $`\partial^H_s(H(t))=H
 
 **3. Structure.**
 
-*Lemma 2 (clopen lemma).* For a nested continuous path and $`t<u`$, every clopen subset of $`H(t)`$ meets $`H(u)`$.
+*Lemma 2 (clopen lemma).* For a nested continuous path and $`t< u`$, every clopen subset of $`H(t)`$ meets $`H(u)`$.
 
 *Theorem 3.* For an admissible path:
 - (a) every component of $`H(t)`$ meets $`\partial Q`$, so $`H(t)`$ is connected and $`\check H^0=\mathbb Z`$;
@@ -483,7 +483,7 @@ The **fractional boundary** of order $`s`$ along $`H`$ is $`\partial^H_s(H(t))=H
 
 *Theorem 4 (monotonicity).* $`r_H`$ is non-increasing on $`(0,1]`$, with $`r_H(1)=1`$ and $`r_H(0)=0`$.
 
-*Proof.* By Alexander duality, $`r_H(t)`$ is the number of bounded components of $`U(t)=\mathbb R^2\setminus H(t)`$. For $`t<u`$, $`U(t)\subseteq U(u)`$. By Theorem 3(b), $`U(t)`$ is dense, so every component of $`U(u)`$ contains a component of $`U(t)`$. The induced map on components is therefore surjective. ∎
+*Proof.* By Alexander duality, $`r_H(t)`$ is the number of bounded components of $`U(t)=\mathbb R^2\setminus H(t)`$. For $`t< u`$, $`U(t)\subseteq U(u)`$. By Theorem 3(b), $`U(t)`$ is dense, so every component of $`U(u)`$ contains a component of $`U(t)`$. The induced map on components is therefore surjective. ∎
 
 *Theorem 5 (left-continuity).* $`\check H^1(H(\tau))=\varinjlim_{u\uparrow\tau}\check H^1(H(u))`$. Hence, wherever $`r_H`$ is finite, $`r_H(\tau)=\lim_{u\uparrow\tau}r_H(u)`$. In particular, if $`r_H`$ is finite somewhere on $`(0,1)`$, then $`r_H\equiv1`$ near $`t=1`$.
 
@@ -499,7 +499,7 @@ The **fractional boundary** of order $`s`$ along $`H`$ is $`\partial^H_s(H(t))=H
 
 **5. Symmetry.**
 
-*Theorem 8.* If $`H`$ is an admissible path from the closed disk $`D`$ to $`\partial D`$ (with $`\dim=2-t`$), then no $`H(t_0)`$, $`0<t_0<1`$, is $`SO(2)`$-invariant. The same holds for $`SO(n)`$ and the ball $`B^n`$.
+*Theorem 8.* If $`H`$ is an admissible path from the closed disk $`D`$ to $`\partial D`$ (with $`\dim=2-t`$), then no $`H(t_0)`$, $`0< t_0<1`$, is $`SO(2)`$-invariant. The same holds for $`SO(n)`$ and the ball $`B^n`$.
 
 *Proof.* An invariant set is a union of concentric spheres $`\{|x|\in R\}`$, with $`\dim R=1-t_0<1`$. So $`R`$ is totally disconnected, and spheres of radius $`<1`$ are components avoiding $`\partial D`$, contradicting Theorem 3(a). ∎
 
@@ -586,7 +586,7 @@ If you want to pursue this, I'd start with `clopen_meets_later` and `components_
 **Zvi:** Suppose that a referee argues that the main existence theorem is too elementary and that the proposed fractional boundary operator is merely a parameter shift along a fixed path. Can we strengthen the mathematical contribution by characterizing the possible homological profiles of admissible boundary paths? In particular, consider
 
 ```math
-r(t)=\operatorname{rank}\check H^1(H(t);\mathbb Z).
+r(t)=\mathrm{rank}\,\check H^1(H(t);\mathbb Z).
 ```
 
 Can Alexander duality help us understand which functions $`r(t)`$ can be realized?
@@ -978,8 +978,8 @@ Q_n\xrightarrow{\ \partial_{1/2}\ }F_{n-1/2}=H(\tfrac12)\xrightarrow{\ \partial_
 **2. The structure theorems carry over.** The clopen lemma is dimension-free. So every $`H(t)`$ is connected and anchored to $`\partial Q_n`$, and $`\check H^0(H(t))=\mathbb Z`$ always.
 
 **3. Homology: Alexander duality in $`S^n`$.** For compact $`K\subset S^n`$, $`\check H^q(K)\cong\tilde H_{n-q-1}(S^n\setminus K)`$. So:
-- **Top degree** ($`q=n-1`$): counts complementary components. The argument from the plane carries over verbatim (for $`t>0`$, $`H(t)`$ has dimension $`<n`$, hence empty interior, so complementary regions merge but are never born). So **$`r_{n-1}(t)`$ is non-increasing and left-continuous**, and finite profiles end at 1.
-- **Intermediate degrees** ($`1\le q\le n-2`$) correspond to tunnels and linking in the complement. Removing material **can create tunnels**: drilling a hole through a wall creates a loop in the complement. So $`r_q(t)`$ need **not** be monotone for $`q<n-1`$. That is a genuinely new feature of higher dimensions.
+- **Top degree** ($`q=n-1`$): counts complementary components. The argument from the plane carries over verbatim (for $`t>0`$, $`H(t)`$ has dimension $`< n`$, hence empty interior, so complementary regions merge but are never born). So **$`r_{n-1}(t)`$ is non-increasing and left-continuous**, and finite profiles end at 1.
+- **Intermediate degrees** ($`1\le q\le n-2`$) correspond to tunnels and linking in the complement. Removing material **can create tunnels**: drilling a hole through a wall creates a loop in the complement. So $`r_q(t)`$ need **not** be monotone for $`q< n-1`$. That is a genuinely new feature of higher dimensions.
 - **Examples:** the one-sided comb deformation retracts onto $`\partial Q_n\cong S^{n-1}`$, so $`\check H^*=\check H^*(S^{n-1})`$. The two-sided comb produces walls $`\{x_1\in F(t)\}\times[0,1]^{n-1}`$, which slice $`Q_n`$ into infinitely many slabs, so $`\check H^{n-1}\cong\bigoplus_{\mathbb N}\mathbb Z`$. Combs with hairs over more complicated bases (with bases that are themselves carpet-like in $`[0,1]^{n-1}`$) produce non-zero intermediate groups.
 
 **4. Classifying paths by the full sequence.** The natural invariant of a path is its **profile vector**
@@ -989,7 +989,7 @@ t\longmapsto\big(\check H^0,\check H^1,\dots,\check H^{n-1}\big)\big(H(t)\big),
 subject to the following constraints:
 - $`\check H^0\equiv\mathbb Z`$ (anchoring);
 - $`r_{n-1}`$ is non-increasing and left-continuous, with $`r_{n-1}(1)=1`$;
-- $`\check H^q(H(1))=\check H^q(S^{n-1})`$: zero for $`0<q<n-1`$;
+- $`\check H^q(H(1))=\check H^q(S^{n-1})`$: zero for $`0< q< n-1`$;
 - Čech continuity at every time: $`\check H^q(H(\tau))=\varinjlim_{u\uparrow\tau}\check H^q(H(u))`$.
 
 A natural conjecture is that these are the only constraints for $`q=n-1`$. For intermediate $`q`$, creation as well as destruction is possible, and what can be realised seems to me an open question.

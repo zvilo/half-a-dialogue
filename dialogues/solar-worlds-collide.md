@@ -19,13 +19,13 @@ Here is the simple version, for a rigid sphere of radius $`r`$, mass $`m`$ and d
 - **Tidal acceleration** (difference across the body): $`\displaystyle a_{\text{tide}}\approx\frac{2GMr}{d^3}`$.
 - **Self-gravity at its surface:** $`\displaystyle a_{\text{self}}=\frac{Gm}{r^2}`$.
 - Setting them equal and using $`M=\frac43\pi R_p^3\rho_p`$ and $`m=\frac43\pi r^3\rho_m`$:
-  ```math
-  d_{\text{Roche}}^{\text{rigid}}=R_p\left(\frac{2\rho_p}{\rho_m}\right)^{1/3}\approx1.26\,R_p\left(\frac{\rho_p}{\rho_m}\right)^{1/3}.
-  ```
+$$
+d_{\text{Roche}}^{\text{rigid}}=R_p\left(\frac{2\rho_p}{\rho_m}\right)^{1/3}\approx1.26\,R_p\left(\frac{\rho_p}{\rho_m}\right)^{1/3}.
+$$
 - **A fluid body** deforms into an elongated shape, which makes it easier to disrupt. Roche's classical result (1849) is
-  ```math
-  d_{\text{Roche}}^{\text{fluid}}\approx2.44\,R_p\left(\frac{\rho_p}{\rho_m}\right)^{1/3}.
-  ```
+$$
+d_{\text{Roche}}^{\text{fluid}}\approx2.44\,R_p\left(\frac{\rho_p}{\rho_m}\right)^{1/3}.
+$$
 
 **For SL9.** Jupiter's mean density is 1.33 g/cm³. Modelling of the break-up suggests a nucleus density of about 0.5 g/cm³ (Asphaug and Benz 1996). So $`(\rho_p/\rho_m)^{1/3}\approx1.39`$, and
 ```math
@@ -52,10 +52,10 @@ Because the fragments ended up in **slightly different orbits with slightly diff
 1. At break-up, near perijove, the pieces were at slightly different distances from Jupiter, differing by up to the size of the nucleus, about a kilometre. They had almost the same velocity.
 2. A piece that is closer to Jupiter has slightly *lower* orbital energy. The energy difference is $`\delta E\approx\frac{GM}{r_p^2}\,\delta r`$.
 3. Kepler's third law: the period depends on the energy, $`T\propto|E|^{-3/2}`$, so
-   ```math
-   \frac{\delta T}{T}=-\frac32\frac{\delta E}{E}=\frac{3a\,\delta r}{r_p^2},
-   ```
-   using $`|E|=GM/2a`$.
+$$
+\frac{\delta T}{T}=-\frac32\frac{\delta E}{E}=\frac{3a\,\delta r}{r_p^2},
+$$
+using $`|E|=GM/2a`$.
 
 **The amplification is enormous.** SL9's orbit was very elongated: semi-major axis $`a\approx0.165`$ AU $`\approx2.5\times10^7`$ km, period $`T\approx2`$ years, perijove distance $`r_p\approx9\times10^4`$ km. For $`\delta r=1`$ km:
 ```math
@@ -108,7 +108,7 @@ Let me set up coordinates and solve it exactly.
 
 **Step 1: project onto the plane perpendicular to $`\hat{\mathbf v}`$.** Write $`\mathbf b_i=\mathbf p_i-(\mathbf p_i\cdot\hat{\mathbf v})\hat{\mathbf v}`$, the *impact-parameter vector*. Projection is linear, so the $`\mathbf b_i`$ lie on a straight line $`\ell`$ in that plane (or at a single point, if $`\hat{\mathbf u}\parallel\hat{\mathbf v}`$, the case of your next question).
 
-**Step 2: hit the sphere.** Fragment $`i`$ hits if $`|\mathbf b_i|<R`$, at the first intersection of its path with the sphere:
+**Step 2: hit the sphere.** Fragment $`i`$ hits if $`|\mathbf b_i|< R`$, at the first intersection of its path with the sphere:
 ```math
 \mathbf x_i=\mathbf b_i-\sqrt{R^2-|\mathbf b_i|^2}\;\hat{\mathbf v}.
 ```
@@ -190,16 +190,16 @@ where $`\mu=GM_\oplus`$. Three consequences follow.
 1. **The orbit stays in a plane.** It is the plane containing the Earth's centre, $`\hat{\mathbf v}`$ and $`\hat{\mathbf b}`$. So each impact point is still on the great circle through the sub-radiant point $`S=-R\hat{\mathbf v}`$ in the direction $`\hat{\mathbf b}`$, exactly as without gravity. Only its **angular distance $`\Delta(b)`$ from $`S`$ changes**.
 
 2. **Gravitational focusing.** Fragments are pulled inward. A fragment with offset $`b`$ lands *closer* to $`S`$ than its straight line would. Solving $`r(\theta)=R`$ gives
-   ```math
-   \Delta=\theta_\infty+\theta_R,\qquad\cos\theta_\infty=-\frac1e,\qquad\cos\theta_R=\frac{p/R-1}{e}\ (\theta_R<0).
-   ```
-   At $`v_\infty=20`$ km/s, a fragment with $`b=0.5R`$ lands $`27.7^\circ`$ from $`S`$ instead of $`30.0^\circ`$; at 12 km/s, $`24.8^\circ`$.
+$$
+\Delta=\theta_\infty+\theta_R,\qquad\cos\theta_\infty=-\frac1e,\qquad\cos\theta_R=\frac{p/R-1}{e}\ (\theta_R<0).
+$$
+At $`v_\infty=20`$ km/s, a fragment with $`b=0.5R`$ lands $`27.7^\circ`$ from $`S`$ instead of $`30.0^\circ`$; at 12 km/s, $`24.8^\circ`$.
 
-3. **The target is bigger.** Fragments with $`R<b<b_{\max}`$ that would have missed now hit, where
-   ```math
-   b_{\max}=R\sqrt{1+\frac{v_{\text{esc}}^2}{v_\infty^2}}.
-   ```
-   This is 1.15 $`R`$ at 20 km/s and 1.37 $`R`$ at 12 km/s. Grazing fragments land **beyond 90°** from $`S`$: up to 97° at 20 km/s and 107° at 12 km/s, on the "back" side of the Earth.
+3. **The target is bigger.** Fragments with $`R< b< b_{\max}`$ that would have missed now hit, where
+$$
+b_{\max}=R\sqrt{1+\frac{v_{\text{esc}}^2}{v_\infty^2}}.
+$$
+This is 1.15 $`R`$ at 20 km/s and 1.37 $`R`$ at 12 km/s. Grazing fragments land **beyond 90°** from $`S`$: up to 97° at 20 km/s and 107° at 12 km/s, on the "back" side of the Earth.
 
 **The new locus.** Gravity turns the map from the plane of impact parameters to the sphere into a different radial (azimuthal) map, centred on $`S`$: $`\mathbf b\mapsto`$ the point at angle $`\Delta(|\mathbf b|)`$ in the direction $`\hat{\mathbf b}`$.
 - A line $`\ell`$ through the origin still maps to a great-circle arc through $`S`$.

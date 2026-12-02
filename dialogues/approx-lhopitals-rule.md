@@ -41,7 +41,7 @@ exists (finite or infinite), then $`\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=
 
 
 ```math
-\boxed{ \operatorname{ord}_a(f) = \lim_{x\to a} \frac{\log|f(x)|}{\log|x-a|} }
+\boxed{ \mathrm{ord}_a(f) = \lim_{x\to a} \frac{\log|f(x)|}{\log|x-a|} }
 ```
 
 
@@ -49,7 +49,7 @@ Or, in appropriate cases,
 
 
 ```math
-\boxed{ \operatorname{ord}_a(f) = \lim_{x\to a} (x-a)\frac{f'(x)}{f(x)} }.
+\boxed{ \mathrm{ord}_a(f) = \lim_{x\to a} (x-a)\frac{f'(x)}{f(x)} }.
 ```
 
 
@@ -57,7 +57,7 @@ Then, for the quotient $`\frac{f}{g}`$, we obtain
 
 
 ```math
-\boxed{ \operatorname{ord}_a\left(\frac fg\right) = \operatorname{ord}_a(f)-\operatorname{ord}_a(g) }.
+\boxed{ \mathrm{ord}_a\left(\frac fg\right) = \mathrm{ord}_a(f)-\mathrm{ord}_a(g) }.
 ```
 
 
@@ -86,7 +86,7 @@ So $`\mathrm{ord}_a`$ is a valuation, like the order of a zero of a polynomial o
 **The algorithm, for $`f,g`$ analytic at $`a`$ with $`f(a)=g(a)=0`$.** Let $`k=\mathrm{ord}_a f`$, $`m=\mathrm{ord}_a g`$.
 - $`k=m`$: the limit is $`\dfrac{f^{(k)}(a)}{g^{(k)}(a)}`$, after $`k`$ applications.
 - $`k>m`$: the limit is 0.
-- $`k<m`$: the limit is $`\pm\infty`$ (or doesn't exist, if the sign depends on the side).
+- $`k< m`$: the limit is $`\pm\infty`$ (or doesn't exist, if the sign depends on the side).
 
 **When it fails**
 - The order can fail to exist: $`f(x)=x\,(2+\sin(1/x))`$ is fine, but $`f(x)=x^{2+\sin(1/x)}`$ (for $`x>0`$) has no order at 0.
@@ -95,7 +95,7 @@ So $`\mathrm{ord}_a`$ is a valuation, like the order of a zero of a polynomial o
 
 ## Prompt 3
 
-**Zvi:** Interestingly, the algorithm suggests that if $`\operatorname{ord}(f)>\operatorname{ord}(g)`$, then the limit is $`0`$, and the number of times L'Hôpital's rule needs to be applied is $`\operatorname{ord}(f)`$. Conversely, if $`\operatorname{ord}(f)<\operatorname{ord}(g)`$, then the limit is infinite, and the number of applications required is $`\operatorname{ord}(g)`$.
+**Zvi:** Interestingly, the algorithm suggests that if $`\mathrm{ord}(f)>\mathrm{ord}(g)`$, then the limit is $`0`$, and the number of times L'Hôpital's rule needs to be applied is $`\mathrm{ord}(f)`$. Conversely, if $`\mathrm{ord}(f)< \mathrm{ord}(g)`$, then the limit is infinite, and the number of applications required is $`\mathrm{ord}(g)`$.
 
 Thus, we can determine in advance how many times L'Hôpital's rule needs to be applied to evaluate the limit.
 
@@ -105,7 +105,7 @@ The first half is right, but the count isn't: the number of applications is the 
 
 **Check with examples.**
 - $`f=x^3`$, $`g=x`$ ($`\mathrm{ord}\,f=3>\mathrm{ord}\,g=1`$): one application gives $`\dfrac{3x^2}{1}\to0`$. Done after 1 step, not 3. After one step the denominator is non-zero at 0, so the form is no longer indeterminate.
-- $`f=x`$, $`g=x^3`$ ($`\mathrm{ord}\,f=1<\mathrm{ord}\,g=3`$): one application gives $`\dfrac{1}{3x^2}\to\infty`$. Again 1 step, not 3: the numerator stops vanishing.
+- $`f=x`$, $`g=x^3`$ ($`\mathrm{ord}\,f=1< \mathrm{ord}\,g=3`$): one application gives $`\dfrac{1}{3x^2}\to\infty`$. Again 1 step, not 3: the numerator stops vanishing.
 
 **The rule.** Each application lowers both orders by 1, and the form stops being $`\frac00`$ as soon as one of them reaches 0. So the number of applications is
 ```math
@@ -114,14 +114,14 @@ N=\min\big(\mathrm{ord}_a f,\ \mathrm{ord}_a g\big),
 and after $`N`$ steps:
 - if $`k=m`$: both are non-zero, limit $`=f^{(k)}(a)/g^{(k)}(a)`$;
 - if $`k>m`$: the numerator is still 0 and the denominator isn't, limit $`=0`$;
-- if $`k<m`$: the numerator is non-zero and the denominator is 0, limit $`=\infty`$.
+- if $`k< m`$: the numerator is non-zero and the denominator is 0, limit $`=\infty`$.
 
 So your main point holds: the orders determine both the value type and the number of steps **in advance**, before differentiating anything. If you only need to know whether the limit is $`0`$, finite or infinite, you don't need to apply the rule at all; you only differentiate when $`k=m`$, to get the constant.
 
 
 ## Prompt 4
 
-**Zvi:** What happens when $`\operatorname{ord}=1/2`$?
+**Zvi:** What happens when $`\mathrm{ord}=1/2`$?
 
 **Claude:**
 
@@ -172,7 +172,7 @@ There's also a simpler operator that does the same job: $`\dfrac{d}{dt}`$ with $
 
 ## Prompt 6
 
-**Zvi:** What happens if $`\operatorname{ord}(f)=\operatorname{ord}(g)=\infty`$?
+**Zvi:** What happens if $`\mathrm{ord}(f)=\mathrm{ord}(g)=\infty`$?
 
 **Claude:**
 
@@ -194,7 +194,7 @@ Sometimes one application happens to work, by simplification: for $`f=e^{-1/x}`$
 **Zvi:** I want to define an infinite fractional derivative. So that
 
 ```math
-\operatorname{ord}(f)=\operatorname{ord}(g)=\infty\Rightarrow \lim_{x\rightarrow0}\frac{f(x)}{g(x)} =\lim_{x\rightarrow 0 }\frac{D_{\infty}(f)}{D_{\infty}(g)}.
+\mathrm{ord}(f)=\mathrm{ord}(g)=\infty\Rightarrow \lim_{x\rightarrow0}\frac{f(x)}{g(x)} =\lim_{x\rightarrow 0 }\frac{D_{\infty}(f)}{D_{\infty}(g)}.
 ```
 
 For now, we can assume that $`\lim_{x\rightarrow0}\frac{f(x)}{g(x)}=c\neq 0`$ and that the singularity behaves like $`e^{-1/x}`$.
@@ -251,9 +251,9 @@ It's a Stieltjes integral with respect to the scale function $`\varphi(y)=e^{-1/
 **Fundamental theorem for $`D_\infty`$**
 1. $`D_\infty I_\infty h=h`$ (for continuous $`h`$): $`x^2e^{1/x}\cdot h(x)\dfrac{e^{-1/x}}{x^2}=h(x)`$.
 2. $`I_\infty D_\infty f(x)=f(x)-f(0^+)`$:
-   ```math
-   \int_0^x\big(y^2e^{1/y}f'(y)\big)\frac{e^{-1/y}}{y^2}dy=\int_0^xf'(y)\,dy=f(x)-f(0^+).
-   ```
+$$
+\int_0^x\big(y^2e^{1/y}f'(y)\big)\frac{e^{-1/y}}{y^2}dy=\int_0^xf'(y)\,dy=f(x)-f(0^+).
+$$
 
 So Newton–Leibniz holds with the measure $`d\varphi=e^{-1/y}y^{-2}dy`$ in place of $`dy`$.
 

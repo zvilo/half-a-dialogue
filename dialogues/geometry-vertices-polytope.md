@@ -124,10 +124,10 @@ Yes. The **combinatorial** formula is unchanged in hyperbolic and spherical geom
 
 **What does change: angle sums (metric Euler formulas).** There are curvature-corrected versions:
 - **Polygons (Gauss–Bonnet):** a geodesic $`n`$-gon with angles $`\alpha_k`$ has
-  ```math
-  \sum_k\alpha_k=(n-2)\pi+K\cdot\text{Area},
-  ```
-  with curvature $`K`$ equal to $`0`$, $`+1`$ or $`-1`$. In hyperbolic geometry, angle sums are *smaller*. In spherical geometry, they are *larger*.
+$$
+\sum_k\alpha_k=(n-2)\pi+K\cdot\text{Area},
+$$
+with curvature $`K`$ equal to $`0`$, $`+1`$ or $`-1`$. In hyperbolic geometry, angle sums are *smaller*. In spherical geometry, they are *larger*.
 - **Higher dimensions:** the Gram–Sommerville relations (alternating sums of solid angles at faces) hold exactly in $`\mathbb R^d`$. In $`S^d`$ and $`\mathbb H^d`$ they acquire a volume term. Poincaré's and Sommerville's work on spherical simplices, and Schläfli's differential formula for volumes, belong here.
 
 So: **counting faces** doesn't feel curvature, and **measuring angles** does.
@@ -166,10 +166,10 @@ You're half right, and the half that's right is interesting. But hyperbolic geom
 **The part that needs correcting.**
 1. **A convex polytope never has holes.** It is a topological ball, whatever the ambient geometry. Even inside a domain with holes, a convex polytope (or a geodesically convex one) is contractible, so its Euler–Poincaré formula is unchanged.
 2. **If you decompose the domain itself into cells**, then holes do enter. For a cell decomposition of a space $`X`$,
-   ```math
-   \sum_i(-1)^if_i=\chi(X).
-   ```
-   For a planar domain with $`h`$ holes, $`\chi=1-h`$, so $`V-E+F=1-h`$, counting only bounded faces.
+$$
+\sum_i(-1)^if_i=\chi(X).
+$$
+For a planar domain with $`h`$ holes, $`\chi=1-h`$, so $`V-E+F=1-h`$, counting only bounded faces.
 3. **The metric is irrelevant to this count.** A flat annulus (Euclidean metric) and a hyperbolic annulus have the same $`\chi=0`$. Holes change $`\chi`$; curvature doesn't, except through Gauss–Bonnet, which says total curvature $`=2\pi\chi`$. Many holes force negative *total* curvature, which is why hyperbolic metrics appear, but the cause is the topology.
 
 So: polytopes stay hole-free and satisfy the polytope formula. Cell decompositions of spaces with holes satisfy the formula with $`\chi(X)`$ on the right.
@@ -183,10 +183,10 @@ So: polytopes stay hole-free and satisfy the polytope formula. Cell decompositio
 
 Agreed. For the genus-2 surface (two tori glued, a "double torus"):
 - **Euler characteristic:** $`\chi=2-2g=-2`$. So *every* cell decomposition satisfies
-  ```math
-  V-E+F=-2 .
-  ```
-  For example, the standard model is an octagon with sides glued as $`a_1b_1a_1^{-1}b_1^{-1}a_2b_2a_2^{-1}b_2^{-1}`$. It has one vertex, 4 edges and 1 face: $`1-4+1=-2`$. ✓
+$$
+V-E+F=-2 .
+$$
+For example, the standard model is an octagon with sides glued as $`a_1b_1a_1^{-1}b_1^{-1}a_2b_2a_2^{-1}b_2^{-1}`$. It has one vertex, 4 edges and 1 face: $`1-4+1=-2`$. ✓
 - **Curvature:** by Gauss–Bonnet, $`\int K\,dA=2\pi\chi=-4\pi`$, so the average curvature is negative. The surface carries a metric of constant curvature $`-1`$, as the quotient of $`\mathbb H^2`$ by a Fuchsian group. In that metric, the octagon above is a regular hyperbolic octagon with angles $`\pi/4`$, eight of which meet at the single vertex.
 
 So yes, the formula must take the holes into account: the right-hand side is $`2-2g`$, not $`2`$. In my earlier formula the right-hand side was the Euler characteristic of a *sphere*, the boundary of a convex polytope. For surfaces of genus $`g`$ you replace it by $`2-2g`$. The negative curvature and the holes are two sides of the same fact, linked by Gauss–Bonnet.
@@ -247,10 +247,10 @@ Polytopes with **few vertices** are classified using **Gale diagrams**. A $`d`$-
 
 **$`c=1`$ ($`d+2`$ vertices): completely classified** (Grünbaum).
 - The **simplicial** ones are the direct sums $`T_{a,b}=\Delta_a\oplus\Delta_b`$, with $`a+b=d`$ and $`a,b\ge1`$: an $`a`$-simplex and a $`b`$-simplex placed in complementary subspaces so that their relative interiors cross. A vertex set is a face unless it contains *all* vertices of $`\Delta_a`$ or all of $`\Delta_b`$. So
-  ```math
-  f_k(T_{a,b})=\binom{d+2}{k+1}-\binom{b+1}{k-a}-\binom{a+1}{k-b},\qquad f_{d-1}=(a+1)(b+1).
-  ```
-  For example, $`T_{1,1}`$ is the square: $`f_0=4`$, $`f_1=4`$. There are $`\lfloor d/2\rfloor`$ simplicial types.
+$$
+f_k(T_{a,b})=\binom{d+2}{k+1}-\binom{b+1}{k-a}-\binom{a+1}{k-b},\qquad f_{d-1}=(a+1)(b+1).
+$$
+For example, $`T_{1,1}`$ is the square: $`f_0=4`$, $`f_1=4`$. There are $`\lfloor d/2\rfloor`$ simplicial types.
 - The **non-simplicial** ones are iterated pyramids over these. In total there are $`\lfloor d^2/4\rfloor`$ combinatorial types.
 
 **$`c=2`$ ($`d+3`$ vertices): classified via Gale diagrams in the plane.** The vectors can be normalised to points on a circle (plus the centre), and the combinatorial type is read off from the cyclic pattern of signs. Perles enumerated them. Key facts:

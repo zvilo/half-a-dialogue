@@ -149,14 +149,14 @@ That's a lovely idea: to **infer** the ratio $`F_e/F_g`$ from the size at which 
 
 **1. The physical balance.** A body becomes round when the pressure from its own gravity exceeds the strength of its material, so the rock flows and the body relaxes into a sphere.
 - The central pressure of a uniform sphere of density $`\rho`$ and radius $`R`$ is
-  ```math
-  P_c=\frac{2\pi}{3}\,G\rho^2R^2.
-  ```
+$$
+P_c=\frac{2\pi}{3}\,G\rho^2R^2.
+$$
 - The strength of rock comes from electric forces between atoms (chemical bonds). An ideal estimate is the Coulomb energy per bond divided by the volume per atom:
-  ```math
-  \sigma_{\text{ideal}}\sim\frac{e^2/(4\pi\varepsilon_0)}{a^4},
-  ```
-  where $`a`$ is the spacing between atoms.
+$$
+\sigma_{\text{ideal}}\sim\frac{e^2/(4\pi\varepsilon_0)}{a^4},
+$$
+where $`a`$ is the spacing between atoms.
 
 **2. Counting atoms.** Write $`\rho=Am_p/a^3`$, where $`A`$ is the average atomic mass number. For silicate rock, SiO₂ has $`A=60/3=20`$. With $`\rho=3000`$ kg/m³, the spacing is $`a=2.23`$ Å, so a ball of $`R=300`$ km contains about $`10^{46}`$ atoms.
 

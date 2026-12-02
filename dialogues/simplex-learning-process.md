@@ -33,10 +33,10 @@ Here's a description of learning by heart in that framework. Let $`\mathcal{S}`$
 2. **Repetition.** Each further application of $`F`$ strengthens and extends the copy. The universe plays almost no role: $`\mathcal{U}_{i+1}\approx\mathcal{U}_i`$, and the learner's reconstruction $`\widehat{\mathcal{U}}_L`$ needn't change at all.
 3. **Retrieval practice.** The learner reproduces the text without the source and checks it against $`\mathcal{D}`$. Errors cause correction. Here $`F_i`$ uses the edge in both directions: learner → discourse (recitation) and discourse → learner (correction).
 4. **Consolidation.** Over spaced repetitions and sleep, the copy becomes stable. In the model, the learner's state converges to a fixed point:
-   ```math
-   F(\Delta^*)\approx\Delta^*,
-   ```
-   where $`\mathcal{L}^*`$ contains $`\gamma`$ verbatim.
+$$
+F(\Delta^*)\approx\Delta^*,
+$$
+where $`\mathcal{L}^*`$ contains $`\gamma`$ verbatim.
 
 **Characteristic features in this model**
 - Learning by heart lives almost entirely on the edge $`(\mathcal{L},\mathcal{D})`$. It doesn't require the edge $`(\mathcal{L},\mathcal{U})`$: you can memorize a poem in a language you don't understand.

@@ -146,7 +146,7 @@ It works poorly for directed acyclic or weakly connected networks (scores collap
 
 They often agree on the very top nodes. They disagree on nodes with many unimportant neighbours (high degree, lower eigenvector and PageRank) or a few important ones (the reverse). In practice, compute several and examine the disagreements, which are often the most interesting nodes. For **spreading** processes, other measures (k-core, or the expected number of nodes reached in a simulation) can predict influence better than any of these.
 
-**Scale-free networks.** A network is scale-free if its degree distribution follows a power law, $`P(k)\propto k^{-\gamma}`$, typically with $`2<\gamma<3`$. There is no "typical" degree: most nodes have few links, but a few **hubs** have enormously many.
+**Scale-free networks.** A network is scale-free if its degree distribution follows a power law, $`P(k)\propto k^{-\gamma}`$, typically with $`2< \gamma<3`$. There is no "typical" degree: most nodes have few links, but a few **hubs** have enormously many.
 - **Mechanism:** Barabási and Albert (1999) showed that **growth plus preferential attachment** ("the rich get richer": new nodes link preferentially to well-connected nodes) produces a power law with $`\gamma=3`$.
 - **Consequences:**
   - extremely short distances, which are "ultra-small";

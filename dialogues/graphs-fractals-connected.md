@@ -434,7 +434,7 @@ theorem isConnected_attractor_of_graph (hm : 2 ≤ m)
 
 **What's routine and what isn't**
 - *Compactness of `approx n`*: finite unions of continuous images of a compact set, routine with `IsCompact.image` and `Set.Finite.isCompact_biUnion`.
-- *Antitone*: since $`0\le a_i<m`$, $`f_a`$ maps $`[0,1]^d`$ into itself.
+- *Antitone*: since $`0\le a_i< m`$, $`f_a`$ maps $`[0,1]^d`$ into itself.
 - *Connected step*: needs a lemma "a union of connected sets along a connected graph with nonempty pairwise intersections on edges is connected"; Mathlib has results of this kind for unions of preconnected sets with a common point or chains (`IsPreconnected.iUnion_of_chain`-style), and the graph version can be proved by induction on a spanning tree.
 - *The nested intersection lemma* (part 1) is the heart of your request; the paper proof is in the previous answer, and Mathlib likely contains it or close variants (search for lemmas about `iInter` and `IsPreconnected` for directed families of compact sets).
 - *Identifying the intersection with the digit attractor* (part 2) is the most technical piece: it needs convergence of the series and a compactness choice of digits.

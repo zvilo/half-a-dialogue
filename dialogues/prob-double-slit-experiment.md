@@ -72,10 +72,10 @@ In standard quantum mechanics, **no: wave–particle duality is not a property t
 **What does fade in a real experiment, and why:**
 1. **Photon loss.** Each bounce absorbs or transmits the photon with probability $`1-R`$. The *number* of surviving photons decays like $`R^N`$. This is the photon disappearing, not its wave nature: the survivors still interfere. Visibility is computed on the photons you detect.
 2. **Dephasing (phase noise).** If the relative phase $`\phi`$ between the two paths drifts randomly (mirror vibrations, thermal path-length changes), the fringes wash out:
-   ```math
-   V(t)=\big|\mathbb E\,e^{i\phi(t)}\big|,\qquad\text{e.g. } V(t)=e^{-Dt}\ \text{for phase diffusion with rate }D .
-   ```
-   This looks like "duality fading slowly". But it is the *averaging over many runs* that destroys the fringes; each photon still interferes, only with a different phase. Proposal A was designed to cancel most of this.
+$$
+V(t)=\big|\mathbb E\,e^{i\phi(t)}\big|,\qquad\text{e.g. } V(t)=e^{-Dt}\ \text{for phase diffusion with rate }D .
+$$
+This looks like "duality fading slowly". But it is the *averaging over many runs* that destroys the fringes; each photon still interferes, only with a different phase. Proposal A was designed to cancel most of this.
 3. **Decoherence (which-path information leaking out).** Every reflection gives the mirror a momentum kick of about $`2\hbar k`$. If the mirrors in the two paths are different objects, their recoil states become entangled with the path. The fringes are multiplied by the overlap $`\langle M_1|M_2\rangle`$, which shrinks with the number of bounces. This is genuine loss of coherence. For macroscopic mirrors the overlap per kick is extremely close to 1, but it accumulates. Marshall, Simon, Penrose and Bouwmeester (2003) proposed using this to put a *mirror* in a superposition.
 
 **Progressive decoherence has been watched.** Brune et al. (1996) prepared a superposition of two coherent field states in a cavity and watched the coherence decay at a rate proportional to the "distance" between the components. A small superposition lives long; a "large" one decoheres fast. For a single photon split between two modes, the decoherence rate is set by the photon loss rate, because a lost photon carries away the which-path information.

@@ -15,7 +15,7 @@ A martingale is a stochastic process whose expected future value, given everythi
 
 **Definition (discrete time).** Let $`(\mathcal{F}_n)_{n\ge0}`$ be a filtration, an increasing family of $`\sigma`$-algebras representing the information available at time $`n`$. A sequence of random variables $`(M_n)`$ is a martingale with respect to $`(\mathcal{F}_n)`$ if, for all $`n`$:
 1. $`M_n`$ is $`\mathcal{F}_n`$-measurable (it's known at time $`n`$);
-2. $`\mathbb{E}|M_n|<\infty`$;
+2. $`\mathbb{E}|M_n|< \infty`$;
 3. $`\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]=M_n`$.
 
 If instead $`\mathbb{E}[M_{n+1}\mid\mathcal{F}_n]\ge M_n`$ it's a *submartingale* (favorable game), and if $`\le`$, a *supermartingale*.
@@ -118,7 +118,7 @@ M_n^{(4)}=S_n^4-6\sum_{j=0}^{n-1}S_j^2-n .
 
 **Check for $`k=3`$:** $`\mathbb{E}[S_{n+1}^3-S_n^3\mid\mathcal{F}_n]=\mathbb{E}[3S_n^2X+3S_nX^2+X^3]=3S_n`$, which matches the increment of $`A^{(3)}`$. ✓
 
-**Expected values.** Taking expectations, since $`\mathbb{E}M_n=0`$: $`\mathbb{E}S_n^2=n`$, $`\mathbb{E}S_n^3=3\sum_{j<n}\mathbb{E}S_j=0`$, and $`\mathbb{E}S_n^4=6\sum_{j<n}j+n=3n^2-2n`$, which agrees with the known fourth moment of the simple random walk.
+**Expected values.** Taking expectations, since $`\mathbb{E}M_n=0`$: $`\mathbb{E}S_n^2=n`$, $`\mathbb{E}S_n^3=3\sum_{j< n}\mathbb{E}S_j=0`$, and $`\mathbb{E}S_n^4=6\sum_{j< n}j+n=3n^2-2n`$, which agrees with the known fourth moment of the simple random walk.
 
 ![Six random paths fluctuating around a horizontal zero line, spreading out over time.](fig/recursion-recursion-stochastic-processes-p04-1.svg)
 
@@ -163,7 +163,7 @@ M_n^{(k)}=S_n^k-\sum_{m=1}^{\lfloor k/2\rfloor}\binom{k}{2m}\sum_{j=0}^{n-1}S_j^
 ```
 This is non-recursive in $`k`$: it doesn't refer to decompositions of lower powers.
 
-**The caveat.** The predictable part $`A_n^{(k)}`$ is *path-dependent*: it depends on the whole history $`S_0,\dots,S_{n-1}`$, not only on $`n`$ and $`S_n`$. So there's no formula for $`A_n^{(k)}`$ as a function of $`(n,S_n)`$ alone. For example, $`A_n^{(3)}=3\sum_{j<n}S_j`$ is the area under the path, which varies among paths with the same endpoint. Sums along the path, like $`\sum_jS_j^p`$, are unavoidable.
+**The caveat.** The predictable part $`A_n^{(k)}`$ is *path-dependent*: it depends on the whole history $`S_0,\dots,S_{n-1}`$, not only on $`n`$ and $`S_n`$. So there's no formula for $`A_n^{(k)}`$ as a function of $`(n,S_n)`$ alone. For example, $`A_n^{(3)}=3\sum_{j< n}S_j`$ is the area under the path, which varies among paths with the same endpoint. Sums along the path, like $`\sum_jS_j^p`$, are unavoidable.
 
 **What *can* be written in $`(n,S_n)`$ alone: martingale polynomials.** There are polynomials $`H_k(n,s)`$ such that $`H_k(n,S_n)`$ is a martingale with leading term $`s^k`$, discrete analogues of the Hermite polynomials:
 ```math
@@ -174,7 +174,7 @@ H_2=s^2-n,\qquad H_3=s^3-3ns,\qquad H_4=s^4-6ns^2+3n^2+2n .
 
 ## Prompt 7
 
-**Zvi:** But for $`i<k`$ we can plug in the formula recursively!
+**Zvi:** But for $`i< k`$ we can plug in the formula recursively!
 
 **Claude:**
 
@@ -195,7 +195,7 @@ so we can solve for the path sum:
 
 **Result.** For each $`k`$,
 ```math
-A_n^{(k)}=\binom{k}{2}\Sigma_n^{(k-2)}+P_k(n,S_n)+\sum_{p<k}c_{k,p}\,M_n^{(p)},
+A_n^{(k)}=\binom{k}{2}\Sigma_n^{(k-2)}+P_k(n,S_n)+\sum_{p< k}c_{k,p}\,M_n^{(p)},
 ```
 where $`P_k`$ is a polynomial and the $`c_{k,p}`$ are rational combinations of binomial coefficients. So the recursion turns all but one path-dependent term into functions of $`(n,S_n)`$ plus martingales. The single remaining path sum $`\Sigma_n^{(k-2)}`$ (or, for small $`k`$, $`\Sigma_n^{(1)}`$) can't be removed: it carries the genuinely path-dependent part of $`A^{(k)}`$. For $`k=4`$, this gives $`A^{(4)}=6\Sigma^{(2)}+n`$, and since $`\Sigma^{(2)}`$ is the leading term, nothing simplifies; for $`k=6`$, the term $`\binom64\Sigma^{(2)}`$ can be rewritten using $`S_n^4-M_n^{(4)}-n`$.
 

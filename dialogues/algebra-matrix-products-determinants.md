@@ -197,7 +197,7 @@ I can do this, but with an important caveat: the result depends on how the $`n^6
 
 **A natural arrangement.** Write each position index as a row–column pair and group the six indices into two triples, rows $`(k_1,i_2,j_2)`$ and columns $`(i_1,j_1,k_2)`$, say. For the **standard product**, $`T=\delta^{k_1}_{i_1}\delta_{i_2j_1}\delta^{k_2}_{j_2}`$. With the grouping rows $`=(k_1,i_2,k_2)`$ and columns $`=(i_1,j_1,j_2)`$, the matrix entry is $`\delta_{k_1i_1}\delta_{i_2j_1}\delta_{k_2j_2}`$, which is the identity matrix of size $`n^3`$: determinant $`1`$. Other groupings give permutation matrices (determinant $`\pm1`$) or singular matrices.
 
-For the **Hadamard product**, $`T`$ has only $`n^2`$ nonzero entries, so any $`n^3\times n^3`$ arrangement has rank at most $`n^2<n^3`$ for $`n\ge2`$: determinant $`0`$.
+For the **Hadamard product**, $`T`$ has only $`n^2`$ nonzero entries, so any $`n^3\times n^3`$ arrangement has rank at most $`n^2< n^3`$ for $`n\ge2`$: determinant $`0`$.
 
 **Why this determinant isn't meaningful.** Regrouping indices doesn't respect the natural symmetries of the problem. If we change basis in the matrix space by $`g\in GL(n^2)`$, $`T`$ transforms as $`T\mapsto g\cdot T`$ (with $`g`$ acting on all three indices), and that action doesn't correspond to multiplying an $`n^3\times n^3`$ flattening by matrices on the left and right in general. So the determinant of a flattening isn't invariant, and two isomorphic products can have different values.
 
@@ -342,10 +342,10 @@ L(A)=\begin{pmatrix}a_{11}&0&0&0\\0&a_{12}&0&0\\0&0&a_{21}&0\\0&0&0&a_{22}\end{p
 **Consequences**
 - The unit is $`E=\begin{pmatrix}1&1\\1&1\end{pmatrix}`$, with $`V(E)=(1,1,1,1)`$.
 - $`A`$ is invertible iff all four entries are nonzero, and then
-  ```math
-  A^{-1}=\begin{pmatrix}1/a_{11}&1/a_{12}\\1/a_{21}&1/a_{22}\end{pmatrix},
-  ```
-  from $`V(A^{-1})=L(A)^{-1}V(E)`$.
+$$
+A^{-1}=\begin{pmatrix}1/a_{11}&1/a_{12}\\1/a_{21}&1/a_{22}\end{pmatrix},
+$$
+from $`V(A^{-1})=L(A)^{-1}V(E)`$.
 - The norm is multiplicative: $`\det L(A\circ B)=\prod a_{ij}b_{ij}=\det L(A)\det L(B)`$.
 
 So for the point product, the algebra is just $`F^4`$ with componentwise operations, and its "determinant" is the product of the coordinates.

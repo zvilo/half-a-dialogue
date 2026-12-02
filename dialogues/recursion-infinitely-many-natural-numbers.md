@@ -180,7 +180,7 @@ theorem naturals_infinite' : ∀ n : ℕ, ∃ m : ℕ, m > n := by
 - `intro n` fixes an arbitrary $`n`$.
 - `induction n` splits into the base case and the step.
 - **Base case:** $`m=1`$ works because $`1>0`$, which is the lemma `Nat.one_pos`.
-- **Step:** the hypothesis `ih` gives some $`m>k`$. Then $`m+1>k+1`$, by `Nat.succ_lt_succ`, which turns $`k<m`$ into $`k+1<m+1`$.
+- **Step:** the hypothesis `ih` gives some $`m>k`$. Then $`m+1>k+1`$, by `Nat.succ_lt_succ`, which turns $`k< m`$ into $`k+1< m+1`$.
 
 **Without induction.** For any $`n`$, the number $`n+1`$ is larger:
 ```lean

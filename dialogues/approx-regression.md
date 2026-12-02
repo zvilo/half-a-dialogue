@@ -144,10 +144,10 @@ a quadratic in $`s`$ minimized at $`s_k^*=\dfrac{\sum_i(x_i-x_k)(y_i-y_k)}{\sum_
 1. Compute the lower convex hull, vertices $`v_1,\dots,v_h`$ sorted by $`x`$.
 2. For vertex $`v_k`$, the slopes of lines supporting the hull at $`v_k`$ form an interval $`[\sigma_{k-1},\sigma_k]`$, between the slopes of the two adjacent hull edges ($`\pm\infty`$ at the ends).
 3. For each $`k`$, clamp $`s_k^*`$ to $`[\sigma_{k-1},\sigma_k]`$ and evaluate $`\varphi`$. Using precomputed sums $`\sum x_i,\sum y_i,\sum x_i^2,\sum x_iy_i,\sum y_i^2`$, each $`s_k^*`$ and $`\varphi`$ value costs $`O(1)`$:
-   ```math
-   \sum_i(x_i-x_k)(y_i-y_k)=\sum x_iy_i-x_k\sum y_i-y_k\sum x_i+nx_ky_k,
-   ```
-   and similarly for the others.
+$$
+\sum_i(x_i-x_k)(y_i-y_k)=\sum x_iy_i-x_k\sum y_i-y_k\sum x_i+nx_ky_k,
+$$
+and similarly for the others.
 4. Return the best. (Since $`\varphi`$ is convex, you can also stop at the first vertex where the clamped optimum is interior.)
 
 **Remark.** "Corrected OLS," which takes the ordinary regression line and shifts it down until it touches the lowest point, gives a feasible line with the OLS slope, but it's generally **not** optimal: the constrained optimum can have a different slope.
@@ -185,14 +185,14 @@ In practice, the $`O(n\log n)`$ hull method is simple, exact and fast enough for
 
 **Claude:**
 
-Yes. A function $`f:[\alpha,\beta]\to\mathbb{R}`$ is **continuous piecewise linear** with $`k`$ pieces if there are breakpoints $`\alpha=t_0<t_1<\dots<t_k=\beta`$ such that $`f`$ is linear (affine) on each $`[t_{j-1},t_j]`$ and continuous at the breakpoints.
+Yes. A function $`f:[\alpha,\beta]\to\mathbb{R}`$ is **continuous piecewise linear** with $`k`$ pieces if there are breakpoints $`\alpha=t_0< t_1< \dots< t_k=\beta`$ such that $`f`$ is linear (affine) on each $`[t_{j-1},t_j]`$ and continuous at the breakpoints.
 
 **Two useful representations**
 1. **Hinge form.** Every such $`f`$ can be written as
-   ```math
-   f(x)=a+bx+\sum_{j=1}^{k-1}c_j(x-t_j)_+,\qquad u_+=\max(u,0),
-   ```
-   where $`c_j`$ is the change of slope at $`t_j`$. Continuity is automatic. (In machine learning, $`(x-t)_+`$ is the ReLU, so a one-hidden-layer ReLU network in one variable is exactly a continuous piecewise linear function.)
+$$
+f(x)=a+bx+\sum_{j=1}^{k-1}c_j(x-t_j)_+,\qquad u_+=\max(u,0),
+$$
+where $`c_j`$ is the change of slope at $`t_j`$. Continuity is automatic. (In machine learning, $`(x-t)_+`$ is the ReLU, so a one-hidden-layer ReLU network in one variable is exactly a continuous piecewise linear function.)
 2. **Max–min form.** Every continuous piecewise linear function is a max of mins of affine functions. It's **convex** iff all $`c_j\ge0`$, in which case it's simply $`f=\max_j(a_j+b_jx)`$.
 
 **Parameters.** With the breakpoints fixed, $`f`$ depends linearly on $`k+1`$ parameters ($`a,b,c_1,\dots,c_{k-1}`$), which is why fitting with known breakpoints is ordinary linear least squares. With unknown breakpoints, the problem becomes non-convex in the $`t_j`$.
@@ -218,10 +218,10 @@ Yes. For fixed breakpoint it's a convex QP, and the unknown breakpoint can be ha
 - the objective $`\sum_{i\le j}(y_i-L(x_i))^2+\sum_{i>j}(y_i-R(x_i))^2`$ is convex quadratic in $`(a_1,b_1,a_2,b_2)`$;
 - the constraints $`y_i\ge L(x_i)`$ ($`i\le j`$), $`y_i\ge R(x_i)`$ ($`i>j`$) are linear;
 - continuity with $`t\in[x_j,x_{j+1}]`$ means $`L-R`$ changes sign (or vanishes) on that interval:
-  ```math
-  \big(L(x_j)-R(x_j)\big)\cdot\big(L(x_{j+1})-R(x_{j+1})\big)\le0 .
-  ```
-  That's not convex, but it's the union of two convex cases:
+$$
+\big(L(x_j)-R(x_j)\big)\cdot\big(L(x_{j+1})-R(x_{j+1})\big)\le0 .
+$$
+That's not convex, but it's the union of two convex cases:
   - (A) $`L(x_j)\ge R(x_j)`$ and $`L(x_{j+1})\le R(x_{j+1})`$;
   - (B) $`L(x_j)\le R(x_j)`$ and $`L(x_{j+1})\ge R(x_{j+1})`$.
 
@@ -361,10 +361,10 @@ Sorry, I used $`y_i`$ without defining it carefully. With your notation:
 
 1. Sort the sample: $`z_1\le z_2\le\dots\le z_n`$.
 2. The empirical CDF jumps by $`1/n`$ at each sample point, so the empirical cumulative points are
-   ```math
-   p_i=\Big(z_i,\ \frac in\Big),\qquad i=1,\dots,n .
-   ```
-   So "$`y_i`$" is the second coordinate, $`i/n`$.
+$$
+p_i=\Big(z_i,\ \frac in\Big),\qquad i=1,\dots,n .
+$$
+So "$`y_i`$" is the second coordinate, $`i/n`$.
 
 **The CDF fit** becomes
 ```math
@@ -464,7 +464,7 @@ Fitting the five-parameter mixture by CDF least squares is a good method, and it
 
 **Why not convex: label switching.** The parameters $`(p,\mu_1,\sigma_1,\mu_2,\sigma_2)`$ and $`(1-p,\mu_2,\sigma_2,\mu_1,\sigma_1)`$ describe the same distribution, so they give the same objective value. If the objective were convex, the midpoint between these two minimizers would also be a minimizer. But the midpoint is $`(\tfrac12,\bar\mu,\bar\sigma,\bar\mu,\bar\sigma)`$, a single normal, which fits a genuine mixture worse. So the objective has at least two separated global minima and isn't convex, and no reparametrization that keeps the two labeled components can fix this.
 
-**It still works in practice.** I simulated it: data from $`\tfrac12N(0,1)+\tfrac12N(2,1)`$, nonlinear least squares on the CDF with three starting points, keeping the best, and ordering components so $`\mu_1<\mu_2`$ (200 repetitions):
+**It still works in practice.** I simulated it: data from $`\tfrac12N(0,1)+\tfrac12N(2,1)`$, nonlinear least squares on the CDF with three starting points, keeping the best, and ordering components so $`\mu_1< \mu_2`$ (200 repetitions):
 
 | $`n`$ | $`\hat p`$ | $`\hat\mu_1`$ | $`\hat\sigma_1`$ | $`\hat\mu_2`$ | $`\hat\sigma_2`$ |
 |---|---|---|---|---|---|

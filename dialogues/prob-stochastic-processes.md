@@ -350,4 +350,4 @@ an upper bound **above** $`1/4`$. For it to give something below $`1/4`$, you wo
 ```
 which is a second proof of the lower bound from before. The $`1/3`$ in your chain is the value of the best *step-by-step* (Markovian) coupling of $`X`$ and $`Y`$. The improvement from $`1/3`$ to $`1/4`$ comes from letting the coupling plan two steps ahead, not from the triangle inequality.
 
-**Summary:** $`\overline d(X,Y)=\frac14<\frac13`$, and $`\frac18<\overline d(Z,X)\approx0.134<\frac14`$.
+**Summary:** $`\overline d(X,Y)=\frac14< \frac13`$, and $`\frac18< \overline d(Z,X)\approx0.134< \frac14`$.

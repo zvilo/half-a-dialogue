@@ -23,7 +23,7 @@
 ```math
 \mathcal G=\big(G_1,G_2,\dots,G_T\big),\qquad G_i=(V_i,E_i),\quad E_i\subseteq V_i\times V_i,
 ```
-observed at times $`t_1<t_2<\dots<t_T`$. A **static network** is a single graph $`G=(V,E)`$: a snapshot, or an aggregation of all interactions over a period into one graph.
+observed at times $`t_1< t_2< \dots< t_T`$. A **static network** is a single graph $`G=(V,E)`$: a snapshot, or an aggregation of all interactions over a period into one graph.
 
 **The differences:**
 - A static network loses **order and timing**. If A talked to B on Monday and B talked to C on Tuesday, information could flow from A to C, but not from C to A. The aggregated static graph shows a symmetric path A–B–C and hides this.

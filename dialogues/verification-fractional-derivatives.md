@@ -172,10 +172,10 @@ Yes. The second derivative is local: $`f''(x)`$ depends only on the values of $`
 Two ways to see it:
 1. **Iteration.** $`f''=(f')'`$. Since $`f'(x)`$ depends only on $`f`$ near $`x`$, and $`f''(x)`$ depends only on $`f'`$ near $`x`$, $`f''(x)`$ depends only on $`f`$ near $`x`$. Compositions of local operators are local.
 2. **Direct formula.** For twice differentiable $`f`$,
-   ```math
-   f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2},
-   ```
-   which uses only $`f(x)`$ and values arbitrarily close to $`x`$.
+$$
+f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2},
+$$
+which uses only $`f(x)`$ and values arbitrarily close to $`x`$.
 
 In Grünwald–Letnikov terms, the coefficients for order 2 are $`\binom{2}{k}(-1)^k=1,-2,1`$ and then zero, so only three points near $`x`$ are involved.
 
@@ -314,7 +314,7 @@ There's a generalized Taylor formula in powers of $`(x-a)^{1/2}`$, built from re
 ```math
 f(x)=\sum_{k=0}^{N}\frac{\big(D^{k/2}f\big)(a)}{\Gamma\!\big(\tfrac{k}{2}+1\big)}\,(x-a)^{k/2}+R_N(x),
 ```
-with a remainder of order $`(x-a)^{(N+1)/2}`$. This is the case $`\alpha=1/2`$ of the generalized Taylor formula of Odibat and Shawagfeh (2007), which states it for any $`0<\alpha\le1`$:
+with a remainder of order $`(x-a)^{(N+1)/2}`$. This is the case $`\alpha=1/2`$ of the generalized Taylor formula of Odibat and Shawagfeh (2007), which states it for any $`0< \alpha\le1`$:
 ```math
 f(x)=\sum_{k=0}^{N}\frac{(D^{k\alpha}f)(a)}{\Gamma(k\alpha+1)}(x-a)^{k\alpha}+R_N(x).
 ```
@@ -415,17 +415,17 @@ or equivalently $`A'\cosh x+B'\sinh x`$.
 
 For the standard fractional derivatives with a base point, the dimension is $`\lceil r\rceil`$, a step function of $`r`$, so there's no fractal behavior. With the Weyl derivative on exponentials, the count of exponential solutions grows roughly like $`r`$, again without fractal structure. Here are the details.
 
-**Caputo or Riemann–Liouville with base point $`0`$.** For $`n-1<r\le n`$, the equation $`D^r f=f`$ is a fractional differential equation that needs $`n=\lceil r\rceil`$ initial conditions:
+**Caputo or Riemann–Liouville with base point $`0`$.** For $`n-1< r\le n`$, the equation $`D^r f=f`$ is a fractional differential equation that needs $`n=\lceil r\rceil`$ initial conditions:
 - *Caputo:* $`f(0),f'(0),\dots,f^{(n-1)}(0)`$. The solutions are
-  ```math
-  f(x)=\sum_{j=0}^{n-1}c_j\,x^{j}E_{r,j+1}\big(x^r\big),
-  ```
-  where $`E_{\alpha,\beta}(z)=\sum_k \frac{z^k}{\Gamma(\alpha k+\beta)}`$ is the two-parameter Mittag-Leffler function.
+$$
+f(x)=\sum_{j=0}^{n-1}c_j\,x^{j}E_{r,j+1}\big(x^r\big),
+$$
+where $`E_{\alpha,\beta}(z)=\sum_k \frac{z^k}{\Gamma(\alpha k+\beta)}`$ is the two-parameter Mittag-Leffler function.
 - *Riemann–Liouville:* initial conditions on fractional integrals; solutions $`x^{r-j}E_{r,r-j+1}(x^r)`$, $`j=1,\dots,n`$.
 
-So the dimension is $`1`$ for $`0<r\le1`$, $`2`$ for $`1<r\le2`$, and so on: it jumps at integers.
+So the dimension is $`1`$ for $`0< r\le1`$, $`2`$ for $`1< r\le2`$, and so on: it jumps at integers.
 
-**Weyl derivative on exponentials.** On $`e^{\lambda x}`$, $`D^r e^{\lambda x}=\lambda^r e^{\lambda x}`$ (principal branch), so we need $`\lambda^r=1`$, that is $`\lambda=e^{2\pi i k/r}`$ with $`|\arg\lambda|<\pi`$, giving $`|k|<r/2`$. The number of such exponential solutions is $`2\lceil r/2\rceil-1`$, which grows linearly in $`r`$. For $`r=2`$ this gives $`\lambda=1`$ only, and the solution $`e^{-x}`$ of $`f''=f`$ is missed, because it blows up at $`-\infty`$ where the Weyl integral starts. That's a reminder that the function space matters as much as the operator.
+**Weyl derivative on exponentials.** On $`e^{\lambda x}`$, $`D^r e^{\lambda x}=\lambda^r e^{\lambda x}`$ (principal branch), so we need $`\lambda^r=1`$, that is $`\lambda=e^{2\pi i k/r}`$ with $`|\arg\lambda|< \pi`$, giving $`|k|< r/2`$. The number of such exponential solutions is $`2\lceil r/2\rceil-1`$, which grows linearly in $`r`$. For $`r=2`$ this gives $`\lambda=1`$ only, and the solution $`e^{-x}`$ of $`f''=f`$ is missed, because it blows up at $`-\infty`$ where the Weyl integral starts. That's a reminder that the function space matters as much as the operator.
 
 **So: no fractal.** The dimension depends on $`r`$ only through $`\lceil r\rceil`$ (or a similar step function). Fractal behavior would need something like a dependence on the arithmetic of $`r`$ (rational versus irrational), and I don't see a mechanism for that in these definitions. If you have a different definition in mind, for instance with a branch structure chosen by $`r`$, that might change.
 
@@ -486,7 +486,7 @@ I computed these values numerically; it's worth confirming them with `Series[Exp
 
 ## Prompt 16
 
-**Zvi:** Can you check by taking the half derivative of the function $`e^{x}(1+\operatorname{erf}(\sqrt{x}))`$?
+**Zvi:** Can you check by taking the half derivative of the function $`e^{x}(1+\mathrm{erf}(\sqrt{x}))`$?
 
 **Claude:**
 
@@ -525,15 +525,15 @@ Adding them gives $`D^{1/2}f=f+\frac{1}{\sqrt{\pi x}}`$, matching the series com
 
 You're right: $`T`$ is a different object from $`f`$, and the question about $`T`$ is about the neighborhood of $`1`$. Let me redo it properly, because the answer is subtle.
 
-**What $`T`$ is.** $`T(x)=\sum_k a_k(x-1)^k`$ is the Taylor series of $`f`$ at $`1`$. On its disk of convergence, $`0<x<2`$, it *equals* $`f`$: $`T(x)=f(x)`$ there. So on $`(0,2)`$, any operator applied to $`T`$ gives the same result as applied to $`f`$, as long as the operator only uses values in $`(0,2)`$.
+**What $`T`$ is.** $`T(x)=\sum_k a_k(x-1)^k`$ is the Taylor series of $`f`$ at $`1`$. On its disk of convergence, $`0< x<2`$, it *equals* $`f`$: $`T(x)=f(x)`$ there. So on $`(0,2)`$, any operator applied to $`T`$ gives the same result as applied to $`f`$, as long as the operator only uses values in $`(0,2)`$.
 
 **Which half derivative?** That's the key choice.
 1. **Base point $`0`$**, evaluated at points $`x\in(0,2)`$. The half derivative uses the values on $`[0,x]\subset[0,2)`$, where $`T=f`$ (on $`(0,2)`$, with the endpoint $`0`$ handled as a limit). So $`{}^{C}\!D^{1/2}_0T(x)=f(x)=T(x)`$: in this sense $`T`$ is a fixed point on $`(0,2)`$. But it's not visible term by term: each power $`(x-1)^k`$ has a complicated half derivative based at $`0`$, and only the infinite sum recombines.
 2. **Base point $`1`$**, the center of $`T`$, which is natural if you think of $`T`$ as "living" at $`1`$". Then each term transforms simply:
-   ```math
-   {}^{C}\!D^{1/2}_1(x-1)^k=\frac{\Gamma(k+1)}{\Gamma(k+1/2)}(x-1)^{k-1/2},
-   ```
-   so $`{}^{C}\!D^{1/2}_1T`$ is a series in half-integer powers $`(x-1)^{k-1/2}`$, which is certainly not $`T`$. So with base point $`1`$, $`T`$ is *not* a fixed point.
+$$
+{}^{C}\!D^{1/2}_1(x-1)^k=\frac{\Gamma(k+1)}{\Gamma(k+1/2)}(x-1)^{k-1/2},
+$$
+so $`{}^{C}\!D^{1/2}_1T`$ is a series in half-integer powers $`(x-1)^{k-1/2}`$, which is certainly not $`T`$. So with base point $`1`$, $`T`$ is *not* a fixed point.
 
 **The lesson.** The fixed-point property of $`f`$ belongs to the half derivative based at $`0`$, where $`f`$ has its branch point. Re-expanding at $`1`$ gives a perfectly good representation of the same function, but the half derivative based at $`1`$ is a different operator. In the ordinary case, $`\frac{d}{dx}`$ doesn't care about the base point, so $`e^x`$ is a fixed point whichever point you expand around; in the fractional case the base point is part of the operator, and the fixed point is tied to it.
 
@@ -559,7 +559,7 @@ f(x)=c\,E_{1/2}\big(x^{1/2}\big)=c\sum_{k=0}^\infty\frac{x^{k/2}}{\Gamma\!\big(\
 - It satisfies the ordinary equation $`f'=f+\frac{c}{\sqrt{\pi x}}`$.
 - Large $`x`$: $`f(x)\approx2c\,e^{x}`$, since $`\mathrm{erf}\,\sqrt x\to1`$.
 
-**General order $`0<r\le1`$:** the Caputo fixed point with $`f(0)=c`$ is $`f(x)=c\,E_r(x^r)`$, where $`E_r(z)=\sum_k\frac{z^k}{\Gamma(rk+1)}`$. For $`r=1`$ this is $`e^x`$; for $`r=1/2`$ it's the function above. More generally, $`{}^{C}\!D^{r}f=\lambda f`$ has solution $`c\,E_r(\lambda x^r)`$, which is the fractional analogue of $`e^{\lambda x}`$.
+**General order $`0< r\le1`$:** the Caputo fixed point with $`f(0)=c`$ is $`f(x)=c\,E_r(x^r)`$, where $`E_r(z)=\sum_k\frac{z^k}{\Gamma(rk+1)}`$. For $`r=1`$ this is $`e^x`$; for $`r=1/2`$ it's the function above. More generally, $`{}^{C}\!D^{r}f=\lambda f`$ has solution $`c\,E_r(\lambda x^r)`$, which is the fractional analogue of $`e^{\lambda x}`$.
 
 
 ## Prompt 19
@@ -593,14 +593,14 @@ D^{1/2}f=\sum_{i\ge1}a_i\varphi_{i-1},\qquad D^{1/2}D^{1/2}f=\sum_{i\ge2}a_i\var
 **The equation** $`D^{1/2}D^{1/2}f=-f`$ gives $`a_{i+2}=-a_i`$. So $`a_0`$ and $`a_1`$ are free, which is why there are two solutions:
 
 1. $`a_0=1,\ a_1=0`$:
-   ```math
-   f_1(x)=\sum_{k\ge0}(-1)^k\varphi_{2k}=\sum_{k\ge0}\frac{(-1)^kx^k}{k!}=e^{-x}.
-   ```
+$$
+f_1(x)=\sum_{k\ge0}(-1)^k\varphi_{2k}=\sum_{k\ge0}\frac{(-1)^kx^k}{k!}=e^{-x}.
+$$
 2. $`a_0=0,\ a_1=1`$:
-   ```math
-   f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\mathrm{erfi}\,\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),
-   ```
-   where $`\mathrm{erfi}`$ is the imaginary error function and $`F(z)=\frac{\sqrt\pi}{2}e^{-z^2}\mathrm{erfi}(z)`$ is Dawson's function.
+$$
+f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\mathrm{erfi}\,\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),
+$$
+where $`\mathrm{erfi}`$ is the imaginary error function and $`F(z)=\frac{\sqrt\pi}{2}e^{-z^2}\mathrm{erfi}(z)`$ is Dawson's function.
 
 **The analogy with $`\cos`$ and $`\sin`$.**
 ```math
@@ -617,7 +617,7 @@ exactly as $`\frac{d}{dx}\sin=\cos`$ and $`\frac{d}{dx}\cos=-\sin`$. And $`f_1+i
 
 ## Prompt 20
 
-**Zvi:** Let $`f_1(x)=e^{-x}`$ and $`f_2(x)=\frac{\sqrt{\pi}}{2}\,e^{-x}\operatorname{erfi}(\sqrt{x})`$.
+**Zvi:** Let $`f_1(x)=e^{-x}`$ and $`f_2(x)=\frac{\sqrt{\pi}}{2}\,e^{-x}\mathrm{erfi}(\sqrt{x})`$.
 
 I am looking for a relationship between $`f_1(x)`$  and $`f_2(x)`$ similar to
 

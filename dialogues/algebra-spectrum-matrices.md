@@ -68,7 +68,7 @@ Two matrices have a common basis of eigenvectors iff they're simultaneously diag
 3. If $`A`$ has distinct eigenvalues, then $`B`$ has the same eigenvectors as $`A`$ iff $`B`$ commutes with $`A`$, iff $`B`$ is a polynomial in $`A`$.
 
 **Weaker versions**
-- *At least one common eigenvector:* commuting matrices over $`\mathbb{C}`$ always share at least one eigenvector, even if not diagonalizable. There's a criterion due to Shemesh: $`A`$ and $`B`$ have a common eigenvector iff the subspace $`\bigcap_{k,l}\ker[A^k,B^l]`$ is nontrivial (it suffices to take $`k,l<n`$).
+- *At least one common eigenvector:* commuting matrices over $`\mathbb{C}`$ always share at least one eigenvector, even if not diagonalizable. There's a criterion due to Shemesh: $`A`$ and $`B`$ have a common eigenvector iff the subspace $`\bigcap_{k,l}\ker[A^k,B^l]`$ is nontrivial (it suffices to take $`k,l< n`$).
 - *Same eigenvectors, different eigenvalues:* $`A=PD_1P^{-1}`$ and $`B=PD_2P^{-1}`$, with arbitrary diagonal $`D_1,D_2`$. So "same eigenvectors" leaves the eigenvalues completely free, and it's a statement about $`P`$ only.
 
 **Normal matrices.** Commuting normal matrices are simultaneously *unitarily* diagonalizable, with an orthonormal basis of common eigenvectors. This is the mathematical form of "compatible observables" in quantum mechanics: commuting observables can be measured simultaneously.
@@ -156,10 +156,10 @@ Yes, your diagnosis is right: the lack of inverses is tied to the failure to pre
 
 **Ways to recover a group**
 1. **Pseudo-stochastic matrices.** Drop positivity, keep "columns sum to 1". The set
-   ```math
-   G=\{P\in GL_n:\ \mathbf1^TP=\mathbf1^T\}
-   ```
-   *is* a group: if $`\mathbf1^TP=\mathbf1^T`$ then $`\mathbf1^TP^{-1}=\mathbf1^T`$. It preserves the linear function $`\sum v_i`$ (but not $`\ell^1`$), and it's an affine group of dimension $`n^2-n`$. Markov matrices form a semigroup inside it.
+$$
+G=\{P\in GL_n:\ \mathbf1^TP=\mathbf1^T\}
+$$
+*is* a group: if $`\mathbf1^TP=\mathbf1^T`$ then $`\mathbf1^TP^{-1}=\mathbf1^T`$. It preserves the linear function $`\sum v_i`$ (but not $`\ell^1`$), and it's an affine group of dimension $`n^2-n`$. Markov matrices form a semigroup inside it.
 2. **Continuous-time Markov semigroups** $`P_t=e^{tL}`$ (with $`L`$ a generator: off-diagonal entries $`\ge0`$, columns summing to 0) form a one-parameter semigroup, and the formula $`e^{tL}`$ extends to negative $`t`$ as a group inside $`G`$, but for $`t<0`$ the matrices are not Markov.
 3. **Doubly stochastic matrices and the permutation group.** Birkhoff's theorem says doubly stochastic matrices are convex combinations of permutation matrices. The group hiding inside is the symmetric group $`S_n`$, and the semigroup is its convex hull.
 4. **Quantum analogue.** Unitary matrices are the "invertible" evolutions of quantum mechanics, and quantum channels (completely positive trace-preserving maps) are the non-invertible ones, like Markov matrices. The unitary maps are exactly the invertible channels. That mirrors the classical situation: permutations are exactly the invertible Markov matrices.
@@ -226,7 +226,7 @@ The set $`\mathcal C=\{A:\ Av_1=v_1,\ \|A\|_{\mathrm{op}}\le1\}`$ has several la
 1. **Monoid (semigroup with identity):** closed under multiplication, since $`\|AB\|\le\|A\|\|B\|\le1`$ and $`ABv_1=v_1`$; contains $`I`$.
 2. **Convex set:** closed under convex combinations, since both conditions are preserved by averaging. So it's a **convex monoid**, and the product is bilinear, which makes it a compact convex subset of a matrix algebra closed under multiplication.
 3. **Group of units:** the invertible elements with inverses in $`\mathcal C`$ form a compact group $`G`$, the isometries of the norm fixing $`v_1`$. For the stochastic case, it's the permutation group $`S_n`$; for the Euclidean case, $`O(n-1)`$.
-4. **Idempotents and ideals:** rank-one projections $`\Pi=v_1\pi^T`$ with $`\pi^Tv_1=1`$ (and $`\|\Pi\|_{\mathrm{op}}\le1`$) are idempotents in $`\mathcal C`$, and for Markov matrices the Cesàro limits $`\lim_{N}\frac1N\sum_{k<N}A^k`$ are idempotents of this kind. The set of idempotents and the ideals they generate (in the sense of semigroup theory, Green's relations) describe the long-term behavior.
+4. **Idempotents and ideals:** rank-one projections $`\Pi=v_1\pi^T`$ with $`\pi^Tv_1=1`$ (and $`\|\Pi\|_{\mathrm{op}}\le1`$) are idempotents in $`\mathcal C`$, and for Markov matrices the Cesàro limits $`\lim_{N}\frac1N\sum_{k< N}A^k`$ are idempotents of this kind. The set of idempotents and the ideals they generate (in the sense of semigroup theory, Green's relations) describe the long-term behavior.
 5. **Affine structure:** the condition $`Av_1=v_1`$ makes $`\mathcal C`$ a subset of an affine space, and in a basis containing $`v_1`$ the matrices have the block form $`\begin{pmatrix}1&*\\0&B\end{pmatrix}`$ (for the transpose convention, $`\begin{pmatrix}1&0\\ *&B\end{pmatrix}`$). So $`\mathcal C`$ sits inside an affine group (the group of such block matrices with $`B`$ invertible), much as Markov matrices sit inside the pseudo-stochastic group.
 
 For stochastic matrices specifically, there's a large literature on the "stochastic semigroup": its idempotents are known (they correspond to partitions of states into recurrent classes), and its extreme points are the deterministic maps $`\{1,\dots,n\}\to\{1,\dots,n\}`$, the 0–1 matrices with one 1 per row. So the convex monoid of row-stochastic matrices is the convex hull of the **full transformation monoid** $`T_n`$, the analogue of Birkhoff's theorem for the doubly stochastic case.
@@ -298,7 +298,7 @@ So the unitary theory splits into two pieces: rank-one unitary perturbations int
 
 ## Prompt 14
 
-**Zvi:** I am more interested in the following scenario. For a unitary matrix $`A\in U_n(\mathbb{C})`$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $`\operatorname{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}`$ of all the eigenvalues of $`A`$. When we delete a row and a column from $`A`$, we get the minor matrix $`A_{i,j}`$, which is no longer unitary. We can compute the eigenvalues of $`A_{i,j}`$ and ask whether they belong to the convex hull $`\operatorname{Conv}(\lambda_1,\dots,\lambda_n)`$.
+**Zvi:** I am more interested in the following scenario. For a unitary matrix $`A\in U_n(\mathbb{C})`$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $`\mathrm{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}`$ of all the eigenvalues of $`A`$. When we delete a row and a column from $`A`$, we get the minor matrix $`A_{i,j}`$, which is no longer unitary. We can compute the eigenvalues of $`A_{i,j}`$ and ask whether they belong to the convex hull $`\mathrm{Conv}(\lambda_1,\dots,\lambda_n)`$.
 
 **Claude:**
 
@@ -317,7 +317,7 @@ So: principal minors, yes; non-principal minors, no in general.
 
 ## Prompt 15
 
-**Zvi:** I am more interested in the following scenario. For a unitary matrix $`A\in U_n(\mathbb{C})`$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $`\operatorname{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}`$ of all the eigenvalues of $`A`$. When we delete a row and a column from $`A`$, we get the minor matrix $`A_{i,j}`$, which is no longer unitary. We can find the closest unitary matrix $`UA_{i,j}`$, compute its eigenvalues, and ask whether they belong to the convex hull $`\operatorname{Conv}(\lambda_1,\dots,\lambda_n)`$.
+**Zvi:** I am more interested in the following scenario. For a unitary matrix $`A\in U_n(\mathbb{C})`$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $`\mathrm{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}`$ of all the eigenvalues of $`A`$. When we delete a row and a column from $`A`$, we get the minor matrix $`A_{i,j}`$, which is no longer unitary. We can find the closest unitary matrix $`UA_{i,j}`$, compute its eigenvalues, and ask whether they belong to the convex hull $`\mathrm{Conv}(\lambda_1,\dots,\lambda_n)`$.
 
 **Claude:**
 
@@ -338,11 +338,11 @@ That suggests the Euclidean hull isn't the right notion for this question. A nat
 
 Agreed: with spherical (circular) geometry the question becomes meaningful, and my previous answer was really pointing out that the Euclidean hull is the wrong notion. Let me restate the question in those terms and give what I can establish.
 
-**The setting.** Suppose the eigenvalues $`e^{i\theta_1},\dots,e^{i\theta_n}`$ of the unitary $`A`$ lie in an arc $`\Gamma=\{e^{i\theta}:\ \alpha\le\theta\le\beta\}`$ of length $`\beta-\alpha<\pi`$ (so the geodesic convex hull on the circle is well defined). The question: do the eigenvalues of the polar factor $`UA_{i,j}`$ also lie in $`\Gamma`$?
+**The setting.** Suppose the eigenvalues $`e^{i\theta_1},\dots,e^{i\theta_n}`$ of the unitary $`A`$ lie in an arc $`\Gamma=\{e^{i\theta}:\ \alpha\le\theta\le\beta\}`$ of length $`\beta-\alpha< \pi`$ (so the geodesic convex hull on the circle is well defined). The question: do the eigenvalues of the polar factor $`UA_{i,j}`$ also lie in $`\Gamma`$?
 
 **Principal minors: numerical evidence says yes.** I ran a quick numerical experiment: 4,000 random unitary matrices of sizes 3 to 7 with eigenvalues in random arcs of length between 0.2 and 3 radians, deleting a random row $`i`$ and the same column $`i`$, then computing the polar factor. In all 4,000 cases, the eigenvalues of the polar factor stayed inside the arc.
 
-**A proof idea.** Rotate so that $`\Gamma`$ is centered at 1, with half-width $`\phi<\frac\pi2`$. Then $`A`$ is normal with spectrum in the sector $`\{|\arg z|\le\phi\}`$, so its numerical range lies in that sector, and so does the numerical range of any compression, including $`A_{i,i}`$: it's a *sectorial* matrix with half-angle $`\phi`$. The conjecture then reduces to a statement about polar decompositions: *if $`W(M)`$ lies in the sector of half-angle $`\phi<\frac\pi2`$, do the eigenvalues of the unitary polar factor of $`M`$ lie in the same sector?* There's literature on sectorial matrices and their polar decompositions (for example, work by Drury and by Lin on matrices with numerical range in a sector) which may contain this or a closely related result; I'm not certain of the exact statement, so this should be checked rather than assumed.
+**A proof idea.** Rotate so that $`\Gamma`$ is centered at 1, with half-width $`\phi< \frac\pi2`$. Then $`A`$ is normal with spectrum in the sector $`\{|\arg z|\le\phi\}`$, so its numerical range lies in that sector, and so does the numerical range of any compression, including $`A_{i,i}`$: it's a *sectorial* matrix with half-angle $`\phi`$. The conjecture then reduces to a statement about polar decompositions: *if $`W(M)`$ lies in the sector of half-angle $`\phi< \frac\pi2`$, do the eigenvalues of the unitary polar factor of $`M`$ lie in the same sector?* There's literature on sectorial matrices and their polar decompositions (for example, work by Drury and by Lin on matrices with numerical range in a sector) which may contain this or a closely related result; I'm not certain of the exact statement, so this should be checked rather than assumed.
 
 **Non-principal minors: no.** In the same experiment, deleting row $`i`$ and column $`i+1`$, the eigenvalues of the polar factor left the arc in about 98% of cases. That's consistent with the Euclidean result: non-principal minors aren't compressions, so there's no reason for spectral inclusion.
 

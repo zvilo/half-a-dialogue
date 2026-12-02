@@ -16,9 +16,9 @@
 **Halley's idea (1716).** When Venus crosses the face of the Sun, observers at different places on the Earth see it projected onto slightly different parts of the solar disk. This is **parallax**.
 - At transit, Venus is about 0.28 AU from the Earth and the Sun is 1 AU away.
 - Two observers separated by a baseline $`b`$ (perpendicular to the line of sight) see Venus shifted relative to the Sun's disk by an angle
-  ```math
-  \Delta\theta=b\left(\frac{1}{0.277\,\text{AU}}-\frac{1}{1\,\text{AU}}\right)\approx2.6\,\frac{b}{\text{AU}}.
-  ```
+$$
+\Delta\theta=b\left(\frac{1}{0.277\,\text{AU}}-\frac{1}{1\,\text{AU}}\right)\approx2.6\,\frac{b}{\text{AU}}.
+$$
 - The shift is tiny, tens of arcseconds, and hard to measure directly. Halley's trick was to **time** the transit. Observers at different latitudes see Venus cross the disk along different chords, and the chord lengths differ, so the **durations** of the transit differ, by minutes. Timing to a few seconds converts into a measurement of $`\Delta\theta`$. With $`b`$ known from geography, that gives the AU.
 
 **The expeditions.** Transits come in pairs eight years apart, separated by more than a century. In 1761 and 1769 the first great international scientific collaboration sent observers around the world:
@@ -52,18 +52,18 @@ The subscript $`s`$ means at constant entropy, which I'll explain below.
    - Newton's law (the Euler equation): $`\rho_0\dfrac{\partial u}{\partial t}=-\dfrac{\partial p'}{\partial x}`$.
 2. **The equation of state** of the disturbance: $`p'=c^2\rho'`$, with $`c^2=(\partial P/\partial\rho)_s`$.
 3. **Eliminating $`u`$** (differentiate the first equation in $`t`$ and the second in $`x`$):
-   ```math
-   \frac{\partial^2\rho'}{\partial t^2}=c^2\frac{\partial^2\rho'}{\partial x^2}.
-   ```
-   This is the wave equation, with wave speed $`c`$.
+$$
+\frac{\partial^2\rho'}{\partial t^2}=c^2\frac{\partial^2\rho'}{\partial x^2}.
+$$
+This is the wave equation, with wave speed $`c`$.
 4. **Why adiabatic?** Sound oscillations are fast, and a gas conducts heat poorly. In half a wavelength there is no time for heat to flow between compressed (warm) and expanded (cool) regions. So the compressions are **adiabatic**: $`P\propto\rho^\gamma`$, with $`\gamma=C_p/C_v`$. Hence
-   ```math
-   c^2=\gamma\frac{P}{\rho}.
-   ```
+$$
+c^2=\gamma\frac{P}{\rho}.
+$$
 5. **The ideal gas law** $`P=\rho RT/M`$, where $`M`$ is the molar mass, gives
-   ```math
-   \boxed{c=\sqrt{\frac{\gamma RT}{M}}.}
-   ```
+$$
+\boxed{c=\sqrt{\frac{\gamma RT}{M}}.}
+$$
 
 **A historical note.** Newton (1687) assumed isothermal compression ($`P\propto\rho`$), found $`c=\sqrt{P/\rho}`$, and got a value about 15% too low for air. He explained the discrepancy away with dubious arguments. Laplace (1816) recognised the compressions are adiabatic, which adds the factor $`\sqrt\gamma=\sqrt{1.4}\approx1.18`$.
 

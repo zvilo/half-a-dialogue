@@ -112,7 +112,7 @@ The power of the abstraction is that a single algorithm (shortest path, matching
 **Dijkstra's algorithm** (1959) computes shortest paths from a source $`s`$ in a graph with **non-negative** edge weights.
 1. Set $`d(s)=0`$ and $`d(v)=\infty`$ for all other $`v`$. Put all vertices in a priority queue keyed by $`d`$.
 2. Repeatedly **extract the vertex $`u`$ with the smallest $`d(u)`$**. Its distance is now final.
-3. **Relax** each edge $`(u,v)`$: if $`d(u)+w(u,v)<d(v)`$, set $`d(v)=d(u)+w(u,v)`$ and record $`u`$ as the parent of $`v`$.
+3. **Relax** each edge $`(u,v)`$: if $`d(u)+w(u,v)< d(v)`$, set $`d(v)=d(u)+w(u,v)`$ and record $`u`$ as the parent of $`v`$.
 
 **Why it is correct.** When $`u`$ is extracted, no shorter path to it can exist. Any other path must leave the set of finalised vertices through some vertex with $`d\ge d(u)`$, and non-negative weights can only add length.
 

@@ -73,14 +73,14 @@ p'=\frac{p(1+s)}{1+ps},\qquad\text{number of copies next generation}\sim\text{Bi
 
 **Results from theory** (diffusion approximation, Kimura 1962):
 - **Fixation probability** of a single new copy:
-  ```math
-  P_{\text{fix}}=\frac{1-e^{-2s}}{1-e^{-2Ns}}\approx2s\quad(Ns\gg1),\qquad P_{\text{fix}}=\frac1N\quad(s=0).
-  ```
+$$
+P_{\text{fix}}=\frac{1-e^{-2s}}{1-e^{-2Ns}}\approx2s\quad(Ns\gg1),\qquad P_{\text{fix}}=\frac1N\quad(s=0).
+$$
 - **Time to fixation**, given that it fixes:
-  ```math
-  T_{\text{fix}}\approx\frac{2}{s}\left(\ln(2Ns)+\gamma\right)\ \text{generations},\qquad\gamma\approx0.577,
-  ```
-  compared with about $`2N`$ generations for a neutral mutation.
+$$
+T_{\text{fix}}\approx\frac{2}{s}\left(\ln(2Ns)+\gamma\right)\ \text{generations},\qquad\gamma\approx0.577,
+$$
+compared with about $`2N`$ generations for a neutral mutation.
 
 So **selection makes fixation fast**. The time grows only logarithmically with the population size, instead of linearly.
 
