@@ -21,10 +21,8 @@ Equivalently, it is the centred Gaussian process with $`\mathbb E[B_sB_t]=s\wedg
 
 **The properties that matter for stochastic integration:**
 1. **The paths are rough.** They are nowhere differentiable and have infinite total variation on every interval. So $`\int H\,dB`$ cannot be defined path by path as a Riemann–Stieltjes integral.
-2. **Quadratic variation is deterministic.** Along partitions with mesh $`\to0`$,
-$$
-\sum_i\big(B_{t_{i+1}}-B_{t_i}\big)^2\ \longrightarrow\ t \quad(\text{in }L^2).
-$$
+2. **Quadratic variation is deterministic.** Along partitions with mesh $`\to0`$,\
+$`\displaystyle \sum_i\big(B_{t_{i+1}}-B_{t_i}\big)^2\ \longrightarrow\ t \quad(\text{in }L^2).`$\
 Informally, $`(dB_t)^2=dt`$. This one rule produces the extra term in Itô's lemma.
 3. **Martingale structure.** With respect to its filtration $`\mathcal F_t=\sigma(B_s:s\le t)`$, the processes $`B_t`$, $`B_t^2-t`$ and $`e^{\theta B_t-\theta^2t/2}`$ are martingales. Lévy's characterisation says the first two properties together *characterise* Brownian motion among continuous processes.
 4. **Markov property and the heat equation.** The generator is $`\frac12\frac{d^2}{dx^2}`$, and $`u(t,x)=\mathbb E f(x+B_t)`$ solves $`\partial_tu=\frac12u_{xx}`$.
@@ -118,10 +116,8 @@ Left-endpoint Riemann sums $`\sum H_{t_i}(X_{t_{i+1}}-X_{t_i})`$ converge in pro
 
 **What changes compared with Brownian motion:**
 - **It is no longer a martingale:** $`\mathbb E\int H\,dX=\mathbb E\int Hb\,ds`$, in general nonzero.
-- **The plain isometry fails.** Instead,
-$$
-\mathbb E\Big[\Big(\int H\,dX\Big)^2\Big]=\mathbb E\int H^2ds+\mathbb E\Big[\Big(\int Hb\,ds\Big)^2\Big]+2\,\mathbb E\Big[\int H\,dW\int Hb\,ds\Big].
-$$
+- **The plain isometry fails.** Instead,\
+$`\displaystyle \mathbb E\Big[\Big(\int H\,dX\Big)^2\Big]=\mathbb E\int H^2ds+\mathbb E\Big[\Big(\int Hb\,ds\Big)^2\Big]+2\,\mathbb E\Big[\int H\,dW\int Hb\,ds\Big].`$
 - **Quadratic variation is unchanged:** $`\langle X\rangle_t=t`$, because the drift has finite variation. This is why Itô's lemma keeps its form in terms of $`dX`$.
 
 **A striking example.** By Itô's lemma,
@@ -175,18 +171,12 @@ X_t=B_t-tB_1+t\,E,\qquad E\ \text{independent of }B .
 
 **The answer depends on the filtration.**
 - **If you know $`E`$ from the start** (enlarged filtration), you are on one of the two bridges. Itô's lemma is the one from before with $`e=E`$.
-- **If you only observe the path** (its own filtration), you must *learn* the endpoint as you go. The process is an $`h`$-transform of Brownian motion with
-$$
-h(t,x)=\sum_{i=1}^2p_i\,\frac{\varphi_{1-t}(e_i-x)}{\varphi_1(e_i)},
-$$
-and drift $`b=\partial_x\log h`$:
-$$
-b(t,x)=\frac{\hat e(t,x)-x}{1-t},\qquad \hat e(t,x)=\sum_iw_i(t,x)\,e_i ,
-$$
-where the weights
-$$
-w_i(t,x)=\frac{p_i\exp\!\Big(\frac{e_ix-\frac t2e_i^2}{1-t}\Big)}{\sum_jp_j\exp\!\Big(\frac{e_jx-\frac t2e_j^2}{1-t}\Big)}=P\big(E=e_i\mid X_t=x\big)
-$$
+- **If you only observe the path** (its own filtration), you must *learn* the endpoint as you go. The process is an $`h`$-transform of Brownian motion with\
+$`\displaystyle h(t,x)=\sum_{i=1}^2p_i\,\frac{\varphi_{1-t}(e_i-x)}{\varphi_1(e_i)},`$\
+and drift $`b=\partial_x\log h`$:\
+$`\displaystyle b(t,x)=\frac{\hat e(t,x)-x}{1-t},\qquad \hat e(t,x)=\sum_iw_i(t,x)\,e_i ,`$\
+where the weights\
+$`\displaystyle w_i(t,x)=\frac{p_i\exp\!\Big(\frac{e_ix-\frac t2e_i^2}{1-t}\Big)}{\sum_jp_j\exp\!\Big(\frac{e_jx-\frac t2e_j^2}{1-t}\Big)}=P\big(E=e_i\mid X_t=x\big)`$\
 are the **posterior probabilities** of the two endings. Since $`X_t`$ is a sufficient statistic, it is the same as conditioning on the whole past.
 
 **Itô's lemma in its own filtration:**

@@ -65,10 +65,8 @@ and cumulative distribution $`F(t)=1-e^{-\lambda t}`$, so the survival function 
 
 **Key properties:**
 - **Mean $`1/\lambda`$**, variance $`1/\lambda^2`$, so the standard deviation equals the mean (coefficient of variation 1). The median is $`\ln2/\lambda\approx0.69/\lambda`$, less than the mean.
-- **Memorylessness:**
-$$
-P(T>s+t\mid T>s)=P(T>t).
-$$
+- **Memorylessness:**\
+$`\displaystyle P(T>s+t\mid T>s)=P(T>t).`$\
 Having waited $`s`$ time units tells you nothing about the remaining wait. It is the **only** continuous distribution with this property. In other words, the hazard rate (the instantaneous probability of the event, given that it hasn't happened yet) is constant and equal to $`\lambda`$.
 - **Minimum of exponentials.** If $`T_1,\dots,T_n`$ are independent exponentials with rates $`\lambda_i`$, then $`\min_iT_i`$ is exponential with rate $`\sum\lambda_i`$, and $`T_j`$ is the minimum with probability $`\lambda_j/\sum\lambda_i`$. This "competing clocks" property is the basis of simulating continuous-time Markov chains.
 
@@ -158,10 +156,8 @@ Further assumptions: an infinite waiting room, first-come-first-served (though m
 
 **Key quantities.**
 - **Utilisation** $`\rho=\lambda/\mu`$: the fraction of time the server is busy. **Stability requires $`\rho<1`$.**
-- **The steady-state distribution** of the number $`N`$ in the system (a birth–death process with constant rates) is
-$$
-P(N=n)=(1-\rho)\rho^n,\qquad n=0,1,2,\dots
-$$
+- **The steady-state distribution** of the number $`N`$ in the system (a birth–death process with constant rates) is\
+$`\displaystyle P(N=n)=(1-\rho)\rho^n,\qquad n=0,1,2,\dots`$\
 a geometric distribution. The server is idle with probability $`1-\rho`$.
 
 **Performance metrics:**

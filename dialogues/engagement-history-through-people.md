@@ -228,10 +228,8 @@ General recursive (partial recursive) functions add minimization:
 
 **Examples**
 - *Primitive recursive:* addition, multiplication, exponentiation, factorial, "is $`n`$ prime?", the $`n`$th prime. Almost every function used in everyday mathematics.
-- *Recursive but not primitive recursive:* the Ackermann function
-$$
-A(0,n)=n+1,\quad A(m+1,0)=A(m,1),\quad A(m+1,n+1)=A\big(m,A(m+1,n)\big).
-$$
+- *Recursive but not primitive recursive:* the Ackermann function\
+$`\displaystyle A(0,n)=n+1,\quad A(m+1,0)=A(m,1),\quad A(m+1,n+1)=A\big(m,A(m+1,n)\big).`$\
 It's total and computable, but it grows faster than any primitive recursive function: $`A(4,2)=2^{65536}-3`$. Its recursion is nested, which primitive recursion can't express.
 - *Partial recursive, not total:* "search for a counterexample to Goldbach's conjecture and output it": defined by minimization, it halts only if a counterexample exists.
 

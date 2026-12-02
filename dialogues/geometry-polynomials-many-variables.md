@@ -41,10 +41,8 @@ For two variables, the picture changes completely. A polynomial $`P(x,y)`$ has *
 
 **Over $`\mathbb C`$:**
 - **Factorisation still exists, but not into linear factors.** $`\mathbb C[x,y]`$ is a unique factorisation domain, so $`P=\prod P_i^{e_i}`$ with irreducible $`P_i`$. But irreducible polynomials of any degree exist (for example $`y^2-x^3-x`$).
-- **The zero set** $`\{P=0\}\subset\mathbb C^2`$ of an irreducible $`P`$ is a complex algebraic curve: a Riemann surface with finitely many punctures and singular points. A smooth plane curve of degree $`d`$, completed in the projective plane, has genus
-$$
-g=\frac{(d-1)(d-2)}{2}.
-$$
+- **The zero set** $`\{P=0\}\subset\mathbb C^2`$ of an irreducible $`P`$ is a complex algebraic curve: a Riemann surface with finitely many punctures and singular points. A smooth plane curve of degree $`d`$, completed in the projective plane, has genus\
+$`\displaystyle g=\frac{(d-1)(d-2)}{2}.`$\
 Lines and conics are spheres, cubics are tori, and quartics have genus 3.
 - **The analogue of "$`n`$ roots" is Bézout's theorem:** two curves of degrees $`m`$ and $`n`$ meet in $`mn`$ points (see the next answer).
 
@@ -179,10 +177,8 @@ I agree. For real polynomials the upper half-plane is the natural model, for thr
 
 1. **The symmetry matches.** For a polynomial with real coefficients, complex conjugation $`z\mapsto\bar z`$ (reflection in the real axis) maps zeros to zeros. The real axis is the mirror, and the upper half-plane is a fundamental domain: the zeros in $`\mathbb H`$ (plus the real zeros) determine everything. In the Poincaré disk, the mirror becomes a diameter or a circle, and the Cayley transform $`z\mapsto\frac{z-i}{z+i}`$ turns real coefficients into complex ones.
 
-2. **The isometry group acts on real polynomials.** The orientation-preserving isometries of $`\mathbb H`$ are $`PSL(2,\mathbb R)`$, the Möbius maps with *real* coefficients. They act on polynomials of degree $`\le n`$ by
-$$
-(g\cdot p)(z)=(cz+d)^n\,p\!\left(\frac{az+b}{cz+d}\right),
-$$
+2. **The isometry group acts on real polynomials.** The orientation-preserving isometries of $`\mathbb H`$ are $`PSL(2,\mathbb R)`$, the Möbius maps with *real* coefficients. They act on polynomials of degree $`\le n`$ by\
+$`\displaystyle (g\cdot p)(z)=(cz+d)^n\,p\!\left(\frac{az+b}{cz+d}\right),`$\
 which preserves real coefficients and real-rootedness. In the disk model, the isometries $`PSU(1,1)`$ have complex coefficients and do not act naturally on real polynomials.
 
 3. **Stability theory lives there.** A polynomial with no zeros in $`\mathbb H`$ is **stable**. Real stable polynomials are exactly the real-rooted polynomials in one variable and the hyperbolic polynomials in several variables. The Lee–Yang and Pólya–Schur programmes (Borcea & Brändén) classify the linear operators preserving stability, all in the upper half-plane language.

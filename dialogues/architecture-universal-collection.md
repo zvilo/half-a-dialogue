@@ -263,10 +263,8 @@ Two natural generalizations for the example:
 Algorithm for computing $`s^{(k)}_n`$, with three options:
 
 1. **Direct iteration** (follows the definition): maintain an array $`A`$ of length $`n`$ initialized to $`1`$'s; apply prefix sums $`k`$ times; read the last entry. Time $`O(nk)`$.
-2. **Closed form:** compute $`\binom{n+k-1}{k}`$ by the multiplicative formula
-$$
-\binom{m}{k}=\prod_{j=1}^{k}\frac{m-k+j}{j},
-$$
+2. **Closed form:** compute $`\binom{n+k-1}{k}`$ by the multiplicative formula\
+$`\displaystyle \binom{m}{k}=\prod_{j=1}^{k}\frac{m-k+j}{j},`$\
 keeping the partial products integral by multiplying before dividing. Time $`O(k)`$ arithmetic operations (on big integers).
 3. **Pascal's triangle by dynamic programming:** fill a table $`T[i][j]=T[i-1][j-1]+T[i-1][j]`$ up to row $`n+k-1`$. Time $`O((n+k)k)`$, useful when many values are needed at once.
 

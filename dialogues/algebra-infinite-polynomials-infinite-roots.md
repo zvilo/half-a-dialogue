@@ -177,10 +177,8 @@ f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^2}\Big)=\frac{\sin(\pi\sqrt x)}{\pi\sqr
 **Derivation.** Start from Euler's product $`\dfrac{\sin(\pi z)}{\pi z}=\displaystyle\prod_{i\ge1}\Big(1-\frac{z^2}{i^2}\Big)`$ and substitute $`z=\sqrt x`$.
 
 **Remarks**
-- The right side is a power series in $`x`$ (only even powers of $`\sqrt x`$ appear), so it's an entire function of $`x`$, independent of the choice of square root:
-$$
-f(x)=\sum_{k\ge0}\frac{(-1)^k\pi^{2k}}{(2k+1)!}x^k .
-$$
+- The right side is a power series in $`x`$ (only even powers of $`\sqrt x`$ appear), so it's an entire function of $`x`$, independent of the choice of square root:\
+$`\displaystyle f(x)=\sum_{k\ge0}\frac{(-1)^k\pi^{2k}}{(2k+1)!}x^k .`$
 - Its roots are $`x=1,4,9,16,\dots`$, as required.
 - It has order $`1/2`$: the roots are sparser than for $`\sin`$.
 - For negative $`x=-y`$, $`f(-y)=\dfrac{\sinh(\pi\sqrt y)}{\pi\sqrt y}`$.
@@ -203,15 +201,11 @@ f(x)=\prod_{i=1}^\infty\Big(1-\frac{x}{i^3}\Big)=\frac{1}{\Gamma(1-y)\,\Gamma(1-
 ```
 **Derivation.**
 1. Factor over cube roots of unity: $`1-\dfrac{y^3}{i^3}=\displaystyle\prod_{j=0}^{2}\Big(1-\frac{\omega^jy}{i}\Big)`$.
-2. The individual products $`\prod_i(1-z/i)`$ diverge, but with Weierstrass factors they converge, and the Gamma function gives
-$$
-\prod_{i=1}^\infty\Big(1-\frac{z}{i}\Big)e^{z/i}=\frac{e^{\gamma z}}{\Gamma(1-z)},
-$$
+2. The individual products $`\prod_i(1-z/i)`$ diverge, but with Weierstrass factors they converge, and the Gamma function gives\
+$`\displaystyle \prod_{i=1}^\infty\Big(1-\frac{z}{i}\Big)e^{z/i}=\frac{e^{\gamma z}}{\Gamma(1-z)},`$\
 where $`\gamma`$ is the Euler–Mascheroni constant (this is the Weierstrass product of $`1/\Gamma`$).
-3. Since $`1+\omega+\omega^2=0`$, the exponential factors cancel when we multiply over $`j`$: $`\prod_je^{\omega^jy/i}=1`$ and $`\prod_je^{\gamma\omega^jy}=1`$. So
-$$
-f(x)=\prod_{j=0}^{2}\frac1{\Gamma(1-\omega^jy)}.
-$$
+3. Since $`1+\omega+\omega^2=0`$, the exponential factors cancel when we multiply over $`j`$: $`\prod_je^{\omega^jy/i}=1`$ and $`\prod_je^{\gamma\omega^jy}=1`$. So\
+$`\displaystyle f(x)=\prod_{j=0}^{2}\frac1{\Gamma(1-\omega^jy)}.`$
 
 **Checks**
 - The expression is symmetric in the three cube roots of $`x`$, so it doesn't depend on the choice of $`x^{1/3}`$, and it's entire in $`x`$.
@@ -277,10 +271,8 @@ $`k=2`$ gives $`\sin(\pi\sqrt x)/(\pi\sqrt x)`$; $`k=4`$ gives the $`\sin\cdot\s
 
 **Properties**
 - $`f_k`$ is entire of order $`1/k`$ in $`x`$; the formula is symmetric under $`y\mapsto\zeta_ky`$, so it's independent of the choice of root.
-- Logarithm and Vieta: for $`|x|<1`$,
-$$
-\log f_k(x)=-\sum_{m\ge1}\frac{\zeta(km)}{m}x^m,
-$$
+- Logarithm and Vieta: for $`|x|<1`$,\
+$`\displaystyle \log f_k(x)=-\sum_{m\ge1}\frac{\zeta(km)}{m}x^m,`$\
 so the power sums of the reciprocal roots are $`p_m=\zeta(km)`$, and the coefficients $`e_m(1/i^k)`$ are the corresponding polynomials in $`\zeta(k),\zeta(2k),\dots`$ via Newton's identities.
 - For even $`k`$ the coefficients are rational multiples of $`\pi^{km}`$ (consistent with Euler's evaluation of $`\zeta`$ at even integers); for odd $`k`$, they involve the odd zeta values, whose arithmetic nature is mostly unknown.
 

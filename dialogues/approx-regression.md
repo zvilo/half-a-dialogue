@@ -143,10 +143,8 @@ a quadratic in $`s`$ minimized at $`s_k^*=\dfrac{\sum_i(x_i-x_k)(y_i-y_k)}{\sum_
 **Algorithm**
 1. Compute the lower convex hull, vertices $`v_1,\dots,v_h`$ sorted by $`x`$.
 2. For vertex $`v_k`$, the slopes of lines supporting the hull at $`v_k`$ form an interval $`[\sigma_{k-1},\sigma_k]`$, between the slopes of the two adjacent hull edges ($`\pm\infty`$ at the ends).
-3. For each $`k`$, clamp $`s_k^*`$ to $`[\sigma_{k-1},\sigma_k]`$ and evaluate $`\varphi`$. Using precomputed sums $`\sum x_i,\sum y_i,\sum x_i^2,\sum x_iy_i,\sum y_i^2`$, each $`s_k^*`$ and $`\varphi`$ value costs $`O(1)`$:
-$$
-\sum_i(x_i-x_k)(y_i-y_k)=\sum x_iy_i-x_k\sum y_i-y_k\sum x_i+nx_ky_k,
-$$
+3. For each $`k`$, clamp $`s_k^*`$ to $`[\sigma_{k-1},\sigma_k]`$ and evaluate $`\varphi`$. Using precomputed sums $`\sum x_i,\sum y_i,\sum x_i^2,\sum x_iy_i,\sum y_i^2`$, each $`s_k^*`$ and $`\varphi`$ value costs $`O(1)`$:\
+$`\displaystyle \sum_i(x_i-x_k)(y_i-y_k)=\sum x_iy_i-x_k\sum y_i-y_k\sum x_i+nx_ky_k,`$\
 and similarly for the others.
 4. Return the best. (Since $`\varphi`$ is convex, you can also stop at the first vertex where the clamped optimum is interior.)
 
@@ -188,10 +186,8 @@ In practice, the $`O(n\log n)`$ hull method is simple, exact and fast enough for
 Yes. A function $`f:[\alpha,\beta]\to\mathbb{R}`$ is **continuous piecewise linear** with $`k`$ pieces if there are breakpoints $`\alpha=t_0< t_1< \dots< t_k=\beta`$ such that $`f`$ is linear (affine) on each $`[t_{j-1},t_j]`$ and continuous at the breakpoints.
 
 **Two useful representations**
-1. **Hinge form.** Every such $`f`$ can be written as
-$$
-f(x)=a+bx+\sum_{j=1}^{k-1}c_j(x-t_j)_+,\qquad u_+=\max(u,0),
-$$
+1. **Hinge form.** Every such $`f`$ can be written as\
+$`\displaystyle f(x)=a+bx+\sum_{j=1}^{k-1}c_j(x-t_j)_+,\qquad u_+=\max(u,0),`$\
 where $`c_j`$ is the change of slope at $`t_j`$. Continuity is automatic. (In machine learning, $`(x-t)_+`$ is the ReLU, so a one-hidden-layer ReLU network in one variable is exactly a continuous piecewise linear function.)
 2. **Max–min form.** Every continuous piecewise linear function is a max of mins of affine functions. It's **convex** iff all $`c_j\ge0`$, in which case it's simply $`f=\max_j(a_j+b_jx)`$.
 
@@ -217,10 +213,8 @@ Yes. For fixed breakpoint it's a convex QP, and the unknown breakpoint can be ha
 **Fix which points are on each side.** Suppose $`t\in[x_j,x_{j+1}]`$, so points $`1..j`$ use $`L`$ and points $`j+1..n`$ use $`R`$. Then:
 - the objective $`\sum_{i\le j}(y_i-L(x_i))^2+\sum_{i>j}(y_i-R(x_i))^2`$ is convex quadratic in $`(a_1,b_1,a_2,b_2)`$;
 - the constraints $`y_i\ge L(x_i)`$ ($`i\le j`$), $`y_i\ge R(x_i)`$ ($`i>j`$) are linear;
-- continuity with $`t\in[x_j,x_{j+1}]`$ means $`L-R`$ changes sign (or vanishes) on that interval:
-$$
-\big(L(x_j)-R(x_j)\big)\cdot\big(L(x_{j+1})-R(x_{j+1})\big)\le0 .
-$$
+- continuity with $`t\in[x_j,x_{j+1}]`$ means $`L-R`$ changes sign (or vanishes) on that interval:\
+$`\displaystyle \big(L(x_j)-R(x_j)\big)\cdot\big(L(x_{j+1})-R(x_{j+1})\big)\le0 .`$\
 That's not convex, but it's the union of two convex cases:
   - (A) $`L(x_j)\ge R(x_j)`$ and $`L(x_{j+1})\le R(x_{j+1})`$;
   - (B) $`L(x_j)\le R(x_j)`$ and $`L(x_{j+1})\ge R(x_{j+1})`$.
@@ -360,10 +354,8 @@ p_i=(z_i,i/n)
 Sorry, I used $`y_i`$ without defining it carefully. With your notation:
 
 1. Sort the sample: $`z_1\le z_2\le\dots\le z_n`$.
-2. The empirical CDF jumps by $`1/n`$ at each sample point, so the empirical cumulative points are
-$$
-p_i=\Big(z_i,\ \frac in\Big),\qquad i=1,\dots,n .
-$$
+2. The empirical CDF jumps by $`1/n`$ at each sample point, so the empirical cumulative points are\
+$`\displaystyle p_i=\Big(z_i,\ \frac in\Big),\qquad i=1,\dots,n .`$\
 So "$`y_i`$" is the second coordinate, $`i/n`$.
 
 **The CDF fit** becomes

@@ -197,14 +197,10 @@ Thank you; keeping those two functions apart is important. In what I wrote above
 
 Let me fix a notation that keeps them distinct.
 
-1. **The learning trajectory** in the simplex, over the whole time of learning:
-$$
-\gamma:\mathbb{R}^{+}\to\Delta(\mathcal{L},\mathcal{U},\mathcal{D}).
-$$
-2. **A path inside the learner**, a single episode parametrized on the unit interval, for example the passage from not understanding a concept to understanding it:
-$$
-\sigma:[0,1]\to\mathcal{L}.
-$$
+1. **The learning trajectory** in the simplex, over the whole time of learning:\
+$`\displaystyle \gamma:\mathbb{R}^{+}\to\Delta(\mathcal{L},\mathcal{U},\mathcal{D}).`$
+2. **A path inside the learner**, a single episode parametrized on the unit interval, for example the passage from not understanding a concept to understanding it:\
+$`\displaystyle \sigma:[0,1]\to\mathcal{L}.`$
 
 These differ in three ways:
 - **Domain:** $`\mathbb{R}^{+}`$ is open-ended physical time; $`[0,1]`$ is a normalized parameter for one episode, with a start and an end.

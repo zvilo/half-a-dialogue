@@ -301,10 +301,8 @@ So **Brownian motion is precisely the continuous part of every Lévy process**. 
 
 **Reading 2: the spectral measure of a stationary infinitely divisible process.**
 - **With second moments.** Wiener–Khinchin gives a spectral measure $`F`$ with $`r(\tau)=\int e^{i\tau\omega}F(d\omega)`$. By Lebesgue decomposition, $`F=F_{ac}+F_s`$. The spectral density is the Radon–Nikodym derivative $`f=dF_{ac}/d\omega`$. The Wold–Kolmogorov theory says the process is purely non-deterministic (unpredictable from its past) if and only if $`F`$ is absolutely continuous with $`\int\log f>-\infty`$ (Kolmogorov–Szegő).
-- **Without second moments** (for example, stable processes): covariance and Wiener–Khinchin fail. Instead one writes $`X_t=\int f_t(x)\,M(dx)`$ with an infinitely divisible random measure $`M`$ (Maruyama 1970; Samorodnitsky & Taqqu). For stationary symmetric $`\alpha`$-stable processes, **Rosiński (1995)** showed that the kernel has the form
-$$
-f_t(x)=\pm\left(\frac{d(\mu\circ\phi_t)}{d\mu}(x)\right)^{1/\alpha} f_0(\phi_t(x)),
-$$
+- **Without second moments** (for example, stable processes): covariance and Wiener–Khinchin fail. Instead one writes $`X_t=\int f_t(x)\,M(dx)`$ with an infinitely divisible random measure $`M`$ (Maruyama 1970; Samorodnitsky & Taqqu). For stationary symmetric $`\alpha`$-stable processes, **Rosiński (1995)** showed that the kernel has the form\
+$`\displaystyle f_t(x)=\pm\left(\frac{d(\mu\circ\phi_t)}{d\mu}(x)\right)^{1/\alpha} f_0(\phi_t(x)),`$\
 for a non-singular flow $`\phi_t`$. **A Radon–Nikodym derivative sits in the middle of the spectral representation.** The Hopf decomposition of the flow into dissipative and conservative parts then splits the process into a mixed moving average and a part with long memory. This is the analogue of the absolutely continuous / singular split.
 
 So yes: whichever "spectrum" you take, absolute continuity is the organising principle. The ac/singular dichotomy separates processes with short memory from those with long memory, and processes whose laws are mutually equivalent from those that are singular.

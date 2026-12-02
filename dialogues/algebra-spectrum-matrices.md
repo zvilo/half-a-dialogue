@@ -155,10 +155,8 @@ Yes, your diagnosis is right: the lack of inverses is tied to the failure to pre
 **Why there's no group.** The inverse of a Markov matrix, when it exists, is almost never Markov: it has negative entries. The only Markov matrices with Markov inverses are permutation matrices. Probabilistically, a Markov step loses information (it mixes states), and you can't undo mixing with another mixing. The contraction of $`\ell^1`$ on vectors of mixed sign is exactly this information loss.
 
 **Ways to recover a group**
-1. **Pseudo-stochastic matrices.** Drop positivity, keep "columns sum to 1". The set
-$$
-G=\{P\in GL_n:\ \mathbf1^TP=\mathbf1^T\}
-$$
+1. **Pseudo-stochastic matrices.** Drop positivity, keep "columns sum to 1". The set\
+$`\displaystyle G=\{P\in GL_n:\ \mathbf1^TP=\mathbf1^T\}`$\
 *is* a group: if $`\mathbf1^TP=\mathbf1^T`$ then $`\mathbf1^TP^{-1}=\mathbf1^T`$. It preserves the linear function $`\sum v_i`$ (but not $`\ell^1`$), and it's an affine group of dimension $`n^2-n`$. Markov matrices form a semigroup inside it.
 2. **Continuous-time Markov semigroups** $`P_t=e^{tL}`$ (with $`L`$ a generator: off-diagonal entries $`\ge0`$, columns summing to 0) form a one-parameter semigroup, and the formula $`e^{tL}`$ extends to negative $`t`$ as a group inside $`G`$, but for $`t<0`$ the matrices are not Markov.
 3. **Doubly stochastic matrices and the permutation group.** Birkhoff's theorem says doubly stochastic matrices are convex combinations of permutation matrices. The group hiding inside is the symmetric group $`S_n`$, and the semigroup is its convex hull.

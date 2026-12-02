@@ -341,10 +341,8 @@ L(A)=\begin{pmatrix}a_{11}&0&0&0\\0&a_{12}&0&0\\0&0&a_{21}&0\\0&0&0&a_{22}\end{p
 
 **Consequences**
 - The unit is $`E=\begin{pmatrix}1&1\\1&1\end{pmatrix}`$, with $`V(E)=(1,1,1,1)`$.
-- $`A`$ is invertible iff all four entries are nonzero, and then
-$$
-A^{-1}=\begin{pmatrix}1/a_{11}&1/a_{12}\\1/a_{21}&1/a_{22}\end{pmatrix},
-$$
+- $`A`$ is invertible iff all four entries are nonzero, and then\
+$`\displaystyle A^{-1}=\begin{pmatrix}1/a_{11}&1/a_{12}\\1/a_{21}&1/a_{22}\end{pmatrix},`$\
 from $`V(A^{-1})=L(A)^{-1}V(E)`$.
 - The norm is multiplicative: $`\det L(A\circ B)=\prod a_{ij}b_{ij}=\det L(A)\det L(B)`$.
 

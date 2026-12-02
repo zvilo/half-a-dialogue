@@ -113,10 +113,8 @@ Yes. Knowing the pieces is not knowing how they fit, and composition errors are 
 2. **Matrix multiplication.** Knowing all the matrices and that they represent linear maps, but computing $`AB`$ as $`BA`$, or composing in the wrong order: $`(AB)^{-1}=B^{-1}A^{-1}`$, not $`A^{-1}B^{-1}`$.
 3. **Function composition in calculus.** Knowing derivatives of $`\sin`$ and $`x^2`$ but computing $`\frac{d}{dx}\sin(x^2)`$ as $`\cos(x^2)\cdot x^2`$ or $`\cos(2x)`$: the chain rule is a composition law.
 4. **Probability.** Knowing $`P(A)`$ and $`P(B)`$ but computing $`P(A\cap B)=P(A)P(B)`$ when the events aren't independent.
-5. **Physics.** Adding velocities as $`u+v`$ at relativistic speeds, when the correct composition is
-$$
-\frac{u+v}{1+uv/c^2}.
-$$
+5. **Physics.** Adding velocities as $`u+v`$ at relativistic speeds, when the correct composition is\
+$`\displaystyle \frac{u+v}{1+uv/c^2}.`$\
 Here the objects (reference frames) and morphisms (boosts) are known, but the composition law is the thing Newtonian intuition gets wrong.
 6. **Programs.** Knowing every function in a codebase but calling them in an order that violates their assumptions, for example using a resource after it was released.
 

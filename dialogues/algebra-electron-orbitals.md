@@ -145,10 +145,8 @@ There are two good explanations: one from angular momentum, one from polynomials
 **2. Harmonic polynomials.** The orbitals with angular momentum $`l`$ are $`r^l Y_{lm}`$, which are exactly the **homogeneous harmonic polynomials** of degree $`l`$ in $`x,y,z`$: polynomials $`h`$ with $`\Delta h=0`$. Count them:
 - homogeneous polynomials of degree $`l`$ in 3 variables: $`\binom{l+2}{2}`$;
 - the Laplacian maps them onto polynomials of degree $`l-2`$: $`\binom{l}{2}`$ of those;
-- the kernel (the harmonic ones) has dimension
-$$
-\binom{l+2}{2}-\binom{l}{2}=\frac{(l+2)(l+1)-l(l-1)}{2}=2l+1 .
-$$
+- the kernel (the harmonic ones) has dimension\
+$`\displaystyle \binom{l+2}{2}-\binom{l}{2}=\frac{(l+2)(l+1)-l(l-1)}{2}=2l+1 .`$
 
 For $`l=2`$: $`6-1=5`$. For $`l=3`$: $`10-3=7`$.
 
@@ -297,10 +295,8 @@ In a 2-dimensional universe, the rotation group is $`SO(2)`$, the circle, and th
 so the count is $`\binom{l+1}{1}-\binom{l-1}{1}=2`$ for $`l\ge1`$, and 1 for $`l=0`$. Every "subshell" beyond $`s`$ has exactly two orbitals, $`\cos l\theta`$ and $`\sin l\theta`$, or in complex form $`e^{\pm il\theta}`$.
 
 **Energy levels: depends on the force law.**
-- *Keeping the $`1/r`$ potential* (the usual 2D hydrogen model): the Schrödinger equation is solvable, with
-$$
-E_n=-\frac{R}{(n-\frac12)^2},\qquad n=1,2,\dots,
-$$
+- *Keeping the $`1/r`$ potential* (the usual 2D hydrogen model): the Schrödinger equation is solvable, with\
+$`\displaystyle E_n=-\frac{R}{(n-\frac12)^2},\qquad n=1,2,\dots,`$\
 where $`R=13.6`$ eV, and shell $`n`$ contains $`l=0,\dots,n-1`$, so $`1+2(n-1)=2n-1`$ orbitals. The ground state is four times more tightly bound than in 3D.
 - *True 2D electrostatics* (Gauss's law in two dimensions): the potential is logarithmic, $`V\propto\ln r`$. It's confining: all states are bound, the spectrum goes up without limit, and there's no ionization.
 

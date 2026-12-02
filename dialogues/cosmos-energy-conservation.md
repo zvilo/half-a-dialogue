@@ -57,10 +57,8 @@ At $`t=0`$ it is $`-2GMm`$, and it rises toward $`0`$ as the masses recede.
 
 **Is the field conservative?**
 - **At each instant**, the field is the gradient of the instantaneous potential $`U(\mathbf x,t)`$ (in the Newtonian, instantaneous-action picture), so it is curl-free. In that sense it is "instantaneously conservative".
-- **But it is not conservative in the energy sense.** $`U`$ depends explicitly on time, so the work done along a path depends on *when* you traverse it, and mechanical energy is not conserved. Formally,
-$$
-\frac{dE}{dt}=\frac{\partial U}{\partial t}\neq0 .
-$$
+- **But it is not conservative in the energy sense.** $`U`$ depends explicitly on time, so the work done along a path depends on *when* you traverse it, and mechanical energy is not conserved. Formally,\
+$`\displaystyle \frac{dE}{dt}=\frac{\partial U}{\partial t}\neq0 .`$
 
 So the honest answer is: **curl-free at every moment, but not conservative**, because the potential is time-dependent.
 

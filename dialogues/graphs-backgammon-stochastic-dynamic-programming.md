@@ -434,10 +434,8 @@ Yes. The code above already works for any number of checkers, because the state 
 
 1. **State:** $`\mathbf m=(m_1,\dots,m_6)`$, $`m_i`$ = checkers on point $`i`$. With up to $`N`$ checkers there are $`\binom{N+6}{6}`$ states; for the full 15 checkers, $`\binom{21}{6}=54{,}264`$, the standard "one-sided bear-off database."
 2. **Successors:** for each of the 21 distinct rolls (15 non-doubles with probability $`2/36`$, 6 doubles with probability $`1/36`$), enumerate all legal plays: sequences of single-die moves obeying the rules, collected as the set of distinct resulting count vectors.
-3. **Bellman equation:** $`\mathrm{ExpVal}(\mathbf 0)=0`$ and
-$$
-\mathrm{ExpVal}(\mathbf m)=1+\sum_{\text{rolls }r}p_r\min_{\mathbf m'\in\mathrm{Plays}(\mathbf m,r)}\mathrm{ExpVal}(\mathbf m').
-$$
+3. **Bellman equation:** $`\mathrm{ExpVal}(\mathbf 0)=0`$ and\
+$`\displaystyle \mathrm{ExpVal}(\mathbf m)=1+\sum_{\text{rolls }r}p_r\min_{\mathbf m'\in\mathrm{Plays}(\mathbf m,r)}\mathrm{ExpVal}(\mathbf m').`$
 
 The same structure works for boards with $`k`$ points and other dice (I'll use this for the simplified models later). Memoization computes each state once.
 
@@ -857,10 +855,8 @@ Yes, it's small enough to solve completely, and it answers the question: **the d
 **The complete optimal strategy (faces 1–3).**
 - **Roll 3:** forced: bear off from point 3, or from the highest occupied point.
 - **Roll 2:** bear off from point 2 if it's occupied (otherwise move $`3\to1`$, or bear off from point 1 if it's the only occupied point). In the region I computed, the alternative $`3\to1`$ was never strictly better (exact ties occur in a handful of states).
-- **Roll 1:** if $`m_1>0`$, bear off from point 1. If $`m_1=0`$:
-$$
-\text{move }2\to1\ \text{ if }\ 2m_3<3m_2,\qquad\text{move }3\to2\ \text{ if }\ 2m_3\ge3m_2 .
-$$
+- **Roll 1:** if $`m_1>0`$, bear off from point 1. If $`m_1=0`$:\
+$`\displaystyle \text{move }2\to1\ \text{ if }\ 2m_3<3m_2,\qquad\text{move }3\to2\ \text{ if }\ 2m_3\ge3m_2 .`$
 
 **With faces 1–6** the structure is the same (larger rolls are forced), and the roll-1 threshold is $`m_3\approx4.5\,m_2`$ instead of $`\frac32m_2`$.
 

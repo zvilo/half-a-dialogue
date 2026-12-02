@@ -149,10 +149,8 @@ Since $`f_{n+1}=f_n\circ f_0`$ with $`f_0`$ itself the first term, $`f_n=f_0^{\c
 
 **Fixed points of $`f_n`$.** These are eigenvectors of $`M^{n+1}`$. Since $`M`$ has distinct eigenvalues $`\lambda_\pm`$ (because $`4a+b^2>0`$), $`M^{n+1}`$ has eigenvalues $`\lambda_\pm^{n+1}`$ with the same eigenvectors. Two cases:
 
-1. **$`\lambda_+^{n+1}\ne\lambda_-^{n+1}`$:** $`M^{n+1}`$ has the same two eigenvectors as $`M`$, so $`f_n`$ has exactly the same two fixed points as $`f_0`$:
-$$
-x_\pm=\frac{-b\pm\sqrt{b^2+4a}}{2a}\qquad\text{for every } n .
-$$
+1. **$`\lambda_+^{n+1}\ne\lambda_-^{n+1}`$:** $`M^{n+1}`$ has the same two eigenvectors as $`M`$, so $`f_n`$ has exactly the same two fixed points as $`f_0`$:\
+$`\displaystyle x_\pm=\frac{-b\pm\sqrt{b^2+4a}}{2a}\qquad\text{for every } n .`$
 2. **$`\lambda_+^{n+1}=\lambda_-^{n+1}`$:** then $`M^{n+1}`$ is a scalar matrix and $`f_n`$ is the identity: every point is fixed. Since $`\lambda_\pm`$ are real and distinct, this happens only if $`\lambda_+=-\lambda_-`$, that is $`b=0`$, and $`n+1`$ even. Indeed, for $`b=0`$, $`f_0(x)=\frac{1}{ax}`$ and $`f_0(f_0(x))=x`$.
 
 **Explicit form of $`f_n`$.** Writing $`M^{n+1}=\begin{pmatrix}p_n&q_n\\r_n&s_n\end{pmatrix}`$, we have $`f_n(x)=\frac{p_nx+q_n}{r_nx+s_n}`$. The entries satisfy the linear recurrence $`u_{k+1}=bu_k+au_{k-1}`$ (from $`M^{k+1}=M\cdot M^k`$), a generalized Fibonacci recurrence. For $`a=b=1`$:

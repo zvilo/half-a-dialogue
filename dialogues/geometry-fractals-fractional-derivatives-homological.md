@@ -265,15 +265,11 @@ but such that $`H_1(D_1(Q);\mathbb Z)\not\cong H_1(D_2(Q);\mathbb Z)`$?
 
 Yes. Here are two paths, $`D_1`$ and $`D_2`$, with the same endpoints, whose half-boundaries have different first homology. (Explicit constructions and proofs follow in the next answers.)
 
-- **Path 1, the "one-sided comb":** $`H^{(1)}(t)=\partial Q\,\cup\,`$(vertical hairs growing up from the bottom edge, over a Cantor set of dimension $`1-t`$, with heights less than $`1`$). The complement of $`H^{(1)}(\frac12)`$ inside $`Q`$ is connected, so
-$$
-\check H^1\big(D_1(Q)\big)=\check H^1\big(H^{(1)}(\tfrac12)\big)\cong\mathbb Z .
-$$
+- **Path 1, the "one-sided comb":** $`H^{(1)}(t)=\partial Q\,\cup\,`$(vertical hairs growing up from the bottom edge, over a Cantor set of dimension $`1-t`$, with heights less than $`1`$). The complement of $`H^{(1)}(\frac12)`$ inside $`Q`$ is connected, so\
+$`\displaystyle \check H^1\big(D_1(Q)\big)=\check H^1\big(H^{(1)}(\tfrac12)\big)\cong\mathbb Z .`$\
 In fact $`H^{(1)}(\frac12)`$ deformation retracts onto $`\partial Q`$ (slide each hair down), so its singular $`H_1`$ is $`\mathbb Z`$ as well.
-- **Path 2, the "two-sided comb":** hairs grow from the top *and* the bottom edges. Over a Cantor set of positions they meet in the middle and form full vertical segments, which cut $`Q`$ into infinitely many cells. So
-$$
-\check H^1\big(D_2(Q)\big)\cong\bigoplus_{\mathbb N}\mathbb Z .
-$$
+- **Path 2, the "two-sided comb":** hairs grow from the top *and* the bottom edges. Over a Cantor set of positions they meet in the middle and form full vertical segments, which cut $`Q`$ into infinitely many cells. So\
+$`\displaystyle \check H^1\big(D_2(Q)\big)\cong\bigoplus_{\mathbb N}\mathbb Z .`$
 
 Both satisfy $`D_i^2(Q)=H^{(i)}(1)=\partial Q`$, and both $`D_i(Q)`$ have dimension $`3/2`$. So, just as different fractional-derivative kernels give different operators that agree on the semigroup structure, **different admissible paths give fractional boundaries with different homology.** In fact the difference holds at every intermediate order $`t\in(0,1)`$, not only at $`t=\frac12`$.
 
@@ -369,10 +365,8 @@ Yes. Here is an explicit construction, with proofs.
 **Ingredients.**
 - Fix the golden ratio $`\alpha=\frac{\sqrt5-1}2`$, and set $`t_n=1-\{n\alpha\}\in(0,1)`$. This is the "removal time" of binary digit $`n`$.
 - Window widths $`w_n=\min(2^{-n},\,t_n/2)`$, and the clamp $`\varphi(z)=\min(1,\max(0,z))`$.
-- For a binary sequence $`\varepsilon\in\{0,1\}^{\mathbb N}`$, let $`\pi(\varepsilon)=\sum\varepsilon_n2^{-n}`$, and define the **hair length**
-$$
-\lambda(\varepsilon,t)=\min_{n:\ \varepsilon_n=1}\varphi\!\Big(\frac{t_n-t}{w_n}\Big)\qquad(\min\emptyset=1).
-$$
+- For a binary sequence $`\varepsilon\in\{0,1\}^{\mathbb N}`$, let $`\pi(\varepsilon)=\sum\varepsilon_n2^{-n}`$, and define the **hair length**\
+$`\displaystyle \lambda(\varepsilon,t)=\min_{n:\ \varepsilon_n=1}\varphi\!\Big(\frac{t_n-t}{w_n}\Big)\qquad(\min\emptyset=1).`$\
 A hair is at full length until time $`t_n-w_n`$ for each of its 1-digits $`n`$. It then shrinks linearly, and it is gone by time $`t_n`$.
 
 **Definition (the one-sided comb):**

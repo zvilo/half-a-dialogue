@@ -261,10 +261,8 @@ where $`p_{k-1}(i,j)`$ is the number of **simple** paths of length $`k-1`$ from 
 
 **How to compute simple paths.**
 - **In general,** counting simple paths of length $`k-1`$ is hard: it's #W[1]-hard with parameter $`k`$, and exact algorithms are exponential in $`k`$ (inclusion–exclusion, or color coding in $`2^{O(k)}n^{\omega}`$ for approximate counting).
-- **Under your assumption (no cycles shorter than $`k`$),** it's easy: a non-backtracking walk of length $`\le k-1`$ that revisited a vertex would contain a cycle of length $`< k`$, so **simple paths of length $`k-1`$ are exactly the non-backtracking walks of length $`k-1`$**. Therefore $`p_{k-1}(i,j)=(A_{k-1})_{ij}`$ from the non-backtracking recursion, and
-$$
-c_k=\frac{\mathrm{tr}(A\,A_{k-1})}{2k}.
-$$
+- **Under your assumption (no cycles shorter than $`k`$),** it's easy: a non-backtracking walk of length $`\le k-1`$ that revisited a vertex would contain a cycle of length $`< k`$, so **simple paths of length $`k-1`$ are exactly the non-backtracking walks of length $`k-1`$**. Therefore $`p_{k-1}(i,j)=(A_{k-1})_{ij}`$ from the non-backtracking recursion, and\
+$`\displaystyle c_k=\frac{\mathrm{tr}(A\,A_{k-1})}{2k}.`$\
 This agrees with $`\mathrm{tr}(A_k)/(2k)`$, because $`AA_{k-1}=A_k+(D-I)A_{k-2}`$ and the girth assumption makes $`\mathrm{tr}\big((D-I)A_{k-2}\big)=0`$ for $`k\ge3`$.
 
 

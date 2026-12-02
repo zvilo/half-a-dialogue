@@ -176,10 +176,8 @@ This is a **graph game** (Deng & Papadimitriou 1994) on the complete graph $`K_{
 **Properties:**
 1. **It is convex** (supermodular), because the edge weights are non-negative. So the core is non-empty and equals the convex hull of the marginal vectors (Shapley's theorem).
 2. **Symmetry:** $`v_\tau`$ is invariant under $`S_n\times S_m`$ for every $`\tau`$, and under the full $`S_{n+m}`$ only when $`\tau=0`$. When $`n=m`$ there is the extra symmetry of exchanging the two markets.
-3. **Shapley value:** in a graph game each player gets half the weight of their edges:
-$$
-\varphi_i=\tfrac w2\big[(n-1)+(1-\tau)m\big]\ (i\in A),\qquad \varphi_j=\tfrac w2\big[(m-1)+(1-\tau)n\big]\ (j\in B).
-$$
+3. **Shapley value:** in a graph game each player gets half the weight of their edges:\
+$`\displaystyle \varphi_i=\tfrac w2\big[(n-1)+(1-\tau)m\big]\ (i\in A),\qquad \varphi_j=\tfrac w2\big[(m-1)+(1-\tau)n\big]\ (j\in B).`$\
 The tax hurts traders in the *smaller* market more in relative terms, since more of their potential partners are across the border.
 4. **Tax revenue** is $`\tau wnm`$. In this simple model all trades still happen, so there is no deadweight loss. To get deadweight loss, make pair surpluses heterogeneous ($`w_{ij}`$) with a per-unit tax $`t`$. Then cross trades with $`w_{ij}< t`$ disappear.
 

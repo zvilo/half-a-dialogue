@@ -93,14 +93,10 @@ Yes. Stable matchings can be described exactly by a linear program whose feasibl
 **Variables.** $`x_{mw}\ge0`$ for each man $`m`$ and woman $`w`$, intended as 1 if they're matched and 0 otherwise.
 
 **Constraints**
-1. Each person is matched at most once:
-$$
-\sum_{w}x_{mw}\le1\ \ \forall m,\qquad \sum_{m}x_{mw}\le1\ \ \forall w.
-$$
-2. Stability: for every pair $`(m,w)`$,
-$$
-x_{mw}+\sum_{w'\succ_m w}x_{mw'}+\sum_{m'\succ_w m}x_{m'w}\ \ge\ 1,
-$$
+1. Each person is matched at most once:\
+$`\displaystyle \sum_{w}x_{mw}\le1\ \ \forall m,\qquad \sum_{m}x_{mw}\le1\ \ \forall w.`$
+2. Stability: for every pair $`(m,w)`$,\
+$`\displaystyle x_{mw}+\sum_{w'\succ_m w}x_{mw'}+\sum_{m'\succ_w m}x_{m'w}\ \ge\ 1,`$\
 where $`w'\succ_m w`$ means $`m`$ prefers $`w'`$ to $`w`$. In words: either $`m`$ and $`w`$ are matched, or $`m`$ is matched to someone he prefers to $`w`$, or $`w`$ is matched to someone she prefers to $`m`$. That's exactly "$`(m,w)`$ is not a blocking pair".
 
 **The key theorem.** The extreme points of this polytope are integral, and they're exactly the stable matchings. So stable matchings can be found by linear programming, and optimizing a linear objective over the polytope gives, for example, the stable matching that maximizes total satisfaction (the "egalitarian" stable matching, also solvable by combinatorial algorithms).

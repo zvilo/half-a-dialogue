@@ -171,10 +171,8 @@ Yes. The second derivative is local: $`f''(x)`$ depends only on the values of $`
 
 Two ways to see it:
 1. **Iteration.** $`f''=(f')'`$. Since $`f'(x)`$ depends only on $`f`$ near $`x`$, and $`f''(x)`$ depends only on $`f'`$ near $`x`$, $`f''(x)`$ depends only on $`f`$ near $`x`$. Compositions of local operators are local.
-2. **Direct formula.** For twice differentiable $`f`$,
-$$
-f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2},
-$$
+2. **Direct formula.** For twice differentiable $`f`$,\
+$`\displaystyle f''(x)=\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2},`$\
 which uses only $`f(x)`$ and values arbitrarily close to $`x`$.
 
 In Grünwald–Letnikov terms, the coefficients for order 2 are $`\binom{2}{k}(-1)^k=1,-2,1`$ and then zero, so only three points near $`x`$ are involved.
@@ -416,10 +414,8 @@ or equivalently $`A'\cosh x+B'\sinh x`$.
 For the standard fractional derivatives with a base point, the dimension is $`\lceil r\rceil`$, a step function of $`r`$, so there's no fractal behavior. With the Weyl derivative on exponentials, the count of exponential solutions grows roughly like $`r`$, again without fractal structure. Here are the details.
 
 **Caputo or Riemann–Liouville with base point $`0`$.** For $`n-1< r\le n`$, the equation $`D^r f=f`$ is a fractional differential equation that needs $`n=\lceil r\rceil`$ initial conditions:
-- *Caputo:* $`f(0),f'(0),\dots,f^{(n-1)}(0)`$. The solutions are
-$$
-f(x)=\sum_{j=0}^{n-1}c_j\,x^{j}E_{r,j+1}\big(x^r\big),
-$$
+- *Caputo:* $`f(0),f'(0),\dots,f^{(n-1)}(0)`$. The solutions are\
+$`\displaystyle f(x)=\sum_{j=0}^{n-1}c_j\,x^{j}E_{r,j+1}\big(x^r\big),`$\
 where $`E_{\alpha,\beta}(z)=\sum_k \frac{z^k}{\Gamma(\alpha k+\beta)}`$ is the two-parameter Mittag-Leffler function.
 - *Riemann–Liouville:* initial conditions on fractional integrals; solutions $`x^{r-j}E_{r,r-j+1}(x^r)`$, $`j=1,\dots,n`$.
 
@@ -529,10 +525,8 @@ You're right: $`T`$ is a different object from $`f`$, and the question about $`T
 
 **Which half derivative?** That's the key choice.
 1. **Base point $`0`$**, evaluated at points $`x\in(0,2)`$. The half derivative uses the values on $`[0,x]\subset[0,2)`$, where $`T=f`$ (on $`(0,2)`$, with the endpoint $`0`$ handled as a limit). So $`{}^{C}\!D^{1/2}_0T(x)=f(x)=T(x)`$: in this sense $`T`$ is a fixed point on $`(0,2)`$. But it's not visible term by term: each power $`(x-1)^k`$ has a complicated half derivative based at $`0`$, and only the infinite sum recombines.
-2. **Base point $`1`$**, the center of $`T`$, which is natural if you think of $`T`$ as "living" at $`1`$". Then each term transforms simply:
-$$
-{}^{C}\!D^{1/2}_1(x-1)^k=\frac{\Gamma(k+1)}{\Gamma(k+1/2)}(x-1)^{k-1/2},
-$$
+2. **Base point $`1`$**, the center of $`T`$, which is natural if you think of $`T`$ as "living" at $`1`$". Then each term transforms simply:\
+$`\displaystyle {}^{C}\!D^{1/2}_1(x-1)^k=\frac{\Gamma(k+1)}{\Gamma(k+1/2)}(x-1)^{k-1/2},`$\
 so $`{}^{C}\!D^{1/2}_1T`$ is a series in half-integer powers $`(x-1)^{k-1/2}`$, which is certainly not $`T`$. So with base point $`1`$, $`T`$ is *not* a fixed point.
 
 **The lesson.** The fixed-point property of $`f`$ belongs to the half derivative based at $`0`$, where $`f`$ has its branch point. Re-expanding at $`1`$ gives a perfectly good representation of the same function, but the half derivative based at $`1`$ is a different operator. In the ordinary case, $`\frac{d}{dx}`$ doesn't care about the base point, so $`e^x`$ is a fixed point whichever point you expand around; in the fractional case the base point is part of the operator, and the fixed point is tied to it.
@@ -592,14 +586,10 @@ D^{1/2}f=\sum_{i\ge1}a_i\varphi_{i-1},\qquad D^{1/2}D^{1/2}f=\sum_{i\ge2}a_i\var
 
 **The equation** $`D^{1/2}D^{1/2}f=-f`$ gives $`a_{i+2}=-a_i`$. So $`a_0`$ and $`a_1`$ are free, which is why there are two solutions:
 
-1. $`a_0=1,\ a_1=0`$:
-$$
-f_1(x)=\sum_{k\ge0}(-1)^k\varphi_{2k}=\sum_{k\ge0}\frac{(-1)^kx^k}{k!}=e^{-x}.
-$$
-2. $`a_0=0,\ a_1=1`$:
-$$
-f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\mathrm{erfi}\,\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),
-$$
+1. $`a_0=1,\ a_1=0`$:\
+$`\displaystyle f_1(x)=\sum_{k\ge0}(-1)^k\varphi_{2k}=\sum_{k\ge0}\frac{(-1)^kx^k}{k!}=e^{-x}.`$
+2. $`a_0=0,\ a_1=1`$:\
+$`\displaystyle f_2(x)=\sum_{k\ge0}(-1)^k\varphi_{2k+1}=\sum_{k\ge0}\frac{(-1)^kx^{k+1/2}}{\Gamma(k+3/2)}=e^{-x}\mathrm{erfi}\,\sqrt{x}=\frac{2}{\sqrt\pi}\,F\big(\sqrt x\big),`$\
 where $`\mathrm{erfi}`$ is the imaginary error function and $`F(z)=\frac{\sqrt\pi}{2}e^{-z^2}\mathrm{erfi}(z)`$ is Dawson's function.
 
 **The analogy with $`\cos`$ and $`\sin`$.**

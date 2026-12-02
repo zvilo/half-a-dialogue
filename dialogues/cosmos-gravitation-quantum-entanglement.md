@@ -87,10 +87,8 @@ Several programmes argue that spacetime geometry, and hence gravity, **emerges**
 
 1. **Jacobson (1995), "Thermodynamics of Spacetime".** Assume that the entropy of any local causal (Rindler) horizon is proportional to its area, and that the Clausius relation $`\delta Q=T\,dS`$ holds, with $`T`$ the Unruh temperature. Then **Einstein's equations follow as an equation of state.** The area-proportional entropy is naturally the **entanglement entropy** of quantum fields across the horizon. In "Entanglement Equilibrium" (2016), Jacobson derived Einstein's equations from a maximal-entanglement condition for small spacetime regions.
 
-2. **Ryu–Takayanagi (2006) and holography.** In AdS/CFT, the entanglement entropy of a region of the boundary quantum field theory equals the area of a minimal surface in the bulk spacetime:
-$$
-S_A=\frac{\text{Area}(\gamma_A)}{4G\hbar}.
-$$
+2. **Ryu–Takayanagi (2006) and holography.** In AdS/CFT, the entanglement entropy of a region of the boundary quantum field theory equals the area of a minimal surface in the bulk spacetime:\
+$`\displaystyle S_A=\frac{\text{Area}(\gamma_A)}{4G\hbar}.`$\
 Geometry *computes* entanglement, and conversely, entanglement determines geometry.
 
 3. **Van Raamsdonk (2010), "Building up spacetime with quantum entanglement".** Reducing the entanglement between two halves of the boundary theory pinches the dual spacetime, and at zero entanglement the bulk disconnects. **Spacetime connectivity is entanglement.**
@@ -162,10 +160,8 @@ Through **black-hole thermodynamics**, which strongly suggests that gravity has 
 **The facts:**
 1. **Bekenstein (1972–73):** black holes must carry entropy proportional to horizon area, or the second law fails when matter falls in.
 2. **The laws of black-hole mechanics** (Bardeen, Carter & Hawking 1973): surface gravity plays the role of temperature, and area plays the role of entropy, including the second law (the area theorem).
-3. **Hawking (1974–75):** black holes radiate thermally at $`T_H=\hbar\kappa/2\pi ck_B`$, which fixes the entropy:
-$$
-S_{BH}=\frac{k_Bc^3A}{4G\hbar}=k_B\frac{A}{4\ell_P^2}.
-$$
+3. **Hawking (1974–75):** black holes radiate thermally at $`T_H=\hbar\kappa/2\pi ck_B`$, which fixes the entropy:\
+$`\displaystyle S_{BH}=\frac{k_Bc^3A}{4G\hbar}=k_B\frac{A}{4\ell_P^2}.`$
 
 **Why this links gravity and thermodynamics:**
 - The entropy is set by **Newton's constant** $`G`$. Gravitational coupling and microscopic degrees of freedom are tied together: $`1/(4G\hbar)`$ is "entropy per unit area".

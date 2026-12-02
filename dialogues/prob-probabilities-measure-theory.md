@@ -99,10 +99,8 @@ P(X_{n+1}=j\mid X_n=i,X_{n-1},\dots,X_0)=P(X_{n+1}=j\mid X_n=i)=p_{ij}.
 For a finite state space it's described by an initial distribution $`\lambda_0`$ and a transition matrix $`P=(p_{ij})`$ with rows summing to 1. The distribution at time $`n`$ is $`\lambda_0P^n`$. A **stationary distribution** satisfies $`\pi P=\pi`$; for irreducible aperiodic chains, $`\lambda_0P^n\to\pi`$ from any start.
 
 **The measure-theoretic side**
-- The path $`(X_0,X_1,\dots)`$ is a random element of the sequence space $`S^{\mathbb N}`$, and the **law of the chain** is a probability measure on that space, defined on cylinders by
-$$
-P(X_0=i_0,\dots,X_n=i_n)=\lambda_0(i_0)\,p_{i_0i_1}\cdots p_{i_{n-1}i_n}
-$$
+- The path $`(X_0,X_1,\dots)`$ is a random element of the sequence space $`S^{\mathbb N}`$, and the **law of the chain** is a probability measure on that space, defined on cylinders by\
+$`\displaystyle P(X_0=i_0,\dots,X_n=i_n)=\lambda_0(i_0)\,p_{i_0i_1}\cdots p_{i_{n-1}i_n}`$\
 and extended by Kolmogorov's theorem, just as for independent coins.
 - For continuous state spaces, transition probabilities become **kernels** $`K(x,A)`$, measurable in $`x`$ and a measure in $`A`$, and the Markov property is stated with conditional expectations: $`\mathbb E[f(X_{n+1})\mid\mathcal F_n]=\int f(y)K(X_n,dy)`$.
 - Long-run behavior (ergodic theorems: time averages equal space averages $`\pi`$-almost surely) is a statement about this path-space measure.

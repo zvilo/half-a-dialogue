@@ -250,10 +250,8 @@ It's a Stieltjes integral with respect to the scale function $`\varphi(y)=e^{-1/
 
 **Fundamental theorem for $`D_\infty`$**
 1. $`D_\infty I_\infty h=h`$ (for continuous $`h`$): $`x^2e^{1/x}\cdot h(x)\dfrac{e^{-1/x}}{x^2}=h(x)`$.
-2. $`I_\infty D_\infty f(x)=f(x)-f(0^+)`$:
-$$
-\int_0^x\big(y^2e^{1/y}f'(y)\big)\frac{e^{-1/y}}{y^2}dy=\int_0^xf'(y)\,dy=f(x)-f(0^+).
-$$
+2. $`I_\infty D_\infty f(x)=f(x)-f(0^+)`$:\
+$`\displaystyle \int_0^x\big(y^2e^{1/y}f'(y)\big)\frac{e^{-1/y}}{y^2}dy=\int_0^xf'(y)\,dy=f(x)-f(0^+).`$
 
 So Newton–Leibniz holds with the measure $`d\varphi=e^{-1/y}y^{-2}dy`$ in place of $`dy`$.
 

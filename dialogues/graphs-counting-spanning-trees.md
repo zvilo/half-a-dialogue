@@ -40,10 +40,8 @@ Yes. The idea is that ties only matter **within one weight class**, and within a
 2. Process the classes in increasing order, maintaining the components formed by lighter MST edges (as in Kruskal; any MST gives the same components after each class).
 3. For the class $`E_w`$: contract each current component to a single vertex. The edges of $`E_w`$ become edges of a multigraph $`H_w`$ on these super-vertices (discard loops, i.e. edges inside a component). Every MST chooses, from $`E_w`$, a **spanning forest** of $`H_w`$ (a spanning tree in each connected component of $`H_w`$), and every such choice can be completed.
 4. For each connected component $`C`$ of $`H_w`$, count its spanning trees with Kirchhoff's theorem (a determinant, with multi-edges counted with multiplicity).
-5. The number of MSTs is the product of all these counts over all classes and components:
-$$
-\#\text{MST}(G)=\prod_w\ \prod_{C\text{ component of }H_w}\tau(C).
-$$
+5. The number of MSTs is the product of all these counts over all classes and components:\
+$`\displaystyle \#\text{MST}(G)=\prod_w\ \prod_{C\text{ component of }H_w}\tau(C).`$
 6. Merge components using the chosen edges and continue.
 
 **Why it's correct.** By the cut property, the components after processing all edges of weight $`< w`$ are the same for every MST, and the MST edges of weight $`w`$ must connect these components exactly as much as the class allows. Choices in different classes, and in different components of $`H_w`$, are independent.
