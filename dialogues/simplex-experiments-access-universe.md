@@ -61,7 +61,7 @@ Good choice: the double-slit experiment touches all three vertices, so it makes 
 
 It depends on the level of description, and all three are useful.
 
-**As an object.** When we study the apparatus itself (design it, calibrate it, compare apparatuses), it's an object in $`X_0`$. *Double slit with separation $`d`$ and width $`a`$* is an object; changing $`d`$ is a morphism between apparatus objects. Engineering of instruments happens at this level.
+**As an object.** When we study the apparatus itself (design it, calibrate it, compare apparatuses), it's an object in $`X_0`$. *Double slit with separation $`d`$ and width* $`a`$ is an object; changing $`d`$ is a morphism between apparatus objects. Engineering of instruments happens at this level.
 
 **As a morphism.** When we use the apparatus, it acts as a transformation: from an input state (incoming light with wavelength $`\lambda`$) to an output (an intensity pattern on the screen):
 ```math

@@ -125,7 +125,7 @@ Check: $`m=0`$ ($`n=\tfrac12`$) gives $`\frac{\sqrt\pi}{2}\approx0.886`$.
 
 I'd disagree with the conclusion, and the reason is instructive: having a formula for polynomials doesn't make the operator local.
 
-**Where the formula comes from.** The formula $`D^{1/2}x^{\beta}=\frac{\Gamma(\beta+1)}{\Gamma(\beta+1/2)}x^{\beta-1/2}`$ is for the half derivative *with base point $`0`$*. With base point $`a`$, the half derivative of $`x^n`$ is different: expand $`x^n`$ in powers of $`(x-a)`$ and apply the formula to each $`(x-a)^k`$. So "the half derivative of a polynomial" isn't one thing: it depends on the base point, which is the non-locality in disguise.
+**Where the formula comes from.** The formula $`D^{1/2}x^{\beta}=\frac{\Gamma(\beta+1)}{\Gamma(\beta+1/2)}x^{\beta-1/2}`$ is for the half derivative *with base point* $`0`$. With base point $`a`$, the half derivative of $`x^n`$ is different: expand $`x^n`$ in powers of $`(x-a)`$ and apply the formula to each $`(x-a)^k`$. So "the half derivative of a polynomial" isn't one thing: it depends on the base point, which is the non-locality in disguise.
 
 **A direct test of locality.** An operator $`T`$ is local if $`Tf(x)`$ depends only on $`f`$ near $`x`$. Take two functions that agree on $`(x-\varepsilon,x+\varepsilon)`$ but differ on $`[0,x-\varepsilon]`$. For the ordinary derivative, $`f'(x)=g'(x)`$. For the half derivative,
 ```math

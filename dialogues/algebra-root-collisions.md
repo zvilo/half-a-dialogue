@@ -272,7 +272,7 @@ C_t=\{(x,y)\in\mathbb{C}^2: P(x,y)=t\}
 ```
 is a complex curve, a Riemann surface of real dimension 2. The family $`\{C_t\}`$ is the "history" of this two-dimensional space, with $`t`$ as time.
 
-**Conservation law 1: Vieta along slices.** For each fixed $`x`$, the points of $`C_t`$ above $`x`$ are the roots in $`y`$ of $`P(x,y)-t=0`$. If $`P`$ has degree $`d`$ in $`y`$ with leading coefficient independent of $`x`$, write $`P(x,y)=y^d+c_1(x)y^{d-1}+\cdots+c_d(x)`$. Then the sum of the $`y`$-roots over each $`x`$ is $`-c_1(x)`$, *independent of $`t`$*: on every vertical slice, the center of mass is conserved. That's a direct generalization of the root example.
+**Conservation law 1: Vieta along slices.** For each fixed $`x`$, the points of $`C_t`$ above $`x`$ are the roots in $`y`$ of $`P(x,y)-t=0`$. If $`P`$ has degree $`d`$ in $`y`$ with leading coefficient independent of $`x`$, write $`P(x,y)=y^d+c_1(x)y^{d-1}+\cdots+c_d(x)`$. Then the sum of the $`y`$-roots over each $`x`$ is $`-c_1(x)`$, *independent of* $`t`$: on every vertical slice, the center of mass is conserved. That's a direct generalization of the root example.
 
 **Conservation law 2: topology between critical values.** Away from the critical values of $`P`$ (where $`C_t`$ is singular), all the curves $`C_t`$ are diffeomorphic: the genus and the number of punctures are conserved. At a critical value, the topology changes by a vanishing cycle, as in Picard–Lefschetz theory.
 

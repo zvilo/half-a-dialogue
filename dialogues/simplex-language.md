@@ -264,7 +264,7 @@ As an order-of-magnitude hypothesis, $`p\sim10^4`$ is reasonable in the sense th
 - **Language learning beyond the hippocampus.** Grammar and statistical learning of language involve widespread cortical circuits. Parallelism there could be much larger, and the hippocampus might not be the bottleneck at all.
 - **Rate.** The model counts processes, but $`P`$ is sentences per second, so we'd also need the duration of one "sentence process". If a process takes 0.1 s (one theta cycle), $`10^4`$ processes would give $`10^5`$ sentences per second.
 
-So I'd present it as: *$`p\sim10^4`$ is a plausible order of magnitude, consistent with neuron counts and with the data required to match LLM training; it's a hypothesis that would require measuring assembly size and the independence of concurrent assemblies to test.*
+So I'd present it as: $`p\sim10^4`$ *is a plausible order of magnitude, consistent with neuron counts and with the data required to match LLM training; it's a hypothesis that would require measuring assembly size and the independence of concurrent assemblies to test.*
 
 
 ## Prompt 10
