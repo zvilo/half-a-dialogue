@@ -6,7 +6,7 @@ linking to the full conversation.
 
 | language | files | status |
 |---|---|---|
-| Python | 61 | run in Python 3 with numpy, scipy, matplotlib and networkx; the outputs are shown in the dialogues |
+| Python | 62 | run in Python 3 with numpy, scipy, matplotlib and networkx; the outputs are shown in the dialogues |
 | Lean 4 | 14 | **not compiled** (no Lean/Mathlib toolchain was available); expect to fix some Mathlib lemma names |
 | Mathematica (Wolfram Language) | 19 | **not run** |
 | Haskell, Lisp | 3 | not run |
@@ -73,6 +73,7 @@ Some snippets are excerpts that continue a program shown earlier in the same dia
 - [`python/solar-falling-stars/p10.py`](python/solar-falling-stars/p10.py) (dialogue `solar-falling-stars`, prompt 10)
 - [`python/solar-highest-mountain-shape-asteroids/p06.py`](python/solar-highest-mountain-shape-asteroids/p06.py) (dialogue `solar-highest-mountain-shape-asteroids`, prompt 6)
 - [`python/solar-radioactive-clocks-earth-moon/p09.py`](python/solar-radioactive-clocks-earth-moon/p09.py) (dialogue `solar-radioactive-clocks-earth-moon`, prompt 9)
+- [`python/solar-saturn-rings/p02.py`](python/solar-saturn-rings/p02.py) (dialogue `solar-saturn-rings`, prompt 2)
 - [`python/solar-speed-sound-venus/p07.py`](python/solar-speed-sound-venus/p07.py) (dialogue `solar-speed-sound-venus`, prompt 7)
 - [`python/solar-worlds-collide/p10.py`](python/solar-worlds-collide/p10.py) (dialogue `solar-worlds-collide`, prompt 10)
 - [`python/verification-fractional-derivatives/p09.py`](python/verification-fractional-derivatives/p09.py) (dialogue `verification-fractional-derivatives`, prompt 9)
