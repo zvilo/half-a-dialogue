@@ -1,173 +1,171 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-A collection of 113 companion dialogues for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker.
-
-Each entry is a condensed conversation written by ChatGPT from the corresponding prompt block. Learner turns are adapted from the manuscript. The entries cover all prompt blocks, with selected questions and follow-ups in each. The book contains the full set of 1,219 prompts.
+44 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (368 of 1219 manuscript prompts). Other entries are earlier condensed dialogues. Code listings identify checks where available.
 
 
 ## Preface
 
-- [Chapter Organization](preface-chapter-organization.md)
+- [Chapter Organization](preface-chapter-organization.md) — 4 prompts and replies
 
 ## Learning and Other Fields
 
-- [What Is Necessary for Learning?](shift-necessary-learning.md)
-- [Psychology](shift-psychology.md)
-- [Sociology](shift-sociology.md)
-- [Philosophy](shift-philosophy.md)
-- [Language and Literature](shift-language-literature.md)
+- [What Is Necessary for Learning?](shift-necessary-learning.md) — 10 prompts and replies
+- [Psychology](shift-psychology.md) — 11 prompts and replies
+- [Sociology](shift-sociology.md) — 4 prompts and replies
+- [Philosophy](shift-philosophy.md) — 1 prompts and replies
+- [Language and Literature](shift-language-literature.md) — 8 prompts and replies
 
 ## The Simplex Model of Learning
 
-- [Components of the Learner](simplex-components-learner.md)
-- [Sensing](simplex-sensing.md)
-- [Narrative](simplex-narrative.md)
-- [Language](simplex-language.md)
-- [The Universe](simplex-universe.md)
-- [The Simplicial Set $X$](simplex-simplicial-set.md)
-- [The Simplicial Structure $\Sigma$](simplex-simplicial-structure.md)
-- [The Inner Kan Condition $\mathcal{K}$](simplex-inner-kan-condition.md)
-- [Experiments and Access to the Universe](simplex-experiments-access-universe.md)
-- [The Learner's Reconstruction](simplex-learners-reconstruction.md)
-- [Language](simplex-language-2.md)
-- [Narrative](simplex-narrative-2.md)
-- [Interpretation](simplex-interpretation.md)
-- [The Learning Process](simplex-learning-process.md)
+- [Components of the Learner](simplex-components-learner.md) — 5 prompts and replies
+- [Sensing](simplex-sensing.md) — 13 prompts and replies
+- [Narrative](simplex-narrative.md) — 7 prompts and replies
+- [Language](simplex-language.md) — 10 prompts and replies
+- [The Universe](simplex-universe.md) — 12 prompts and replies
+- [The Simplicial Set $X$](simplex-simplicial-set.md) — 8 prompts and replies
+- [The Simplicial Structure $\Sigma$](simplex-simplicial-structure.md) — 8 prompts and replies
+- [The Inner Kan Condition $\mathcal{K}$](simplex-inner-kan-condition.md) — 9 prompts and replies
+- [Experiments and Access to the Universe](simplex-experiments-access-universe.md) — 9 prompts and replies
+- [The Learner's Reconstruction](simplex-learners-reconstruction.md) — 8 prompts and replies
+- [Language](simplex-language-2.md) — 6 prompts and replies
+- [Narrative](simplex-narrative-2.md) — 8 prompts and replies
+- [Interpretation](simplex-interpretation.md) — 5 prompts and replies
+- [The Learning Process](simplex-learning-process.md) — 4 prompts and replies
 
 ## Bloom's Taxonomy
 
-- [Understand](bloom-understand.md)
-- [Apply](bloom-apply.md)
-- [Analyze](bloom-analyze.md)
-- [Evaluate](bloom-evaluate.md)
-- [Create](bloom-create.md)
+- [Understand](bloom-understand.md) — 4 prompts and replies
+- [Apply](bloom-apply.md) — 3 prompts and replies
+- [Analyze](bloom-analyze.md) — 4 prompts and replies
+- [Evaluate](bloom-evaluate.md) — 5 prompts and replies
+- [Create](bloom-create.md) — 3 prompts and replies
 
 ## Engagement
 
-- [History Through People](engagement-history-through-people.md)
-- [Constructing the List of Main Contributors](engagement-constructing-list-main-contributors.md)
+- [History Through People](engagement-history-through-people.md) — 11 prompts and replies
+- [Constructing the List of Main Contributors](engagement-constructing-list-main-contributors.md) — 8 prompts and replies
 
 ## Critical Thinking and AI Mistakes
 
-- [Matches and Triangles](mistakes-matches-triangles.md)
-- [Distributed Stable Matching](mistakes-distributed-stable-matching.md)
+- [Matches and Triangles](mistakes-matches-triangles.md) — 5 prompts and replies
+- [Distributed Stable Matching](mistakes-distributed-stable-matching.md) — 6 prompts and replies
 
 ## Abstraction and Verification
 
-- [Fractional Derivatives](verification-fractional-derivatives.md)
-- [Sums of Arithmetic Series](verification-sums-arithmetic-series.md)
-- [Matter and Dark Energy](verification-matter-dark-energy.md)
+- [Fractional Derivatives](verification-fractional-derivatives.md) — 21 prompts and replies
+- [Sums of Arithmetic Series](verification-sums-arithmetic-series.md) — 5 prompts and replies
+- [Matter and Dark Energy](verification-matter-dark-energy.md) — 12 prompts and replies
 
 ## The Architecture of Knowledge
 
-- [The Universal Collection](architecture-universal-collection.md)
+- [The Universal Collection](architecture-universal-collection.md) — 51 prompts and replies
 
 ## Recursion and Induction
 
-- [Recursion, Programming Languages, and Algorithms](recursion-recursion-programming-languages-algorithms.md)
-- [Induction](recursion-induction.md)
-- [Infinitely Many Natural Numbers](recursion-infinitely-many-natural-numbers.md)
-- [Discrete Calculus](recursion-discrete-calculus.md)
-- [Conversation Dynamics](recursion-conversation-dynamics.md)
-- [Fixed Points](recursion-fixed-points.md)
-- [Recursion and Stochastic Processes](recursion-recursion-stochastic-processes.md)
-- [Recursive Graphs and Factors](recursion-recursive-graphs-factors.md)
-- [A Final Joke](recursion-final-joke.md)
+- [Recursion, Programming Languages, and Algorithms](recursion-recursion-programming-languages-algorithms.md) — 9 prompts and replies
+- [Induction](recursion-induction.md) — 1 prompts and replies
+- [Infinitely Many Natural Numbers](recursion-infinitely-many-natural-numbers.md) — 9 prompts and replies
+- [Discrete Calculus](recursion-discrete-calculus.md) — 9 prompts and replies
+- [Conversation Dynamics](recursion-conversation-dynamics.md) — 6 prompts and replies
+- [Fixed Points](recursion-fixed-points.md) — 8 prompts and replies
+- [Recursion and Stochastic Processes](recursion-recursion-stochastic-processes.md) — 7 prompts and replies
+- [Recursive Graphs and Factors](recursion-recursive-graphs-factors.md) — 4 prompts and replies
+- [A Final Joke](recursion-final-joke.md) — 2 prompts and replies
 
 ## Algebra
 
-- [Root Collisions](algebra-root-collisions.md)
-- [Matrix Products and Determinants](algebra-matrix-products-determinants.md)
-- [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md)
-- [Two-Dimensional Cayley–Hamilton Theorem](algebra-two-dimensional-cayley-hamilton.md)
-- [The Spectrum of Matrices](algebra-spectrum-matrices.md)
-- [Symmetric Polynomials](algebra-symmetric-polynomials.md)
-- [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md)
-- [Algebraic Topology](algebra-algebraic-topology.md)
-- [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md)
-- [Electron Orbitals](algebra-electron-orbitals.md)
+- [Root Collisions](algebra-root-collisions.md) — condensed
+- [Matrix Products and Determinants](algebra-matrix-products-determinants.md) — condensed
+- [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md) — condensed
+- [Two-Dimensional Cayley–Hamilton Theorem](algebra-two-dimensional-cayley-hamilton.md) — condensed
+- [The Spectrum of Matrices](algebra-spectrum-matrices.md) — condensed
+- [Symmetric Polynomials](algebra-symmetric-polynomials.md) — condensed
+- [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md) — condensed
+- [Algebraic Topology](algebra-algebraic-topology.md) — 8 prompts and replies
+- [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md) — condensed
+- [Electron Orbitals](algebra-electron-orbitals.md) — condensed
 
 ## Approximation
 
-- [Roots of Quadratic Polynomials](approx-roots-quadratic-polynomials.md)
-- [L'Hôpital's Rule](approx-lhopitals-rule.md)
-- [Regression](approx-regression.md)
-- [Circles and Roots](approx-circles-roots.md)
-- [Arc Length of a Curve](approx-arc-length-curve.md)
-- [Ants' Walks](approx-ants-walks.md)
-- [Mathematical Pendulum](approx-mathematical-pendulum.md)
+- [Roots of Quadratic Polynomials](approx-roots-quadratic-polynomials.md) — condensed
+- [L'Hôpital's Rule](approx-lhopitals-rule.md) — condensed
+- [Regression](approx-regression.md) — condensed
+- [Circles and Roots](approx-circles-roots.md) — condensed
+- [Arc Length of a Curve](approx-arc-length-curve.md) — condensed
+- [Ants' Walks](approx-ants-walks.md) — condensed
+- [Mathematical Pendulum](approx-mathematical-pendulum.md) — condensed
 
 ## Graph Algorithms
 
-- [Tic-Tac-Toe](graphs-tic-tac-toe.md)
-- [The 15-Puzzle, BFS, and DFS](graphs-15-puzzle-bfs-dfs.md)
-- [When Fractals Are Connected](graphs-fractals-connected.md)
-- [Counting Subgraphs](graphs-counting-subgraphs.md)
-- [Counting Spanning Trees](graphs-counting-spanning-trees.md)
-- [Counting with Eigenvalues](graphs-counting-eigenvalues.md)
-- [Nim Game and Dynamic Programming](graphs-nim-game-dynamic-programming.md)
-- [Backgammon and Stochastic Dynamic Programming](graphs-backgammon-stochastic-dynamic-programming.md)
-- [Solving a Labyrinth](graphs-solving-labyrinth.md)
-- [The $\mathrm{NP}$ Knowledge Boundary](graphs-np-knowledge-boundary.md)
-- [Matching in a Graph](graphs-matching-graph.md)
+- [Tic-Tac-Toe](graphs-tic-tac-toe.md) — condensed
+- [The 15-Puzzle, BFS, and DFS](graphs-15-puzzle-bfs-dfs.md) — condensed
+- [When Fractals Are Connected](graphs-fractals-connected.md) — 17 prompts and replies
+- [Counting Subgraphs](graphs-counting-subgraphs.md) — condensed
+- [Counting Spanning Trees](graphs-counting-spanning-trees.md) — condensed
+- [Counting with Eigenvalues](graphs-counting-eigenvalues.md) — condensed
+- [Nim Game and Dynamic Programming](graphs-nim-game-dynamic-programming.md) — condensed
+- [Backgammon and Stochastic Dynamic Programming](graphs-backgammon-stochastic-dynamic-programming.md) — condensed
+- [Solving a Labyrinth](graphs-solving-labyrinth.md) — condensed
+- [The $\mathrm{NP}$ Knowledge Boundary](graphs-np-knowledge-boundary.md) — condensed
+- [Matching in a Graph](graphs-matching-graph.md) — condensed
 
 ## Probability
 
-- [Probability Distributions](prob-probability-distributions.md)
-- [Probabilities and Measure Theory](prob-probabilities-measure-theory.md)
-- [Random Variable](prob-random-variable.md)
-- [Queueing Theory](prob-queueing-theory.md)
-- [Stochastic Processes](prob-stochastic-processes.md)
-- [Brownian Motion](prob-brownian-motion.md)
-- [Stochastic Integration](prob-stochastic-integration.md)
-- [Entropy](prob-entropy.md)
-- [Double-Slit Experiment](prob-double-slit-experiment.md)
+- [Probability Distributions](prob-probability-distributions.md) — condensed
+- [Probabilities and Measure Theory](prob-probabilities-measure-theory.md) — condensed
+- [Random Variable](prob-random-variable.md) — condensed
+- [Queueing Theory](prob-queueing-theory.md) — condensed
+- [Stochastic Processes](prob-stochastic-processes.md) — condensed
+- [Brownian Motion](prob-brownian-motion.md) — condensed
+- [Stochastic Integration](prob-stochastic-integration.md) — condensed
+- [Entropy](prob-entropy.md) — condensed
+- [Double-Slit Experiment](prob-double-slit-experiment.md) — condensed
 
 ## High-Dimensional Geometry
 
-- [High-Dimensional Hypercubes](geometry-high-dimensional-hypercubes.md)
-- [Permutohedron](geometry-permutohedron.md)
-- [Helly and Carathéodory Theorems](geometry-helly-caratheodory-theorems.md)
-- [Permutation Matrix](geometry-permutation-matrix.md)
-- [Polynomials in Many Variables](geometry-polynomials-many-variables.md)
-- [Vertices of a Polytope](geometry-vertices-polytope.md)
-- [Birkhoff Polytopes](geometry-birkhoff-polytopes.md)
-- [Fractals, Fractional Derivatives, and Homological Theory](geometry-fractals-fractional-derivatives-homological.md)
+- [High-Dimensional Hypercubes](geometry-high-dimensional-hypercubes.md) — condensed
+- [Permutohedron](geometry-permutohedron.md) — condensed
+- [Helly and Carathéodory Theorems](geometry-helly-caratheodory-theorems.md) — condensed
+- [Permutation Matrix](geometry-permutation-matrix.md) — condensed
+- [Polynomials in Many Variables](geometry-polynomials-many-variables.md) — condensed
+- [Vertices of a Polytope](geometry-vertices-polytope.md) — condensed
+- [Birkhoff Polytopes](geometry-birkhoff-polytopes.md) — condensed
+- [Fractals, Fractional Derivatives, and Homological Theory](geometry-fractals-fractional-derivatives-homological.md) — condensed
 
 ## Dark Matter and Dark Energy
 
-- [Dark Matter](cosmos-dark-matter.md)
-- [The Creation of Black Holes](cosmos-creation-black-holes.md)
-- [Time Travel](cosmos-time-travel.md)
-- [Energy Conservation](cosmos-energy-conservation.md)
-- [An Electron near a Black Hole](cosmos-electron-near-black-hole.md)
-- [Black Holes and Dark Energy](cosmos-black-holes-dark-energy.md)
-- [Gravitation and Quantum Entanglement](cosmos-gravitation-quantum-entanglement.md)
-- [Beyond the Horizon](cosmos-beyond-horizon.md)
+- [Dark Matter](cosmos-dark-matter.md) — condensed
+- [The Creation of Black Holes](cosmos-creation-black-holes.md) — condensed
+- [Time Travel](cosmos-time-travel.md) — condensed
+- [Energy Conservation](cosmos-energy-conservation.md) — condensed
+- [An Electron near a Black Hole](cosmos-electron-near-black-hole.md) — condensed
+- [Black Holes and Dark Energy](cosmos-black-holes-dark-energy.md) — condensed
+- [Gravitation and Quantum Entanglement](cosmos-gravitation-quantum-entanglement.md) — condensed
+- [Beyond the Horizon](cosmos-beyond-horizon.md) — condensed
 
 ## The Solar System
 
-- [Falling Stars](solar-falling-stars.md)
-- [The Civil Calendar](solar-civil-calendar.md)
-- [When Worlds Collide](solar-worlds-collide.md)
-- [Solar Eclipses](solar-solar-eclipses.md)
-- [Craters, Crusts, and Volcanoes](solar-craters-crusts-volcanoes.md)
-- [Radioactive Clocks on the Earth and the Moon](solar-radioactive-clocks-earth-moon.md)
-- [The Highest Mountain and the Shape of Asteroids](solar-highest-mountain-shape-asteroids.md)
-- [The Speed of Sound on Venus](solar-speed-sound-venus.md)
+- [Falling Stars](solar-falling-stars.md) — condensed
+- [The Civil Calendar](solar-civil-calendar.md) — condensed
+- [When Worlds Collide](solar-worlds-collide.md) — condensed
+- [Solar Eclipses](solar-solar-eclipses.md) — condensed
+- [Craters, Crusts, and Volcanoes](solar-craters-crusts-volcanoes.md) — condensed
+- [Radioactive Clocks on the Earth and the Moon](solar-radioactive-clocks-earth-moon.md) — condensed
+- [The Highest Mountain and the Shape of Asteroids](solar-highest-mountain-shape-asteroids.md) — condensed
+- [The Speed of Sound on Venus](solar-speed-sound-venus.md) — condensed
 
 ## Energy, Climate, and Life
 
-- [Free Fall and Watering](life-free-fall-watering.md)
-- [Global Warming and the Seasons](life-global-warming-seasons.md)
-- [What Is Life, and Where Did It Begin?](life-life-begin.md)
-- [Evolution and DNA](life-evolution-dna.md)
-- [Random and Deterministic Wiring](life-random-deterministic-wiring.md)
-- [Why Don't Snakes Have Legs?](life-why-dont-snakes-have.md)
+- [Free Fall and Watering](life-free-fall-watering.md) — condensed
+- [Global Warming and the Seasons](life-global-warming-seasons.md) — condensed
+- [What Is Life, and Where Did It Begin?](life-life-begin.md) — condensed
+- [Evolution and DNA](life-evolution-dna.md) — condensed
+- [Random and Deterministic Wiring](life-random-deterministic-wiring.md) — condensed
+- [Why Don't Snakes Have Legs?](life-why-dont-snakes-have.md) — condensed
 
 ## Mathematical Background Using AI Prompts
 
-- [Introduction to Social Networks](appendix-introduction-social-networks.md)
-- [Mathematical Definition of Evolving Social Networks](appendix-mathematical-definition-evolving-social.md)
-- [Algorithms and Graphs](appendix-algorithms-graphs.md)
-- [Queueing Theory](appendix-queueing-theory.md)
+- [Introduction to Social Networks](appendix-introduction-social-networks.md) — condensed
+- [Mathematical Definition of Evolving Social Networks](appendix-mathematical-definition-evolving-social.md) — condensed
+- [Algorithms and Graphs](appendix-algorithms-graphs.md) — condensed
+- [Queueing Theory](appendix-queueing-theory.md) — condensed
