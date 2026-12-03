@@ -3,7 +3,7 @@
 Companion repository for the book *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker.
 
 The book prints the learner's half of each conversation: the prompts. This repository holds the other half.
-For every prompt block in the book (110 dialogues, 1,211 prompts) there is a full conversation: the prompts as
+For every prompt block in the book (111 dialogues, 1,226 prompts) there is a full conversation: the prompts as
 printed and a reply to each. The replies were generated with Claude Opus 5.5 in December 2026; they are companion
 dialogues written for the book, not transcripts of the author's original conversations.
 
@@ -11,7 +11,7 @@ dialogues written for the book, not transcripts of the author's original convers
 
 | folder | what it is |
 |---|---|
-| [`dialogues/`](dialogues/) | the 110 dialogues as Markdown files, readable directly on GitHub, with their figures in `dialogues/fig/` |
+| [`dialogues/`](dialogues/) | the 111 dialogues as Markdown files, readable directly on GitHub, with their figures in `dialogues/fig/` |
 | [`docs/`](docs/) | the same dialogues as a small website (contents, filter, reader, rendered math) |
 | [`code/`](code/) | every code block from the dialogues as a separate file, with its status (see [`code/README.md`](code/README.md)) |
 
@@ -31,7 +31,7 @@ and recompile.
 
 ## Figures
 
-The dialogues contain 201 figures (SVG), at least one per dialogue, placed after the reply they illustrate.
+The dialogues contain 202 figures (SVG), at least one per dialogue, placed after the reply they illustrate.
 They were drawn for this library in Python with matplotlib. Three kinds:
 
 - **computed:** plots made by running the models and programs of the dialogues (for example the bear-off dynamic
