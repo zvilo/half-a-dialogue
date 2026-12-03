@@ -6,7 +6,7 @@ linking to the full conversation.
 
 | language | files | status |
 |---|---|---|
-| Python | 62 | run in Python 3 with numpy, scipy, matplotlib and networkx; the outputs are shown in the dialogues |
+| Python | 60 | run in Python 3 with numpy, scipy, matplotlib and networkx; the outputs are shown in the dialogues |
 | Lean 4 | 14 | **not compiled** (no Lean/Mathlib toolchain was available); expect to fix some Mathlib lemma names |
 | Mathematica (Wolfram Language) | 19 | **not run** |
 | Haskell, Lisp | 3 | not run |
@@ -16,8 +16,6 @@ Some snippets are excerpts that continue a program shown earlier in the same dia
 ## Python
 
 - [`python/algebra-recursive-functions-sequences/p07.py`](python/algebra-recursive-functions-sequences/p07.py) (dialogue `algebra-recursive-functions-sequences`, prompt 7)
-- [`python/appendix-mathematical-definition-evolving-social/p02.py`](python/appendix-mathematical-definition-evolving-social/p02.py) (dialogue `appendix-mathematical-definition-evolving-social`, prompt 2)
-- [`python/appendix-queueing-theory/p06.py`](python/appendix-queueing-theory/p06.py) (dialogue `appendix-queueing-theory`, prompt 6)
 - [`python/approx-ants-walks/p06.py`](python/approx-ants-walks/p06.py) (dialogue `approx-ants-walks`, prompt 6)
 - [`python/approx-ants-walks/p07.py`](python/approx-ants-walks/p07.py) (dialogue `approx-ants-walks`, prompt 7)
 - [`python/approx-regression/p12.py`](python/approx-regression/p12.py) (dialogue `approx-regression`, prompt 12)
