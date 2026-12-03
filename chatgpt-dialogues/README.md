@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-55 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (544 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+56 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (561 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -86,7 +86,7 @@
 
 ## Approximation
 
-- [Roots of Quadratic Polynomials](approx-roots-quadratic-polynomials.md) — condensed
+- [Roots of Quadratic Polynomials](approx-roots-quadratic-polynomials.md) — 17 prompts and replies · illustrated
 - [L'Hôpital's Rule](approx-lhopitals-rule.md) — condensed
 - [Regression](approx-regression.md) — condensed
 - [Circles and Roots](approx-circles-roots.md) — 7 prompts and replies · illustrated
