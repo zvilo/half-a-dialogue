@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-58 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (595 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+59 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (602 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -91,7 +91,7 @@
 - [Regression](approx-regression.md) — 19 prompts and replies · illustrated
 - [Circles and Roots](approx-circles-roots.md) — 7 prompts and replies · illustrated
 - [Arc Length of a Curve](approx-arc-length-curve.md) — 3 prompts and replies · illustrated
-- [Ants' Walks](approx-ants-walks.md) — condensed
+- [Ants' Walks](approx-ants-walks.md) — 7 prompts and replies · illustrated
 - [Mathematical Pendulum](approx-mathematical-pendulum.md) — condensed
 
 ## Graph Algorithms
