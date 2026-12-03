@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-54 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (524 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+55 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (544 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -81,7 +81,7 @@
 - [Symmetric Polynomials](algebra-symmetric-polynomials.md) — 21 prompts and replies · illustrated
 - [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md) — 10 prompts and replies · illustrated
 - [Algebraic Topology](algebra-algebraic-topology.md) — 8 prompts and replies
-- [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md) — condensed
+- [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md) — 20 prompts and replies · illustrated
 - [Electron Orbitals](algebra-electron-orbitals.md) — 20 prompts and replies · illustrated
 
 ## Approximation
