@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-53 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (503 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+54 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (524 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -78,7 +78,7 @@
 - [Cayley–Hamilton Theorem](algebra-cayley-hamilton-theorem.md) — 15 prompts and replies · illustrated
 - [Two-Dimensional Cayley–Hamilton Theorem](algebra-two-dimensional-cayley-hamilton.md) — 20 prompts and replies · illustrated
 - [The Spectrum of Matrices](algebra-spectrum-matrices.md) — 16 prompts and replies · illustrated
-- [Symmetric Polynomials](algebra-symmetric-polynomials.md) — condensed
+- [Symmetric Polynomials](algebra-symmetric-polynomials.md) — 21 prompts and replies · illustrated
 - [Recursive Functions and Their Sequences](algebra-recursive-functions-sequences.md) — 10 prompts and replies · illustrated
 - [Algebraic Topology](algebra-algebraic-topology.md) — 8 prompts and replies
 - [Infinite Polynomials with Infinite Roots](algebra-infinite-polynomials-infinite-roots.md) — condensed
