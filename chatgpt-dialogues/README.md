@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-61 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (629 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+62 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (636 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -97,7 +97,7 @@
 ## Graph Algorithms
 
 - [Tic-Tac-Toe](graphs-tic-tac-toe.md) — 14 prompts and replies · illustrated
-- [The 15-Puzzle, BFS, and DFS](graphs-15-puzzle-bfs-dfs.md) — condensed
+- [The 15-Puzzle, BFS, and DFS](graphs-15-puzzle-bfs-dfs.md) — 7 prompts and replies · illustrated
 - [When Fractals Are Connected](graphs-fractals-connected.md) — 17 prompts and replies · illustrated
 - [Counting Subgraphs](graphs-counting-subgraphs.md) — condensed
 - [Counting Spanning Trees](graphs-counting-spanning-trees.md) — condensed
