@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-66 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (701 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+67 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (724 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -103,7 +103,7 @@
 - [Counting Spanning Trees](graphs-counting-spanning-trees.md) — 9 prompts and replies · illustrated
 - [Counting with Eigenvalues](graphs-counting-eigenvalues.md) — 20 prompts and replies · illustrated
 - [Nim Game and Dynamic Programming](graphs-nim-game-dynamic-programming.md) — 11 prompts and replies · illustrated
-- [Backgammon and Stochastic Dynamic Programming](graphs-backgammon-stochastic-dynamic-programming.md) — condensed
+- [Backgammon and Stochastic Dynamic Programming](graphs-backgammon-stochastic-dynamic-programming.md) — 23 prompts and replies · illustrated
 - [Solving a Labyrinth](graphs-solving-labyrinth.md) — condensed
 - [The $\mathrm{NP}$ Knowledge Boundary](graphs-np-knowledge-boundary.md) — condensed
 - [Matching in a Graph](graphs-matching-graph.md) — condensed
