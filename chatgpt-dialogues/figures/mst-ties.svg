@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280">
+<rect width="760" height="280" fill="white"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#163550" font-size="17">
+<text x="180" y="26" font-weight="bold">Before contraction</text><text x="570" y="26" font-weight="bold">After contraction</text>
+<g stroke-width="4" fill="none"><path d="M180 58 L55 221 H305 Z" stroke="#147567"/><path d="M180 58 V157 L55 221 M180 157 L305 221 M466 140 H685 M466 140 Q575 15 685 140 M466 140 Q575 265 685 140" stroke="#ad5120" stroke-dasharray="8 5"/></g>
+<g fill="#e3f5f2" stroke="#174457" stroke-width="2"><circle cx="180" cy="58" r="18"/><circle cx="55" cy="221" r="18"/><circle cx="305" cy="221" r="18"/><circle cx="180" cy="157" r="18"/><circle cx="466" cy="140" r="29"/><circle cx="685" cy="140" r="18"/></g>
+<text x="180" y="64">A</text><text x="55" y="227">B</text><text x="305" y="227">C</text><text x="180" y="163">D</text><text x="466" y="146">ABC</text><text x="685" y="146">D</text>
+<text x="99" y="136">1</text><text x="260" y="136">1</text><text x="180" y="244">1</text>
+<text x="196" y="112">2</text><text x="110" y="179">2</text><text x="249" y="179">2</text>
+<text x="576" y="65">AD · 2</text><text x="576" y="128">BD · 2</text><text x="576" y="226">CD · 2</text>
+<text x="180" y="270">Choose two solid edges</text><text x="570" y="270">Choose one dashed edge</text></g></svg>
