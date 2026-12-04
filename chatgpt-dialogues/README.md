@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-76 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (826 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+77 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (838 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -116,7 +116,7 @@
 - [Queueing Theory](prob-queueing-theory.md) — 10 prompts and replies · illustrated
 - [Stochastic Processes](prob-stochastic-processes.md) — 9 prompts and replies
 - [Brownian Motion](prob-brownian-motion.md) — 12 prompts and replies · illustrated
-- [Stochastic Integration](prob-stochastic-integration.md) — condensed
+- [Stochastic Integration](prob-stochastic-integration.md) — 12 prompts and replies · illustrated
 - [Entropy](prob-entropy.md) — condensed
 - [Double-Slit Experiment](prob-double-slit-experiment.md) — condensed
 
