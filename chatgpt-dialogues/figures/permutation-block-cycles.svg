@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#15334b">
+<title>Same reflections, different permutations</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#096b68"/></marker></defs>
+<rect width="760" height="270" fill="white"/>
+<path d="M380 15V255" stroke="#bccdd8"/>
+<g font-weight="bold"><text x="190" y="30">Two fixed positions</text><text x="570" y="30">One two-cycle</text></g>
+<g fill="none" stroke="#096b68" stroke-width="3" marker-end="url(#a)">
+<path d="M95 123C25 59 195 59 125 123"/><path d="M255 123C185 59 355 59 285 123"/>
+<path d="M508 124Q570 66 632 124"/><path d="M632 156Q570 214 508 156"/></g>
+<g fill="#e2f5ef" stroke="#096b68" stroke-width="2"><circle cx="110" cy="140" r="23"/><circle cx="270" cy="140" r="23"/><circle cx="490" cy="140" r="23"/><circle cx="650" cy="140" r="23"/></g>
+<text x="110" y="146">1</text><text x="270" y="146">2</text><text x="490" y="146">1</text><text x="650" y="146">2</text>
+<text x="110" y="63">U₁</text><text x="270" y="63">U₂</text><text x="570" y="80">U₁</text><text x="570" y="209">U₂</text>
+<text x="190" y="245">Two steps restore both vectors</text><text x="570" y="245">Two steps rotate the vector in box 1</text></svg>
