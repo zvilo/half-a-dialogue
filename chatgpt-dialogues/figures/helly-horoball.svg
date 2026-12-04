@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350" font-family="sans-serif" font-size="16" fill="#15334b">
+<title>Minimizing a Busemann function over a hyperbolic ball</title>
+<rect width="620" height="350" fill="white"/>
+<circle cx="180" cy="155" r="90" fill="#def3ef" stroke="#08786f" stroke-width="3"/>
+<path d="M20 305H590 M180 25V305" stroke="#617886" stroke-width="1.5"/>
+<path d="M35 65H580" stroke="#b94614" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M180 155H290 M180 185H290 M180 245H290" stroke="#617886" stroke-dasharray="3 3"/>
+<circle cx="180" cy="65" r="6" fill="#b94614"/><circle cx="180" cy="185" r="5"/><circle cx="180" cy="155" r="5" fill="#08786f"/>
+<text x="300" y="49" fill="#a3360c" font-weight="bold">Minimum at (0, 2)</text>
+<text x="300" y="160">Euclidean center (0, 5/4)</text><text x="300" y="190">Hyperbolic center (0, 1)</text><text x="300" y="250">Lowest point (0, 1/2)</text><text x="300" y="330">Boundary y = 0</text><text x="157" y="31">y</text></svg>
