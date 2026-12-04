@@ -1,6 +1,6 @@
 # Energy Conservation
 
-*Dark Matter and Dark Energy — Energy Conservation in a Dark World*
+*Physics and Cosmology — Energy Conservation in a Dark World*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 

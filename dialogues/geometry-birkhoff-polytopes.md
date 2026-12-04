@@ -42,6 +42,31 @@ B_n=\Big\{X\in\mathbb R^{n\times n}:\ x_{ij}\ge0,\ \ \sum_jx_{ij}=1\ \forall i,\
 
 ## Prompt 2
 
+**Zvi:** Can you give a simple example, say with two people and two tasks? Where is the theorem used in practice?
+
+**Claude:**
+
+**The example.** Alice and Bob share two tasks, and each of them does each task half of the time. The matrix of probabilities (rows: Alice, Bob; columns: Task 1, Task 2) is doubly stochastic, and it splits into two exact schedules:
+```math
+\begin{pmatrix}\frac12&\frac12\\ \frac12&\frac12\end{pmatrix}=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}+\frac12\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+```
+Flip a fair coin. Heads: Alice does Task 1 and Bob does Task 2. Tails: the reverse. Each person gets each task with probability $`\frac12`$, exactly as the matrix says.
+
+A less symmetric example with three people and three tasks:
+```math
+\begin{pmatrix}0.5&0.3&0.2\\0.2&0.5&0.3\\0.3&0.2&0.5\end{pmatrix}=0.5\,I+0.3\,C+0.2\,C^2,\qquad C=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
+```
+The theorem says that this is always possible: every doubly stochastic matrix is the matrix of probabilities of some lottery over permutations, and at most $`(n-1)^2+1`$ permutations are needed.
+
+**Where it is used.**
+- **Fair random assignment.** When indivisible things (school seats, dormitory rooms, courses, shifts) must be assigned and no deterministic assignment is fair, a mechanism first computes fair *probabilities*, which form a doubly stochastic matrix, and then uses the decomposition to run a lottery that realizes exactly those probabilities. Budish, Che, Kojima, and Milgrom (2013) asked which additional constraints, such as quotas for groups of schools or students, the lottery can still respect. Their answer: exactly the constraint structures that split into two hierarchies (a "bihierarchy"), and this is the largest class for which the theorem extends.
+- **Network switches.** In an input-buffered crossbar switch with $`n`$ inputs and $`n`$ outputs, each time slot connects every input to at most one output, which is a permutation. Chang, Chen, and Huang (2000) proposed the Birkhoff–von Neumann switch: write the matrix of traffic rates as a doubly stochastic matrix (padding it if necessary), decompose it into permutation matrices, and use each permutation in a fraction of the time slots equal to its weight. This switch achieves 100% throughput for all admissible traffic, and the decomposition is computed once, not in every time slot.
+
+In both applications the theorem does the same job: it turns a fractional plan into a schedule of exact, conflict-free choices.
+
+
+## Prompt 3
+
 **Zvi:** Suppose that I'd like to extend the concept of a Birkhoff polytope to a three-dimensional tensor table. Can you do that?
 
 **Claude:**
@@ -66,7 +91,7 @@ Equivalently, all three 2-dimensional marginals (contract one index) are doubly 
 Both are natural. Axial tensors generalise "a permutation as a matching". Planar tensors generalise "a permutation matrix has exactly one 1 in every line".
 
 
-## Prompt 3
+## Prompt 4
 
 **Zvi:** What is the analog of the Birkhoff–von Neumann theorem in the case of a three-dimensional tensor table?
 
@@ -88,7 +113,41 @@ Both are natural. Axial tensors generalise "a permutation as a matching". Planar
 - There are facet classes known for the axial 3-index assignment polytope (Balas & Saltzman 1989), and decomposition theorems for special stochastic arrays (Jurkat & Ryser 1968). But no complete description is expected.
 
 
-## Prompt 4
+## Prompt 5
+
+**Zvi:** Can you give me an explicit fractional vertex for $`n=3`$ in the line-sum version, small enough to check by hand?
+
+**Claude:**
+
+Yes. First a warning, because the most natural guess is wrong.
+
+**A tempting example that fails.** Take the three layers below (layer $`k`$ holds the entries $`x_{ijk}`$):
+```math
+\begin{pmatrix}\frac12&\frac12&0\\ \frac12&0&\frac12\\ 0&\frac12&\frac12\end{pmatrix},\qquad
+\begin{pmatrix}\frac12&0&\frac12\\ 0&\frac12&\frac12\\ \frac12&\frac12&0\end{pmatrix},\qquad
+\begin{pmatrix}0&\frac12&\frac12\\ \frac12&\frac12&0\\ \frac12&0&\frac12\end{pmatrix}.
+```
+Every line sums to 1 and every entry is $`0`$ or $`\frac12`$, but this is **not** a vertex. If we read layer $`k`$ as "symbol $`k`$", it is the average of the two Latin squares
+```math
+\begin{pmatrix}1&3&2\\3&2&1\\2&1&3\end{pmatrix}\qquad\text{and}\qquad\begin{pmatrix}2&1&3\\1&3&2\\3&2&1\end{pmatrix}.
+```
+
+**A true fractional vertex.**
+```math
+A_1=\begin{pmatrix}1&0&0\\0&\frac12&\frac12\\0&\frac12&\frac12\end{pmatrix},\qquad
+A_2=\begin{pmatrix}0&\frac12&\frac12\\ \frac12&0&\frac12\\ \frac12&\frac12&0\end{pmatrix},\qquad
+A_3=\begin{pmatrix}0&\frac12&\frac12\\ \frac12&\frac12&0\\ \frac12&0&\frac12\end{pmatrix}.
+```
+Here is how to check it by hand.
+
+1. **Line sums.** Every row and every column of every layer sums to 1. So does every vertical line: in cell $`(1,1)`$ the three layers give $`1+0+0`$, and in every other cell they give $`\frac12`$, $`\frac12`$, and $`0`$ in some order.
+2. **No Latin square fits inside it.** A Latin square that appears in a convex combination can use only the cells where the table is positive. Since $`x_{111}=1`$, it must put symbol 1 in cell $`(1,1)`$, and then symbol 1 occupies either the cells $`(2,2),(3,3)`$ or the cells $`(2,3),(3,2)`$. In the first case, cell $`(2,3)`$ can hold only symbol 2 (layer 3 is zero there), so cell $`(2,1)`$ holds symbol 3; in the same way, cell $`(3,2)`$ holds 2 and cell $`(3,1)`$ holds 3, and column 1 contains symbol 3 twice. The second case fails in the same way, with symbol 2 twice in column 1. So no Latin square lies inside the support, and the table is not a convex combination of Latin squares at all.
+3. **It is a vertex.** Every line contains either the single entry 1 or exactly two entries $`\frac12`$. Join two half-cells when they lie on a common line. If $`Y`$ is any table in the polytope that vanishes wherever $`A`$ does, then $`y_{111}=1`$, and for two joined cells $`y+y'=1`$. The 16 half-cells form a connected graph that contains an odd cycle (I checked this by computer), and going around an odd cycle forces $`y=\frac12`$; connectivity spreads this to every cell. So $`A`$ is the only point of the polytope with this support, which makes it a vertex. Equivalently, the 27 line equations restricted to the 17 cells of the support have rank 17.
+
+The tempting example fails exactly at step 3: its graph is bipartite, and the two color classes are the two Latin squares. Linial and Luria (2014) give a vertex of the same kind, with entries $`0`$, $`\frac12`$, and $`1`$, and prove that it is a vertex by the same argument: its graph is connected and not bipartite. In a 2026 paper, Linial, Luria, and Trakhtman turn this argument into an exact criterion: an array whose entries are all $`0`$ or $`\frac12`$ is a vertex if and only if no connected component of its graph is bipartite. They also show that every vertex is determined by its support, which is the uniqueness used in step 3.
+
+
+## Prompt 6
 
 **Zvi:** No, I'd like to talk about the permutation table $`\mathbb{R}^n\otimes \mathbb{R}^n\otimes \mathbb{R}^n`$.
 
@@ -120,7 +179,7 @@ The right-hand side is exactly the axial relaxation from before, because "margin
 So in the tensor setting, "doubly stochastic marginals" is the natural relaxation, $`\mathcal T_n`$ is the integer hull, and the gap between them is the 3-dimensional matching problem.
 
 
-## Prompt 5
+## Prompt 7
 
 **Zvi:** Can you generalize the Birkhoff–von Neumann theorem to general permutation tensors?
 
@@ -150,7 +209,60 @@ For order-$`k`$ tensors in $`(\mathbb R^n)^{\otimes k}`$, here is what generalis
 with equality for $`k=2`$ only. That is the Birkhoff–von Neumann theorem plus its exact failure.
 
 
-## Prompt 6
+## Prompt 8
+
+**Zvi:** What happens in four dimensions and higher? Do the fractional vertices get worse, and does the problem become harder?
+
+**Claude:**
+
+Yes on both counts.
+
+**Many more fractional vertices.** In three dimensions, Linial and Luria (2014) proved that the polytope of $`n\times n\times n`$ arrays whose lines sum to 1 has at least $`L_n^{3/2-o(1)}`$ vertices, where $`L_n`$ is the number of Latin squares of order $`n`$. So the Latin squares, the integral vertices, are a vanishingly small fraction of all vertices. Linial, Luria, and Trakhtman (2026) raised the lower bound to $`n^{(2-o(1))n^2}`$, using arrays of $`0`$s and $`\frac12`$s built layer by layer, and proved an upper bound of $`n^{(3+o(1))n^2}`$. Since $`L_n=n^{(1-o(1))n^2}`$, there are at least about $`L_n^2`$ vertices. The exact number is open.
+
+**Larger denominators.** For $`n=3`$ in three dimensions, the fractional vertices I found by random linear programs all have entries $`0`$, $`\frac12`$, and $`1`$. In four dimensions the picture changes. Taranenko (2025) found all the vertices of the polytope of $`3\times3\times3\times3`$ arrays whose lines sum to 1: there are 21 classes up to symmetry, and their entries have denominators 2, 3, 4, 5, and 6, such as $`\frac13`$, $`\frac25`$, and $`\frac16`$. For $`4\times4\times4`$ arrays she found 533 classes of vertices. In three dimensions, Linial, Luria, and Trakhtman report that in their linear-programming experiments the nonzero entries of vertices become more varied as $`n`$ grows.
+
+**How small can the entries get?** I could not find a theorem saying that the smallest entry of a vertex tends to zero as the dimension grows. Taranenko's infinite family of vertices of order 3, one in every dimension $`d\ge4`$, has only the entries $`0`$, $`\frac13`$, $`\frac23`$, and $`1`$. What linear algebra does guarantee is a bound: a vertex is the unique solution of a square system of line equations with 0/1 coefficients, so by Cramer's rule its entries are ratios of determinants of 0/1 matrices. The denominators are therefore bounded, but the bound grows very fast with the size of the array.
+
+**Harder problems.** Finding the best $`d`$-dimensional matching is NP-hard for every $`d\ge3`$, and it also becomes harder to *approximate* as $`d`$ grows: Hazan, Safra, and Schwartz (2006) proved that, unless P = NP, no polynomial-time algorithm approximates it within a factor of order $`d/\ln d`$.
+
+| Dimension | Integral vertices | Fractional vertices | Theorem holds? | Optimization |
+|---|---|---|---|---|
+| 2 | permutation matrices | none | yes | polynomial (assignment problem) |
+| 3 | Latin squares, 3-dimensional matchings | many; entries $`\frac12`$ for $`n=3`$ | no | NP-hard |
+| 4 | Latin cubes, 4-dimensional matchings | denominators up to 6 for $`n=3`$ | no | NP-hard, harder to approximate |
+| $`d`$ | $`d`$-dimensional permutations | far more than integral ones (proved for $`d=3`$) | no | no approximation within order $`d/\ln d`$ |
+
+
+## Prompt 9
+
+**Zvi:** Which additional assumptions would restore the theorem in three or more dimensions?
+
+**Claude:**
+
+There are several ways, and one popular suggestion that does not work.
+
+**1. Plane sums instead of line sums: no.** For an $`n\times n\times n`$ array, the line sums already imply that every plane sums to $`n`$. So requiring the plane sums (normalized to 1) is a *weaker* condition, not a stronger one. It gives the axial polytope, whose integer points are the three-dimensional matchings, and that polytope has a fractional vertex already for $`n=2`$ (my earlier example). More generally, unless P = NP, no list of linear constraints that can be computed efficiently will do the job: optimizing over Latin squares is NP-hard (Frieze 1983), and so is optimizing over three-dimensional matchings (Karp 1972), while optimizing over a polytope with an efficient linear description is a linear program.
+
+**2. Structured tensors: yes.** If a tensor is built from doubly stochastic matrices, the two-dimensional theorem does the work. For the axial version, take doubly stochastic matrices $`A`$ and $`B`$ and set
+```math
+x_{ijk}=a_{ij}\,b_{ik}.
+```
+Every plane sums to 1. Writing $`A=\sum_s\alpha_sP_{\sigma_s}`$ and $`B=\sum_t\beta_tP_{\tau_t}`$ gives
+```math
+X=\sum_{s,t}\alpha_s\beta_t\,T_{\sigma_s,\tau_t},
+```
+an explicit convex combination of the permutation tensors $`T_{\sigma,\tau}=\sum_ie_i\otimes e_{\sigma(i)}\otimes e_{\tau(i)}`$. (I checked this numerically for random $`A`$ and $`B`$.) The same works in $`d`$ dimensions for $`x_{ij_2\cdots j_d}=a^{(2)}_{ij_2}\cdots a^{(d)}_{ij_d}`$.
+
+The Kronecker product is a related case, with one caution. $`A\otimes B`$ is an $`n^2\times n^2`$ doubly stochastic matrix, and it decomposes into the Kronecker products $`P_\sigma\otimes P_\tau`$, which are $`n^2\times n^2`$ permutation matrices. But read as a four-index array $`a_{ij}b_{kl}`$, it is not line-stochastic: summing over $`l`$ gives $`a_{ij}`$, not 1. So this product structure restores the theorem for matrices of size $`n^2`$, not for four-dimensional permutations.
+
+**3. Scaling: it reaches the polytope, but it does not decompose.** Sinkhorn's iteration extends to tensors: alternately rescale the slices of a positive tensor until all the required sums equal 1. Bürgisser and coauthors (2018) study the more general scaling of tensors under group actions and give efficient algorithms. But scaling produces a stochastic tensor; it does not write it as a combination of permutation tensors, so it does not restore the theorem.
+
+**4. Approximation: yes, with a factor that grows with the dimension.** You may see a claim that every multi-stochastic tensor can be approximated by permutation tensors, with an error bound from a "Barvinok–Samorodnitsky theorem". I could not find such a theorem: Barvinok and Samorodnitsky's work on hypergraphs is about computing the number of perfect matchings, a permanent of a tensor, not about decompositions. The true approximate result concerns matchings that need not be perfect. For $`d`$-dimensional matching, the natural linear program loses at most a factor $`d-1`$: for every choice of nonnegative weights, the best matching achieves at least $`1/(d-1)`$ of the fractional optimum. Equivalently, if $`x`$ is any fractional matching, then $`x/(d-1)`$ lies below a convex combination of matchings. Chan and Lau (2012) gave an algorithmic proof of this bound, which is due to Füredi, Kahn, and Seymour, and showed that it is tight. For $`d=2`$ the factor is 1, which is the Birkhoff–von Neumann theorem again.
+
+**Summary.** The theorem can be restored by structure (product tensors), by passing to convex hulls (the statement in my next answer), or approximately (a factor of $`d-1`$). It cannot be restored by a short list of extra linear constraints, unless P = NP.
+
+
+## Prompt 10
 
 **Zvi:** Are the extreme points of the tensor permutohedron exactly the tensor permutation matrix?
 
@@ -169,7 +281,7 @@ This holds for *any* family of 0/1 tensors, which is why it's easy. All the dept
 So the honest statement is: *the extreme points of $`\mathrm{conv}\{T_{\sigma,\tau}\}`$ are exactly the permutation tensors, but this convex hull is not the set cut out by the natural stochastic constraints*. For matrices both definitions coincide. That coincidence is precisely the content of the Birkhoff–von Neumann theorem.
 
 
-## Prompt 7
+## Prompt 11
 
 **Zvi:** Can you write a Lean 4 proof of the theorem on the vertices of the tensor permutation polytope?
 
@@ -259,7 +371,7 @@ theorem extremePoints_tensorPolytope (n : ℕ) :
 **Note:** the theorem formalises Definition A. The interesting *negative* statement, that the stochastic relaxation has other vertices, would be formalised by exhibiting the explicit half-integral tensor for $`n=2`$ and checking linear algebra. That is straightforward but tedious, and I'd treat it as a separate lemma.
 
 
-## Prompt 8
+## Prompt 12
 
 **Zvi:** I think the key to characterizing the tensor polytope using simple linear constraints is the following property: Any supporting hyperplane that intersects the tensor polytope defines an intersection that is itself a tensor polytope.
 
@@ -280,7 +392,7 @@ This is a good property to examine, because it's exactly where matrices and tens
 So your property is the right one, and it is exactly equivalent to the polytope being described by simple linear constraints. But it holds for matrices and fails for tensors with $`n\ge3`$. That is the geometric form of "3-dimensional matching is hard".
 
 
-## Prompt 9
+## Prompt 13
 
 **Zvi:** Since the permutohedron has a nice combinatorial description of all its faces, the tensor permutohedron enjoys a similar description, where the faces are the relevant tensor products that generate them.
 
@@ -306,7 +418,7 @@ is a face of $`\mathcal T_n`$ (pattern-defined by $`Z`$), where $`\mathrm{PM}(G)
 **A precise version of your idea that is true:** the face lattice of $`\mathcal T_n`$ *contains* a copy of the face lattice of $`B_n\times B_n`$ (via preimages), and each such face is a "tensor product" of matching polytopes. The full face lattice is strictly richer. The extra faces encode the 3-way interactions that make 3-dimensional matching hard.
 
 
-## Prompt 10
+## Prompt 14
 
 **Zvi:** Can you investigate the connection between the tensor permutohedron and Coxeter groups?
 

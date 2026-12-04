@@ -26,7 +26,7 @@ The **statistics** of the network are reproducible (how many connections, their 
 - Even "random" brains contain stereotyped elements: for example, the Mauthner cells of fish, two giant neurons that trigger the escape reflex, are identifiable in every individual.
 - Even "deterministic" brains have variable details (see Q9).
 
-The riddle's sharp contrast is better seen as two ends of a continuum: **genetically specified** versus **statistically specified plus learned**.
+The question's sharp contrast is better seen as two ends of a continuum: **genetically specified** versus **statistically specified plus learned**.
 
 
 ## Prompt 2
@@ -41,7 +41,7 @@ The riddle's sharp contrast is better seen as two ends of a continuum: **genetic
 - **Tardigrades** are often described as eutelic, though this is less clear-cut.
 - The **sea squirt larva** (*Ciona*, a close relative of vertebrates) has about 177 neurons in its central nervous system, with a largely stereotyped connectome (Ryan et al. 2016).
 
-**What about molluscs, which the riddle mentions?** Here I think the riddle's premise needs a correction.
+**What about molluscs, which the question mentions?** Here I think the question's premise needs a correction.
 - Molluscs such as the sea slug *Aplysia* or the pond snail *Lymnaea* have **large, individually identifiable neurons** with stereotyped connections in key circuits. That is why Eric Kandel used *Aplysia* to study the cellular basis of learning.
 - But their total neuron numbers (about 20,000 in *Aplysia*) are **not fixed**, and many smaller neurons are not individually identifiable. Cephalopods (octopus, about 500 million neurons) are far from deterministic.
 
@@ -208,7 +208,7 @@ A whole mouse brain connectome is a major goal for the coming decade. A whole hu
 - The variable part may come from developmental noise, environmental influences (temperature, food), or experience.
 - The contrast between "deterministic" and "random" wiring is therefore quantitative even in the most deterministic animal known.
 
-This was one of the two places in this dialogue where the riddle's premise ("the connections are fixed") turned out to be only approximately true.
+This was one of the two places in this dialogue where the question's premise ("the connections are fixed") turned out to be only approximately true.
 
 
 ## Prompt 10
@@ -401,7 +401,7 @@ So both brains and machines start from connections that are **partly given and p
 - the genomic bottleneck, a factor of about a million for the human brain;
 - the small-world, hub-rich structure of real neural networks.
 
-**Discourse $`\mathcal D`$.** The riddle came with two claims from popular discourse:
+**Discourse $`\mathcal D`$.** The question came with two claims from popular discourse:
 - "molluscs are deterministic, insects and vertebrates random";
 - "the worm's connections are fixed".
 

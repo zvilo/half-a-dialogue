@@ -6,8 +6,8 @@ linking to the full conversation.
 
 | language | files | status |
 |---|---|---|
-| Python | 60 | run in Python 3 with numpy, scipy, matplotlib and networkx; the outputs are shown in the dialogues |
-| Lean 4 | 14 | **not compiled** (no Lean/Mathlib toolchain was available); expect to fix some Mathlib lemma names |
+| Python | 62 | run in Python 3 with numpy, scipy, matplotlib and networkx; the outputs are shown in the dialogues |
+| Lean 4 | 17 | **not compiled** (no Lean/Mathlib toolchain was available); expect to fix some Mathlib lemma names |
 | Mathematica (Wolfram Language) | 19 | **not run** |
 | Haskell, Lisp | 3 | not run |
 
@@ -27,6 +27,7 @@ Some snippets are excerpts that continue a program shown earlier in the same dia
 - [`python/engagement-history-through-people/p02.py`](python/engagement-history-through-people/p02.py) (dialogue `engagement-history-through-people`, prompt 2)
 - [`python/engagement-history-through-people/p11.py`](python/engagement-history-through-people/p11.py) (dialogue `engagement-history-through-people`, prompt 11)
 - [`python/geometry-fractals-fractional-derivatives-homological/p22.py`](python/geometry-fractals-fractional-derivatives-homological/p22.py) (dialogue `geometry-fractals-fractional-derivatives-homological`, prompt 22)
+- [`python/geometry-mobius-train/p06.py`](python/geometry-mobius-train/p06.py) (dialogue `geometry-mobius-train`, prompt 6)
 - [`python/geometry-permutation-matrix/p06_1.py`](python/geometry-permutation-matrix/p06_1.py) (dialogue `geometry-permutation-matrix`, prompt 6)
 - [`python/geometry-permutation-matrix/p06_2.py`](python/geometry-permutation-matrix/p06_2.py) (dialogue `geometry-permutation-matrix`, prompt 6)
 - [`python/geometry-permutation-matrix/p09.py`](python/geometry-permutation-matrix/p09.py) (dialogue `geometry-permutation-matrix`, prompt 9)
@@ -73,6 +74,7 @@ Some snippets are excerpts that continue a program shown earlier in the same dia
 - [`python/solar-radioactive-clocks-earth-moon/p09.py`](python/solar-radioactive-clocks-earth-moon/p09.py) (dialogue `solar-radioactive-clocks-earth-moon`, prompt 9)
 - [`python/solar-saturn-rings/p05.py`](python/solar-saturn-rings/p05.py) (dialogue `solar-saturn-rings`, prompt 5)
 - [`python/solar-speed-sound-venus/p07.py`](python/solar-speed-sound-venus/p07.py) (dialogue `solar-speed-sound-venus`, prompt 7)
+- [`python/solar-two-time-dimensions/p05.py`](python/solar-two-time-dimensions/p05.py) (dialogue `solar-two-time-dimensions`, prompt 5)
 - [`python/solar-worlds-collide/p10.py`](python/solar-worlds-collide/p10.py) (dialogue `solar-worlds-collide`, prompt 10)
 - [`python/verification-fractional-derivatives/p09.py`](python/verification-fractional-derivatives/p09.py) (dialogue `verification-fractional-derivatives`, prompt 9)
 
@@ -80,7 +82,10 @@ Some snippets are excerpts that continue a program shown earlier in the same dia
 
 - [`lean/algebra-root-collisions/p19.lean`](lean/algebra-root-collisions/p19.lean) (dialogue `algebra-root-collisions`, prompt 19)
 - [`lean/architecture-universal-collection/p09.lean`](lean/architecture-universal-collection/p09.lean) (dialogue `architecture-universal-collection`, prompt 9)
-- [`lean/geometry-birkhoff-polytopes/p07.lean`](lean/geometry-birkhoff-polytopes/p07.lean) (dialogue `geometry-birkhoff-polytopes`, prompt 7)
+- [`lean/cosmos-constrained-fermat/p10.lean`](lean/cosmos-constrained-fermat/p10.lean) (dialogue `cosmos-constrained-fermat`, prompt 10)
+- [`lean/cosmos-constrained-fermat/p11.lean`](lean/cosmos-constrained-fermat/p11.lean) (dialogue `cosmos-constrained-fermat`, prompt 11)
+- [`lean/cosmos-physics-inequalities/p11.lean`](lean/cosmos-physics-inequalities/p11.lean) (dialogue `cosmos-physics-inequalities`, prompt 11)
+- [`lean/geometry-birkhoff-polytopes/p11.lean`](lean/geometry-birkhoff-polytopes/p11.lean) (dialogue `geometry-birkhoff-polytopes`, prompt 11)
 - [`lean/geometry-fractals-fractional-derivatives-homological/p14.lean`](lean/geometry-fractals-fractional-derivatives-homological/p14.lean) (dialogue `geometry-fractals-fractional-derivatives-homological`, prompt 14)
 - [`lean/graphs-backgammon-stochastic-dynamic-programming/p13.lean`](lean/graphs-backgammon-stochastic-dynamic-programming/p13.lean) (dialogue `graphs-backgammon-stochastic-dynamic-programming`, prompt 13)
 - [`lean/graphs-fractals-connected/p13.lean`](lean/graphs-fractals-connected/p13.lean) (dialogue `graphs-fractals-connected`, prompt 13)

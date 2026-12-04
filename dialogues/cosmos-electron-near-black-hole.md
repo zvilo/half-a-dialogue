@@ -1,6 +1,6 @@
 # An Electron near a Black Hole
 
-*Dark Matter and Dark Energy — The Shape of an Electron near a Black Hole*
+*Physics and Cosmology — The Shape of an Electron near a Black Hole*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 
@@ -45,7 +45,7 @@ For an actual *electron*, "a perfect sphere" is an idealisation. Quantum mechani
 
 ## Prompt 3
 
-**Zvi:** The riddle asks us to use special relativity. Is special relativity enough, or do we need general relativity?
+**Zvi:** The discussion asks us to use special relativity. Is special relativity enough, or do we need general relativity?
 
 **Claude:**
 
@@ -143,7 +143,7 @@ On a commonly quoted scale (taking the classical radius as the electron's "size"
 
 **Position uncertainty.** In atoms or in motion, the electron's *position* is spread out (a wave function), but that is a probability distribution, not a shape of the particle.
 
-So the riddle's "perfect sphere" is best understood as a classical idealisation. The real electron is a point-like quantum particle whose charge distribution is round to extraordinary precision (EDM below $`4\times10^{-30}`$ e·cm).
+So the question's "perfect sphere" is best understood as a classical idealisation. The real electron is a point-like quantum particle whose charge distribution is round to extraordinary precision (EDM below $`4\times10^{-30}`$ e·cm).
 
 
 ## Prompt 8
@@ -241,10 +241,10 @@ In the simplex model, the dialogue looks like this:
 
 **Discourse $`\mathcal D`$.** Several layers: special relativity (Lorentz contraction, the Terrell–Penrose effect), general relativity (time dilation, lensing, horizons), and quantum field theory (the point-like electron, EDM bounds). A key contribution of $`\mathcal D`$ was to **sort which theory applies where**: SR locally, GR for the image, QFT for the "shape".
 
-**Learner $`\mathcal L`$.** You, starting from a riddle ("a perfect spherical electron near a horizon, use special relativity"), and unpacking its hidden assumptions one by one.
+**Learner $`\mathcal L`$.** You, starting from a question ("a perfect spherical electron near a horizon, use special relativity"), and unpacking its hidden assumptions one by one.
 
 **Dynamics:**
-- **The riddle's framing was the main obstacle**, and questioning it (prompt 3: "is SR enough?") was the turning point. The answer split the problem into local kinematics (SR) and global appearance (GR), the most important conceptual move in the dialogue.
-- **Multiple notions of "shape" emerged:** shape in the rest frame, shape measured by static observers (contracted by $`\sqrt{1-r_s/r}`$), shape seen in a photograph (circular, by Terrell–Penrose), shape on the sky near a hole (lensed), and quantum "shape" (EDM). Distinguishing measured from seen from intrinsic is a deep lesson that extends well beyond this riddle.
+- **The question's framing was the main obstacle**, and questioning it (prompt 3: "is SR enough?") was the turning point. The answer split the problem into local kinematics (SR) and global appearance (GR), the most important conceptual move in the dialogue.
+- **Multiple notions of "shape" emerged:** shape in the rest frame, shape measured by static observers (contracted by $`\sqrt{1-r_s/r}`$), shape seen in a photograph (circular, by Terrell–Penrose), shape on the sky near a hole (lensed), and quantum "shape" (EDM). Distinguishing measured from seen from intrinsic is a deep lesson that extends well beyond this discussion.
 - **The code closed the loop.** Writing a ray tracer moved the learner from receiving facts to producing evidence. The shadow radius matching $`3\sqrt3/2`$ is a self-check that builds trust in the rest of the output.
 - **What's missing:** the Doppler effect of the falling sphere, and the time sequence of images (the exponential fading). Adding time to the simulation would let the learner *see* the freezing and fading discussed in prompts 2 and 4.

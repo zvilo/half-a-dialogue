@@ -21,7 +21,7 @@
 <p><strong>3. Everyday (and ecological) seasons</strong>, defined by experience: temperature, rain, daylight, plants and animals (<em>phenology</em>: blossoming, leaves falling, bird migration). They vary by region.
 - In a Mediterranean climate like Israel's, people speak mainly of a <strong>rainy, mild winter</strong> and a <strong>long, dry, hot summer</strong>, with short <strong>transitional seasons</strong> (עונות מעבר) in between. These often bring hot, dry desert winds (sharav/hamsin).
 - In the tropics, the seasons are wet and dry, not warm and cold.</p>
-<p>The riddle uses a definition of the third kind: seasons determined by temperature thresholds. That makes them sensitive to warming, which is exactly the point.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Jean Meeus. “Astronomical Algorithms”. Willmann-Bell. 1998.</li></ol></details></div></section><section class="turn" id="life-global-warming-seasons-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Assume that the temperature is given by
+<p>The question uses a definition of the third kind: seasons determined by temperature thresholds. That makes them sensitive to warming, which is exactly the point.</p></div><details class="refs"><summary>References for prompt 2</summary><ol><li>Jean Meeus. “Astronomical Algorithms”. Willmann-Bell. 1998.</li></ol></details></div></section><section class="turn" id="life-global-warming-seasons-p3"><div class="you"><span class="no">3</span><div class="who">Zvi</div><div class="ptext"><p>Assume that the temperature is given by
 \[
     T(x) = 20 + 20 \cos\left( 2\pi (x - 0.25) \right)
     \]
@@ -38,7 +38,7 @@ $$
 <p>Summer and winter dominate because the thresholds (15 and 25) are close to the mean (20) compared with the amplitude (20). The temperature passes quickly through the transitional band, where the cosine is steepest.</p>
 <p><img alt="Cosine temperature curve over the year with orange summer, blue winter and grey transitional bands." src="fig/life-global-warming-seasons-p03-1.svg" /></p>
 <p><em>Figure 1. The model year T(x) = 20 + 20 cos(2π(x − 0.25)) with the dialogue's thresholds. Summer and winter each last arccos(1/4)/π of the year, 153.2 days; the two transitional seasons share the remaining 58.8 days.</em></p></div></div></section><section class="turn" id="life-global-warming-seasons-p4"><div class="you"><span class="no">4</span><div class="who">Zvi</div><div class="ptext"><p>Write a Python program that computes the duration of each season numerically, and compare its output with the analytic solution.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is a program that does three things:
-- counts days with the riddle's own function <code>determine_season_israel</code>;
+- counts days with the question's own function <code>determine_season_israel</code>;
 - computes the fractions numerically on a fine grid;
 - compares them with the analytic formula.</p>
 <pre><code class="language-python">import numpy as np
@@ -173,7 +173,7 @@ $$</p>
 </tbody>
 </table>
 <p><strong>Interpretation.</strong>
-- A <strong>larger amplitude</strong> (hotter summers, and winters that warm less) makes both extreme seasons longer and <strong>squeezes the transitional seasons</strong>. In the riddle's vocabulary, spring and autumn shrink.
+- A <strong>larger amplitude</strong> (hotter summers, and winters that warm less) makes both extreme seasons longer and <strong>squeezes the transitional seasons</strong>. In the question's vocabulary, spring and autumn shrink.
 - A <strong>smaller amplitude</strong> (winters warming faster than summers) does the opposite: longer transitional seasons, and a shorter summer than the mean shift alone would give.</p>
 <p><strong>What is happening in reality?</strong> It depends on the region.
 - In much of the <strong>Northern Hemisphere's high latitudes</strong>, winters are warming faster than summers, partly because of the loss of snow and ice. That reduces the amplitude.

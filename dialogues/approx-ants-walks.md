@@ -231,7 +231,7 @@ s:[0,1]^2 \rightarrow [0,1]
 ```
 
 where $`s`$ is continuous, $`s(x,y)=0`$ means that there is no sun radiation at the point $`(x,y)`$, and $`s(x,y)=1`$ means that there is no shadow at $`(x,y)`$. Write a program that computes the optimal path from
-$`(0,0)`$ to $`(1,1)`$. Note that in this riddle, we assume that the unit square is flat.
+$`(0,0)`$ to $`(1,1)`$. Note that in this discussion, we assume that the unit square is flat.
 
 **Claude:**
 

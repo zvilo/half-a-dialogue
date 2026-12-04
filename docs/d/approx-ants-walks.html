@@ -136,7 +136,7 @@ print(history[0], history[50], history[-1])
     s:[0,1]^2 \rightarrow [0,1]
 \end{equation}
 where $s$ is continuous, $s(x,y)=0$ means that there is no sun radiation at the point $(x,y)$, and $s(x,y)=1$ means that there is no shadow at $(x,y)$. Write a program that computes the optimal path from
-$(0,0)$ to $(1,1)$. Note that in this riddle, we assume that the unit square is flat.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Now the cost isn't length but sun exposure. A natural model: the ants minimize
+$(0,0)$ to $(1,1)$. Note that in this discussion, we assume that the unit square is flat.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Now the cost isn't length but sun exposure. A natural model: the ants minimize
 $$
 J(\gamma)=\int_\gamma\big(\lambda+s(x,y)\big)\,ds,
 $$

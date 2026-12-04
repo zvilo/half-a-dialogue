@@ -7,7 +7,7 @@
 
 ## Prompt 1
 
-**Zvi:** I was told of the following riddle. You are given six equal matches. The task is to construct four equal triangles. Can you solve this task for me?
+**Zvi:** I was told of the following problem. You are given six equal matches. The task is to construct four equal triangles. Can you solve this task for me?
 
 **Claude:**
 
@@ -112,7 +112,7 @@ In general, $`n`$-dimensional space allows $`n+1`$ mutually equidistant points (
 ```
 in $`\mathbb{R}^5`$ are pairwise at distance 1 and lie in a 4-dimensional hyperplane, which gives explicit coordinates for the 5-cell.
 
-**The lesson of the riddle.** Each step of the puzzle hides an assumption about the space. Six matches and four triangles: "the matches lie flat" is the hidden assumption, and dropping it gives the tetrahedron. Ten matches and ten triangles: "space has three dimensions" is the hidden assumption, and dropping it gives the 5-cell. Whether the answer counts depends on whether the rules are about physical matches or about the mathematical structure. That's a nice example for students of how a riddle's "impossibility" often lies in an unstated constraint.
+**The lesson of the puzzle.** Each step of the puzzle hides an assumption about the space. Six matches and four triangles: "the matches lie flat" is the hidden assumption, and dropping it gives the tetrahedron. Ten matches and ten triangles: "space has three dimensions" is the hidden assumption, and dropping it gives the 5-cell. Whether the answer counts depends on whether the rules are about physical matches or about the mathematical structure. That's a nice example for students of how a puzzle's "impossibility" often lies in an unstated constraint.
 
 ![Two rising curves of matches and triangles versus dimension, crossing at d = 4.](fig/mistakes-matches-triangles-p05-1.svg)
 

@@ -11,7 +11,7 @@ is constant. Here $P$ is the pressure, $\rho$ the density, $v$ the speed and $h$
 <p><strong>Consequences:</strong>
 - where a pipe narrows, the fluid speeds up and its pressure drops (the Venturi effect);
 - a tank drains through a hole at the speed of free fall, $v=\sqrt{2gh}$ (Torricelli's law);
-- <strong>in a free jet of water</strong> in air, the pressure inside equals atmospheric pressure everywhere (ignoring surface tension). Bernoulli's equation then reduces to $\frac12v^2+gh=\text{const}$, exactly the energy conservation of a falling stone. This is the key to the riddle.</p>
+- <strong>in a free jet of water</strong> in air, the pressure inside equals atmospheric pressure everywhere (ignoring surface tension). Bernoulli's equation then reduces to $\frac12v^2+gh=\text{const}$, exactly the energy conservation of a falling stone. This is the key to the question.</p>
 <p>Daniel Bernoulli published the principle in <em>Hydrodynamica</em> (1738). The form we use today was written down by Euler.</p></div><details class="refs"><summary>References for prompt 1</summary><ol><li>Daniel Bernoulli. “Hydrodynamica, sive de viribus et motibus fluidorum commentarii”. Johann Reinhold Dulsecker. 1738.</li><li>G. K. Batchelor. “An Introduction to Fluid Dynamics”. Cambridge University Press. 1967.</li></ol></details></div></section><section class="turn" id="life-free-fall-watering-p2"><div class="you"><span class="no">2</span><div class="who">Zvi</div><div class="ptext"><p>What is the continuity equation for an incompressible fluid?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>For an incompressible fluid, mass conservation says that <strong>what flows in must flow out</strong>.</p>
 <p><strong>Local form.</strong> The velocity field has zero divergence:
 $$
@@ -23,7 +23,7 @@ $$
 A_1v_1=A_2v_2=Q,
 $$
 where $A$ is the cross-sectional area perpendicular to the flow, $v$ the (average) speed, and $Q$ the volume flow rate in m³/s. In a steady state the same volume per second must pass every cross-section. If the fluid is slower somewhere, the stream must be fatter there.</p>
-<p><strong>For the hose in the riddle:</strong> $A_0=10$ cm² and $v_0=10$ m/s, so
+<p><strong>For the hose in the question:</strong> $A_0=10$ cm² and $v_0=10$ m/s, so
 $$
 Q=10^{-3}\ \text{m}^2\times10\ \text{m/s}=10^{-2}\ \text{m}^3/\text{s}=10\ \text{litres per second}.
 $$
@@ -128,7 +128,7 @@ $$</p>
 <p><strong>Two remarks.</strong>
 1. <strong>The vertical limit is unphysical.</strong> Pointing the hose straight up, the water stops at the top, with $v=0$, and continuity would demand an infinite area. In reality the water piles up, spreads sideways and falls back onto the rising column. The thin-jet model breaks down near a stagnation point.
 2. <strong>"Cross-section" means perpendicular to the flow.</strong> At the top the flow is horizontal, so the cross-section is a vertical slice. The jet is fattest there, and it may also flatten, because surface tension and gravity act differently across it.</p>
-<p>In the idealized model, the answer to the riddle is: <strong>at the highest point, with area $10/\cos\theta$ cm².</strong></p>
+<p>In the idealized model, the answer to the question is: <strong>at the highest point, with area $10/\cos\theta$ cm².</strong></p>
 <p><img alt="Two bands shaped like parabolas, thicker near the top, for launch angles 45 and 75 degrees." src="fig/life-free-fall-watering-p05-1.svg" /></p>
 <p><em>Figure 3. Two jets drawn with their true cross-section, width exaggerated ten times: the radius grows by 1/√cos θ towards the top, where the water is slowest, and shrinks again as it falls.</em></p></div></div></section><section class="turn" id="life-free-fall-watering-p6"><div class="you"><span class="no">6</span><div class="who">Zvi</div><div class="ptext"><p>What happens to the stream after its highest point? Why does a stream of water falling from a tap become narrower?</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p><strong>After the top,</strong> the stream falls, accelerates, and <strong>narrows</strong> again: $A=A_0v_0/v$, with $v$ increasing as it descends. At the original height it has its original area of 10 cm² back. If it keeps falling below the hose (to the ground), it becomes <strong>thinner than the hose</strong>.</p>
 <p><strong>The kitchen tap is the same physics, vertically.</strong> Water leaves the tap with a small speed $v_0$. After falling a height $h$, its speed is $v=\sqrt{v_0^2+2gh}$, so the area and radius shrink:
@@ -146,7 +146,7 @@ $$</p>
 - The growth time scale is the capillary time $\tau\sim\sqrt{\rho r^3/\sigma}$.</p>
 <p><strong>Numbers:</strong>
 - <strong>A tap stream</strong>, $r\approx2$ mm: $\tau\approx\sqrt{1000\times(0.002)^3/0.072}\approx0.01$ s. It breaks up within about 0.1 s, a few tens of centimetres below the tap. That matches what you see.
-- <strong>The riddle's hose</strong>, $r\approx1.8$ cm: $\tau\approx0.3$ s. Pure capillary break-up would take several seconds, longer than the flight time of about 1.4 s. So capillarity alone wouldn't break this stream in flight.
+- <strong>The question's hose</strong>, $r\approx1.8$ cm: $\tau\approx0.3$ s. Pure capillary break-up would take several seconds, longer than the flight time of about 1.4 s. So capillarity alone wouldn't break this stream in flight.
 - In practice, <strong>air resistance and turbulence</strong> break a fast garden-hose stream. The aerodynamic Weber number $\rho_{\text{air}}v^2r/\sigma\approx30$ is large, so air drag tears the surface into drops, and turbulence in the hose seeds large disturbances.</p>
 <p>That's why a fast hose stream turns into spray, while a gentle stream stays smooth for a while. The idealized model of Q5 ignores all of this.</p></div><details class="refs"><summary>References for prompt 7</summary><ol><li>Joseph Plateau. “Statique expérimentale et théorique des liquides soumis aux seules forces moléculaires”. Gauthier-Villars. 1873.</li><li>Lord Rayleigh. “On the Instability of Jets”. Proceedings of the London Mathematical Society. 1878.</li><li>Jens Eggers. “Nonlinear Dynamics and Breakup of Free-Surface Flows”. Reviews of Modern Physics. 1997.</li></ol></details></div></section><section class="turn" id="life-free-fall-watering-p8"><div class="you"><span class="no">8</span><div class="who">Zvi</div><div class="ptext"><p>Write a Python program that draws the stream and its cross-sectional area along the trajectory.</p></div></div><div class="claude"><div class="who">Claude</div><div class="rtext"><p>Here is a program that draws the streams for several angles. The width is drawn proportional to the true radius, exaggerated ten times so it is visible. A second panel plots the cross-sectional area along the trajectory.</p>
 <pre><code class="language-python">&quot;&quot;&quot;A water stream from a hose: trajectory, speed, and cross-sectional area.

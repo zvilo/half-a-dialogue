@@ -119,7 +119,7 @@ The agreement is excellent. For larger $`s`$ the diffusion formula slightly over
 - **Insects** carry genes from the bacterium *Wolbachia*. Bdelloid rotifers have acquired thousands of foreign genes.
 - **Retroviruses** insert their DNA into ours (next question).
 
-So the riddle's "DNA of one organism changing the DNA of another" happens in all three domains of life, through infection, ingestion and symbiosis.
+So the question's "DNA of one organism changing the DNA of another" happens in all three domains of life, through infection, ingestion and symbiosis.
 
 
 ## Prompt 5
@@ -178,7 +178,7 @@ Inheritance rates of over 95% have been achieved in mosquitoes (Gantz et al. 201
 
 To my knowledge, gene-drive mosquitoes have so far been tested only in laboratories and large indoor cages, while field trials are being prepared under international guidance.
 
-**For the riddle:** this is the most literal answer. A gene-drive mosquito is an **animal** whose engineered DNA can change the DNA of an **entire population**.
+**For the question:** this is the most literal answer. A gene-drive mosquito is an **animal** whose engineered DNA can change the DNA of an **entire population**.
 
 ![Orange S-shaped curve rising from 0.01 to nearly 1 over about 12 generations; flat blue line at 0.01.](fig/life-evolution-dna-p06-1.svg)
 
@@ -210,12 +210,12 @@ These are exactly the logistic curves of population genetics, measured day by da
 
 **6. Prediction is possible, but limited.** Deep mutational scanning and fitness models now forecast which mutations will succeed with some skill, but specific variants remain hard to predict.
 
-In the language of the riddle: SARS-CoV-2's RNA mutated in ways that changed the genetic makeup of the **viral population** worldwide. It did not change *our* DNA, since coronaviruses don't integrate into the host genome.
+In the language of the question: SARS-CoV-2's RNA mutated in ways that changed the genetic makeup of the **viral population** worldwide. It did not change *our* DNA, since coronaviruses don't integrate into the host genome.
 
 
 ## Prompt 8
 
-**Zvi:** The riddle asks about an animal. Is a virus an animal? Is it alive?
+**Zvi:** The question asks about an animal. Is a virus an animal? Is it alive?
 
 **Claude:**
 
@@ -231,7 +231,7 @@ In the language of the riddle: SARS-CoV-2's RNA mutated in ways that changed the
   - **giant viruses** such as Mimivirus (La Scola et al. 2003) have genomes larger than some bacteria and genes for parts of the protein-synthesis machinery. They are even infected by their own viruses ("virophages").
 - **A middle view:** Forterre's **"virocell" concept** (Forterre 2013). The living form of a virus is the *infected cell*, which is reprogrammed to produce viruses. The particle is just its "seed" or "spore".
 
-**So, the riddle.** "Which animal's DNA can mutate in a way that changes the DNA of entire populations?" has several answers, depending on how literally one reads "animal":
+**So, the question.** "Which animal's DNA can mutate in a way that changes the DNA of entire populations?" has several answers, depending on how literally one reads "animal":
 1. **Retroviruses**: not animals, but their DNA did change our DNA permanently (8% of our genome).
 2. **Gene-drive mosquitoes**: real animals whose engineered DNA spreads through whole populations.
 3. **Humans**: the animal whose technology (CRISPR, gene drives) can rewrite the genomes of other species' populations.
@@ -348,16 +348,16 @@ The simulation confirmed the population-genetics formulas to within about 1–3%
 - the historical narrative "Darwin versus Lamarck", which turns out to be more nuanced, since Darwin accepted some Lamarckism and modern biology found limited Lamarck-like mechanisms;
 - the public discourse of the pandemic ("variants", "mutations"), which the dialogue connected to the formal theory of selective sweeps.
 
-The riddle's word "animal" is itself a piece of discourse to be examined. Only by questioning it do the multiple answers (virus, gene-drive mosquito, human) appear.
+The question's word "animal" is itself a piece of discourse to be examined. Only by questioning it do the multiple answers (virus, gene-drive mosquito, human) appear.
 
 **Learner $`\mathcal L`$.** The prompts moved:
 - from history (Q1) to mechanism (Q2) to a quantitative model (Q3);
 - then outward: other organisms' DNA (Q4), our own viral DNA (Q5), engineered DNA (Q6), real-time evolution (Q7);
-- then back to the riddle's wording (Q8) and to simulation (Q9).
+- then back to the question's wording (Q8) and to simulation (Q9).
 
 This is a well-designed path from concept to model to verification to reinterpretation.
 
-**Dynamics.** The decisive move was Q8. Questioning whether a virus is an animal, and whether it is alive, turned a riddle with a hidden "right answer" into a question with several defensible answers, each illuminating a different mechanism. The simulation in Q9 added verification: the AI's formulas were checked against an independent computation, which also exposed a small but real limitation of the diffusion formula at larger $`s`$.
+**Dynamics.** The decisive move was Q8. Questioning whether a virus is an animal, and whether it is alive, turned a puzzle with a hidden "right answer" into a question with several defensible answers, each illuminating a different mechanism. The simulation in Q9 added verification: the AI's formulas were checked against an independent computation, which also exposed a small but real limitation of the diffusion formula at larger $`s`$.
 
 **What's missing.**
 - A simulation of a gene drive itself, to compare the doubling dynamics with ordinary selection.

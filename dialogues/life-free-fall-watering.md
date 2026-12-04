@@ -27,7 +27,7 @@ Follow a small parcel of fluid along a streamline. The work done on it by the pr
 **Consequences:**
 - where a pipe narrows, the fluid speeds up and its pressure drops (the Venturi effect);
 - a tank drains through a hole at the speed of free fall, $`v=\sqrt{2gh}`$ (Torricelli's law);
-- **in a free jet of water** in air, the pressure inside equals atmospheric pressure everywhere (ignoring surface tension). Bernoulli's equation then reduces to $`\frac12v^2+gh=\text{const}`$, exactly the energy conservation of a falling stone. This is the key to the riddle.
+- **in a free jet of water** in air, the pressure inside equals atmospheric pressure everywhere (ignoring surface tension). Bernoulli's equation then reduces to $`\frac12v^2+gh=\text{const}`$, exactly the energy conservation of a falling stone. This is the key to the question.
 
 Daniel Bernoulli published the principle in *Hydrodynamica* (1738). The form we use today was written down by Euler.
 
@@ -52,7 +52,7 @@ A_1v_1=A_2v_2=Q,
 ```
 where $`A`$ is the cross-sectional area perpendicular to the flow, $`v`$ the (average) speed, and $`Q`$ the volume flow rate in m³/s. In a steady state the same volume per second must pass every cross-section. If the fluid is slower somewhere, the stream must be fatter there.
 
-**For the hose in the riddle:** $`A_0=10`$ cm² and $`v_0=10`$ m/s, so
+**For the hose in the question:** $`A_0=10`$ cm² and $`v_0=10`$ m/s, so
 ```math
 Q=10^{-3}\ \text{m}^2\times10\ \text{m/s}=10^{-2}\ \text{m}^3/\text{s}=10\ \text{litres per second}.
 ```
@@ -151,7 +151,7 @@ The cross-section is largest where the speed is smallest, **at the top of the tr
 1. **The vertical limit is unphysical.** Pointing the hose straight up, the water stops at the top, with $`v=0`$, and continuity would demand an infinite area. In reality the water piles up, spreads sideways and falls back onto the rising column. The thin-jet model breaks down near a stagnation point.
 2. **"Cross-section" means perpendicular to the flow.** At the top the flow is horizontal, so the cross-section is a vertical slice. The jet is fattest there, and it may also flatten, because surface tension and gravity act differently across it.
 
-In the idealized model, the answer to the riddle is: **at the highest point, with area $`10/\cos\theta`$ cm².**
+In the idealized model, the answer to the question is: **at the highest point, with area $`10/\cos\theta`$ cm².**
 
 ![Two bands shaped like parabolas, thicker near the top, for launch angles 45 and 75 degrees.](fig/life-free-fall-watering-p05-1.svg)
 
@@ -197,7 +197,7 @@ You can turn this into a measurement: from the narrowing of the stream you can d
 
 **Numbers:**
 - **A tap stream**, $`r\approx2`$ mm: $`\tau\approx\sqrt{1000\times(0.002)^3/0.072}\approx0.01`$ s. It breaks up within about 0.1 s, a few tens of centimetres below the tap. That matches what you see.
-- **The riddle's hose**, $`r\approx1.8`$ cm: $`\tau\approx0.3`$ s. Pure capillary break-up would take several seconds, longer than the flight time of about 1.4 s. So capillarity alone wouldn't break this stream in flight.
+- **The question's hose**, $`r\approx1.8`$ cm: $`\tau\approx0.3`$ s. Pure capillary break-up would take several seconds, longer than the flight time of about 1.4 s. So capillarity alone wouldn't break this stream in flight.
 - In practice, **air resistance and turbulence** break a fast garden-hose stream. The aerodynamic Weber number $`\rho_{\text{air}}v^2r/\sigma\approx30`$ is large, so air drag tears the surface into drops, and turbulence in the hose seeds large disturbances.
 
 That's why a fast hose stream turns into spray, while a gentle stream stays smooth for a while. The idealized model of Q5 ignores all of this.

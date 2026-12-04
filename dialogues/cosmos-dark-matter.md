@@ -1,6 +1,6 @@
 # Dark Matter
 
-*Dark Matter and Dark Energy — Dark Matter, Regular Matter, and Dark Energy*
+*Physics and Cosmology — Dark Matter, Regular Matter, and Dark Energy*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 

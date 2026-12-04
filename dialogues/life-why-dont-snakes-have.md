@@ -25,7 +25,7 @@ If the remaining graph is disconnected and the exit is not in the same component
 - **(a)** We need the shortest route from **any one** of the robot's cells to the exit, for example because any unit reaching the exit counts, or the units can move independently.
 - **(b)** The robot is a **rigid** body that must move as a whole without overlapping obstacles. That is a harder problem: one searches in the robot's configuration space, the set of positions where the whole shape fits.
 
-The riddle's intended solution (next questions) corresponds to reading (a). I'll follow it, but keep (b) in mind.
+The question's intended solution (next questions) corresponds to reading (a). I'll follow it, but keep (b) in mind.
 
 
 ## Prompt 2
@@ -141,7 +141,7 @@ So the broken line has two causes:
 
 BFS returns one particular shortest path, which depends on the order in which neighbours are explored. Many others with the same length usually exist. A path with the fewest turns can be found by including the direction in the state (Q5).
 
-That's the riddle's joke: the optimal path **looks like a snake**. But this is a resemblance of shape. A snake's body is not a shortest path, and as we'll see, snakes don't move along straight segments.
+That's the question's joke: the optimal path **looks like a snake**. But this is a resemblance of shape. A snake's body is not a shortest path, and as we'll see, snakes don't move along straight segments.
 
 ![Three different staircase paths from bottom-left to top-right corner of an 8x8 grid and a dashed diagonal.](fig/life-why-dont-snakes-have-p06-1.svg)
 
@@ -175,7 +175,7 @@ On flat smooth surfaces, the belly scales give **anisotropic friction**: it is e
   - Hox genes extend "thoracic" (rib-bearing) identity along almost the whole body, which suppresses forelimb formation (Cohn and Tickle 1999).
   - For the hind limbs, a key enhancer of the *Sonic hedgehog* gene (the ZRS) has degenerated in snakes. Replacing the mouse ZRS with the python's version produces **mice with severely reduced limbs** (Kvon et al. 2016).
 
-So the riddle's playful claim that "snakes move optimally through the labyrinth" should be taken as a metaphor. The biological reasons for leglessness are adaptation to burrowing (or swimming) and developmental genetics, not shortest paths.
+So the question's playful claim that "snakes move optimally through the labyrinth" should be taken as a metaphor. The biological reasons for leglessness are adaptation to burrowing (or swimming) and developmental genetics, not shortest paths.
 
 
 ## Prompt 8
@@ -271,7 +271,7 @@ To experiment:
 - **algorithmic:** grid graphs, BFS, the super-source reduction, $`O(n^2)`$ complexity, Dijkstra and A\* for weighted costs, and the geometry of shortest paths (staircases, taut strings around obstacle corners);
 - **biological:** snake locomotion (undulation, concertina, rectilinear, sidewinding), fossil snakes with legs, and the developmental genetics of limb loss (Hox, the ZRS enhancer).
 
-**Discourse $`\mathcal D`$.** The riddle's title and punchline ("snakes move optimally through the labyrinth") are playful discourse. A good answer enjoys the joke while separating the **resemblance of shape** (the broken-line path) from the **biological explanation** (adaptation to burrowing or swimming, and genetics). The question of why snakes lost their legs also exposes a typical feature of evolutionary discourse: established facts (fossils, genetics) coexist with competing adaptive stories (burrowing versus marine origin).
+**Discourse $`\mathcal D`$.** The question's title and punchline ("snakes move optimally through the labyrinth") are playful discourse. A good answer enjoys the joke while separating the **resemblance of shape** (the broken-line path) from the **biological explanation** (adaptation to burrowing or swimming, and genetics). The question of why snakes lost their legs also exposes a typical feature of evolutionary discourse: established facts (fossils, genetics) coexist with competing adaptive stories (burrowing versus marine origin).
 
 **Learner $`\mathcal L`$.** The algorithmic part followed a clean path:
 - model (Q1);
@@ -288,4 +288,4 @@ The biological question (Q7) required a different mode of thinking: weighing evi
 **What's missing.**
 - The **rigid-robot** interpretation (Q1, reading b), which turns the problem into motion planning in configuration space and is closer to real robotics.
 - Turning costs, which would make paths smoother and more snake-like.
-- A biological question the learner could have asked: do snakes actually follow efficient paths? Studies of snake navigation and of snake-inspired robots exist, and would connect the two halves of the riddle with evidence rather than metaphor.
+- A biological question the learner could have asked: do snakes actually follow efficient paths? Studies of snake navigation and of snake-inspired robots exist, and would connect the two halves of the question with evidence rather than metaphor.

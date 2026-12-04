@@ -1,6 +1,6 @@
 # Four Sons, Four Forces
 
-*Dark Matter and Dark Energy — Four Sons, Four Forces*
+*Physics and Cosmology — Four Sons, Four Forces*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 
@@ -250,7 +250,7 @@ of the neutral boson $`W^3`$ of the non-Abelian group $`SU(2)`$ and the boson $`
 
 **Grand unification.** In the $`SU(5)`$ model of Georgi and Glashow, all three forces are parts of one simple non-Abelian group, and electric charge is one of its generators. This explains why electric charge is quantized, why the charge of the proton is exactly opposite that of the electron.
 
-**So at high energies, the exception disappears.** The photon is one gauge boson in a non-Abelian family. Electromagnetism becomes the exceptional son only after symmetry breaking: it is the Abelian remnant that survived the cooling of the universe unbroken and massless. The riddle's two points of view are therefore two epochs: at the beginning, gravity stood apart; today, electromagnetism stands apart.
+**So at high energies, the exception disappears.** The photon is one gauge boson in a non-Abelian family. Electromagnetism becomes the exceptional son only after symmetry breaking: it is the Abelian remnant that survived the cooling of the universe unbroken and massless. The two points of view of the opening question are therefore two epochs: at the beginning, gravity stood apart; today, electromagnetism stands apart.
 
 
 ## Prompt 14

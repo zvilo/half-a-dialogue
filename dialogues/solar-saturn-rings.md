@@ -7,7 +7,7 @@
 
 ## Prompt 1
 
-**Zvi:** In the universe of the riddle, what force acts on a body near the gap? Why does it look as if the empty arc repels the body, even though gravity only attracts?
+**Zvi:** In the universe of this discussion, what force acts on a body near the gap? Why does it look as if the empty arc repels the body, even though gravity only attracts?
 
 **Claude:**
 
@@ -74,7 +74,7 @@ F=2\pi G_1\,m\lambda\,\varepsilon,
 ```
 away from the gap, *for every body*, however far it is, as long as the gap lies in its near half. In one-dimensional space, the gap pushes the whole ring equally: the "repulsion" does not fade with distance.
 
-**The comparison.** The riddle uses three-dimensional gravity confined to a circle. There, the gap mostly affects its neighbors, and the ring responds locally: the edges move first. In true one-dimensional gravity, the ring would respond as a whole, with each half moving toward the antipode.
+**The comparison.** The ring world uses three-dimensional gravity confined to a circle. There, the gap mostly affects its neighbors, and the ring responds locally: the edges move first. In true one-dimensional gravity, the ring would respond as a whole, with each half moving toward the antipode.
 
 
 ## Prompt 4
@@ -183,7 +183,7 @@ The gap more than doubles in the first 0.1 time units. The ring then breaks into
 
 ![Tree of merging paths: bodies spread from 0 to 2π at the top merge downward into two thick branches that meet at π near time 1.94.](fig/solar-saturn-rings-p05-1.svg)
 
-*Figure 1. The paths of the bodies in the simulated universe of the riddle (600 bodies, a gap of 0.3 radians). The angle is measured from the center of the gap, so the gap sits at both edges, and time runs downward; a line thickens as its body gains mass. The ring breaks into clumps that merge, and at time 1.94 the last two bodies collide into one moon at angle π, opposite the gap.*
+*Figure 1. The paths of the bodies in the simulated ring world (600 bodies, a gap of 0.3 radians). The angle is measured from the center of the gap, so the gap sits at both edges, and time runs downward; a line thickens as its body gains mass. The ring breaks into clumps that merge, and at time 1.94 the last two bodies collide into one moon at angle π, opposite the gap.*
 
 
 ## Prompt 6
@@ -264,11 +264,11 @@ where $`c`$ is the random velocity of the particles and $`\Omega`$ the orbital f
 
 ## Prompt 10
 
-**Zvi:** Which part of the rings of Saturn, or of the rings of the other planets, is most like the universe of the riddle?
+**Zvi:** Which part of the rings of Saturn, or of the rings of the other planets, is most like the universe of this discussion?
 
 **Claude:**
 
-**Narrow rings.** The universe of the riddle is a one-dimensional ring, and the closest things in nature are the narrow rings, which are much longer than they are wide.
+**Narrow rings.** The ring world of this discussion is a one-dimensional ring, and the closest things in nature are the narrow rings, which are much longer than they are wide.
 
 **The F ring.** At 140,200 km, just outside the A ring, the F ring has a narrow bright core surrounded by fainter strands. It lies close to the Roche limit for ice, where clumping and tearing apart compete, and it is full of clumps that form and dissolve. Its shepherd moon Prometheus approaches it once per orbit and pulls out streamers of material, leaving channels in the ring; Murray and his colleagues compared Cassini images with numerical simulations and showed how Prometheus creates these structures.
 
@@ -276,7 +276,7 @@ where $`c`$ is the random velocity of the particles and $`\Omega`$ the orbital f
 
 **Narrow ringlets.** Uranus has a family of narrow rings, and the C ring and Cassini Division of Saturn contain narrow ringlets inside gaps. Their sharp edges are kept by moons and resonances, not by self-gravity.
 
-**The difference.** In the riddle, clumps form by self-gravity along the ring, and nothing opposes it. In real narrow rings, clumps form and dissolve under the competition between self-gravity, the tide of the planet, and the pull of nearby moons. The F ring, sitting at the Roche limit, is the place where the riddle comes closest to being true.
+**The difference.** In the ring world, clumps form by self-gravity along the ring, and nothing opposes it. In real narrow rings, clumps form and dissolve under the competition between self-gravity, the tide of the planet, and the pull of nearby moons. The F ring, sitting at the Roche limit, is the place where the ring world comes closest to being true.
 
 
 ## Prompt 11
@@ -381,7 +381,7 @@ so the time to clear a gap of half-width $`x`$ is about $`x/(dx/dt)`$. For Pan, 
 
 **What kind of clock this is.** These two times are not independent: the width of the gap is set by their balance. After about $`10^4`$–$`10^5`$ years, a gap forgets how it began and settles to the width that its moon and the viscosity dictate. So a gap in Saturn's rings is a clock that keeps resetting. Its width tells us the mass of the moon and the viscosity of the ring, not the age of the ring.
 
-**Comparison with the riddle.** In the ring world, nothing closes the gap, so it grows until the ring has become a moon, and its width measures the time since it formed. In Saturn's rings, the moon in the middle of the gap is pushed equally from both sides, so it does not move, and the gap stays in a steady state. To measure longer times, we need a clock that does not reset: a moon that is pushed from one side only. That is the next prompt.
+**Comparison with the ring world.** In the ring world, nothing closes the gap, so it grows until the ring has become a moon, and its width measures the time since it formed. In Saturn's rings, the moon in the middle of the gap is pushed equally from both sides, so it does not move, and the gap stays in a steady state. To measure longer times, we need a clock that does not reset: a moon that is pushed from one side only. That is the next prompt.
 
 
 ## Prompt 15
@@ -416,4 +416,4 @@ The question is open, and the best evidence points in two directions.
 - Crida and his colleagues argued that the evidence for young rings is not conclusive: a massive ring spreads quickly when it is young and slowly when it is old, so a light ring today can be ancient, and processes that remove or hide the pollution were not fully included.
 - Hyodo, Genda, and Madeira simulated the impacts of micrometeoroids at ring speeds and found that most of the impactor vaporizes and leaves the rings instead of sticking to the ice. If so, the rings can stay clean, and look young, for billions of years.
 
-**What the clocks tell us.** Each clock measures the time since its own reset. The gaps reset in $`10^4`$–$`10^5`$ years. The small moons near the edge suggest millions of years, but they may be younger than the rings. Pollution measures the time since the ice was last clean, if pollution sticks. So the answer depends on which clock we trust, and the rings of Saturn may be old rings with young moons and young gaps. As in the riddle, nothing here repels anything; but the rings, their gaps, and their moons keep pushing each other apart.
+**What the clocks tell us.** Each clock measures the time since its own reset. The gaps reset in $`10^4`$–$`10^5`$ years. The small moons near the edge suggest millions of years, but they may be younger than the rings. Pollution measures the time since the ice was last clean, if pollution sticks. So the answer depends on which clock we trust, and the rings of Saturn may be old rings with young moons and young gaps. As in the ring world, nothing here repels anything; but the rings, their gaps, and their moons keep pushing each other apart.

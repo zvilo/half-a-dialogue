@@ -53,7 +53,7 @@ They start about three weeks earlier than the astronomical ones. That fits the t
 - In a Mediterranean climate like Israel's, people speak mainly of a **rainy, mild winter** and a **long, dry, hot summer**, with short **transitional seasons** (עונות מעבר) in between. These often bring hot, dry desert winds (sharav/hamsin).
 - In the tropics, the seasons are wet and dry, not warm and cold.
 
-The riddle uses a definition of the third kind: seasons determined by temperature thresholds. That makes them sensitive to warming, which is exactly the point.
+The question uses a definition of the third kind: seasons determined by temperature thresholds. That makes them sensitive to warming, which is exactly the point.
 
 
 ## Prompt 3
@@ -95,7 +95,7 @@ Summer and winter dominate because the thresholds (15 and 25) are close to the m
 **Claude:**
 
 Here is a program that does three things:
-- counts days with the riddle's own function `determine_season_israel`;
+- counts days with the question's own function `determine_season_israel`;
 - computes the fractions numerically on a fine grid;
 - compares them with the analytic formula.
 
@@ -224,7 +224,7 @@ Then the answer changes in an important way, because the **amplitude** controls 
 | 22 | 150.5 d | 53.4 d | 161.4 d |
 
 **Interpretation.**
-- A **larger amplitude** (hotter summers, and winters that warm less) makes both extreme seasons longer and **squeezes the transitional seasons**. In the riddle's vocabulary, spring and autumn shrink.
+- A **larger amplitude** (hotter summers, and winters that warm less) makes both extreme seasons longer and **squeezes the transitional seasons**. In the question's vocabulary, spring and autumn shrink.
 - A **smaller amplitude** (winters warming faster than summers) does the opposite: longer transitional seasons, and a shorter summer than the mean shift alone would give.
 
 **What is happening in reality?** It depends on the region.

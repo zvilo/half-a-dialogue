@@ -1,6 +1,6 @@
 # The Creation of Black Holes
 
-*Dark Matter and Dark Energy — On the Creation of Black Holes*
+*Physics and Cosmology — On the Creation of Black Holes*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 

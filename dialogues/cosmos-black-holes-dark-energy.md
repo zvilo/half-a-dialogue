@@ -1,6 +1,6 @@
 # Black Holes and Dark Energy
 
-*Dark Matter and Dark Energy — Limits of Black Holes in a World with Dark Energy*
+*Physics and Cosmology — Limits of Black Holes in a World with Dark Energy*
 
 > Companion dialogue for *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker. The prompts are printed in the book; the replies were generated with Claude Opus 5.5 in December 2026.
 

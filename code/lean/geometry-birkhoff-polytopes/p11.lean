@@ -1,6 +1,6 @@
 -- Half a Dialogue: The Art of Learning with AI (Zvi Lotker)
--- Dialogue: Birkhoff Polytopes  [geometry-birkhoff-polytopes], prompt 7
--- Full dialogue: https://claude.ai/artifact/Sqyjsvh652rtbC8rc1DyRH#geometry-birkhoff-polytopes-p7
+-- Dialogue: Birkhoff Polytopes  [geometry-birkhoff-polytopes], prompt 11
+-- Full dialogue: https://claude.ai/artifact/Sqyjsvh652rtbC8rc1DyRH#geometry-birkhoff-polytopes-p11
 -- Status: NOT COMPILED: no Lean 4 / Mathlib toolchain was available; lemma names may need fixing.
 -- Code as printed in the dialogue; some snippets continue a program shown earlier in the same dialogue.
 
