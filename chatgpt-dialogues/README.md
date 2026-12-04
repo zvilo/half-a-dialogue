@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-92 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1011 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+93 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1019 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -138,7 +138,7 @@
 - [Time Travel](cosmos-time-travel.md) — 9 prompts and replies · illustrated
 - [Energy Conservation](cosmos-energy-conservation.md) — 9 prompts and replies · illustrated
 - [An Electron near a Black Hole](cosmos-electron-near-black-hole.md) — 9 prompts and replies · illustrated
-- [Black Holes and Dark Energy](cosmos-black-holes-dark-energy.md) — condensed
+- [Black Holes and Dark Energy](cosmos-black-holes-dark-energy.md) — 8 prompts and replies · illustrated
 - [Gravitation and Quantum Entanglement](cosmos-gravitation-quantum-entanglement.md) — condensed
 - [Beyond the Horizon](cosmos-beyond-horizon.md) — condensed
 
