@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-79 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (856 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+80 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (870 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -122,7 +122,7 @@
 
 ## High-Dimensional Geometry
 
-- [High-Dimensional Hypercubes](geometry-high-dimensional-hypercubes.md) — condensed
+- [High-Dimensional Hypercubes](geometry-high-dimensional-hypercubes.md) — 14 prompts and replies · illustrated
 - [Permutohedron](geometry-permutohedron.md) — condensed
 - [Helly and Carathéodory Theorems](geometry-helly-caratheodory-theorems.md) — condensed
 - [Permutation Matrix](geometry-permutation-matrix.md) — condensed
