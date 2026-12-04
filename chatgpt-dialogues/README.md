@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-86 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (941 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+87 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (967 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -129,7 +129,7 @@
 - [Polynomials in Many Variables](geometry-polynomials-many-variables.md) — 8 prompts and replies · illustrated
 - [Vertices of a Polytope](geometry-vertices-polytope.md) — 17 prompts and replies · illustrated
 - [Birkhoff Polytopes](geometry-birkhoff-polytopes.md) — 10 prompts and replies · illustrated
-- [Fractals, Fractional Derivatives, and Homological Theory](geometry-fractals-fractional-derivatives-homological.md) — condensed
+- [Fractals, Fractional Derivatives, and Homological Theory](geometry-fractals-fractional-derivatives-homological.md) — 26 prompts and replies · illustrated
 
 ## Dark Matter and Dark Energy
 
