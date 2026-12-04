@@ -3,7 +3,7 @@
 Companion repository for the book *Half a Dialogue: The Art of Learning with AI* by Zvi Lotker.
 
 The book prints the learner's half of each conversation: the prompts. This repository holds the other half.
-For every prompt block in the book (115 dialogues, 1,281 prompts) there is a full conversation: the prompts as
+For every prompt block in the book (115 dialogues, 1,288 prompts) there is a full conversation: the prompts as
 printed and a reply to each. The replies were generated with Claude Opus 5.5 in December 2026; they are companion
 dialogues written for the book, not transcripts of the author's original conversations.
 

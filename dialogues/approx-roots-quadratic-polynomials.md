@@ -538,7 +538,7 @@ Notes:
 **Zvi:** At some point I get a single number instead of two numbers; see the following output:
 beginlstlisting
 In[195]:= TwoDContinuedFractionPeriod[2, 100] Out[195]= <|"Digits" -> 1, 1, 3, 2, 1, 0, 5, 1, 1, 1, 1, 0, 4, 1, 1, 1, 1, 0, 8, 0, 1, 0, 14, 2, 1, 0, 10, 5, 2, 2, 1, 0, 4, 2, 12, 0, 2, 1, 3, 3, 2, 0, 1, 0, 3, 2, 4, 1, 1, 1, 1, 0, 2, 0, 14, 1, 3, 2, 12, 4, 1, 0, 15, 5, 3, 3, 1, 0, 4, 2, 534, 458, 1, 0, 1, 0, 5, 1, 1, 1, 1, 0, 121, 18, 1, 1, 2, 0, 2, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, "PreperiodLength" -> 100, "Period" -> |
-endlstlisting"
+endlstlisting
 
 **Claude:**
 
@@ -553,3 +553,212 @@ That output shows two separate problems, and both point to inexact arithmetic.
 **The fix** is exact arithmetic, as in the version above: represent numbers as $`a+b\theta+c\theta^2`$ with rational $`a,b,c`$, compute floors with enough precision to be certain, always emit pairs, and compare states exactly. With that, $`\sqrt[3]2`$ gives pre-period 1 and period $`\{3,3\}`$ immediately.
 
 Also, the first digits in your output, `{1, 1}, {3, 2}, …`, differ from mine, `{2, 3}, {3, 3}`. That suggests the program uses a different starting pair or a different normalization of the Jacobi–Perron step. The period depends on both (for example, $`\sqrt[3]4`$ with my start shows no short period, even though it's in the same field), so it's worth checking which convention the code uses.
+
+
+## Prompt 18
+
+**Zvi:** I want to understand spinors: the topology, the Clifford algebra construction, and the physics.
+
+**Claude:**
+
+**The core idea.** A spinor is a "square root of a vector". The rotation group $`SO(3)`$ is not simply connected: its fundamental group is $`\mathbb Z/2`$, so it has a double cover, $`\mathrm{Spin}(3)=SU(2)`$. Spinors are vectors in representations of that cover that do not descend to $`SO(3)`$. The simplest is $`\mathbb C^2`$, where a rotation by the angle $`\theta`$ about the axis $`n`$ acts as
+```math
+\psi\ \mapsto\ e^{-i\theta\, n\cdot\sigma/2}\,\psi .
+```
+The half angle is the whole story: a rotation by $`2\pi`$ gives $`-1`$, and only a rotation by $`4\pi`$ returns the identity.
+
+**Why "square root".** From a spinor $`\psi`$ we get an ordinary vector by a quadratic expression, $`v=\psi^\dagger\sigma\psi`$, and the sign of $`\psi`$ drops out. Algebraically this comes from the Clifford algebra: matrices $`\gamma_i`$ with $`\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}`$. They let Dirac (1928) take a square root of the Laplacian, $`D=\gamma\cdot\partial`$ with $`D^2=\nabla^2`$, and spinors are what $`D`$ acts on.
+
+**The topology.** Encode a rotation as a vector: its direction is the axis and its length is the angle, up to $`\pi`$. This gives a solid ball of radius $`\pi`$, but a rotation by $`\pi`$ about $`n`$ equals a rotation by $`\pi`$ about $`-n`$, so antipodal points of the boundary are glued. The result is $`\mathbb{RP}^3`$.
+- *The loop that cannot be shrunk.* Rotate about the $`z`$-axis from $`0`$ to $`2\pi`$. In the ball, we travel from the center to the north pole, jump to the south pole (the same point), and return to the center. Any deformation keeps the two boundary points antipodal, so the loop can never be pulled off the boundary. Going around twice gives two such crossings, which can be slid around the sphere to cancel. So $`\pi_1(SO(3))=\mathbb Z/2`$. This is the belt trick: a belt twisted by $`4\pi`$ can be untwisted with its ends held fixed, while a belt twisted by $`2\pi`$ cannot.
+- *The cover.* The simply connected double cover is $`S^3`$, the unit quaternions, which is $`SU(2)`$. A unit quaternion $`q=\cos\frac\theta2+\sin\frac\theta2\,n`$ rotates an imaginary quaternion $`v`$ by $`v\mapsto qvq^{-1}`$, and $`q`$ and $`-q`$ give the same rotation. As $`\theta`$ runs from $`0`$ to $`2\pi`$, $`q`$ goes from $`1`$ to $`-1`$: an open path upstairs covers a closed loop downstairs.
+
+**What a spinor is, then.** A spinor transforms under $`q`$ itself, not just under the rotation that $`q`$ induces. It remembers which path in $`SO(3)`$ we took, up to deformation. Quantum mechanics allows this because states are rays: a sign $`-1`$ is invisible on a single state but shows up in interference, which neutron interferometry experiments confirmed in 1975 (Rauch and coworkers; Werner and coworkers).
+
+**In physics.** For spacetime, the cover of the Lorentz group is $`SL(2,\mathbb C)`$, which has two inequivalent two-dimensional representations: left-handed and right-handed Weyl spinors. A Dirac spinor is one of each. The Standard Model is built from Weyl spinors, and the weak force couples only to the left-handed ones. The $`-1`$ under a $`2\pi`$ rotation is tied to Fermi statistics by the spin-statistics theorem. The Clifford algebra, which explains where $`SU(2)`$ and the Pauli matrices come from and generalizes all this to any dimension, comes up again below; Cartan found spinors in 1913, in his classification of the representations of rotation groups, fifteen years before Dirac's equation.
+
+
+## Prompt 19
+
+**Zvi:** I like to treat the square root as an algorithm that we get from continued fractions.
+
+**Claude:**
+
+That viewpoint fits spinors remarkably well, because the continued fraction algorithm is already a spinor computation.
+
+**The square root as a matrix.** Take
+```math
+J=\begin{pmatrix}0&2\\1&0\end{pmatrix},\qquad J^2=2I .
+```
+So $`J`$ is $`\sqrt2`$, realized as a matrix rather than as a number. The continued fraction $`\sqrt2=[1;2,2,2,\dots]`$ is the iteration of $`M=I+J=\begin{pmatrix}1&2\\1&1\end{pmatrix}`$ on an integer pair $`(p,q)`$:
+```math
+(1,1)\to(3,2)\to(7,5)\to(17,12)\to(41,29)\to\cdots
+```
+The ratio $`p/q`$ converges to the eigen-direction $`(\sqrt2,1)`$. Dirac did the same thing: no number satisfies $`(x\gamma_1+y\gamma_2)^2=x^2+y^2`$ linearly, but anticommuting matrices do. A Clifford algebra is the general machine for square roots that exist as matrices but not as scalars.
+
+**The pair $`(p,q)`$ is the spinor.** Each continued fraction step is the matrix $`\begin{pmatrix}a&1\\1&0\end{pmatrix}`$, of determinant $`-1`$, so the products lie in $`GL(2,\mathbb Z)`$, and products of two steps lie in $`SL(2,\mathbb Z)\subset SL(2,\mathbb R)=\mathrm{Spin}(2,1)`$, the double cover of the Lorentz group in $`2+1`$ dimensions. (The matrix $`M`$ above also has determinant $`-1`$; its square $`\begin{pmatrix}3&4\\2&3\end{pmatrix}`$ lies in $`SL(2,\mathbb Z)`$.) The pair $`(p,q)`$ transforms linearly. The number $`x=p/q`$ is only its projective shadow, acted on by Möbius maps, and it cannot distinguish $`(p,q)`$ from $`(-p,-q)`$. That is the same $`\pm1`$ as before.
+
+**From spinor to vector is quadratic.** From $`(p,q)`$ form
+```math
+(p^2-q^2,\ 2pq,\ p^2+q^2).
+```
+This is a null vector in $`2+1`$ dimensions, and for integers it is Euclid's parametrization of Pythagorean triples: $`(2,1)`$ gives $`(3,4,5)`$. Going back from the triple to $`(p,q)`$ requires a square root and leaves a sign undetermined.
+
+**The dictionary:**
+- real number $`x`$ $`\leftrightarrow`$ null direction (a point on the boundary circle);
+- convergent pair $`(p,q)`$ $`\leftrightarrow`$ spinor;
+- pair of continued fraction steps $`\leftrightarrow`$ element of the spin group;
+- $`\sqrt d`$ with its periodic expansion (Lagrange) $`\leftrightarrow`$ fixed point of a hyperbolic element;
+- Pell's equation $`p^2-dq^2=\pm1`$ $`\leftrightarrow`$ the invariant quadratic form.
+
+So your algorithm does not compute $`\sqrt2`$ as a number; it computes a spinor orbit whose direction converges to it. Replace $`\mathbb Z`$ by the Gaussian integers and you get complex continued fractions in $`SL(2,\mathbb C)`$, the spin group of real $`3+1`$ spacetime.
+
+
+## Prompt 20
+
+**Zvi:** What I'd like to understand is the relationship between the input, which can be a tensor, and the output of the continued fraction algorithm, which we call spinors.
+
+**Claude:**
+
+The relationship is **factorization**: a tensor is a product of spinors, and the continued fraction algorithm is what factors it.
+
+**Setup ($`2+1`$ dimensions).** A vector is a symmetric $`2\times2`$ matrix $`S=\begin{pmatrix}a&b\\b&c\end{pmatrix}`$, equivalently the quadratic form $`ax^2+2bxy+cy^2`$. Its Lorentz length is the determinant $`ac-b^2`$. The spin group acts by $`S\mapsto gSg^{\mathsf T}`$, while a spinor $`\psi=(p,q)`$ transforms by $`\psi\mapsto g\psi`$. So $`S`$ transforms like a product of two spinors, and that is what it is.
+
+**Case 1: null input ($`ac=b^2`$).** Then $`S=\psi\psi^{\mathsf T}=\begin{pmatrix}p^2&pq\\pq&q^2\end{pmatrix}`$. Run the continued fraction on $`a/b=p/q`$. It terminates, and the last convergent in lowest terms is $`(p,q)`$ itself.
+- Input $`(9,6,4)`$: $`9/6=[1;2]`$, and the output is $`(3,2)`$; indeed $`9=3^2`$ and $`4=2^2`$.
+- The algorithm never took a square root. The direction of the spinor is rational in the tensor, and the Euclidean algorithm fixes the scale by coprimality. Only the sign $`\pm(p,q)`$ is left open.
+
+**Case 2: spacelike input ($`b^2-ac>0`$).** Now $`S`$ is not a square, but it factors into two different spinors, $`S=\psi\otimes\chi`$ symmetrized. These are the two roots of the form: $`x^2-2y^2=(x-\sqrt2\,y)(x+\sqrt2\,y)`$, with roots $`\pm\sqrt2`$. The continued fraction is now infinite but periodic, and its period gives the matrix $`g=\begin{pmatrix}3&4\\2&3\end{pmatrix}`$: the substitution $`(x,y)\mapsto(3x+4y,\,2x+3y)`$ leaves $`x^2-2y^2`$ unchanged, because $`3^2-2\cdot2^2=1`$ is a solution of Pell's equation. The output spinors are the eigenvectors of $`g`$, namely $`(\pm\sqrt2,1)`$.
+
+**Case 3: timelike input ($`b^2-ac<0`$).** The roots are complex conjugates, so $`S=\psi\otimes\bar\psi`$. The algorithm becomes Gauss's reduction of definite binary quadratic forms, and it terminates.
+
+**Summary:**
+- tensor = quadratic form; spinor = a linear factor of it;
+- null vector $`\leftrightarrow`$ perfect square $`\leftrightarrow`$ finite continued fraction;
+- spacelike $`\leftrightarrow`$ two real factors $`\leftrightarrow`$ periodic continued fraction;
+- timelike $`\leftrightarrow`$ complex conjugate factors $`\leftrightarrow`$ reduction terminates;
+- the discriminant $`b^2-ac`$ is what the square root is taken of.
+
+Two caveats. The map goes cleanly one way (spinors to tensor, by multiplying), and the reverse loses a sign. And the arithmetic version, with integers and actual continued fractions, lives in $`2+1`$ dimensions; in $`3+1`$ dimensions the same picture holds with $`S`$ Hermitian, $`S=\psi\psi^\dagger`$ for null vectors, and the Gaussian integers in place of $`\mathbb Z`$.
+
+
+## Prompt 21
+
+**Zvi:** But what happens if we take a general tensor of dimension $`d`$? For $`d=1`$ it is a vector, for $`d=2`$ a matrix, and so on.
+
+**Claude:**
+
+Two things happen: the tensor first splits into irreducible pieces, and then each piece factors into more spinors. But the algorithm changes character beyond $`d=1`$.
+
+**Step 1: split.** A vector carries two spinor indices, so a rank-$`d`$ tensor carries $`2d`$. Under the spin group it decomposes into pieces, each a totally symmetric spinor tensor, which is the same thing as a binary form (a homogeneous polynomial in $`x`$ and $`y`$). For $`d=2`$ in three dimensions, the 9 components split as $`5+3+1`$:
+- the symmetric traceless part, a binary quartic;
+- the antisymmetric part, a binary quadratic (a vector again);
+- the trace, a scalar.
+
+In general, the top piece of a rank-$`d`$ tensor is a binary form of degree $`2d`$.
+
+**Step 2: factor.** A binary form of degree $`n`$ factors over $`\mathbb C`$ into $`n`$ linear factors, so that piece is a symmetrized product of $`n`$ spinors, unique up to scale and order. The vector, with $`n=2`$ and two spinors, is the first instance. Physicists know this as the Majorana star picture (Majorana 1932): a spin-$`j`$ state is $`2j`$ points on the sphere. In general relativity it is the Petrov classification: the Weyl curvature tensor is a symmetric spinor with four indices, so it has four principal null directions, and coinciding roots give the special types (Penrose and Rindler).
+
+**Step 3: the algorithm.** This is where your viewpoint becomes essential rather than optional.
+- $`n=2`$: the roots are quadratic irrationals, the continued fraction is periodic, and a finite matrix captures the answer.
+- $`n\ge3`$: we can still compute the continued fraction of each real root exactly from the integer coefficients, but it is no longer periodic (Lagrange's theorem), and no pattern is known; it is not even known whether the partial quotients of $`\sqrt[3]2`$ are bounded. Whether a multidimensional continued fraction restores periodicity for cubic numbers is Hermite's problem from 1848. The Jacobi–Perron algorithm itself is known to be periodic only for some cubic numbers, but Karpenkov (2022) introduced a modification, the $`\sin^2`$-algorithm, and proved that it is periodic for all totally real cubic numbers (all three roots real). The case of a cubic with complex roots remains open.
+- $`n\ge5`$: there is no general formula in radicals, so the roots exist only as outputs of an algorithm.
+- The fully degenerate case $`(px+qy)^n`$, the analogue of a null vector, stays easy: the ratio of the first two coefficients is $`p/q`$, and the Euclidean algorithm returns $`(p,q)`$.
+
+**A limit on the picture.** Complete factorization is special to $`SL(2)`$, that is, to spacetime dimensions 3 and 4. In higher dimensions a spinor has $`2^{\lfloor n/2\rfloor}`$ components, and a tensor is generally a sum of spinor products rather than a single product. Only special ones, Cartan's pure spinors (which correspond to null subspaces), factor cleanly.
+
+Also, tensors always use an even number of spinor indices. An odd number gives spinorial objects, such as the spin-$`\frac32`$ field, which are not tensors.
+
+
+## Prompt 22
+
+**Zvi:** But I'd like to always take the square root. For general $`d`$ the algorithm needs to be periodic. What I'd like to understand is what the objects are.
+
+**Claude:**
+
+If you insist on square roots only, the objects change: you stop factoring polynomials of higher degree and instead take the square root of a **quadratic form in more variables**. That is exactly the Clifford algebra, and it comes with its own periodicity.
+
+**Input.** A quadratic form $`Q`$ on an $`n`$-dimensional space, such as the metric. This is the only kind of object that has a square root in this sense.
+
+**The square root.** Matrices $`\gamma_1,\dots,\gamma_n`$ with
+```math
+\Big(\sum_i x_i\gamma_i\Big)^2=Q(x)\,I .
+```
+For $`n=1`$ and $`Q(x)=2x^2`$ this is the matrix $`J`$ with $`J^2=2I`$ from before.
+
+**Output.** The space that the $`\gamma`$'s act on: the spinors, of dimension $`2^{n/2}`$ for even $`n`$.
+
+**Where rank-$`d`$ tensors enter.** This is the answer to your question about general $`d`$:
+```math
+\text{spinor}\otimes\text{spinor}=\bigoplus_{d}\ \big(\text{antisymmetric rank-}d\text{ tensors}\big).
+```
+For $`n=4`$: $`4\times4=16=1+4+6+4+1`$, a scalar, a vector, a 2-form, a 3-form, and a 4-form. These are the Dirac bilinears, where the rank-$`d`$ piece is $`\bar\psi\gamma_{a_1}\cdots\gamma_{a_d}\chi`$. So the spinor is not the square root of one tensor of one rank. It is the square root of the whole exterior algebra, all ranks $`d`$ at once, and the dimensions agree: $`2^{n/2}=\sqrt{2^n}`$.
+
+The price is that only antisymmetric tensors appear. Symmetric tensors of higher rank are the ones that needed $`n`$-th roots.
+
+**The periodic algorithm.** There are two candidates.
+1. **Periodic in the dimension.** We build the $`\gamma`$'s recursively: going from $`n`$ to $`n+2`$ is one tensoring with Pauli matrices, the same step every time. Over the reals the pattern of algebras repeats with period 8 (Bott periodicity; Atiyah, Bott, and Shapiro 1964): $`Cl_{n+8}\cong Cl_n\otimes M_{16}(\mathbb R)`$. So the construction of the square root is itself a periodic algorithm. This part is standard mathematics.
+2. **Periodic in the arithmetic sense**, like $`\sqrt2=[1;2,2,\dots]`$. There the period was a generator of the integer symmetries of the form $`x^2-2y^2`$ (Pell). For a general integral form $`Q`$, the analogue is the group of integer points of $`\mathrm{Spin}(Q)`$. Each element is a word in reflections, each reflection is a vector in the Clifford algebra, and a periodic expansion corresponds to a closed geodesic. This direction is real but much less developed; calling it "the continued fraction of $`Q`$" is my framing, not an established theory.
+
+
+## Prompt 23
+
+**Zvi:** Can you explain the Clifford algebra?
+
+**Claude:**
+
+**Definition.** Take a vector space $`V`$ with a quadratic form $`Q`$. The Clifford algebra $`Cl(V,Q)`$ is the freest algebra that contains $`V`$ and in which every vector squares to its length:
+```math
+v^2=Q(v).
+```
+Applying this to $`u+v`$ gives the working rule $`uv+vu=2\,u\cdot v`$. So for an orthogonal basis $`e_1,\dots,e_n`$, each $`e_i^2=Q(e_i)`$, and distinct basis vectors anticommute: $`e_ie_j=-e_je_i`$.
+
+**Size.** With these rules, any product can be sorted into the form $`e_{i_1}\cdots e_{i_k}`$ with increasing indices. There are $`2^n`$ such products, one for each subset of the basis. As a vector space this is the exterior algebra, which is why all the antisymmetric ranks appeared before. The product is richer, though: for two vectors, $`uv=u\cdot v+u\wedge v`$, a scalar plus a 2-form.
+
+**Small examples.**
+- $`n=1`$, $`e^2=-1`$: the complex numbers.
+- $`n=1`$, $`e^2=2`$ over $`\mathbb Q`$: the field $`\mathbb Q(\sqrt2)`$. Your continued fraction lives here.
+- $`n=2`$, both squares $`-1`$: the quaternions, with $`e_1`$, $`e_2`$, $`e_1e_2`$ as $`i`$, $`j`$, $`k`$.
+- $`n=3`$, all squares $`+1`$: the $`2\times2`$ complex matrices, with the $`e_i`$ represented by the Pauli matrices.
+
+**Why it produces rotations by half angles.** A unit vector $`v`$ is invertible, and $`x\mapsto -vxv`$ is the reflection in the hyperplane perpendicular to $`v`$. Two reflections make a rotation, $`x\mapsto (uv)\,x\,(uv)^{-1}`$, and if $`u`$ and $`v`$ are $`\theta/2`$ apart, it rotates by $`\theta`$. In the algebra,
+```math
+uv=\cos\tfrac\theta2+\sin\tfrac\theta2\,B,\qquad B^2=-1,
+```
+where $`B`$ is the unit 2-form of the plane. Both $`uv`$ and $`-uv`$ give the same rotation. The products of an even number of unit vectors form the spin group, so the double cover falls out with no topology needed.
+
+**Where spinors come from.** For even $`n`$, over $`\mathbb C`$, the Clifford algebra is isomorphic to the algebra of all $`N\times N`$ matrices, with $`N=2^{n/2}`$. The column vectors that these matrices act on are the spinors. Vectors act on spinors linearly (the $`\gamma`$ matrices), and rotations act by the half-angle elements above.
+
+**The recursive construction.** Given $`\gamma_1,\dots,\gamma_n`$, we get $`n+2`$ of them:
+```math
+\gamma_i\otimes\sigma_3,\qquad 1\otimes\sigma_1,\qquad 1\otimes\sigma_2 .
+```
+Each step doubles the size of the matrices and is identical to the last. Starting from nothing, we get the Pauli matrices at $`n=2`$, the Dirac matrices (in their Euclidean form) at $`n=4`$, and so on. (I checked the anticommutation relations numerically up to $`n=6`$.) Over the reals, the type of algebra we get (real, complex, or quaternionic matrices) cycles with period 8.
+
+
+## Prompt 24
+
+**Zvi:** What algorithms do we have in the Clifford algebra?
+
+**Claude:**
+
+There are several, and one of them is the continued fraction you want.
+
+**Computing in the algebra.**
+- **Multiplication by sorting.** Encode a basis element $`e_{i_1}\cdots e_{i_k}`$ as an $`n`$-bit mask. The product of two basis elements is the XOR of their masks, and the sign is the parity of the swaps needed to sort them, times the squares of the repeated generators. Every product reduces to bit operations.
+- **Matrix construction.** The recursive doubling, with Kronecker products of Pauli matrices, produces the $`\gamma`$'s for any $`n`$.
+- **Diagonalizing $`Q`$.** Gram–Schmidt on the quadratic form gives the orthogonal generators to start from.
+
+**Rotations.**
+- **Factoring into reflections (Cartan–Dieudonné).** Every orthogonal map of an $`n`$-dimensional space is a product of at most $`n`$ reflections, and the constructive proof is Householder's algorithm (1958) from numerical linear algebra. Multiplying the reflection vectors in the Clifford algebra gives the spin element. This is how we lift a rotation to its spinor version.
+- **Square root of a rotation.** For a rotor $`R`$, $`\sqrt R=(1+R)/|1+R|`$: one addition and one normalization halve the angle, with no trigonometry. (It fails only for $`R=-1`$, a rotation by $`2\pi`$, where $`1+R=0`$.)
+- **Exponential and logarithm.** They convert between a 2-form (a plane and an angle) and a rotor, and they are used to interpolate rotations; quaternion slerp is the case $`n=3`$.
+
+**Arithmetic: the part closest to your question.**
+- **The Euclidean algorithm.** It works in the Gaussian integers and in the Hurwitz quaternions, which are integer versions of Clifford algebras. It gives unique factorization in the Gaussian integers, a weaker form of unique factorization in the Hurwitz quaternions (for a primitive quaternion, the factorization is unique up to units once the order of the prime norms is fixed), and a proof of Lagrange's four-squares theorem.
+- **Clifford continued fractions.** Vahlen (1902) showed that the Möbius maps of $`n`$-dimensional space are $`2\times2`$ matrices with entries in a Clifford algebra, generalizing $`SL(2,\mathbb R)`$ and $`SL(2,\mathbb C)`$. Continued fractions with Clifford-number entries are then products of such matrices, exactly like the $`(p,q)`$ iteration. Beardon (2003) showed that Pringsheim's classical convergence theorem for complex continued fractions extends to all dimensions, both geometrically and for continued fractions whose coefficients lie in a Clifford algebra. How far periodicity theorems like Lagrange's extend there, I could not establish.
+
+**Physics and computation.**
+- **Free-fermion simulation.** An element of the spin group acts on a spinor with $`2^n`$ components, but it is determined by a $`2n\times2n`$ rotation matrix. So circuits built from such elements can be simulated classically in polynomial time. This is the mechanism behind Valiant's matchgates (2002), as Jozsa and Miyake (2008) explained in terms of fermions.
+
+The Vahlen matrices seem to be the objects you are looking for: the pair $`(p,q)`$ keeps its role, but $`p`$ and $`q`$ become Clifford numbers.
