@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-101 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1111 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+102 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1118 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -150,7 +150,7 @@
 - [Solar Eclipses](solar-solar-eclipses.md) — 12 prompts and replies · illustrated
 - [Craters, Crusts, and Volcanoes](solar-craters-crusts-volcanoes.md) — 19 prompts and replies · illustrated
 - [Radioactive Clocks on the Earth and the Moon](solar-radioactive-clocks-earth-moon.md) — 12 prompts and replies · illustrated
-- [The Highest Mountain and the Shape of Asteroids](solar-highest-mountain-shape-asteroids.md) — condensed
+- [The Highest Mountain and the Shape of Asteroids](solar-highest-mountain-shape-asteroids.md) — 7 prompts and replies · illustrated
 - [The Speed of Sound on Venus](solar-speed-sound-venus.md) — condensed
 
 ## Energy, Climate, and Life
