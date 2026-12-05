@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-105 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1147 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+106 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1160 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -157,7 +157,7 @@
 
 - [Free Fall and Watering](life-free-fall-watering.md) — 9 prompts and replies · illustrated
 - [Global Warming and the Seasons](life-global-warming-seasons.md) — 9 prompts and replies · illustrated
-- [What Is Life, and Where Did It Begin?](life-life-begin.md) — condensed
+- [What Is Life, and Where Did It Begin?](life-life-begin.md) — 13 prompts and replies · illustrated
 - [Evolution and DNA](life-evolution-dna.md) — condensed
 - [Random and Deterministic Wiring](life-random-deterministic-wiring.md) — condensed
 - [Why Don't Snakes Have Legs?](life-why-dont-snakes-have.md) — condensed
