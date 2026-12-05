@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-96 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1047 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+97 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1057 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -145,7 +145,7 @@
 ## The Solar System
 
 - [Falling Stars](solar-falling-stars.md) — 11 prompts and replies · illustrated
-- [The Civil Calendar](solar-civil-calendar.md) — condensed
+- [The Civil Calendar](solar-civil-calendar.md) — 10 prompts and replies · illustrated
 - [When Worlds Collide](solar-worlds-collide.md) — condensed
 - [Solar Eclipses](solar-solar-eclipses.md) — condensed
 - [Craters, Crusts, and Volcanoes](solar-craters-crusts-volcanoes.md) — condensed
