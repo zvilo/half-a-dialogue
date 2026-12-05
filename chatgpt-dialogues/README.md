@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-103 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1129 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+104 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1138 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -155,7 +155,7 @@
 
 ## Energy, Climate, and Life
 
-- [Free Fall and Watering](life-free-fall-watering.md) — condensed
+- [Free Fall and Watering](life-free-fall-watering.md) — 9 prompts and replies · illustrated
 - [Global Warming and the Seasons](life-global-warming-seasons.md) — condensed
 - [What Is Life, and Where Did It Begin?](life-life-begin.md) — condensed
 - [Evolution and DNA](life-evolution-dna.md) — condensed
