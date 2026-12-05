@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" height="210">
+<rect width="760" height="210" fill="white"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15566a"/></marker></defs>
+<g fill="#e0f4f5" stroke="#15566a" stroke-width="2"><rect x="130" y="50" width="180" height="68" rx="10"/><rect x="450" y="50" width="180" height="68" rx="10"/></g>
+<path d="M20 84H126" stroke="#15566a" stroke-width="3" marker-end="url(#a)"/><path d="M310 84H446" stroke="#15566a" stroke-width="3" marker-end="url(#a)"/><path d="M630 84H740" stroke="#15566a" stroke-width="3" marker-end="url(#a)"/><path d="M540 118V165H220V122" stroke="#15566a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<g text-anchor="middle" font-family="sans-serif" font-size="20" fill="#10354b"><text x="72" y="67">6 in</text><text x="220" y="91">Repair</text><text x="380" y="67">8 visits</text><text x="540" y="91">Inspection</text><text x="685" y="67">6 out</text><text x="380" y="195">2 return per hour</text></g></svg>

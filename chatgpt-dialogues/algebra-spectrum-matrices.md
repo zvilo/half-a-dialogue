@@ -140,7 +140,7 @@ A unitary matrix has eigenvalues on a circle, so their phases have cyclic order.
 
 ## Prompt 14
 
-**Zvi:** I am more interested in the following scenario. For a unitary matrix $A\in U_n(\mathbb{C})$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $\operatorname{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}$ of all the eigenvalues of $A$. When we delete a row and a column from $A$, we get the minor matrix $A_{i,j}$, which is no longer unitary. We can compute the eigenvalues of $A_{i,j}$ and ask whether they belong to the convex hull $\operatorname{Conv}(\lambda_1,\dots,\lambda_n)$.
+**Zvi:** I am more interested in the following scenario. For a unitary matrix $A\in U_n(\mathbb{C})$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $\mathrm{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}$ of all the eigenvalues of $A$. When we delete a row and a column from $A$, we get the minor matrix $A_{i,j}$, which is no longer unitary. We can compute the eigenvalues of $A_{i,j}$ and ask whether they belong to the convex hull $\mathrm{Conv}(\lambda_1,\dots,\lambda_n)$.
 
 **ChatGPT:**
 
@@ -152,7 +152,7 @@ The weights are nonnegative and sum to one. This proves the convex-hull inclusio
 
 ## Prompt 15
 
-**Zvi:** I am more interested in the following scenario. For a unitary matrix $A\in U_n(\mathbb{C})$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $\operatorname{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}$ of all the eigenvalues of $A$. When we delete a row and a column from $A$, we get the minor matrix $A_{i,j}$, which is no longer unitary. We can find the closest unitary matrix $UA_{i,j}$, compute its eigenvalues, and ask whether they belong to the convex hull $\operatorname{Conv}(\lambda_1,\dots,\lambda_n)$.
+**Zvi:** I am more interested in the following scenario. For a unitary matrix $A\in U_n(\mathbb{C})$, all eigenvalues lie on the unit circle. Now we can consider the convex hull $\mathrm{Conv}(\lambda_1,\dots,\lambda_n)\subset\mathbb{C}$ of all the eigenvalues of $A$. When we delete a row and a column from $A$, we get the minor matrix $A_{i,j}$, which is no longer unitary. We can find the closest unitary matrix $UA_{i,j}$, compute its eigenvalues, and ask whether they belong to the convex hull $\mathrm{Conv}(\lambda_1,\dots,\lambda_n)$.
 
 **ChatGPT:**
 

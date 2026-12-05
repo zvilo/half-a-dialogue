@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-110 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1199 of 1,219 manuscript prompts). The other entries are condensed. Illustrated dialogues are identified below.
+113 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1,219 of 1,219 manuscript prompts). Counting each question within the appendix groups separately gives 1,252 exchanges. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -165,6 +165,6 @@
 ## Mathematical Background Using AI Prompts
 
 - [Introduction to Social Networks](appendix-introduction-social-networks.md) — 4 prompt groups · 19 individual replies · illustrated
-- [Mathematical Definition of Evolving Social Networks](appendix-mathematical-definition-evolving-social.md) — condensed
-- [Algorithms and Graphs](appendix-algorithms-graphs.md) — condensed
-- [Queueing Theory](appendix-queueing-theory.md) — condensed
+- [Mathematical Definition of Evolving Social Networks](appendix-mathematical-definition-evolving-social.md) — 5 prompt groups · 14 individual replies · illustrated
+- [Algorithms and Graphs](appendix-algorithms-graphs.md) — 9 prompt groups · 18 individual replies
+- [Queueing Theory](appendix-queueing-theory.md) — 6 prompts and replies · illustrated
