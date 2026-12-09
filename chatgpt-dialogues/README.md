@@ -1,6 +1,6 @@
 # ChatGPT dialogues for *Half a Dialogue*
 
-113 of 113 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1,219 of 1,219 manuscript prompts). Counting each question within the appendix groups separately gives 1,252 exchanges. Illustrated dialogues are identified below.
+114 of 114 sections contain the original prompt sequence and an individual ChatGPT reply to every turn (1,225 of 1,225 manuscript prompts). Counting each question within the appendix groups separately gives 1,258 exchanges. Illustrated dialogues are identified below.
 
 ## Preface
 
@@ -57,6 +57,7 @@
 
 ## The Architecture of Knowledge
 
+- [Can the LLM Escape the Convex Hull?](architecture-convex-hull.md) — 6 prompts and replies · illustrated · the author's own conversation with ChatGPT, translated from Hebrew
 - [The Universal Collection](architecture-universal-collection.md) — 51 prompts and replies · illustrated
 
 ## Recursion and Induction
